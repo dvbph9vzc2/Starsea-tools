@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Power Factor Calculator — kW, kVA, kVAR &amp; Correction Capacitors</title>
+<meta name="description" content="Calculate power factor, apparent and reactive power, and the capacitor kVAR needed to reach a target power factor.">
+<link rel="canonical" href="https://tools.starseateam.com/electrical/power-factor-calculator.html">
+<meta property="og:title" content="Power Factor Calculator — kW, kVA, kVAR &amp; Correction Capacitors">
+<meta property="og:description" content="Calculate power factor, apparent and reactive power, and the capacitor kVAR needed to reach a target power factor.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/electrical/power-factor-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the power factor of 75 kW at 100 kVA?", "acceptedAnswer": {"@type": "Answer", "text": "0.75 lagging, with about 66 kVAR of reactive power."}}, {"@type": "Question", "name": "How many kVAR to correct 75 kW from 0.75 to 0.95?", "acceptedAnswer": {"@type": "Answer", "text": "75 \u00d7 (tan(arccos 0.75) \u2212 tan(arccos 0.95)) \u2248 41 kVAR of capacitance."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a><a href="/#weather">Weather</a><a href="/#electrical">Electrical</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Electrical › Power Factor Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Power Factor Calculator</h1>
+<p class="body">Motors draw reactive power that does no work but loads wiring and transformers. Enter real and apparent power to see the power factor and correction needed.</p>
+<section class="card"><div class="grid"><div><label>Real power (kW)</label><input id="kw" type="number" value="75" step="1"></div><div><label>Apparent power (kVA)</label><input id="kva" type="number" value="100" step="1"></div><div><label>Target power factor</label><input id="tpf" type="number" value="0.95" step="0.01"></div></div><div class="stats"><div class="stat"><b id="pf">—</b><span>power factor</span></div><div class="stat"><b id="kvar">—</b><span>reactive power (kVAR)</span></div><div class="stat"><b id="cap">—</b><span>capacitor to target (kVAR)</span></div></div></section>
+<div class='note'>General information only, not installation instructions. Mains-voltage work can be lethal — switch off and verify dead before touching conductors, and use a licensed electrician where codes require one. Local codes and the equipment listing govern any real installation.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: power factor = kW ÷ kVA; reactive power kVAR = √(kVA² − kW²). Capacitor size to move from pf₁ to pf₂ is kW × (tan(arccos pf₁) − tan(arccos pf₂)). The calculation assumes a sinusoidal, lagging (inductive) load and a fixed real power. Utilities set their own penalty thresholds and measurement methods (average, peak, displacement vs true power factor with harmonics), so the target here is an input, not a recommendation; capacitor banks also need harmonic and resonance checks in real plants.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What is the power factor of 75 kW at 100 kVA?</h3><p class='body'>0.75 lagging, with about 66 kVAR of reactive power.</p><h3>How many kVAR to correct 75 kW from 0.75 to 0.95?</h3><p class='body'>75 × (tan(arccos 0.75) − tan(arccos 0.95)) ≈ 41 kVAR of capacitance.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/electrical/wire-gauge-ampacity-chart.html'><span class='tag'>Electrical</span><br><b>Wire Gauge Ampacity Chart</b><p>Look up conductor ampacity by AWG size, material and insulation temperature rating from NEC Table 310.16 values.</p></a><a class='tool' href='/electrical/wire-size-calculator.html'><span class='tag'>Electrical</span><br><b>Wire Size Calculator</b><p>Estimate the AWG wire size needed for a load current, one-way distance and allowed voltage drop, for copper or aluminum.</p></a><a class='tool' href='/electrical/conduit-fill-calculator.html'><span class='tag'>Electrical</span><br><b>Conduit Fill Calculator</b><p>Check how many THHN conductors fit in EMT conduit under the NEC Chapter 9 fill limits (53% / 31% / 40%).</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const P=num('kw'),S=Math.max(P,num('kva')),pf=P/S,t=Math.min(0.999,Math.max(0.1,num('tpf')));
+const Q=Math.sqrt(S*S-P*P),cap=P*(Math.tan(Math.acos(pf))-Math.tan(Math.acos(t)));
+$('pf').textContent=fmtN(pf,3);$('kvar').textContent=fmtN(Q,1);$('cap').textContent=fmtN(Math.max(0,cap),1);}
+onInput(calc);</script>
+</body>
+</html>

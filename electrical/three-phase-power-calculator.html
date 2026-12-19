@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Three-Phase Power Calculator — kW, kVA &amp; Amps</title>
+<meta name="description" content="Calculate three-phase real, apparent and reactive power from line voltage, line current and power factor.">
+<link rel="canonical" href="https://tools.starseateam.com/electrical/three-phase-power-calculator.html">
+<meta property="og:title" content="Three-Phase Power Calculator — kW, kVA &amp; Amps">
+<meta property="og:description" content="Calculate three-phase real, apparent and reactive power from line voltage, line current and power factor.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/electrical/three-phase-power-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What power is 50 A at 480 V three-phase, pf 0.85?", "acceptedAnswer": {"@type": "Answer", "text": "kVA = \u221a3 \u00d7 480 \u00d7 50 \u00f7 1000 \u2248 41.6 kVA; kW \u2248 35.3 kW."}}, {"@type": "Question", "name": "Why the \u221a3 factor?", "acceptedAnswer": {"@type": "Answer", "text": "It converts line-to-line voltage and line current to total three-phase power: total = 3 \u00d7 phase volts \u00d7 phase amps, which simplifies to \u221a3 \u00d7 line volts \u00d7 line amps."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a><a href="/#weather">Weather</a><a href="/#electrical">Electrical</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Electrical › Three-Phase Power Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Three-Phase Power Calculator</h1>
+<p class="body">Three-phase power uses line-to-line voltage and line current with a √3 factor. Enter the measured values for kW, kVA and kVAR.</p>
+<section class="card"><div class="grid"><div><label>Line-to-line voltage (V)</label><input id="v" type="number" value="480" step="1"></div><div><label>Line current (A)</label><input id="a" type="number" value="50" step="1"></div><div><label>Power factor</label><input id="pf" type="number" value="0.85" step="0.01"></div></div><div class="stats"><div class="stat"><b id="kw">—</b><span>real power (kW)</span></div><div class="stat"><b id="kva">—</b><span>apparent power (kVA)</span></div><div class="stat"><b id="kvar">—</b><span>reactive power (kVAR)</span></div></div></section>
+<div class='note'>General information only, not installation instructions. Mains-voltage work can be lethal — switch off and verify dead before touching conductors, and use a licensed electrician where codes require one. Local codes and the equipment listing govern any real installation.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: apparent power kVA = √3 × V(line-line) × I(line) ÷ 1000 for a balanced three-phase load; kW = kVA × power factor; kVAR = kVA × √(1 − pf²). The √3 appears because line voltage is √3 times phase voltage in a wye system (and line current √3 times phase current in delta) — either way total power is three times one phase. Unbalanced loads need per-phase measurement; a single clamp reading assumes balance.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What power is 50 A at 480 V three-phase, pf 0.85?</h3><p class='body'>kVA = √3 × 480 × 50 ÷ 1000 ≈ 41.6 kVA; kW ≈ 35.3 kW.</p><h3>Why the √3 factor?</h3><p class='body'>It converts line-to-line voltage and line current to total three-phase power: total = 3 × phase volts × phase amps, which simplifies to √3 × line volts × line amps.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/electrical/wire-gauge-ampacity-chart.html'><span class='tag'>Electrical</span><br><b>Wire Gauge Ampacity Chart</b><p>Look up conductor ampacity by AWG size, material and insulation temperature rating from NEC Table 310.16 values.</p></a><a class='tool' href='/electrical/wire-size-calculator.html'><span class='tag'>Electrical</span><br><b>Wire Size Calculator</b><p>Estimate the AWG wire size needed for a load current, one-way distance and allowed voltage drop, for copper or aluminum.</p></a><a class='tool' href='/electrical/conduit-fill-calculator.html'><span class='tag'>Electrical</span><br><b>Conduit Fill Calculator</b><p>Check how many THHN conductors fit in EMT conduit under the NEC Chapter 9 fill limits (53% / 31% / 40%).</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const S=Math.sqrt(3)*num('v')*num('a')/1000,pf=Math.min(1,Math.max(0.1,num('pf')));
+$('kva').textContent=fmtN(S,1);$('kw').textContent=fmtN(S*pf,1);$('kvar').textContent=fmtN(S*Math.sqrt(1-pf*pf),1);}
+onInput(calc);</script>
+</body>
+</html>

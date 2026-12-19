@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Circuit Breaker Size Calculator — Load Amps &amp; 80% Rule</title>
+<meta name="description" content="Estimate breaker size from load watts and voltage, applying the 125% continuous-load factor from NEC 210.20(A).">
+<link rel="canonical" href="https://tools.starseateam.com/electrical/circuit-breaker-size-calculator.html">
+<meta property="og:title" content="Circuit Breaker Size Calculator — Load Amps &amp; 80% Rule">
+<meta property="og:description" content="Estimate breaker size from load watts and voltage, applying the 125% continuous-load factor from NEC 210.20(A).">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/electrical/circuit-breaker-size-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What breaker for a 1,800 W continuous load at 120 V?", "acceptedAnswer": {"@type": "Answer", "text": "Load current is 15 A; at 125% the design current is 18.75 A, so the next standard size is 20 A \u2014 with 12 AWG copper or larger."}}, {"@type": "Question", "name": "What does the 80% rule mean?", "acceptedAnswer": {"@type": "Answer", "text": "A standard breaker should carry no more than 80% of its rating continuously: 12 A on a 15 A breaker, 16 A on a 20 A breaker."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a><a href="/#weather">Weather</a><a href="/#electrical">Electrical</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Electrical › Circuit Breaker Size Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Circuit Breaker Size Calculator</h1>
+<p class="body">Breakers are sized from load current, with continuous loads counted at 125%. Enter the load to see the calculated current and next standard breaker size.</p>
+<section class="card"><div class="grid"><div><label>Load (watts)</label><input id="w" type="number" value="1800" step="50"></div><div><label>Voltage (V)</label><input id="v" type="number" value="120" step="1"></div><div><label>Power factor</label><input id="pf" type="number" value="1" step="0.05"></div><div><label>Load type</label><select id="cont"><option value="1" selected>Non-continuous</option><option value="1.25">Continuous (3+ hours)</option></select></div></div><div class="stats"><div class="stat"><b id="amps">—</b><span>load current (A)</span></div><div class="stat"><b id="design">—</b><span>design current (A)</span></div><div class="stat"><b id="breaker">—</b><span>next standard breaker (A)</span></div></div></section>
+<div class='note'>General information only, not installation instructions. Mains-voltage work can be lethal — switch off and verify dead before touching conductors, and use a licensed electrician where codes require one. Local codes and the equipment listing govern any real installation.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: current = watts ÷ (volts × power factor). NEC 210.20(A) requires overcurrent devices to be sized at not less than 125% of continuous load (expected to run 3 hours or more) plus 100% of non-continuous load — the origin of the familiar 80% rule. Standard breaker ratings are from NEC 240.6(A). The breaker must also protect the wire: conductor ampacity and the small-conductor limits (15/20/30 A for 14/12/10 AWG copper) can cap the breaker below the value shown. Motor, HVAC and welder circuits follow different NEC articles.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What breaker for a 1,800 W continuous load at 120 V?</h3><p class='body'>Load current is 15 A; at 125% the design current is 18.75 A, so the next standard size is 20 A — with 12 AWG copper or larger.</p><h3>What does the 80% rule mean?</h3><p class='body'>A standard breaker should carry no more than 80% of its rating continuously: 12 A on a 15 A breaker, 16 A on a 20 A breaker.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/electrical/wire-gauge-ampacity-chart.html'><span class='tag'>Electrical</span><br><b>Wire Gauge Ampacity Chart</b><p>Look up conductor ampacity by AWG size, material and insulation temperature rating from NEC Table 310.16 values.</p></a><a class='tool' href='/electrical/wire-size-calculator.html'><span class='tag'>Electrical</span><br><b>Wire Size Calculator</b><p>Estimate the AWG wire size needed for a load current, one-way distance and allowed voltage drop, for copper or aluminum.</p></a><a class='tool' href='/electrical/conduit-fill-calculator.html'><span class='tag'>Electrical</span><br><b>Conduit Fill Calculator</b><p>Check how many THHN conductors fit in EMT conduit under the NEC Chapter 9 fill limits (53% / 31% / 40%).</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>const STD=[15,20,25,30,35,40,45,50,60,70,80,90,100,110,125,150,175,200];
+function calc(){const I=num('w')/(num('v')*Math.max(0.1,num('pf'))),D=I*parseFloat($('cont').value);
+$('amps').textContent=fmtN(I,1);$('design').textContent=fmtN(D,1);
+$('breaker').textContent=(STD.find(s=>s>=D)||'—')+'';}
+onInput(calc);</script>
+</body>
+</html>

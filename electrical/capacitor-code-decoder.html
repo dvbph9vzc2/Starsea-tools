@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capacitor Code Decoder — 3-Digit pF Code to µF / nF</title>
+<meta name="description" content="Decode the 3-digit capacitor code (first two digits, multiplier) into picofarads, nanofarads and microfarads.">
+<link rel="canonical" href="https://tools.starseateam.com/electrical/capacitor-code-decoder.html">
+<meta property="og:title" content="Capacitor Code Decoder — 3-Digit pF Code to µF / nF">
+<meta property="og:description" content="Decode the 3-digit capacitor code (first two digits, multiplier) into picofarads, nanofarads and microfarads.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/electrical/capacitor-code-decoder.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does capacitor code 104 mean?", "acceptedAnswer": {"@type": "Answer", "text": "10 \u00d7 10\u2074 pF = 100 nF = 0.1 \u00b5F, the common decoupling value."}}, {"@type": "Question", "name": "What does code 473 mean?", "acceptedAnswer": {"@type": "Answer", "text": "47 \u00d7 10\u00b3 pF = 47 nF = 0.047 \u00b5F."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a><a href="/#weather">Weather</a><a href="/#electrical">Electrical</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Electrical › Capacitor Code Decoder</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Capacitor Code Decoder</h1>
+<p class="body">Small ceramic and film capacitors print a 3-digit code instead of a value. Enter the code to read it in pF, nF and µF.</p>
+<section class="card"><div class="grid"><div><label>3-digit code</label><input id="code" type="number" value="104" step="1"></div></div><div class="stats"><div class="stat"><b id="pf">—</b><span>picofarads (pF)</span></div><div class="stat"><b id="nf">—</b><span>nanofarads (nF)</span></div><div class="stat"><b id="uf">—</b><span>microfarads (µF)</span></div></div></section>
+<div class='note'>General information only, not installation instructions. Mains-voltage work can be lethal — switch off and verify dead before touching conductors, and use a licensed electrician where codes require one. Local codes and the equipment listing govern any real installation.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: the first two digits are the significant figures in picofarads and the third digit is the power-of-ten multiplier — 104 means 10 × 10⁴ pF = 100,000 pF = 0.1 µF. A multiplier digit of 9 means ×0.1 (for values under 10 pF). Tolerance is often a following letter (J = ±5%, K = ±10%, M = ±20%) and voltage rating is printed separately; neither is decoded here. Electrolytic capacitors usually print the full value in µF instead of using this code.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What does capacitor code 104 mean?</h3><p class='body'>10 × 10⁴ pF = 100 nF = 0.1 µF, the common decoupling value.</p><h3>What does code 473 mean?</h3><p class='body'>47 × 10³ pF = 47 nF = 0.047 µF.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/electrical/wire-gauge-ampacity-chart.html'><span class='tag'>Electrical</span><br><b>Wire Gauge Ampacity Chart</b><p>Look up conductor ampacity by AWG size, material and insulation temperature rating from NEC Table 310.16 values.</p></a><a class='tool' href='/electrical/wire-size-calculator.html'><span class='tag'>Electrical</span><br><b>Wire Size Calculator</b><p>Estimate the AWG wire size needed for a load current, one-way distance and allowed voltage drop, for copper or aluminum.</p></a><a class='tool' href='/electrical/conduit-fill-calculator.html'><span class='tag'>Electrical</span><br><b>Conduit Fill Calculator</b><p>Check how many THHN conductors fit in EMT conduit under the NEC Chapter 9 fill limits (53% / 31% / 40%).</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const c=String(Math.round(num('code'))).padStart(3,'0');
+const base=parseInt(c.slice(0,2)),mult=parseInt(c[2]);
+const pf=mult===9?base/10:base*Math.pow(10,mult);
+$('pf').textContent=fmtN(pf);$('nf').textContent=fmtN(pf/1000,3);$('uf').textContent=fmtN(pf/1e6,4);}
+onInput(calc);</script>
+</body>
+</html>

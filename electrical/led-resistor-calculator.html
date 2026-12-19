@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LED Resistor Calculator — Series Resistor &amp; Power Rating</title>
+<meta name="description" content="Calculate the series resistor value and power dissipation for an LED from supply voltage, forward voltage and current.">
+<link rel="canonical" href="https://tools.starseateam.com/electrical/led-resistor-calculator.html">
+<meta property="og:title" content="LED Resistor Calculator — Series Resistor &amp; Power Rating">
+<meta property="og:description" content="Calculate the series resistor value and power dissipation for an LED from supply voltage, forward voltage and current.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/electrical/led-resistor-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What resistor for a 2 V LED at 20 mA on 5 V?", "acceptedAnswer": {"@type": "Answer", "text": "(5 \u2212 2) \u00f7 0.02 = 150 \u03a9, dissipating 0.06 W \u2014 a standard 1/4 W resistor has ample margin."}}, {"@type": "Question", "name": "Can I put two LEDs on one resistor in parallel?", "acceptedAnswer": {"@type": "Answer", "text": "Parallel LEDs share current unevenly because forward voltages differ slightly; the standard practice is one resistor per LED, or LEDs in series on one resistor."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a><a href="/#weather">Weather</a><a href="/#electrical">Electrical</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Electrical › LED Resistor Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">LED Resistor Calculator</h1>
+<p class="body">An LED needs a series resistor to set its current. Enter supply, forward voltage and desired current for the resistor value and wattage.</p>
+<section class="card"><div class="grid"><div><label>Supply voltage (V)</label><input id="vs" type="number" value="5" step="0.1"></div><div><label>LED forward voltage (V)</label><input id="vf" type="number" value="2" step="0.1"></div><div><label>LED current (mA)</label><input id="ma" type="number" value="20" step="1"></div></div><div class="stats"><div class="stat"><b id="r">—</b><span>resistor (Ω)</span></div><div class="stat"><b id="e12">—</b><span>nearest E12 value (Ω)</span></div><div class="stat"><b id="p">—</b><span>resistor power (W)</span></div></div></section>
+<div class='note'>General information only, not installation instructions. Mains-voltage work can be lethal — switch off and verify dead before touching conductors, and use a licensed electrician where codes require one. Local codes and the equipment listing govern any real installation.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: resistor R = (supply − LED forward voltage) ÷ desired current; resistor power = voltage across it × current. Choose a resistor wattage rating comfortably above the calculated dissipation (a common practice is at least double) and expect the nearest standard value to shift current slightly. Forward voltage varies by LED color and part — roughly 1.8–2.2 V for red, 3.0–3.4 V for white/blue — so use the datasheet value. For multiple LEDs in series, sum their forward voltages; parallel LEDs each need their own resistor.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What resistor for a 2 V LED at 20 mA on 5 V?</h3><p class='body'>(5 − 2) ÷ 0.02 = 150 Ω, dissipating 0.06 W — a standard 1/4 W resistor has ample margin.</p><h3>Can I put two LEDs on one resistor in parallel?</h3><p class='body'>Parallel LEDs share current unevenly because forward voltages differ slightly; the standard practice is one resistor per LED, or LEDs in series on one resistor.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/electrical/wire-gauge-ampacity-chart.html'><span class='tag'>Electrical</span><br><b>Wire Gauge Ampacity Chart</b><p>Look up conductor ampacity by AWG size, material and insulation temperature rating from NEC Table 310.16 values.</p></a><a class='tool' href='/electrical/wire-size-calculator.html'><span class='tag'>Electrical</span><br><b>Wire Size Calculator</b><p>Estimate the AWG wire size needed for a load current, one-way distance and allowed voltage drop, for copper or aluminum.</p></a><a class='tool' href='/electrical/conduit-fill-calculator.html'><span class='tag'>Electrical</span><br><b>Conduit Fill Calculator</b><p>Check how many THHN conductors fit in EMT conduit under the NEC Chapter 9 fill limits (53% / 31% / 40%).</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>const E12=[10,12,15,18,22,27,33,39,47,56,68,82];
+function calc(){const dv=Math.max(0,num('vs')-num('vf')),I=num('ma')/1000,R=dv/Math.max(0.001,I);
+let best=E12[0],bd=1e18;for(let d=0;d<7;d++)for(const e of E12){const v=e*Math.pow(10,d),diff=Math.abs(Math.log(v/R));if(diff<bd){bd=diff;best=v;}}
+$('r').textContent=fmtN(R);$('e12').textContent=fmtN(best);$('p').textContent=fmtN(dv*I,3);}
+onInput(calc);</script>
+</body>
+</html>

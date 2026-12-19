@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Battery Runtime Calculator — Hours from Volts, Amp-Hours &amp; Load</title>
+<meta name="description" content="Estimate battery runtime from voltage, amp-hour capacity, load watts, usable depth of discharge and inverter efficiency.">
+<link rel="canonical" href="https://tools.starseateam.com/electrical/battery-runtime-calculator.html">
+<meta property="og:title" content="Battery Runtime Calculator — Hours from Volts, Amp-Hours &amp; Load">
+<meta property="og:description" content="Estimate battery runtime from voltage, amp-hour capacity, load watts, usable depth of discharge and inverter efficiency.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/electrical/battery-runtime-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long will a 12 V 100 Ah battery run a 200 W load?", "acceptedAnswer": {"@type": "Answer", "text": "Nameplate 1,200 Wh; at 80% usable and 90% efficiency about 864 Wh, or roughly 4.3 hours."}}, {"@type": "Question", "name": "Why not use 100% of a lead-acid battery?", "acceptedAnswer": {"@type": "Answer", "text": "Deep discharge shortens lead-acid cycle life sharply; manufacturers commonly specify around 50% depth of discharge for regular cycling."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a><a href="/#weather">Weather</a><a href="/#electrical">Electrical</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Electrical › Battery Runtime Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Battery Runtime Calculator</h1>
+<p class="body">Runtime is stored energy divided by load, minus the parts you cannot or should not use. Enter the battery and load for an estimate.</p>
+<section class="card"><div class="grid"><div><label>Battery voltage (V)</label><input id="v" type="number" value="12" step="1"></div><div><label>Capacity (Ah)</label><input id="ah" type="number" value="100" step="5"></div><div><label>Load (W)</label><input id="w" type="number" value="200" step="10"></div><div><label>Usable depth of discharge (%)</label><input id="dod" type="number" value="80" step="5"></div><div><label>Inverter/conversion efficiency (%)</label><input id="eff" type="number" value="90" step="1"></div></div><div class="stats"><div class="stat"><b id="wh">—</b><span>nameplate energy (Wh)</span></div><div class="stat"><b id="usable">—</b><span>usable energy (Wh)</span></div><div class="stat"><b id="hours">—</b><span>runtime (hours)</span></div></div></section>
+<div class='note'>General information only, not installation instructions. Mains-voltage work can be lethal — switch off and verify dead before touching conductors, and use a licensed electrician where codes require one. Local codes and the equipment listing govern any real installation.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: nameplate energy = volts × amp-hours; usable energy applies depth of discharge and conversion efficiency; runtime = usable watt-hours ÷ load watts. Assumptions to check against your battery: lead-acid capacity is usually rated at the 20-hour rate and falls at high discharge currents (Peukert effect), lithium ratings are closer to nameplate; usable depth of discharge is commonly about 50% for lead-acid cycle life and 80–90% for LiFePO4, per manufacturer guidance. Cold temperatures, aging and self-discharge reduce runtime further.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How long will a 12 V 100 Ah battery run a 200 W load?</h3><p class='body'>Nameplate 1,200 Wh; at 80% usable and 90% efficiency about 864 Wh, or roughly 4.3 hours.</p><h3>Why not use 100% of a lead-acid battery?</h3><p class='body'>Deep discharge shortens lead-acid cycle life sharply; manufacturers commonly specify around 50% depth of discharge for regular cycling.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/electrical/wire-gauge-ampacity-chart.html'><span class='tag'>Electrical</span><br><b>Wire Gauge Ampacity Chart</b><p>Look up conductor ampacity by AWG size, material and insulation temperature rating from NEC Table 310.16 values.</p></a><a class='tool' href='/electrical/wire-size-calculator.html'><span class='tag'>Electrical</span><br><b>Wire Size Calculator</b><p>Estimate the AWG wire size needed for a load current, one-way distance and allowed voltage drop, for copper or aluminum.</p></a><a class='tool' href='/electrical/conduit-fill-calculator.html'><span class='tag'>Electrical</span><br><b>Conduit Fill Calculator</b><p>Check how many THHN conductors fit in EMT conduit under the NEC Chapter 9 fill limits (53% / 31% / 40%).</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const wh=num('v')*num('ah'),u=wh*num('dod')/100*num('eff')/100;
+$('wh').textContent=fmtN(wh);$('usable').textContent=fmtN(u);$('hours').textContent=fmtN(u/Math.max(1,num('w')),1);}
+onInput(calc);</script>
+</body>
+</html>
