@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mattress Size Chart — Dimensions &amp; Room Fit</title>
+<meta name="description" content="Compare mattress sizes (twin to California king) in inches and cm, and check room fit.">
+<link rel="canonical" href="https://tools.starseateam.com/home/mattress-size-calculator.html">
+<meta property="og:title" content="Mattress Size Chart — Dimensions &amp; Room Fit">
+<meta property="og:description" content="Compare mattress sizes (twin to California king) in inches and cm, and check room fit.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/home/mattress-size-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What size is a queen mattress?", "acceptedAnswer": {"@type": "Answer", "text": "60 by 80 inches (152 by 203 cm)."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Home & DIY › Mattress Size Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Mattress Size Calculator</h1>
+<p class="body">Every standard mattress size, and whether it fits your room.</p>
+<section class="card"><div class="grid">
+<div><label>Mattress size</label><select id="size">
+<option value="38x75">Twin 38×75</option>
+<option value="38x80">Twin XL 38×80</option>
+<option value="54x75">Full 54×75</option>
+<option value="60x80" selected>Queen 60×80</option>
+<option value="76x80">King 76×80</option>
+<option value="72x84">California King 72×84</option></select></div>
+<div><label>Room width (ft)</label><input id="roomw" type="number" value="11" min="6" step="0.5"></div>
+<div><label>Room length (ft)</label><input id="rooml" type="number" value="12" min="6" step="0.5"></div>
+</div><div class="stats">
+<div class="stat"><b id="dims">—</b><span>dimensions</span></div>
+<div class="stat"><b id="area">—</b><span>sleep surface</span></div>
+<div class="stat"><b id="fit">—</b><span>room clearance</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>US mattress dimensions are standardized; fitted sheets and frames follow the same sizes. A queen is 60×80 inches, a king adds 16 inches of width, and a California king trades 4 inches of width for 4 of length. Doorways and stair turns constrain delivery of one-piece kings.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What size is a queen mattress?</h3><p class='body'>60 by 80 inches (152 by 203 cm).</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/home/paint-calculator.html'><span class='tag'>Home & DIY</span><br><b>Paint Calculator</b><p>Calculate gallons of paint for any room, including doors, windows, coats and primer.</p></a><a class='tool' href='/home/concrete-calculator.html'><span class='tag'>Home & DIY</span><br><b>Concrete Calculator</b><p>Calculate cubic yards of concrete and number of 60lb/80lb bags for slabs, patios and footings.</p></a><a class='tool' href='/home/square-footage-calculator.html'><span class='tag'>Home & DIY</span><br><b>Square Footage Calculator</b><p>Calculate square footage for rooms and flooring, including waste allowance and box counts.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const[w,l]=$('size').value.split('x').map(Number);
+$('dims').textContent=w+'×'+l+' in ('+fmtN(w*2.54,0)+'×'+fmtN(l*2.54,0)+' cm)';
+$('area').textContent=fmtN(w*l/144,1)+' sq ft';
+const side=(num('roomw')*12-w)/2/12;
+const foot=(num('rooml')*12-l)/12;
+$('fit').textContent=fmtN(side,1)+' ft sides, '+fmtN(foot,1)+' ft foot';}
+onInput(calc);</script>
+</body>
+</html>

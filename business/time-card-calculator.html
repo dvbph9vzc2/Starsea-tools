@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Time Card Calculator — Hours Worked &amp; Pay</title>
+<meta name="description" content="Calculate total hours worked from clock-in and clock-out times, minus breaks, with gross pay.">
+<link rel="canonical" href="https://tools.starseateam.com/business/time-card-calculator.html">
+<meta property="og:title" content="Time Card Calculator — Hours Worked &amp; Pay">
+<meta property="og:description" content="Calculate total hours worked from clock-in and clock-out times, minus breaks, with gross pay.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/business/time-card-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How are minutes converted to decimal hours?", "acceptedAnswer": {"@type": "Answer", "text": "Minutes \u00f7 60: 15 minutes is 0.25 hours, 30 is 0.5, 45 is 0.75."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Business › Time Card Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Time Card Calculator</h1>
+<p class="body">Clock times in, total hours and gross pay out.</p>
+<section class="card"><div class="grid">
+<div><label>Clock in</label><input id="in" type="time" value="09:00"></div>
+<div><label>Clock out</label><input id="out" type="time" value="17:30"></div>
+<div><label>Unpaid break (minutes)</label><input id="break" type="number" value="30" min="0" step="5"></div>
+<div><label>Days worked</label><input id="days" type="number" value="5" min="1" max="7"></div>
+<div><label>Hourly rate ($)</label><input id="rate" type="number" value="22" min="0" step="0.5"></div>
+</div><div class="stats">
+<div class="stat"><b id="perday">0</b><span>hours per day</span></div>
+<div class="stat"><b id="total">0</b><span>total hours</span></div>
+<div class="stat"><b id="pay">$0</b><span>gross pay</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Overnight shifts are handled by wrapping past midnight. Federal overtime rules generally apply beyond 40 hours in a workweek at 1.5× the regular rate for non-exempt employees; state rules vary. This calculator reports straight-time gross pay before taxes and deductions.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How are minutes converted to decimal hours?</h3><p class='body'>Minutes ÷ 60: 15 minutes is 0.25 hours, 30 is 0.5, 45 is 0.75.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/business/profit-margin-calculator.html'><span class='tag'>Business</span><br><b>Profit Margin Calculator</b><p>Calculate profit margin, markup and the selling price needed for any target margin.</p></a><a class='tool' href='/business/youtube-money-calculator.html'><span class='tag'>Business</span><br><b>YouTube Money Calculator</b><p>Estimate YouTube ad revenue from monthly views and RPM by niche, plus sponsorship value.</p></a><a class='tool' href='/business/etsy-fee-calculator.html'><span class='tag'>Business</span><br><b>Etsy Fee Calculator</b><p>Calculate Etsy fees per sale: listing, transaction and payment processing, plus your profit after costs.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function mins(t){const[a,b]=t.split(':').map(Number);return a*60+b;}
+function calc(){let diff=mins($('out').value)-mins($('in').value);
+if(diff<0)diff+=1440;
+const perday=Math.max(diff-num('break'),0)/60;
+$('perday').textContent=fmtN(perday,2);
+$('total').textContent=fmtN(perday*num('days'),2);
+$('pay').textContent=fmt$2(perday*num('days')*num('rate'));}
+onInput(calc);</script>
+</body>
+</html>

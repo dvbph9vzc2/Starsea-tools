@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clothing Size Converter — US, UK, EU Women&#x27;s Sizes</title>
+<meta name="description" content="Convert women&#x27;s clothing sizes between US, UK and EU systems.">
+<link rel="canonical" href="https://tools.starseateam.com/everyday/clothing-size-converter.html">
+<meta property="og:title" content="Clothing Size Converter — US, UK, EU Women&#x27;s Sizes">
+<meta property="og:description" content="Convert women&#x27;s clothing sizes between US, UK and EU systems.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/everyday/clothing-size-converter.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is US size 8 in EU?", "acceptedAnswer": {"@type": "Answer", "text": "EU 40, UK 12 in the standard conversion."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Everyday › Clothing Size Converter</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Clothing Size Converter</h1>
+<p class="body">US to UK to EU women's sizes, with the standard offsets.</p>
+<section class="card"><div class="grid">
+<div><label>US women's size</label><input id="us" type="number" value="8" min="0" max="24" step="2"></div>
+</div><div class="stats">
+<div class="stat"><b id="uk">—</b><span>UK size</span></div>
+<div class="stat"><b id="eu">—</b><span>EU size</span></div>
+<div class="stat"><b id="bust">—</b><span>typical bust</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Standard offsets: UK = US + 4, EU = US + 32 for women's sizes. Brands vary by an inch or more (vanity sizing), so measurements in inches or centimeters transfer more reliably than size labels. Men's suits convert differently: EU = US + 10.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What is US size 8 in EU?</h3><p class='body'>EU 40, UK 12 in the standard conversion.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/everyday/unit-converter.html'><span class='tag'>Everyday</span><br><b>Unit Converter</b><p>Convert metric and imperial units instantly: miles/km, pounds/kg, Fahrenheit/Celsius, gallons/liters and more.</p></a><a class='tool' href='/everyday/days-between-dates.html'><span class='tag'>Everyday</span><br><b>Days Between Dates Calculator</b><p>Count days, weeks and business days between any two dates, or add days to a date.</p></a><a class='tool' href='/everyday/fuel-cost-calculator.html'><span class='tag'>Everyday</span><br><b>Fuel Cost Calculator</b><p>Calculate trip fuel cost from distance, MPG and gas price, plus cost per mile and monthly fuel spend.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const us=num('us');
+$('uk').textContent=us+4;
+$('eu').textContent=us+32;
+$('bust').textContent=fmtN(32+us/2,0)+' in';}
+onInput(calc);</script>
+</body>
+</html>

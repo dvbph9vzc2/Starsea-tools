@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Time Zone Meeting Planner — Convert Across Cities</title>
+<meta name="description" content="Convert a meeting time across major world cities and UTC offsets.">
+<link rel="canonical" href="https://tools.starseateam.com/everyday/time-zone-meeting-planner.html">
+<meta property="og:title" content="Time Zone Meeting Planner — Convert Across Cities">
+<meta property="og:description" content="Convert a meeting time across major world cities and UTC offsets.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/everyday/time-zone-meeting-planner.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What time is 10 AM New York in London?", "acceptedAnswer": {"@type": "Answer", "text": "3 PM GMT in standard time; 3 PM BST during overlapping daylight periods, 4 PM in the gap weeks."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Everyday › Time Zone Meeting Planner</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Time Zone Meeting Planner</h1>
+<p class="body">One meeting time, every city's clock — standard-time offsets.</p>
+<section class="card"><div class="grid">
+<div><label>Your UTC offset</label><select id="offset">
+<option value="-8">UTC−8 (Los Angeles, PST)</option>
+<option value="-7">UTC−7 (Denver, MST)</option>
+<option value="-6">UTC−6 (Chicago, CST)</option>
+<option value="-5" selected>UTC−5 (New York, EST)</option>
+<option value="0">UTC+0 (London, GMT)</option>
+<option value="1">UTC+1 (Berlin, CET)</option>
+<option value="8">UTC+8 (Shanghai)</option>
+<option value="9">UTC+9 (Tokyo)</option></select></div>
+<div><label>Meeting time (your time)</label><input id="time" type="time" value="10:00"></div>
+</div><div id="table"></div></section>
+<div class='note'>Standard-time offsets; verify daylight saving for your date.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Offsets shown are standard time; daylight saving shifts most US and European cities by one hour for roughly March to November, and the transition dates differ between regions. Dates can differ across the international date line — Sydney and Tokyo may be a calendar day ahead of US cities.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What time is 10 AM New York in London?</h3><p class='body'>3 PM GMT in standard time; 3 PM BST during overlapping daylight periods, 4 PM in the gap weeks.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/everyday/unit-converter.html'><span class='tag'>Everyday</span><br><b>Unit Converter</b><p>Convert metric and imperial units instantly: miles/km, pounds/kg, Fahrenheit/Celsius, gallons/liters and more.</p></a><a class='tool' href='/everyday/days-between-dates.html'><span class='tag'>Everyday</span><br><b>Days Between Dates Calculator</b><p>Count days, weeks and business days between any two dates, or add days to a date.</p></a><a class='tool' href='/everyday/fuel-cost-calculator.html'><span class='tag'>Everyday</span><br><b>Fuel Cost Calculator</b><p>Calculate trip fuel cost from distance, MPG and gas price, plus cost per mile and monthly fuel spend.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const[a,b]=$('time').value.split(':').map(Number);
+const utc=a*60+b-parseFloat($('offset').value)*60;
+const cities=[['Los Angeles',-8],['Denver',-7],['Chicago',-6],['New York',-5],
+['London',0],['Berlin',1],['Dubai',4],['Shanghai',8],['Tokyo',9],['Sydney',10]];
+const rows=cities.map(c=>{let t=(utc+c[1]*60)%1440;if(t<0)t+=1440;
+const h=Math.floor(t/60),m=t%60;
+const ap=h>=12?'PM':'AM';const h12=h%12||12;
+return '<tr><td>'+c[0]+'</td><td>'+h12+':'+String(m).padStart(2,'0')+' '+ap+'</td></tr>';}).join('');
+$('table').innerHTML='<table><tr><th>City</th><th>Local time</th></tr>'+rows+'</table>';}
+onInput(calc);</script>
+</body>
+</html>
