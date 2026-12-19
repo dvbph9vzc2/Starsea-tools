@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Credit Utilization Calculator — Card Balance Impact</title>
+<meta name="description" content="Calculate credit utilization overall and per card, with target balances for score health.">
+<link rel="canonical" href="https://tools.starseateam.com/finance/credit-utilization-calculator.html">
+<meta property="og:title" content="Credit Utilization Calculator — Card Balance Impact">
+<meta property="og:description" content="Calculate credit utilization overall and per card, with target balances for score health.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/finance/credit-utilization-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does paying in full keep utilization at zero?", "acceptedAnswer": {"@type": "Answer", "text": "Only if the balance reports after payment \u2014 issuers usually report the statement balance."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Money › Credit Utilization Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Credit Utilization Calculator</h1>
+<p class="body">The balance-to-limit ratio behind about 30% of your credit score.</p>
+<section class="card"><div class="grid">
+<div><label>Total card balances ($)</label><input id="bal" type="number" value="4200" min="0" step="100"></div>
+<div><label>Total credit limits ($)</label><input id="limit" type="number" value="15000" min="1" step="500"></div>
+</div><div class="stats">
+<div class="stat"><b id="util">0%</b><span>utilization</span></div>
+<div class="stat"><b id="verdict">—</b><span>assessment</span></div>
+<div class="stat"><b id="target">$0</b><span>balance for under 10%</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Scoring models look at overall utilization and each card individually. Under 30% is the common advice; under 10% is where top scores live. Paying before the statement closing date lowers the reported balance even if you pay in full monthly.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Does paying in full keep utilization at zero?</h3><p class='body'>Only if the balance reports after payment — issuers usually report the statement balance.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/finance/hourly-to-salary-calculator.html'><span class='tag'>Money</span><br><b>Hourly to Salary Calculator</b><p>Convert any hourly wage to yearly, monthly, biweekly and weekly pay. Free, instant, no signup.</p></a><a class='tool' href='/finance/salary-to-hourly-calculator.html'><span class='tag'>Money</span><br><b>Salary to Hourly Calculator</b><p>Convert a yearly salary to an hourly wage, monthly and biweekly pay. Free and instant.</p></a><a class='tool' href='/finance/mortgage-calculator.html'><span class='tag'>Money</span><br><b>Mortgage Calculator</b><p>Estimate your monthly mortgage payment with principal, interest, property tax, insurance, PMI and HOA. See total interest and amortization.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const u=num('bal')/num('limit')*100;
+$('util').textContent=fmtN(u,1)+'%';
+$('verdict').textContent=u<10?'Excellent':u<30?'Good':u<50?'High — pay down':'Very high — score drag';
+$('target').textContent=fmt$(num('limit')*0.1);}
+onInput(calc);</script>
+</body>
+</html>

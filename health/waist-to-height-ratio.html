@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Waist-to-Height Ratio Calculator — Keep Waist Under Half</title>
+<meta name="description" content="Calculate waist-to-height ratio, a stronger health indicator than BMI alone.">
+<link rel="canonical" href="https://tools.starseateam.com/health/waist-to-height-ratio.html">
+<meta property="og:title" content="Waist-to-Height Ratio Calculator — Keep Waist Under Half">
+<meta property="og:description" content="Calculate waist-to-height ratio, a stronger health indicator than BMI alone.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/health/waist-to-height-ratio.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where do I measure my waist?", "acceptedAnswer": {"@type": "Answer", "text": "At navel level or midway between lowest rib and hip bone, tape snug but not compressing."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Health › Waist-to-Height Ratio Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Waist-to-Height Ratio Calculator</h1>
+<p class="body">One tape measure, one rule: waist under half your height.</p>
+<section class="card"><div class="grid">
+<div><label>Waist circumference (inches)</label><input id="waist" type="number" value="34" min="15" step="0.5"></div>
+<div><label>Height (inches)</label><input id="height" type="number" value="69" min="40"></div>
+</div><div class="stats">
+<div class="stat"><b id="ratio">0</b><span>waist-to-height ratio</span></div>
+<div class="stat"><b id="verdict">—</b><span>assessment</span></div>
+<div class="stat"><b id="maxwaist">—</b><span>waist at 0.5 boundary</span></div>
+</div></section>
+<div class='note'>This tool shows general information from standard formulas. It is not medical advice and does not diagnose or treat anything. For personal health decisions, talk to a qualified professional.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Waist-to-height ratio predicts cardiometabolic risk better than BMI because it captures central fat. Measure at the navel, relaxed, after exhaling. The 0.5 boundary works across sexes and ethnicities as a screening rule.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Where do I measure my waist?</h3><p class='body'>At navel level or midway between lowest rib and hip bone, tape snug but not compressing.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/health/calorie-calculator.html'><span class='tag'>Health</span><br><b>Calorie Calculator (TDEE)</b><p>Estimate daily calorie needs (TDEE) from age, sex, height, weight and activity level using the Mifflin-St Jeor equation.</p></a><a class='tool' href='/health/ideal-weight-calculator.html'><span class='tag'>Health</span><br><b>Ideal Weight Calculator</b><p>See the healthy weight range for your height from BMI 18.5–24.9, plus common formula estimates.</p></a><a class='tool' href='/health/body-fat-calculator.html'><span class='tag'>Health</span><br><b>Body Fat Calculator</b><p>Estimate body fat percentage from waist, neck and height measurements using the US Navy circumference method.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const r=num('waist')/num('height');
+$('ratio').textContent=fmtN(r,2);
+$('verdict').textContent=r<0.4?'Very lean':r<0.5?'Healthy range':r<0.6?'Increased risk':'High risk';
+$('maxwaist').textContent=fmtN(num('height')/2,1)+' in';}
+onInput(calc);</script>
+</body>
+</html>

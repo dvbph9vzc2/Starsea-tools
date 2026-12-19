@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skincare Ingredient Compatibility Checker — Can You Mix?</title>
+<meta name="description" content="Check whether common skincare actives can be layered: retinol, vitamin C, AHAs, niacinamide and more.">
+<link rel="canonical" href="https://tools.starseateam.com/beauty/ingredient-compatibility-checker.html">
+<meta property="og:title" content="Skincare Ingredient Compatibility Checker — Can You Mix?">
+<meta property="og:description" content="Check whether common skincare actives can be layered: retinol, vitamin C, AHAs, niacinamide and more.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/beauty/ingredient-compatibility-checker.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I use retinol and vitamin C together?", "acceptedAnswer": {"@type": "Answer", "text": "Best separated \u2014 vitamin C in the morning under sunscreen, retinol at night."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Beauty › Ingredient Compatibility Checker</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Ingredient Compatibility Checker</h1>
+<p class="body">Retinol plus vitamin C? Niacinamide plus acids? Check before you layer.</p>
+<section class="card"><div class="grid">
+<div><label>Ingredient A</label><select id="a">
+<option>Retinol</option><option>Vitamin C</option><option>AHA (glycolic)</option>
+<option>BHA (salicylic)</option><option>Niacinamide</option><option>Benzoyl peroxide</option>
+<option>Hyaluronic acid</option><option>Azelaic acid</option></select></div>
+<div><label>Ingredient B</label><select id="b">
+<option>Vitamin C</option><option>Retinol</option><option>AHA (glycolic)</option>
+<option>BHA (salicylic)</option><option>Niacinamide</option><option>Benzoyl peroxide</option>
+<option>Hyaluronic acid</option><option>Azelaic acid</option></select></div>
+</div><p class="body" id="verdict" style="font-size:19px"></p></section>
+<div class='note'>General cosmetic information, not medical advice.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Most 'never mix' rules are about irritation, not chemistry explosions. The safe pattern: antioxidants and sunscreen in the morning, retinoids and exfoliating acids on alternate evenings, hydrating ingredients (hyaluronic acid, niacinamide, ceramides) with almost anything.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Can I use retinol and vitamin C together?</h3><p class='body'>Best separated — vitamin C in the morning under sunscreen, retinol at night.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/beauty/skincare-routine-builder.html'><span class='tag'>Beauty</span><br><b>Skincare Routine Builder</b><p>Build a morning and evening skincare routine by skin type and main concern, in the right order.</p></a><a class='tool' href='/beauty/sunscreen-amount-calculator.html'><span class='tag'>Beauty</span><br><b>Sunscreen Amount Calculator</b><p>Calculate how much sunscreen to apply to face and body, and when to reapply.</p></a><a class='tool' href='/beauty/makeup-expiry-calculator.html'><span class='tag'>Beauty</span><br><b>Makeup Expiry Calculator</b><p>Check makeup and skincare expiry from product type and opening date (PAO).</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>const CAUTION={'Retinol|Vitamin C':'Use at different times — vitamin C in the morning, retinol at night. Layering raises irritation risk.',
+'Retinol|AHA (glycolic)':'Alternate nights. Together they commonly cause peeling and sensitivity.',
+'Retinol|BHA (salicylic)':'Alternate nights, or BHA in the morning and retinol at night.',
+'Retinol|Benzoyl peroxide':'Benzoyl peroxide can deactivate tretinoin and irritate with retinol — separate AM/PM.',
+'AHA (glycolic)|BHA (salicylic)':'Pick one per session; stacking exfoliating acids risks barrier damage.',
+'Vitamin C|Niacinamide':'Generally fine with modern formulas; if flushing occurs, separate AM/PM.',
+'Vitamin C|AHA (glycolic)':'Both acidic — layering can irritate. Vitamin C AM, AHA PM works well.',
+'Benzoyl peroxide|Vitamin C':'Separate AM/PM — benzoyl peroxide oxidizes vitamin C.'};
+function calc(){const a=$('a').value,b=$('b').value;
+if(a===b){$('verdict').textContent='Same ingredient — no conflict, just do not double up unnecessarily.';return;}
+const key=[a,b].sort().join('|');
+const sorted={};
+for(const k in CAUTION)sorted[k.split('|').sort().join('|')]=CAUTION[k];
+$('verdict').textContent=sorted[key]||'Generally compatible — layer thinnest first and patch test.';}
+onInput(calc);</script>
+</body>
+</html>

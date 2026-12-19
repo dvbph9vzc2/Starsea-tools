@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skincare Routine Builder — AM &amp; PM Steps by Skin Type</title>
+<meta name="description" content="Build a morning and evening skincare routine by skin type and main concern, in the right order.">
+<link rel="canonical" href="https://tools.starseateam.com/beauty/skincare-routine-builder.html">
+<meta property="og:title" content="Skincare Routine Builder — AM &amp; PM Steps by Skin Type">
+<meta property="og:description" content="Build a morning and evening skincare routine by skin type and main concern, in the right order.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/beauty/skincare-routine-builder.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many skincare steps do I need?", "acceptedAnswer": {"@type": "Answer", "text": "Three to five: cleanser, treatment, moisturizer, and SPF in the morning."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Beauty › Skincare Routine Builder</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Skincare Routine Builder</h1>
+<p class="body">The right products in the right order — cleanser to sunscreen, AM and PM.</p>
+<section class="card"><div class="grid">
+<div><label>Skin type</label><select id="skin">
+<option value="dry">Dry</option><option value="oily">Oily</option>
+<option value="combination" selected>Combination</option><option value="sensitive">Sensitive</option></select></div>
+<div><label>Main concern</label><select id="concern">
+<option value="acne">Acne / breakouts</option><option value="aging">Fine lines / aging</option>
+<option value="darkspots">Dark spots / uneven tone</option><option value="dullness">Dullness / texture</option></select></div>
+</div><div id="out" class="body"></div></section>
+<div class='note'>General cosmetic information, not medical advice. Persistent skin conditions belong with a dermatologist.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Order matters: thinnest to thickest, water-based before oil-based, sunscreen always last in the morning. The evidence-backed core is cleanser, moisturizer, sunscreen, plus one targeted active — most 10-step routines add cost and irritation, not results. Give any routine 8–12 weeks before judging.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How many skincare steps do I need?</h3><p class='body'>Three to five: cleanser, treatment, moisturizer, and SPF in the morning.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/beauty/sunscreen-amount-calculator.html'><span class='tag'>Beauty</span><br><b>Sunscreen Amount Calculator</b><p>Calculate how much sunscreen to apply to face and body, and when to reapply.</p></a><a class='tool' href='/beauty/makeup-expiry-calculator.html'><span class='tag'>Beauty</span><br><b>Makeup Expiry Calculator</b><p>Check makeup and skincare expiry from product type and opening date (PAO).</p></a><a class='tool' href='/beauty/ingredient-compatibility-checker.html'><span class='tag'>Beauty</span><br><b>Ingredient Compatibility Checker</b><p>Check whether common skincare actives can be layered: retinol, vitamin C, AHAs, niacinamide and more.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const skin=$('skin').value,concern=$('concern').value;
+const cleanser=skin==='dry'||skin==='sensitive'?'gentle cream cleanser':'gel cleanser';
+const moisturizer=skin==='oily'?'oil-free gel moisturizer':skin==='dry'?'rich cream moisturizer':'lightweight lotion moisturizer';
+const treatAM={acne:'niacinamide serum',aging:'vitamin C serum',darkspots:'vitamin C or tranexamic acid serum',dullness:'vitamin C serum'}[concern];
+const treatPM={acne:'salicylic acid (2–3×/week) or adapalene',aging:'retinoid (start 2×/week, build up)',darkspots:'retinoid or azelaic acid',dullness:'AHA exfoliant (2×/week)'}[concern];
+$('out').innerHTML='<h3>Morning</h3><ol><li>'+cleanser+' (or water rinse if dry)</li><li>'+treatAM+'</li><li>'+moisturizer+'</li><li><b>Sunscreen SPF 30+</b> — two finger lengths for face and neck</li></ol>'
++'<h3>Evening</h3><ol><li>'+cleanser+'</li><li>'+treatPM+'</li><li>'+moisturizer+'</li></ol>'
++'<p>Introduce one active at a time, 2–3 weeks apart. Patch test new products.</p>';}
+onInput(calc);</script>
+</body>
+</html>

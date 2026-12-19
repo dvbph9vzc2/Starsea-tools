@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CPM Calculator — Cost Per Mille, CPC &amp; CTR</title>
+<meta name="description" content="Calculate CPM, CPC and CTR from ad spend, impressions and clicks. Free, instant.">
+<link rel="canonical" href="https://tools.starseateam.com/business/cpm-calculator.html">
+<meta property="og:title" content="CPM Calculator — Cost Per Mille, CPC &amp; CTR">
+<meta property="og:description" content="Calculate CPM, CPC and CTR from ad spend, impressions and clicks. Free, instant.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/business/cpm-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a good CPM?", "acceptedAnswer": {"@type": "Answer", "text": "It varies hugely by platform and audience: broad social traffic often runs $5\u2013$15, while finance, legal and B2B audiences can exceed $50. Compare against your own past campaigns, not a universal benchmark."}}, {"@type": "Question", "name": "CPM or CPC bidding \u2014 which is better?", "acceptedAnswer": {"@type": "Answer", "text": "CPM suits awareness campaigns where impressions are the goal; CPC (or conversion bidding) suits direct response, where you only care about people who act."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Business › CPM Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">CPM Calculator</h1>
+<p class="body">What your ads really cost per thousand impressions, per click, and how often people click.</p>
+<section class="card"><div class="grid">
+<div><label>Ad spend ($)</label><input id="spend" type="number" value="500" min="0" step="10"></div>
+<div><label>Impressions</label><input id="imp" type="number" value="100000" min="0" step="1000"></div>
+<div><label>Clicks</label><input id="clicks" type="number" value="1200" min="0" step="10"></div>
+</div><div class="stats">
+<div class="stat"><b id="cpm">—</b><span>CPM (per 1,000 impressions)</span></div>
+<div class="stat"><b id="cpc">—</b><span>CPC (per click)</span></div>
+<div class="stat"><b id="ctr">—</b><span>CTR</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>CPM = spend ÷ impressions × 1,000. CPC = spend ÷ clicks. CTR = clicks ÷ impressions. The three are linked: CPC = CPM ÷ (CTR × 10), so doubling your click-through rate halves your cost per click at the same CPM — which is why creative quality usually beats bidding harder.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What is a good CPM?</h3><p class='body'>It varies hugely by platform and audience: broad social traffic often runs $5–$15, while finance, legal and B2B audiences can exceed $50. Compare against your own past campaigns, not a universal benchmark.</p><h3>CPM or CPC bidding — which is better?</h3><p class='body'>CPM suits awareness campaigns where impressions are the goal; CPC (or conversion bidding) suits direct response, where you only care about people who act.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/business/profit-margin-calculator.html'><span class='tag'>Business</span><br><b>Profit Margin Calculator</b><p>Calculate profit margin, markup and the selling price needed for any target margin.</p></a><a class='tool' href='/business/youtube-money-calculator.html'><span class='tag'>Business</span><br><b>YouTube Money Calculator</b><p>Estimate YouTube ad revenue from monthly views and RPM by niche, plus sponsorship value.</p></a><a class='tool' href='/business/etsy-fee-calculator.html'><span class='tag'>Business</span><br><b>Etsy Fee Calculator</b><p>Calculate Etsy fees per sale: listing, transaction and payment processing, plus your profit after costs.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const s=num('spend'),i=num('imp'),c=num('clicks');
+$('cpm').textContent=i>0?fmt$2(s/i*1000):'—';
+$('cpc').textContent=c>0?fmt$2(s/c):'—';
+$('ctr').textContent=i>0?fmtN(c/i*100,2)+'%':'—';}
+onInput(calc);</script>
+</body>
+</html>

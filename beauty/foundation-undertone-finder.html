@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foundation Undertone Finder — Warm, Cool or Neutral</title>
+<meta name="description" content="Find your skin undertone with vein, jewelry and sun-reaction clues for foundation matching.">
+<link rel="canonical" href="https://tools.starseateam.com/beauty/foundation-undertone-finder.html">
+<meta property="og:title" content="Foundation Undertone Finder — Warm, Cool or Neutral">
+<meta property="og:description" content="Find your skin undertone with vein, jewelry and sun-reaction clues for foundation matching.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/beauty/foundation-undertone-finder.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does my foundation look orange?", "acceptedAnswer": {"@type": "Answer", "text": "Usually a warm shade on cool skin, or oxidation \u2014 try a cooler shade and check after 30 minutes."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Beauty › Foundation Undertone Finder</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Foundation Undertone Finder</h1>
+<p class="body">Warm, cool or neutral — the undertone decides whether foundation matches or masks.</p>
+<section class="card"><div class="grid">
+<div><label>Wrist veins look</label><select id="veins">
+<option value="warm">Greenish</option><option value="cool">Blue / purple</option>
+<option value="neutral">Hard to tell / mix</option></select></div>
+<div><label>Jewelry that flatters</label><select id="jewelry">
+<option value="warm">Gold</option><option value="cool">Silver</option>
+<option value="neutral">Both equally</option></select></div>
+<div><label>Sun reaction</label><select id="sun">
+<option value="warm">Tans easily</option><option value="cool">Burns first</option>
+<option value="neutral">Burns, then tans</option></select></div>
+</div><div class="stats">
+<div class="stat"><b id="result">—</b><span>your undertone</span></div>
+</div><p class="body" id="advice"></p></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Undertone is constant while surface tone shifts with sun and season. Test foundation along the jawline in daylight — the right shade disappears into both face and neck. Oxidizing formulas darken after 15–30 minutes, so judge the match after it sets.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Why does my foundation look orange?</h3><p class='body'>Usually a warm shade on cool skin, or oxidation — try a cooler shade and check after 30 minutes.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/beauty/skincare-routine-builder.html'><span class='tag'>Beauty</span><br><b>Skincare Routine Builder</b><p>Build a morning and evening skincare routine by skin type and main concern, in the right order.</p></a><a class='tool' href='/beauty/sunscreen-amount-calculator.html'><span class='tag'>Beauty</span><br><b>Sunscreen Amount Calculator</b><p>Calculate how much sunscreen to apply to face and body, and when to reapply.</p></a><a class='tool' href='/beauty/makeup-expiry-calculator.html'><span class='tag'>Beauty</span><br><b>Makeup Expiry Calculator</b><p>Check makeup and skincare expiry from product type and opening date (PAO).</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const votes=[$('veins').value,$('jewelry').value,$('sun').value];
+const counts={warm:0,cool:0,neutral:0};votes.forEach(v=>counts[v]++);
+const winner=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0];
+$('result').textContent=winner[0].toUpperCase()+winner.slice(1);
+$('advice').textContent={warm:'Choose foundations labeled warm, golden or yellow-based (W/Y shades). Peach and golden bronzers will harmonize.',
+cool:'Choose foundations labeled cool, pink or rosy (C/R shades). Silver jewelry and berry lip colors flatter.',
+neutral:'Neutral (N) shades fit best; you can borrow slightly warm or cool shades seasonally as skin tone shifts.'}[winner];}
+onInput(calc);</script>
+</body>
+</html>

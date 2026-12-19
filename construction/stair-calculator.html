@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stair Calculator — Risers, Treads, Run &amp; Stringer Length</title>
+<meta name="description" content="Calculate stair risers, tread count, total run and stringer length from total rise.">
+<link rel="canonical" href="https://tools.starseateam.com/construction/stair-calculator.html">
+<meta property="og:title" content="Stair Calculator — Risers, Treads, Run &amp; Stringer Length">
+<meta property="og:description" content="Calculate stair risers, tread count, total run and stringer length from total rise.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/construction/stair-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is every riser the same height?", "acceptedAnswer": {"@type": "Answer", "text": "People climb stairs by rhythm after the first step. A riser that differs by even half an inch causes trips, which is why codes limit variation to 3/8 inch."}}, {"@type": "Question", "name": "How steep is too steep?", "acceptedAnswer": {"@type": "Answer", "text": "Typical residential stairs sit between 30\u00b0 and 37\u00b0. Above about 42\u00b0 it starts to feel like a ladder."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Home & DIY › Stair Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Stair Calculator</h1>
+<p class="body">How many steps, how tall each riser, and how much floor the staircase eats.</p>
+<section class="card"><div class="grid">
+<div><label>Total rise — floor to floor (inches)</label><input id="rise" type="number" value="108" min="1" step="0.25"></div>
+<div><label>Target riser height (inches)</label><input id="target" type="number" value="7.5" min="4" max="10" step="0.25"></div>
+<div><label>Tread depth (inches)</label><input id="tread" type="number" value="10.5" min="8" max="14" step="0.25"></div>
+</div><div class="stats">
+<div class="stat"><b id="risers">—</b><span>risers (steps up)</span></div>
+<div class="stat"><b id="actual">—</b><span>actual riser height</span></div>
+<div class="stat"><b id="run">—</b><span>total run</span></div>
+<div class="stat"><b id="stringer">—</b><span>stringer length</span></div>
+<div class="stat"><b id="angle">—</b><span>stair angle</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Divide total rise by a comfortable riser height (about 7–7.5 inches) and round to a whole number of risers, then divide again so every riser is identical — uneven risers are a trip hazard and a code failure. Treads are always one fewer than risers because the top floor is the last step. Most US codes cap risers at 7.75 inches and require treads of at least 10 inches; check your local code.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Why is every riser the same height?</h3><p class='body'>People climb stairs by rhythm after the first step. A riser that differs by even half an inch causes trips, which is why codes limit variation to 3/8 inch.</p><h3>How steep is too steep?</h3><p class='body'>Typical residential stairs sit between 30° and 37°. Above about 42° it starts to feel like a ladder.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/home/paint-calculator.html'><span class='tag'>Home & DIY</span><br><b>Paint Calculator</b><p>Calculate gallons of paint for any room, including doors, windows, coats and primer.</p></a><a class='tool' href='/home/concrete-calculator.html'><span class='tag'>Home & DIY</span><br><b>Concrete Calculator</b><p>Calculate cubic yards of concrete and number of 60lb/80lb bags for slabs, patios and footings.</p></a><a class='tool' href='/home/square-footage-calculator.html'><span class='tag'>Home & DIY</span><br><b>Square Footage Calculator</b><p>Calculate square footage for rooms and flooring, including waste allowance and box counts.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const R=num('rise'),t=num('target')||7.5,d=num('tread');
+const n=Math.max(1,Math.round(R/t)),actual=R/n,treads=n-1,run=treads*d;
+$('risers').textContent=n;
+$('actual').textContent=fmtN(actual,2)+' in';
+$('run').textContent=fmtN(run,1)+' in ('+fmtN(run/12,2)+' ft)';
+$('stringer').textContent=fmtN(Math.sqrt(R*R+run*run)/12,2)+' ft';
+$('angle').textContent=fmtN(Math.atan2(R,run)*180/Math.PI,1)+'°';}
+onInput(calc);</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Makeup Expiry Calculator — When to Throw It Out</title>
+<meta name="description" content="Check makeup and skincare expiry from product type and opening date (PAO).">
+<link rel="canonical" href="https://tools.starseateam.com/beauty/makeup-expiry-calculator.html">
+<meta property="og:title" content="Makeup Expiry Calculator — When to Throw It Out">
+<meta property="og:description" content="Check makeup and skincare expiry from product type and opening date (PAO).">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/beauty/makeup-expiry-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I use expired makeup?", "acceptedAnswer": {"@type": "Answer", "text": "Powders are lower risk; eye products and liquids past PAO raise infection and irritation risk \u2014 replace them."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Beauty › Makeup Expiry Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Makeup Expiry Calculator</h1>
+<p class="body">Mascara has a shorter life than you think — check every product in the bag.</p>
+<section class="card"><div class="grid">
+<div><label>Product</label><select id="product">
+<option value="3">Mascara / liquid eyeliner (3 months)</option>
+<option value="6">Liquid foundation / concealer (6–12 months)</option>
+<option value="12">Cream blush / lipstick (12 months)</option>
+<option value="12">Skincare creams & serums (12 months)</option>
+<option value="24">Powder products (24 months)</option>
+<option value="36">Perfume (36 months)</option></select></div>
+<div><label>Date opened</label><input id="opened" type="date"></div>
+</div><div class="stats">
+<div class="stat"><b id="expiry">—</b><span>replace by</span></div>
+<div class="stat"><b id="status">—</b><span>status</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>The open-jar PAO symbol (3M, 12M) counts from first opening, not purchase. Mascara and liquid liner sit closest to the eye and expire fastest; powders last longest because bacteria need water. Changed smell, texture or separation means toss it regardless of date.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Can I use expired makeup?</h3><p class='body'>Powders are lower risk; eye products and liquids past PAO raise infection and irritation risk — replace them.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/beauty/skincare-routine-builder.html'><span class='tag'>Beauty</span><br><b>Skincare Routine Builder</b><p>Build a morning and evening skincare routine by skin type and main concern, in the right order.</p></a><a class='tool' href='/beauty/sunscreen-amount-calculator.html'><span class='tag'>Beauty</span><br><b>Sunscreen Amount Calculator</b><p>Calculate how much sunscreen to apply to face and body, and when to reapply.</p></a><a class='tool' href='/beauty/ingredient-compatibility-checker.html'><span class='tag'>Beauty</span><br><b>Ingredient Compatibility Checker</b><p>Check whether common skincare actives can be layered: retinol, vitamin C, AHAs, niacinamide and more.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>const d=new Date();d.setMonth(d.getMonth()-2);
+$('opened').value=d.toISOString().slice(0,10);
+function calc(){if(!$('opened').value)return;
+const opened=new Date($('opened').value+'T12:00:00');
+const expiry=new Date(opened);expiry.setMonth(expiry.getMonth()+parseInt($('product').value));
+$('expiry').textContent=expiry.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+const days=Math.ceil((expiry-new Date())/86400000);
+$('status').textContent=days<0?'Expired — replace it':days<30?days+' days left':'Good for '+Math.floor(days/30)+' more months';}
+onInput(calc);</script>
+</body>
+</html>

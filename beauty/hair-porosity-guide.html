@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hair Porosity Test — Low, Medium or High Porosity Care</title>
+<meta name="description" content="Interpret the hair float test and get product guidance by porosity level.">
+<link rel="canonical" href="https://tools.starseateam.com/beauty/hair-porosity-guide.html">
+<meta property="og:title" content="Hair Porosity Test — Low, Medium or High Porosity Care">
+<meta property="og:description" content="Interpret the hair float test and get product guidance by porosity level.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/beauty/hair-porosity-guide.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can porosity change?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 bleaching, heat and chemical services raise porosity; trims remove the most porous ends."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Beauty › Hair Porosity Guide</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Hair Porosity Guide</h1>
+<p class="body">How your hair handles water decides which products actually work.</p>
+<section class="card"><div class="grid">
+<div><label>Strand in water after 3 minutes</label><select id="float">
+<option value="low">Still floating on top</option>
+<option value="medium" selected>Sinking slowly / mid-glass</option>
+<option value="high">Sank straight to bottom</option></select></div>
+<div><label>How products behave</label><select id="behavior">
+<option value="low">Sit on top, hair takes forever to wet</option>
+<option value="medium">Absorb well, style holds</option>
+<option value="high">Absorb instantly, still feels dry</option></select></div>
+</div><div class="stats">
+<div class="stat"><b id="result">—</b><span>porosity</span></div>
+</div><p class="body" id="advice"></p></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>The float test is a rough indicator — product buildup can fake low porosity, so test on clean, product-free hair. Behavior over weeks (drying time, how fast styles fall) is the more reliable signal.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Can porosity change?</h3><p class='body'>Yes — bleaching, heat and chemical services raise porosity; trims remove the most porous ends.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/beauty/skincare-routine-builder.html'><span class='tag'>Beauty</span><br><b>Skincare Routine Builder</b><p>Build a morning and evening skincare routine by skin type and main concern, in the right order.</p></a><a class='tool' href='/beauty/sunscreen-amount-calculator.html'><span class='tag'>Beauty</span><br><b>Sunscreen Amount Calculator</b><p>Calculate how much sunscreen to apply to face and body, and when to reapply.</p></a><a class='tool' href='/beauty/makeup-expiry-calculator.html'><span class='tag'>Beauty</span><br><b>Makeup Expiry Calculator</b><p>Check makeup and skincare expiry from product type and opening date (PAO).</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const score={low:0,medium:1,high:2};
+const avg=(score[$('float').value]+score[$('behavior').value])/2;
+const level=avg<0.75?'Low':avg>1.25?'High':'Medium';
+$('result').textContent=level+' porosity';
+$('advice').textContent={Low:'Cuticle lies flat and resists moisture. Use lightweight, water-based products, apply to damp hair, and use gentle heat to help conditioners absorb. Avoid heavy butters and protein overload.',
+Medium:'The balanced state — most products work as intended. Maintain with regular conditioning and occasional protein.',
+High:'Cuticle is raised or damaged (bleach, heat). Layer leave-in plus cream plus oil (LOC method), add protein treatments, and seal with heavier products to slow moisture loss.'}[level];}
+onInput(calc);</script>
+</body>
+</html>

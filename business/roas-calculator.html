@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROAS Calculator — Return on Ad Spend &amp; Break-Even ROAS</title>
+<meta name="description" content="Calculate ROAS, ad profit and the break-even ROAS for your gross margin.">
+<link rel="canonical" href="https://tools.starseateam.com/business/roas-calculator.html">
+<meta property="og:title" content="ROAS Calculator — Return on Ad Spend &amp; Break-Even ROAS">
+<meta property="og:description" content="Calculate ROAS, ad profit and the break-even ROAS for your gross margin.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/business/roas-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is 4x ROAS good?", "acceptedAnswer": {"@type": "Answer", "text": "Only relative to your margin. At 60% margin 4x is strongly profitable; at 20% margin it loses money. Always compare ROAS with your break-even ROAS."}}, {"@type": "Question", "name": "ROAS vs ROI?", "acceptedAnswer": {"@type": "Answer", "text": "ROAS measures revenue per ad dollar. ROI measures profit per dollar spent. ROAS flatters low-margin businesses, which is why the break-even line matters."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Business › ROAS Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">ROAS Calculator</h1>
+<p class="body">Revenue per ad dollar — and the ROAS you must beat just to break even.</p>
+<section class="card"><div class="grid">
+<div><label>Ad spend ($)</label><input id="spend" type="number" value="2000" min="0" step="100"></div>
+<div><label>Revenue from ads ($)</label><input id="rev" type="number" value="8000" min="0" step="100"></div>
+<div><label>Gross margin (%)</label><input id="margin" type="number" value="60" min="1" max="100" step="1"></div>
+</div><div class="stats">
+<div class="stat"><b id="roas">—</b><span>ROAS</span></div>
+<div class="stat"><b id="profit">—</b><span>gross profit after ads</span></div>
+<div class="stat"><b id="be">—</b><span>break-even ROAS</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>ROAS = revenue ÷ ad spend. But revenue is not profit: at a 60% gross margin, $8,000 of revenue keeps $4,800 before ads. Break-even ROAS = 1 ÷ margin, so a 60% margin business must beat 1.67x, while a 25% margin business needs 4x just to stand still.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Is 4x ROAS good?</h3><p class='body'>Only relative to your margin. At 60% margin 4x is strongly profitable; at 20% margin it loses money. Always compare ROAS with your break-even ROAS.</p><h3>ROAS vs ROI?</h3><p class='body'>ROAS measures revenue per ad dollar. ROI measures profit per dollar spent. ROAS flatters low-margin businesses, which is why the break-even line matters.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/business/profit-margin-calculator.html'><span class='tag'>Business</span><br><b>Profit Margin Calculator</b><p>Calculate profit margin, markup and the selling price needed for any target margin.</p></a><a class='tool' href='/business/youtube-money-calculator.html'><span class='tag'>Business</span><br><b>YouTube Money Calculator</b><p>Estimate YouTube ad revenue from monthly views and RPM by niche, plus sponsorship value.</p></a><a class='tool' href='/business/etsy-fee-calculator.html'><span class='tag'>Business</span><br><b>Etsy Fee Calculator</b><p>Calculate Etsy fees per sale: listing, transaction and payment processing, plus your profit after costs.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const s=num('spend'),r=num('rev'),m=num('margin')/100;
+$('roas').textContent=s>0?fmtN(r/s,2)+'x':'—';
+$('profit').textContent=fmt$(r*m-s);
+$('be').textContent=m>0?fmtN(1/m,2)+'x':'—';}
+onInput(calc);</script>
+</body>
+</html>

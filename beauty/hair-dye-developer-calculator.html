@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hair Dye Developer Calculator — Mixing Ratio &amp; Volume</title>
+<meta name="description" content="Calculate hair color to developer mixing amounts and choose developer volume by lift.">
+<link rel="canonical" href="https://tools.starseateam.com/beauty/hair-dye-developer-calculator.html">
+<meta property="og:title" content="Hair Dye Developer Calculator — Mixing Ratio &amp; Volume">
+<meta property="og:description" content="Calculate hair color to developer mixing amounts and choose developer volume by lift.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/beauty/hair-dye-developer-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What developer for gray coverage?", "acceptedAnswer": {"@type": "Answer", "text": "20 volume is the standard for permanent color gray coverage."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Beauty › Hair Dye Developer Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Hair Dye Developer Calculator</h1>
+<p class="body">Color to developer ratios, and which volume your goal actually needs.</p>
+<section class="card"><div class="grid">
+<div><label>Color cream (ml / g)</label><input id="color" type="number" value="60" min="0" step="5"></div>
+<div><label>Mixing ratio</label><select id="ratio">
+<option value="1">1 : 1 (permanent color)</option>
+<option value="1.5" selected>1 : 1.5 (common permanent)</option>
+<option value="2">1 : 2 (high-lift / some brands)</option></select></div>
+<div><label>Goal</label><select id="goal">
+<option value="10">Deposit only / tone (10 vol)</option>
+<option value="20" selected>Gray coverage, 1–2 levels lift (20 vol)</option>
+<option value="30">2–3 levels lift (30 vol)</option>
+<option value="40">High lift, 3–4 levels (40 vol)</option></select></div>
+</div><div class="stats">
+<div class="stat"><b id="dev">0 ml</b><span>developer needed</span></div>
+<div class="stat"><b id="total">0 ml</b><span>total mixture</span></div>
+<div class="stat"><b id="vol">20 vol</b><span>developer volume</span></div>
+</div></section>
+<div class='note'>Follow product instructions; patch test 48 hours before coloring.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Always follow the ratio printed for your specific color line — ratios are not interchangeable between brands. Higher developer volume lifts more but damages more and can blow out tone; 20 vol covers most home coloring. Strand test first, and never use 40 vol with bleach on the scalp.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What developer for gray coverage?</h3><p class='body'>20 volume is the standard for permanent color gray coverage.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/beauty/skincare-routine-builder.html'><span class='tag'>Beauty</span><br><b>Skincare Routine Builder</b><p>Build a morning and evening skincare routine by skin type and main concern, in the right order.</p></a><a class='tool' href='/beauty/sunscreen-amount-calculator.html'><span class='tag'>Beauty</span><br><b>Sunscreen Amount Calculator</b><p>Calculate how much sunscreen to apply to face and body, and when to reapply.</p></a><a class='tool' href='/beauty/makeup-expiry-calculator.html'><span class='tag'>Beauty</span><br><b>Makeup Expiry Calculator</b><p>Check makeup and skincare expiry from product type and opening date (PAO).</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const dev=num('color')*parseFloat($('ratio').value);
+$('dev').textContent=fmtN(dev)+' ml';
+$('total').textContent=fmtN(num('color')+dev)+' ml';
+$('vol').textContent=$('goal').value+' vol';}
+onInput(calc);</script>
+</body>
+</html>

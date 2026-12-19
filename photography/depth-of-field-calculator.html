@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Depth of Field Calculator — Near, Far &amp; Hyperfocal Distance</title>
+<meta name="description" content="Calculate depth of field, near and far focus limits and hyperfocal distance.">
+<link rel="canonical" href="https://tools.starseateam.com/photography/depth-of-field-calculator.html">
+<meta property="og:title" content="Depth of Field Calculator — Near, Far &amp; Hyperfocal Distance">
+<meta property="og:description" content="Calculate depth of field, near and far focus limits and hyperfocal distance.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/photography/depth-of-field-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is my background still blurry at f/8?", "acceptedAnswer": {"@type": "Answer", "text": "Depth of field also shrinks fast with longer focal lengths and close focus distances. A 200mm lens at 3 meters has a thin slice of focus at any aperture."}}, {"@type": "Question", "name": "What is hyperfocal distance used for?", "acceptedAnswer": {"@type": "Answer", "text": "Landscapes and street photography: focus there once, and the whole scene from half the hyperfocal distance to infinity stays sharp without refocusing."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Everyday › Depth of Field Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Depth of Field Calculator</h1>
+<p class="body">How much of the scene will be sharp, and where to focus for maximum depth.</p>
+<section class="card"><div class="grid">
+<div><label>Focal length (mm)</label><input id="focal" type="number" value="50" min="8" max="800" step="1"></div>
+<div><label>Aperture (f-number)</label><input id="ap" type="number" value="2.8" min="1" max="22" step="0.1"></div>
+<div><label>Focus distance (meters)</label><input id="dist" type="number" value="3" min="0.1" step="0.1"></div>
+<div><label>Sensor</label><select id="sensor">
+<option value="0.029">Full frame</option>
+<option value="0.019">APS-C</option>
+<option value="0.015">Micro Four Thirds</option>
+</select></div>
+</div><div class="stats">
+<div class="stat"><b id="near">—</b><span>near limit</span></div>
+<div class="stat"><b id="far">—</b><span>far limit</span></div>
+<div class="stat"><b id="total">—</b><span>total depth of field</span></div>
+<div class="stat"><b id="hyper">—</b><span>hyperfocal distance</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Depth of field grows with a smaller aperture (higher f-number), a shorter focal length and a greater focus distance. Focus at the hyperfocal distance and everything from half that distance to infinity is acceptably sharp — the classic landscape trick. The circle of confusion values here (0.029mm full frame) assume a normal print viewed at a normal distance; pixel-peeping at 100% is stricter.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Why is my background still blurry at f/8?</h3><p class='body'>Depth of field also shrinks fast with longer focal lengths and close focus distances. A 200mm lens at 3 meters has a thin slice of focus at any aperture.</p><h3>What is hyperfocal distance used for?</h3><p class='body'>Landscapes and street photography: focus there once, and the whole scene from half the hyperfocal distance to infinity stays sharp without refocusing.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/everyday/unit-converter.html'><span class='tag'>Everyday</span><br><b>Unit Converter</b><p>Convert metric and imperial units instantly: miles/km, pounds/kg, Fahrenheit/Celsius, gallons/liters and more.</p></a><a class='tool' href='/everyday/days-between-dates.html'><span class='tag'>Everyday</span><br><b>Days Between Dates Calculator</b><p>Count days, weeks and business days between any two dates, or add days to a date.</p></a><a class='tool' href='/everyday/fuel-cost-calculator.html'><span class='tag'>Everyday</span><br><b>Fuel Cost Calculator</b><p>Calculate trip fuel cost from distance, MPG and gas price, plus cost per mile and monthly fuel spend.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const f=num('focal'),N=num('ap'),s=num('dist')*1000,c=parseFloat($('sensor').value);
+const H=f*f/(N*c)+f;
+const near=s*(H-f)/(H+s-2*f);
+const far=s<H?s*(H-f)/(H-s):Infinity;
+$('near').textContent=fmtN(near/1000,2)+' m';
+$('far').textContent=isFinite(far)?fmtN(far/1000,2)+' m':'∞';
+$('total').textContent=isFinite(far)?fmtN((far-near)/1000,2)+' m':'∞';
+$('hyper').textContent=fmtN(H/1000,2)+' m';}
+onInput(calc);</script>
+</body>
+</html>
