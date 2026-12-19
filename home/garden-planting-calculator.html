@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plant Spacing Calculator — How Many Plants Fit</title>
+<meta name="description" content="Calculate how many plants fit in a bed or row from spacing and area.">
+<link rel="canonical" href="https://tools.starseateam.com/home/garden-planting-calculator.html">
+<meta property="og:title" content="Plant Spacing Calculator — How Many Plants Fit">
+<meta property="og:description" content="Calculate how many plants fit in a bed or row from spacing and area.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/home/garden-planting-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How far apart should tomato plants be?", "acceptedAnswer": {"@type": "Answer", "text": "24\u201336 inches for indeterminate varieties, 18\u201324 for determinate, with strong support."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Home & DIY › Plant Spacing Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Plant Spacing Calculator</h1>
+<p class="body">Plants per bed, rows and total count — no overcrowded tomatoes.</p>
+<section class="card"><div class="grid">
+<div><label>Bed length (ft)</label><input id="len" type="number" value="8" min="1"></div>
+<div><label>Bed width (ft)</label><input id="wid" type="number" value="4" min="1"></div>
+<div><label>Spacing between plants (inches)</label><input id="spacing" type="number" value="18" min="2"></div>
+</div><div class="stats">
+<div class="stat"><b id="count">0</b><span>plants fit</span></div>
+<div class="stat"><b id="perrow">0</b><span>per row</span></div>
+<div class="stat"><b id="rows">0</b><span>rows</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Seed-packet spacing assumes mature size and airflow; crowding invites mildew and stunts fruit. Square-foot gardening uses tighter grids for small crops (16 carrots or 4 lettuce per square foot) and gives tomatoes a full 2×2 ft.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How far apart should tomato plants be?</h3><p class='body'>24–36 inches for indeterminate varieties, 18–24 for determinate, with strong support.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/home/paint-calculator.html'><span class='tag'>Home & DIY</span><br><b>Paint Calculator</b><p>Calculate gallons of paint for any room, including doors, windows, coats and primer.</p></a><a class='tool' href='/home/concrete-calculator.html'><span class='tag'>Home & DIY</span><br><b>Concrete Calculator</b><p>Calculate cubic yards of concrete and number of 60lb/80lb bags for slabs, patios and footings.</p></a><a class='tool' href='/home/square-footage-calculator.html'><span class='tag'>Home & DIY</span><br><b>Square Footage Calculator</b><p>Calculate square footage for rooms and flooring, including waste allowance and box counts.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const s=num('spacing');
+const perRow=Math.max(Math.floor(num('len')*12/s),1);
+const rows=Math.max(Math.floor(num('wid')*12/s),1);
+$('perrow').textContent=perRow;$('rows').textContent=rows;
+$('count').textContent=perRow*rows;}
+onInput(calc);</script>
+</body>
+</html>
