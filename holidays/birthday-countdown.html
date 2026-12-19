@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Countdown — Days Until Your Next Birthday</title>
+<meta name="description" content="Enter a birth month and day to count the days until the next birthday, with weekday, age turning and the next six years.">
+<link rel="canonical" href="https://tools.starseateam.com/holidays/birthday-countdown.html">
+<meta property="og:title" content="Birthday Countdown — Days Until Your Next Birthday">
+<meta property="og:description" content="Enter a birth month and day to count the days until the next birthday, with weekday, age turning and the next six years.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/holidays/birthday-countdown.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is a February 29 birthday handled?", "acceptedAnswer": {"@type": "Answer", "text": "In non-leap years this page counts it on March 1. In leap years it counts February 29 itself."}}, {"@type": "Question", "name": "Is my birth date stored or sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 the calculation runs entirely in your browser and nothing is uploaded."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Birthday Countdown", "url": "https://tools.starseateam.com/holidays/birthday-countdown.html", "description": "Enter a birth month and day to count the days until the next birthday, with weekday, age turning and the next six years.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/holidays.html">Holidays</a> › Birthday Countdown</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Birthday Countdown</h1>
+
+<p class="body">Enter the birth month and day (and birth year, if you want the age turning) to count down to the next birthday.</p>
+<section class="card"><div class="grid">
+<div><label>Birth month</label><select id="bm">
+<option value="0">January</option><option value="1">February</option><option value="2">March</option>
+<option value="3" selected>April</option><option value="4">May</option><option value="5">June</option>
+<option value="6">July</option><option value="7">August</option><option value="8">September</option>
+<option value="9">October</option><option value="10">November</option><option value="11">December</option></select></div>
+<div><label>Birth day of month</label><input id="bd" type="number" value="15" min="1" max="31" step="1"></div>
+<div><label>Birth year (0 = skip age)</label><input id="by" type="number" value="1990" min="0" max="2100" step="1"></div>
+</div><div class="stats">
+<div class="stat"><b id="days">—</b><span>days until next birthday</span></div>
+<div class="stat"><b id="weeks">—</b><span>weeks</span></div>
+<div class="stat"><b id="date">—</b><span>next birthday falls on</span></div>
+<div class="stat"><b id="age">—</b><span>age turning</span></div>
+<div class="stat"><b id="lived">—</b><span>days lived so far</span></div>
+</div><div id="years"></div></section>
+<div class='note'>The countdown counts whole calendar days from today in your device's time zone to the date produced by the rule stated on this page. Where a holiday is observed on a shifted weekday for federal or workplace purposes, that observance date is noted in the text but the countdown itself targets the calendar date.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: the next birthday is the first occurrence of the birth month and day on or after today; the count is whole calendar days. Worked check: for an April 15 birthday, on December 19, 2026 the next birthday is April 15, 2027 — 117 days away — and someone born in 1990 turns 37. A February 29 birthday is counted on March 1 in non-leap years on this page (some people observe February 28 instead; the convention is stated here so the count is unambiguous). Days lived counts calendar days from the birth date to today and requires the birth year. Nothing entered here leaves your browser. See also <a href='/health/age-calculator.html'>Age Calculator</a> and <a href='/everyday/countdown-calculator.html'>Countdown Calculator</a>.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How is a February 29 birthday handled?</h3><p class='body'>In non-leap years this page counts it on March 1. In leap years it counts February 29 itself.</p><h3>Is my birth date stored or sent anywhere?</h3><p class='body'>No — the calculation runs entirely in your browser and nothing is uploaded.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/holidays/days-until-halloween.html'><span class='tag'>Holidays</span><br><b>Days Until Halloween</b><p>Live countdown to Halloween (October 31): days, weeks, weekends remaining and the date in each of the next six years.</p></a><a class='tool' href='/holidays/days-until-thanksgiving.html'><span class='tag'>Holidays</span><br><b>Days Until Thanksgiving</b><p>Live countdown to US Thanksgiving, the fourth Thursday of November, with the date and weekday for the next six years.</p></a><a class='tool' href='/holidays/days-until-new-year.html'><span class='tag'>Holidays</span><br><b>Days Until New Year&#x27;s Day</b><p>Live countdown to New Year&#x27;s Day (January 1): days, weeks and weekends remaining, plus the weekday for the next six years.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>
+function nthWD(y,m,wd,n){const d=new Date(y,m,1);d.setDate(1+((wd-d.getDay()+7)%7)+7*(n-1));return d;}
+function lastWD(y,m,wd){const d=new Date(y,m+1,0);d.setDate(d.getDate()-((d.getDay()-wd+7)%7));return d;}
+function easterSun(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,
+f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,
+l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),
+da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da);}
+function fmtD(d){return d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});}
+function setup(target,label){
+function tick(){const now=new Date();
+const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+let t=target(today.getFullYear());if(today>t)t=target(today.getFullYear()+1);
+const days=Math.round((t-today)/86400000);
+let wk=0;const d=new Date(today);
+for(let i=0;i<days;i++){d.setDate(d.getDate()+1);if(d.getDay()===0||d.getDay()===6)wk++;}
+const diff=Math.max(0,t-now);
+const dd=Math.floor(diff/86400000),hh=Math.floor(diff%86400000/3600000),
+mm=Math.floor(diff%3600000/60000),ss=Math.floor(diff%60000/1000);
+$('cd').textContent=days===0?label+' is today':dd+'d '+hh+'h '+mm+'m '+ss+'s';
+$('days').textContent=days;$('weeks').textContent=fmtN(days/7,1);
+$('weekends').textContent=Math.floor(wk/2);$('date').textContent=fmtD(t);
+let rows='';for(let i=0;i<6;i++){const dt=target(t.getFullYear()+i);
+rows+='<tr><td>'+dt.getFullYear()+'</td><td>'+fmtD(dt)+'</td><td>'+Math.round((dt-today)/86400000)+'</td></tr>';}
+$('years').innerHTML='<table><tr><th>Year</th><th>Date</th><th>Days from today</th></tr>'+rows+'</table>';}
+tick();setInterval(tick,1000);}
+
+function bday(y,m,d){const dt=new Date(y,m,d);
+if(dt.getMonth()!==m)return new Date(y,2,1);return dt;}
+function calc(){const m=Number($('bm').value);
+const d=Math.min(31,Math.max(1,Math.round(num('bd'))||1));
+const by=Math.round(num('by'));
+const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+let t=bday(today.getFullYear(),m,d);if(today>t)t=bday(today.getFullYear()+1,m,d);
+const days=Math.round((t-today)/86400000);
+$('days').textContent=days;$('weeks').textContent=fmtN(days/7,1);
+$('date').textContent=fmtD(t);
+$('age').textContent=by>0?(t.getFullYear()-by):'—';
+$('lived').textContent=by>0?fmtN(Math.round((today-new Date(by,m,d))/86400000)):'—';
+let rows='';for(let i=0;i<6;i++){const dt=bday(t.getFullYear()+i,m,d);
+rows+='<tr><td>'+dt.getFullYear()+'</td><td>'+fmtD(dt)+'</td><td>'+Math.round((dt-today)/86400000)+'</td></tr>';}
+$('years').innerHTML='<table><tr><th>Year</th><th>Date</th><th>Days from today</th></tr>'+rows+'</table>';}
+onInput(calc);</script>
+</body>
+</html>
