@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formula Cost Calculator — Monthly and Yearly Formula Cost</title>
+<meta name="description" content="Calculate formula cost per month and year from ounces per day, can price and ounces yielded per can.">
+<link rel="canonical" href="https://tools.starseateam.com/parenting/formula-cost-calculator.html">
+<meta property="og:title" content="Formula Cost Calculator — Monthly and Yearly Formula Cost">
+<meta property="og:description" content="Calculate formula cost per month and year from ounces per day, can price and ounces yielded per can.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/parenting/formula-cost-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does formula cost per month?", "acceptedAnswer": {"@type": "Answer", "text": "At 25 oz/day with an $18 can yielding 90 oz, about 8.3 cans and roughly $150 per month."}}, {"@type": "Question", "name": "How many ounces does a can of formula make?", "acceptedAnswer": {"@type": "Answer", "text": "A 12.4 oz powder can makes about 90 fl oz prepared; check the yield printed on your package."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Parenting › Formula Cost Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Formula Cost Calculator</h1>
+<p class="body">Ounces per day, what a can costs, and how many prepared ounces a can yields — monthly and yearly cost follow directly.</p>
+<section class="card"><div class="grid">
+<div><label>Formula per day (fl oz)</label><input id="oz" type="number" value="25" min="0" step="1"></div>
+<div><label>Price per can ($)</label><input id="price" type="number" value="18" min="0" step="0.5"></div>
+<div><label>Prepared fl oz per can</label><input id="yield" type="number" value="90" min="1" step="1"></div>
+</div><div class="stats">
+<div class="stat"><b id="cans">—</b><span>cans per month</span></div>
+<div class="stat"><b id="mo">—</b><span>cost per month</span></div>
+<div class="stat"><b id="yr">—</b><span>cost per year</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: cans per month = (ounces per day × 30) ÷ prepared ounces per can. A standard 12.4 oz powder can yields roughly 90 prepared fluid ounces; larger tubs yield proportionally more — the yield is printed on the package. Daily volume commonly peaks near 32 oz before solids reduce it, so a flat year at peak volume overstates the total; adjust the ounces to your current stage.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How much does formula cost per month?</h3><p class='body'>At 25 oz/day with an $18 can yielding 90 oz, about 8.3 cans and roughly $150 per month.</p><h3>How many ounces does a can of formula make?</h3><p class='body'>A 12.4 oz powder can makes about 90 fl oz prepared; check the yield printed on your package.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/parenting/baby-feeding-amount-calculator.html'><span class='tag'>Parenting</span><br><b>Baby Feeding Amount Calculator</b><p>Estimate daily formula or pumped-milk ounces from baby weight using the common 2.5 oz per pound rule, split by feedings per day.</p></a><a class='tool' href='/parenting/diaper-usage-calculator.html'><span class='tag'>Parenting</span><br><b>Diaper Usage Calculator</b><p>Estimate diapers per week and month from changes per day, with optional cost per diaper and a weight-based size chart.</p></a><a class='tool' href='/parenting/baby-shoe-size-chart.html'><span class='tag'>Parenting</span><br><b>Baby &amp; Toddler Shoe Size Chart</b><p>Convert baby and toddler foot length in cm or inches to US shoe size with a standard size chart.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const cans=num('oz')*30/Math.max(1,num('yield'));
+$('cans').textContent=fmtN(cans,1);
+$('mo').textContent=fmt$2(cans*num('price'));
+$('yr').textContent=fmt$2(cans*num('price')*12);}
+onInput(calc);</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Car Seat Size Chart — Stages by Age, Weight and Height</title>
+<meta name="description" content="AAP car seat stages: rear-facing, forward-facing harness, booster and seat belt, matched to your child&#x27;s age, weight and height.">
+<link rel="canonical" href="https://tools.starseateam.com/parenting/car-seat-size-chart.html">
+<meta property="og:title" content="Car Seat Size Chart — Stages by Age, Weight and Height">
+<meta property="og:description" content="AAP car seat stages: rear-facing, forward-facing harness, booster and seat belt, matched to your child&#x27;s age, weight and height.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/parenting/car-seat-size-chart.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When can a child face forward?", "acceptedAnswer": {"@type": "Answer", "text": "AAP guidance is to stay rear-facing until the child reaches the seat's rear-facing height or weight limit \u2014 for many seats that is well past age 2."}}, {"@type": "Question", "name": "When is a booster no longer needed?", "acceptedAnswer": {"@type": "Answer", "text": "When the seat belt fits properly without it \u2014 lap belt low on the hips, shoulder belt across the chest \u2014 commonly around 4 feet 9 inches tall."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Parenting › Car Seat Size Chart</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Car Seat Size Chart</h1>
+<p class="body">Enter age, weight and height to see which AAP car-seat stage ranges your child falls in. Seat limits and state laws vary — the seat manual and your state law govern.</p>
+<section class="card"><div class="grid">
+<div><label>Age (years)</label><input id="age" type="number" value="3" min="0" step="0.5"></div>
+<div><label>Weight (lb)</label><input id="wt" type="number" value="32" min="0" step="1"></div>
+<div><label>Height (inches)</label><input id="ht" type="number" value="38" min="0" step="0.5"></div>
+</div><div id="out" class="body"></div></section>
+<div class='note'>General information only. Follow your seat manual, vehicle manual and state law.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: stage spans follow American Academy of Pediatrics guidance — rear-facing as long as possible until the seat's height or weight limit, then forward-facing harness to its limit, then a belt-positioning booster until the vehicle belt fits properly (commonly at 4 feet 9 inches, usually 8–12 years), then seat belt. Ranges overlap because children grow at different rates; each seat's manual sets its actual limits, and state laws set legal minimums that can differ from AAP guidance.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>When can a child face forward?</h3><p class='body'>AAP guidance is to stay rear-facing until the child reaches the seat&#x27;s rear-facing height or weight limit — for many seats that is well past age 2.</p><h3>When is a booster no longer needed?</h3><p class='body'>When the seat belt fits properly without it — lap belt low on the hips, shoulder belt across the chest — commonly around 4 feet 9 inches tall.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/parenting/baby-feeding-amount-calculator.html'><span class='tag'>Parenting</span><br><b>Baby Feeding Amount Calculator</b><p>Estimate daily formula or pumped-milk ounces from baby weight using the common 2.5 oz per pound rule, split by feedings per day.</p></a><a class='tool' href='/parenting/diaper-usage-calculator.html'><span class='tag'>Parenting</span><br><b>Diaper Usage Calculator</b><p>Estimate diapers per week and month from changes per day, with optional cost per diaper and a weight-based size chart.</p></a><a class='tool' href='/parenting/baby-shoe-size-chart.html'><span class='tag'>Parenting</span><br><b>Baby &amp; Toddler Shoe Size Chart</b><p>Convert baby and toddler foot length in cm or inches to US shoe size with a standard size chart.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const a=num('age'),w=num('wt'),h=num('ht');const rows=[];
+rows.push(['Rear-facing seat','Birth until the seat height/weight limit (many seats 40–50 lb)',a<4&&w<=50]);
+rows.push(['Forward-facing harness','After outgrowing rear-facing, until harness limit (often 65 lb)',a>=1&&w<=65&&h<49]);
+rows.push(['Booster seat','After outgrowing harness, until belt fits (commonly 4 ft 9 in, 8–12 yr)',a>=4&&h<57]);
+rows.push(['Seat belt','When the belt fits properly, commonly at 4 ft 9 in or taller',h>=57]);
+$('out').innerHTML='<table><tr><th>Stage (AAP)</th><th>Typical span</th><th>Your child</th></tr>'
++rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+(r[2]?'within typical range':'—')+'</td></tr>').join('')+'</table>';}
+onInput(calc);</script>
+</body>
+</html>

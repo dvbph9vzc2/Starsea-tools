@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pregnancy Week Calculator — Weeks, Trimester and Due Date</title>
+<meta name="description" content="Convert last menstrual period date to current pregnancy week and day, trimester, estimated due date and days remaining.">
+<link rel="canonical" href="https://tools.starseateam.com/parenting/pregnancy-week-calculator.html">
+<meta property="og:title" content="Pregnancy Week Calculator — Weeks, Trimester and Due Date">
+<meta property="og:description" content="Convert last menstrual period date to current pregnancy week and day, trimester, estimated due date and days remaining.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/parenting/pregnancy-week-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is the due date calculated?", "acceptedAnswer": {"@type": "Answer", "text": "280 days (40 weeks) from the first day of the last menstrual period for a 28-day cycle, adjusted day-for-day for longer or shorter cycles."}}, {"@type": "Question", "name": "What week does the second trimester start?", "acceptedAnswer": {"@type": "Answer", "text": "Week 14 by the common convention; the third begins at week 28."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Parenting › Pregnancy Week Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Pregnancy Week Calculator</h1>
+<p class="body">From the first day of the last period: current week and day, trimester, and the standard 280-day estimated due date, adjusted for cycle length.</p>
+<section class="card"><div class="grid">
+<div><label>First day of last period</label><input id="lmp" type="date"></div>
+<div><label>Usual cycle length (days)</label><input id="cycle" type="number" value="28" min="20" max="45"></div>
+</div><div class="stats">
+<div class="stat"><b id="week">—</b><span>current week + day</span></div>
+<div class="stat"><b id="tri">—</b><span>trimester</span></div>
+<div class="stat"><b id="due">—</b><span>estimated due date</span></div>
+<div class="stat"><b id="left">—</b><span>days to due date</span></div>
+</div></section>
+<div class='note'>General information only — not medical advice. Published ranges vary by source and individual babies vary more; your pediatrician knows your child.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: Naegele's rule — due date = first day of last period + 280 days, shifted by (cycle length − 28) days. Trimesters here follow the common convention: first through week 13, second weeks 14–27, third from week 28. Only about 1 in 20 babies arrive on the estimated date; most arrive within two weeks either side. Ultrasound dating, when available, is what clinicians generally rely on.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How is the due date calculated?</h3><p class='body'>280 days (40 weeks) from the first day of the last menstrual period for a 28-day cycle, adjusted day-for-day for longer or shorter cycles.</p><h3>What week does the second trimester start?</h3><p class='body'>Week 14 by the common convention; the third begins at week 28.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/parenting/baby-feeding-amount-calculator.html'><span class='tag'>Parenting</span><br><b>Baby Feeding Amount Calculator</b><p>Estimate daily formula or pumped-milk ounces from baby weight using the common 2.5 oz per pound rule, split by feedings per day.</p></a><a class='tool' href='/parenting/diaper-usage-calculator.html'><span class='tag'>Parenting</span><br><b>Diaper Usage Calculator</b><p>Estimate diapers per week and month from changes per day, with optional cost per diaper and a weight-based size chart.</p></a><a class='tool' href='/parenting/baby-shoe-size-chart.html'><span class='tag'>Parenting</span><br><b>Baby &amp; Toddler Shoe Size Chart</b><p>Convert baby and toddler foot length in cm or inches to US shoe size with a standard size chart.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const v=$('lmp').value;if(!v)return;
+const lmp=new Date(v+'T12:00:00'),adj=num('cycle')-28;
+const due=new Date(lmp.getTime()+(280+adj)*864e5);
+const days=Math.floor((Date.now()-lmp.getTime())/864e5)+adj;
+const wk=Math.floor(days/7),d=days%7;
+$('week').textContent=days<0?'—':wk+'w '+d+'d';
+$('tri').textContent=wk<14?'First':wk<28?'Second':'Third';
+$('due').textContent=due.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+$('left').textContent=fmtN(Math.round((due-Date.now())/864e5));}
+const t=new Date(Date.now()-84*864e5);$('lmp').value=t.toISOString().slice(0,10);
+onInput(calc);</script>
+</body>
+</html>

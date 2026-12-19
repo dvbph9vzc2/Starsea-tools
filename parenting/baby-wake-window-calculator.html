@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baby Wake Window Calculator — Next Nap Time by Age</title>
+<meta name="description" content="Common wake-window ranges by age in months, applied to the time your baby woke up to estimate the next sleep window.">
+<link rel="canonical" href="https://tools.starseateam.com/parenting/baby-wake-window-calculator.html">
+<meta property="og:title" content="Baby Wake Window Calculator — Next Nap Time by Age">
+<meta property="og:description" content="Common wake-window ranges by age in months, applied to the time your baby woke up to estimate the next sleep window.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/parenting/baby-wake-window-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a wake window?", "acceptedAnswer": {"@type": "Answer", "text": "The stretch of awake time between sleeps. It lengthens with age, from under an hour in newborns to 5\u20136 hours for toddlers on one nap."}}, {"@type": "Question", "name": "My baby stays up longer than the range \u2014 is that a problem?", "acceptedAnswer": {"@type": "Answer", "text": "Ranges describe typical patterns. A baby who is content, feeding and growing is showing you their own pattern; persistent concerns belong with your pediatrician."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Parenting › Baby Wake Window Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Baby Wake Window Calculator</h1>
+<p class="body">Pick an age band and the time baby woke; the commonly published wake-window range for that age gives an estimated next-sleep window.</p>
+<section class="card"><div class="grid">
+<div><label>Age band</label><select id="age">
+<option value="45,60">0–1 month (45–60 min)</option>
+<option value="60,90">1–2 months (60–90 min)</option>
+<option value="75,110">2–3 months (75–110 min)</option>
+<option value="90,120">3–4 months (90–120 min)</option>
+<option value="105,150" selected>4–6 months (1.75–2.5 h)</option>
+<option value="150,210">6–8 months (2.5–3.5 h)</option>
+<option value="180,240">8–12 months (3–4 h)</option>
+<option value="240,360">12–18 months (4–6 h)</option>
+<option value="300,360">18–24 months (5–6 h)</option>
+</select></div>
+<div><label>Woke up at</label><input id="woke" type="time" value="07:00"></div>
+</div><div class="stats">
+<div class="stat"><b id="win">—</b><span>wake window range</span></div>
+<div class="stat"><b id="next">—</b><span>estimated next sleep</span></div>
+</div></section>
+<div class='note'>General information only — not medical advice. Published ranges vary by source and individual babies vary more; your pediatrician knows your child.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: the selected age band's commonly published wake-window range is added to the wake time. These ranges come from sleep-consultant and pediatric guidance summaries and describe typical patterns, not requirements — total daily sleep also varies (newborns commonly 14–17 hours, 4–12 months 12–16 including naps, 1–2 years 11–14, per AASM-endorsed ranges). Sleepy cues and your baby's own rhythm are the primary signal.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What is a wake window?</h3><p class='body'>The stretch of awake time between sleeps. It lengthens with age, from under an hour in newborns to 5–6 hours for toddlers on one nap.</p><h3>My baby stays up longer than the range — is that a problem?</h3><p class='body'>Ranges describe typical patterns. A baby who is content, feeding and growing is showing you their own pattern; persistent concerns belong with your pediatrician.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/parenting/baby-feeding-amount-calculator.html'><span class='tag'>Parenting</span><br><b>Baby Feeding Amount Calculator</b><p>Estimate daily formula or pumped-milk ounces from baby weight using the common 2.5 oz per pound rule, split by feedings per day.</p></a><a class='tool' href='/parenting/diaper-usage-calculator.html'><span class='tag'>Parenting</span><br><b>Diaper Usage Calculator</b><p>Estimate diapers per week and month from changes per day, with optional cost per diaper and a weight-based size chart.</p></a><a class='tool' href='/parenting/baby-shoe-size-chart.html'><span class='tag'>Parenting</span><br><b>Baby &amp; Toddler Shoe Size Chart</b><p>Convert baby and toddler foot length in cm or inches to US shoe size with a standard size chart.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function fmtT(m){m=((m%1440)+1440)%1440;let h=Math.floor(m/60),mm=m%60;
+const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+String(mm).padStart(2,'0')+' '+ap;}
+function calc(){const[a,b]=$('age').value.split(',').map(Number);
+$('win').textContent=a>=120?(a/60)+'–'+(b/60)+' h':a+'–'+b+' min';
+const p=($('woke').value||'07:00').split(':').map(Number),base=p[0]*60+p[1];
+$('next').textContent=fmtT(base+a)+' – '+fmtT(base+b);}
+onInput(calc);</script>
+</body>
+</html>
