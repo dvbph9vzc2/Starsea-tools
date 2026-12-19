@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bonus Tax Calculator — Withholding on a Bonus at the Supplemental Rate</title>
+<meta name="description" content="Estimate withholding on a bonus using the federal supplemental rate plus editable state and FICA rates.">
+<link rel="canonical" href="https://tools.starseateam.com/tax/bonus-tax-calculator.html">
+<meta property="og:title" content="Bonus Tax Calculator — Withholding on a Bonus at the Supplemental Rate">
+<meta property="og:description" content="Estimate withholding on a bonus using the federal supplemental rate plus editable state and FICA rates.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/tax/bonus-tax-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is a bonus taxed at a higher rate than salary?", "acceptedAnswer": {"@type": "Answer", "text": "Withholding on a bonus can look higher because of the flat 22% supplemental rate, but at filing the bonus is ordinary income taxed through the same brackets as salary. Over- or under-withholding reconciles on the return."}}, {"@type": "Question", "name": "Why might FICA on a bonus be less than 7.65%?", "acceptedAnswer": {"@type": "Answer", "text": "Once year-to-date wages pass the Social Security wage base, the 6.2% Social Security part stops and only Medicare (1.45%, plus 0.9% above the Additional Medicare threshold) continues."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a><a href="/#weather">Weather</a><a href="/#electrical">Electrical</a><a href="/#pool">Pool &amp; Outdoor</a><a href="/#jewelry">Jewelry &amp; Fashion</a><a href="/#ecommerce">E-commerce</a><a href="/#career">HR &amp; Career</a><a href="/#tax">Tax</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Tax › Bonus Tax Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Bonus Tax Calculator</h1>
+<p class="body">Enter a bonus amount and withholding rates to see each withholding line and the net bonus.</p>
+<section class="card"><div class="grid">
+<div><label>Bonus amount ($)</label><input id="bonus" type="number" value="10000" min="0" step="500"></div>
+<div><label>Federal supplemental withholding (%)</label><input id="fed" type="number" value="22" min="0" step="0.5"></div>
+<div><label>State withholding (%)</label><input id="state" type="number" value="5" min="0" step="0.5"></div>
+<div><label>FICA rate applied (%)</label><input id="fica" type="number" value="7.65" min="0" step="0.05"></div>
+</div><div class="stats">
+<div class="stat"><b id="fedamt">—</b><span>federal withholding</span></div>
+<div class="stat"><b id="stateamt">—</b><span>state withholding</span></div>
+<div class="stat"><b id="ficaamt">—</b><span>FICA withheld</span></div>
+<div class="stat"><b id="net">—</b><span>net bonus</span></div>
+<div class="stat"><b id="eff">—</b><span>total withheld (%)</span></div>
+</div></section>
+<div class='note'>Estimate using the rates and assumptions shown on the page — every rate is an editable input, so replace defaults with the figures for your year and jurisdiction. Tax rules vary and change; this is general information and arithmetic, not tax advice.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: each withholding line = bonus × its rate. Worked check: a $10,000 bonus at 22% federal supplemental withholding ($2,200), 5% state ($500) and 7.65% FICA ($765) withholds $3,465 in total (34.65%) and nets $6,535. Under current US rules, employers may withhold federal income tax on supplemental wages such as bonuses at a flat 22% (37% on supplemental wages above $1 million in a year) or use the aggregate method instead — withholding is a prepayment, and the bonus is ultimately taxed as ordinary income at filing, so any difference settles on the return. State supplemental rates vary and some states have no income tax; the 5% default is an example. FICA applies until the Social Security wage base is reached, after which only the 1.45% Medicare part (plus any Additional Medicare Tax) applies — adjust the FICA input accordingly.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Is a bonus taxed at a higher rate than salary?</h3><p class='body'>Withholding on a bonus can look higher because of the flat 22% supplemental rate, but at filing the bonus is ordinary income taxed through the same brackets as salary. Over- or under-withholding reconciles on the return.</p><h3>Why might FICA on a bonus be less than 7.65%?</h3><p class='body'>Once year-to-date wages pass the Social Security wage base, the 6.2% Social Security part stops and only Medicare (1.45%, plus 0.9% above the Additional Medicare threshold) continues.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/tax/self-employment-tax-calculator.html'><span class='tag'>Tax</span><br><b>Self-Employment Tax Calculator</b><p>Estimate self-employment tax from net earnings using the 92.35% factor, 12.4% Social Security and 2.9% Medicare rates.</p></a><a class='tool' href='/tax/quarterly-estimated-tax-calculator.html'><span class='tag'>Tax</span><br><b>Quarterly Estimated Tax Calculator</b><p>Split an estimated annual tax amount into quarterly installments and see the standard US due dates for a tax year.</p></a><a class='tool' href='/tax/property-tax-calculator.html'><span class='tag'>Tax</span><br><b>Property Tax Calculator</b><p>Calculate annual property tax from assessed value, exemptions and the tax rate, with millage conversion and monthly escrow.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const b=num('bonus');
+const f=b*num('fed')/100,s=b*num('state')/100,c=b*num('fica')/100;
+$('fedamt').textContent=fmt$2(f);$('stateamt').textContent=fmt$2(s);
+$('ficaamt').textContent=fmt$2(c);$('net').textContent=fmt$2(b-f-s-c);
+$('eff').textContent=b>0?fmtN((f+s+c)/b*100,2):'—';}
+onInput(calc);</script>
+</body>
+</html>

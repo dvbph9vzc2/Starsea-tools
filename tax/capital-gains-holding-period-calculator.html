@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capital Gains Holding Period Calculator — Short-Term vs Long-Term Dates</title>
+<meta name="description" content="Count the holding period between purchase and sale dates and classify it against the more-than-one-year line.">
+<link rel="canonical" href="https://tools.starseateam.com/tax/capital-gains-holding-period-calculator.html">
+<meta property="og:title" content="Capital Gains Holding Period Calculator — Short-Term vs Long-Term Dates">
+<meta property="og:description" content="Count the holding period between purchase and sale dates and classify it against the more-than-one-year line.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/tax/capital-gains-holding-period-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is exactly one year long-term?", "acceptedAnswer": {"@type": "Answer", "text": "No. The US rule is more than one year. A sale on the one-year anniversary of the purchase date is short-term; the next day is long-term."}}, {"@type": "Question", "name": "Does the purchase day count?", "acceptedAnswer": {"@type": "Answer", "text": "Generally the holding period starts the day after acquisition and includes the disposition date. That convention is what the first-long-term-date output reflects."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a><a href="/#weather">Weather</a><a href="/#electrical">Electrical</a><a href="/#pool">Pool &amp; Outdoor</a><a href="/#jewelry">Jewelry &amp; Fashion</a><a href="/#ecommerce">E-commerce</a><a href="/#career">HR &amp; Career</a><a href="/#tax">Tax</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Tax › Capital Gains Holding Period Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Capital Gains Holding Period Calculator</h1>
+<p class="body">Enter purchase and sale dates to count the holding period and see which side of the one-year line it falls on.</p>
+<section class="card"><div class="grid">
+<div><label>Purchase date</label><input id="buy" type="date" value="2025-01-15"></div>
+<div><label>Sale date</label><input id="sell" type="date" value="2026-01-16"></div>
+</div><div class="stats">
+<div class="stat"><b id="days">—</b><span>calendar days between dates</span></div>
+<div class="stat"><b id="class">—</b><span>classification (US &gt;1 year rule)</span></div>
+<div class="stat"><b id="longdate">—</b><span>first long-term sale date</span></div>
+</div></section>
+<div class='note'>Estimate using the rates and assumptions shown on the page — every rate is an editable input, so replace defaults with the figures for your year and jurisdiction. Tax rules vary and change; this is general information and arithmetic, not tax advice.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: under the US federal rule, a capital asset held more than one year is long-term; one year or less is short-term. The holding period generally begins the day after acquisition and includes the sale date, which makes the first long-term sale date the day after the one-year anniversary of purchase. Worked check: bought January 15, 2025 and sold January 16, 2026 is 366 calendar days and long-term; selling on January 15, 2026 would be exactly one year and short-term. Special rules apply to inherited property, gifts, wash sales, options and assets converted from personal use — those change the counting and are not modeled here. This page classifies dates only; tax rates depend on income and asset type.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Is exactly one year long-term?</h3><p class='body'>No. The US rule is more than one year. A sale on the one-year anniversary of the purchase date is short-term; the next day is long-term.</p><h3>Does the purchase day count?</h3><p class='body'>Generally the holding period starts the day after acquisition and includes the disposition date. That convention is what the first-long-term-date output reflects.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/tax/self-employment-tax-calculator.html'><span class='tag'>Tax</span><br><b>Self-Employment Tax Calculator</b><p>Estimate self-employment tax from net earnings using the 92.35% factor, 12.4% Social Security and 2.9% Medicare rates.</p></a><a class='tool' href='/tax/quarterly-estimated-tax-calculator.html'><span class='tag'>Tax</span><br><b>Quarterly Estimated Tax Calculator</b><p>Split an estimated annual tax amount into quarterly installments and see the standard US due dates for a tax year.</p></a><a class='tool' href='/tax/property-tax-calculator.html'><span class='tag'>Tax</span><br><b>Property Tax Calculator</b><p>Calculate annual property tax from assessed value, exemptions and the tax rate, with millage conversion and monthly escrow.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const a=$('buy').value,b=$('sell').value;if(!a||!b)return;
+const pa=a.split('-').map(Number),pb=b.split('-').map(Number);
+const buy=new Date(pa[0],pa[1]-1,pa[2]),sell=new Date(pb[0],pb[1]-1,pb[2]);
+const anniv=new Date(pa[0]+1,pa[1]-1,pa[2]);
+const first=new Date(anniv);first.setDate(first.getDate()+1);
+$('days').textContent=Math.round((sell-buy)/864e5);
+$('class').textContent=sell>anniv?'Long-term':'Short-term';
+$('longdate').textContent=first.toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'});}
+onInput(calc);</script>
+</body>
+</html>

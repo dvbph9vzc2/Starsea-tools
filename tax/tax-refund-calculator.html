@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tax Refund Calculator — Payments Minus Total Tax</title>
+<meta name="description" content="Compare total payments (withholding, estimates, credits) with total tax to estimate a refund or amount owed.">
+<link rel="canonical" href="https://tools.starseateam.com/tax/tax-refund-calculator.html">
+<meta property="og:title" content="Tax Refund Calculator — Payments Minus Total Tax">
+<meta property="og:description" content="Compare total payments (withholding, estimates, credits) with total tax to estimate a refund or amount owed.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/tax/tax-refund-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What counts as a payment?", "acceptedAnswer": {"@type": "Answer", "text": "Withholding from wages and other income, estimated tax payments, refundable credits, and any prior-year overpayment applied to this year."}}, {"@type": "Question", "name": "Why is my refund different from this estimate?", "acceptedAnswer": {"@type": "Answer", "text": "Usually because the total-tax input differs from the final return, or because penalties, interest or offsets were applied. The subtraction itself is exact once the inputs are final."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a><a href="/#weather">Weather</a><a href="/#electrical">Electrical</a><a href="/#pool">Pool &amp; Outdoor</a><a href="/#jewelry">Jewelry &amp; Fashion</a><a href="/#ecommerce">E-commerce</a><a href="/#career">HR &amp; Career</a><a href="/#tax">Tax</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Tax › Tax Refund Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Tax Refund Calculator</h1>
+<p class="body">Enter total tax and everything already paid toward it to see the estimated refund or balance due.</p>
+<section class="card"><div class="grid">
+<div><label>Total tax for the year ($)</label><input id="tax" type="number" value="16500" min="0" step="500"></div>
+<div><label>Federal/state withholding ($)</label><input id="wh" type="number" value="15000" min="0" step="500"></div>
+<div><label>Estimated payments made ($)</label><input id="est" type="number" value="2000" min="0" step="500"></div>
+<div><label>Refundable credits &amp; other payments ($)</label><input id="credits" type="number" value="0" min="0" step="100"></div>
+</div><div class="stats">
+<div class="stat"><b id="paid">—</b><span>total payments</span></div>
+<div class="stat"><b id="result">—</b><span>estimated refund / (amount owed)</span></div>
+</div></section>
+<div class='note'>Estimate using the rates and assumptions shown on the page — every rate is an editable input, so replace defaults with the figures for your year and jurisdiction. Tax rules vary and change; this is general information and arithmetic, not tax advice.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: refund = (withholding + estimated payments + refundable credits and other payments) − total tax. A negative result is the amount owed. Worked check: $15,000 withholding + $2,000 estimates = $17,000 paid against $16,500 total tax, an estimated $500 refund. Total tax here means the liability after nonrefundable credits; refundable credits are entered as payments because they can exceed the liability. Penalties, interest and prior-year overpayments applied to this year are separate lines not included. This is the arithmetic of the payments section of a return — the liability figure itself comes from the return or an estimate of it.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What counts as a payment?</h3><p class='body'>Withholding from wages and other income, estimated tax payments, refundable credits, and any prior-year overpayment applied to this year.</p><h3>Why is my refund different from this estimate?</h3><p class='body'>Usually because the total-tax input differs from the final return, or because penalties, interest or offsets were applied. The subtraction itself is exact once the inputs are final.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/tax/self-employment-tax-calculator.html'><span class='tag'>Tax</span><br><b>Self-Employment Tax Calculator</b><p>Estimate self-employment tax from net earnings using the 92.35% factor, 12.4% Social Security and 2.9% Medicare rates.</p></a><a class='tool' href='/tax/quarterly-estimated-tax-calculator.html'><span class='tag'>Tax</span><br><b>Quarterly Estimated Tax Calculator</b><p>Split an estimated annual tax amount into quarterly installments and see the standard US due dates for a tax year.</p></a><a class='tool' href='/tax/property-tax-calculator.html'><span class='tag'>Tax</span><br><b>Property Tax Calculator</b><p>Calculate annual property tax from assessed value, exemptions and the tax rate, with millage conversion and monthly escrow.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const paid=num('wh')+num('est')+num('credits');
+$('paid').textContent=fmt$2(paid);$('result').textContent=fmt$2(paid-num('tax'));}
+onInput(calc);</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quarterly Estimated Tax Calculator — Installment Amounts and Due Dates</title>
+<meta name="description" content="Split an estimated annual tax amount into quarterly installments and see the standard US due dates for a tax year.">
+<link rel="canonical" href="https://tools.starseateam.com/tax/quarterly-estimated-tax-calculator.html">
+<meta property="og:title" content="Quarterly Estimated Tax Calculator — Installment Amounts and Due Dates">
+<meta property="og:description" content="Split an estimated annual tax amount into quarterly installments and see the standard US due dates for a tax year.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/tax/quarterly-estimated-tax-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is the June installment only two months after April?", "acceptedAnswer": {"@type": "Answer", "text": "The federal estimated-tax periods are Jan\u2013Mar, Apr\u2013May, Jun\u2013Aug and Sep\u2013Dec, so the gaps between due dates are uneven even though the installments are usually equal."}}, {"@type": "Question", "name": "Does withholding count toward estimates?", "acceptedAnswer": {"@type": "Answer", "text": "Withholding is generally treated as paid evenly through the year, which is why this calculator subtracts expected withholding before splitting the remainder. The exact treatment follows the current-year IRS instructions."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a><a href="/#weather">Weather</a><a href="/#electrical">Electrical</a><a href="/#pool">Pool &amp; Outdoor</a><a href="/#jewelry">Jewelry &amp; Fashion</a><a href="/#ecommerce">E-commerce</a><a href="/#career">HR &amp; Career</a><a href="/#tax">Tax</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Tax › Quarterly Estimated Tax Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Quarterly Estimated Tax Calculator</h1>
+<p class="body">Enter your estimated annual tax, withholding and payments already made to get the amount per remaining installment.</p>
+<section class="card"><div class="grid">
+<div><label>Estimated total tax for the year ($)</label><input id="tax" type="number" value="12000" min="0" step="500"></div>
+<div><label>Withholding expected for the year ($)</label><input id="wh" type="number" value="2000" min="0" step="500"></div>
+<div><label>Estimated payments already made ($)</label><input id="paid" type="number" value="0" min="0" step="500"></div>
+<div><label>Installments remaining</label><select id="n"><option value="4" selected>4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option></select></div>
+<div><label>Tax year</label><input id="year" type="number" value="2026" min="2000" max="2100" step="1"></div>
+</div><div class="stats">
+<div class="stat"><b id="remain">—</b><span>remaining to pay by estimates</span></div>
+<div class="stat"><b id="each">—</b><span>per remaining installment</span></div>
+</div><div id="dates"></div></section>
+<div class='note'>Estimate using the rates and assumptions shown on the page — every rate is an editable input, so replace defaults with the figures for your year and jurisdiction. Tax rules vary and change; this is general information and arithmetic, not tax advice.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: remaining = estimated total tax − expected withholding − estimated payments already made; each installment = remaining ÷ installments remaining. Worked check: $12,000 estimated tax with $2,000 withholding and nothing paid yet leaves $10,000, or $2,500 per quarter over four installments. The standard US federal due dates are April 15, June 15, September 15 and January 15 of the following year, covering unequal periods (Q2 covers two months, Q4 four). When a due date falls on a weekend or federal holiday it generally shifts to the next business day — the table shows the calendar date and weekday so you can apply that shift; state dates and rules differ. Safe-harbor amounts based on prior-year tax are a separate calculation not done here.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Why is the June installment only two months after April?</h3><p class='body'>The federal estimated-tax periods are Jan–Mar, Apr–May, Jun–Aug and Sep–Dec, so the gaps between due dates are uneven even though the installments are usually equal.</p><h3>Does withholding count toward estimates?</h3><p class='body'>Withholding is generally treated as paid evenly through the year, which is why this calculator subtracts expected withholding before splitting the remainder. The exact treatment follows the current-year IRS instructions.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/tax/self-employment-tax-calculator.html'><span class='tag'>Tax</span><br><b>Self-Employment Tax Calculator</b><p>Estimate self-employment tax from net earnings using the 92.35% factor, 12.4% Social Security and 2.9% Medicare rates.</p></a><a class='tool' href='/tax/property-tax-calculator.html'><span class='tag'>Tax</span><br><b>Property Tax Calculator</b><p>Calculate annual property tax from assessed value, exemptions and the tax rate, with millage conversion and monthly escrow.</p></a><a class='tool' href='/tax/reverse-sales-tax-calculator.html'><span class='tag'>Tax</span><br><b>Reverse Sales Tax Calculator</b><p>Work backwards from a total that includes sales tax to the pre-tax price and the tax amount.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const remain=Math.max(0,num('tax')-num('wh')-num('paid'));
+const n=Number($('n').value),y=Math.round(num('year'));
+$('remain').textContent=fmt$2(remain);$('each').textContent=fmt$2(remain/n);
+const ds=[[y,3,15,'Q1 (Jan–Mar)'],[y,5,15,'Q2 (Apr–May)'],[y,8,15,'Q3 (Jun–Aug)'],[y+1,0,15,'Q4 (Sep–Dec)']];
+$('dates').innerHTML='<table><tr><th>Installment</th><th>Standard due date</th><th>Weekday</th></tr>'+
+ds.map(d=>{const dt=new Date(d[0],d[1],d[2]);
+return '<tr><td>'+d[3]+'</td><td>'+dt.toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'})+'</td><td>'+dt.toLocaleDateString('en-US',{weekday:'long'})+'</td></tr>';}).join('')+'</table>';}
+onInput(calc);</script>
+</body>
+</html>

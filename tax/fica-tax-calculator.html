@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FICA Tax Calculator — Social Security and Medicare on Wages</title>
+<meta name="description" content="Calculate employee and employer FICA amounts from wages, the Social Security wage base and Medicare rates.">
+<link rel="canonical" href="https://tools.starseateam.com/tax/fica-tax-calculator.html">
+<meta property="og:title" content="FICA Tax Calculator — Social Security and Medicare on Wages">
+<meta property="og:description" content="Calculate employee and employer FICA amounts from wages, the Social Security wage base and Medicare rates.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/tax/fica-tax-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happens above the Social Security wage base?", "acceptedAnswer": {"@type": "Answer", "text": "Wages above the base are not subject to the 6.2% Social Security tax on either side. Medicare tax continues on all wages."}}, {"@type": "Question", "name": "Is Additional Medicare Tax matched by the employer?", "acceptedAnswer": {"@type": "Answer", "text": "No. The 0.9% Additional Medicare Tax applies to the employee only; there is no employer match."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a><a href="/#weather">Weather</a><a href="/#electrical">Electrical</a><a href="/#pool">Pool &amp; Outdoor</a><a href="/#jewelry">Jewelry &amp; Fashion</a><a href="/#ecommerce">E-commerce</a><a href="/#career">HR &amp; Career</a><a href="/#tax">Tax</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Tax › FICA Tax Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">FICA Tax Calculator</h1>
+<p class="body">Enter wages to see the Social Security and Medicare amounts for employee and employer.</p>
+<section class="card"><div class="grid">
+<div><label>Wages ($/year)</label><input id="wages" type="number" value="80000" min="0" step="1000"></div>
+<div><label>Social Security wage base ($, 2025 default)</label><input id="base" type="number" value="176100" min="0" step="100"></div>
+<div><label>Additional Medicare threshold ($)</label><input id="thresh" type="number" value="200000" min="0" step="1000"></div>
+</div><div class="stats">
+<div class="stat"><b id="ss">—</b><span>Social Security 6.2% (each side)</span></div>
+<div class="stat"><b id="med">—</b><span>Medicare 1.45% (each side)</span></div>
+<div class="stat"><b id="addl">—</b><span>Additional Medicare 0.9% (employee)</span></div>
+<div class="stat"><b id="emp">—</b><span>employee total</span></div>
+<div class="stat"><b id="empr">—</b><span>employer total</span></div>
+</div></section>
+<div class='note'>Estimate using the rates and assumptions shown on the page — every rate is an editable input, so replace defaults with the figures for your year and jurisdiction. Tax rules vary and change; this is general information and arithmetic, not tax advice.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method (US federal): Social Security tax is 6.2% of wages up to the annual wage base, paid by both employee and employer; Medicare tax is 1.45% of all wages on each side; Additional Medicare Tax is 0.9% of wages above the threshold, employee side only. Worked check: $80,000 of wages → Social Security $4,960 and Medicare $1,160 on each side, $6,120 employee total and the same for the employer, with no Additional Medicare Tax below the $200,000 withholding threshold entered. The wage-base default is the 2025 figure ($176,100); enter the current year's base. Additional Medicare thresholds vary by filing status ($200,000 single / $250,000 joint / $125,000 married filing separately under current rules) while employer withholding uses $200,000 regardless — enter the threshold that matches your purpose.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What happens above the Social Security wage base?</h3><p class='body'>Wages above the base are not subject to the 6.2% Social Security tax on either side. Medicare tax continues on all wages.</p><h3>Is Additional Medicare Tax matched by the employer?</h3><p class='body'>No. The 0.9% Additional Medicare Tax applies to the employee only; there is no employer match.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/tax/self-employment-tax-calculator.html'><span class='tag'>Tax</span><br><b>Self-Employment Tax Calculator</b><p>Estimate self-employment tax from net earnings using the 92.35% factor, 12.4% Social Security and 2.9% Medicare rates.</p></a><a class='tool' href='/tax/quarterly-estimated-tax-calculator.html'><span class='tag'>Tax</span><br><b>Quarterly Estimated Tax Calculator</b><p>Split an estimated annual tax amount into quarterly installments and see the standard US due dates for a tax year.</p></a><a class='tool' href='/tax/property-tax-calculator.html'><span class='tag'>Tax</span><br><b>Property Tax Calculator</b><p>Calculate annual property tax from assessed value, exemptions and the tax rate, with millage conversion and monthly escrow.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const w=num('wages');
+const ss=Math.min(w,num('base'))*0.062,med=w*0.0145;
+const addl=Math.max(0,w-num('thresh'))*0.009;
+$('ss').textContent=fmt$2(ss);$('med').textContent=fmt$2(med);
+$('addl').textContent=fmt$2(addl);$('emp').textContent=fmt$2(ss+med+addl);
+$('empr').textContent=fmt$2(ss+med);}
+onInput(calc);</script>
+</body>
+</html>
