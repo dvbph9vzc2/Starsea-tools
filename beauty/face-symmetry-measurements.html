@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tools.starseateam.com/beauty/face-symmetry-measurements.html">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a normal symmetry difference?", "acceptedAnswer": {"@type": "Answer", "text": "Research on facial asymmetry consistently finds small differences in all faces; single-digit percentages on individual pairs are commonly reported. Photo angle usually matters more than the anatomy."}}, {"@type": "Question", "name": "Is my photo uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 processing happens on your device; only the model files download from a CDN."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a normal symmetry difference?", "acceptedAnswer": {"@type": "Answer", "text": "There is no single normal value, and this page does not grade faces. Small left-right differences are normal; photo angle usually matters more than the anatomy."}}, {"@type": "Question", "name": "Is my photo uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 processing happens on your device; only the model files download from a CDN."}}]}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="preconnect" href="https://storage.googleapis.com">
 </head>
 <body>
@@ -25,7 +25,7 @@
 <div class='note'>Neutral measurements and general information only — no beauty scoring, ranking or personal recommendation. Results depend on photo angle, lens and lighting.</div>
 <h2 class="sec">How it works</h2>
 <p class='body'>478 landmarks are detected locally (Google MediaPipe Face Landmarker, powered by on-device model; photo never uploaded). For each left-right landmark pair, the horizontal distance to the face center line is compared and expressed as a percentage difference, alongside the vertical height offset. This page reports measurements only — it does not score or rank faces.</p>
-<div class="faq"><h2 class="sec">FAQ</h2><h3>What is a normal symmetry difference?</h3><p class='body'>Research on facial asymmetry consistently finds small differences in all faces; single-digit percentages on individual pairs are commonly reported. Photo angle usually matters more than the anatomy.</p><h3>Is my photo uploaded?</h3><p class='body'>No — processing happens on your device; only the model files download from a CDN.</p></div>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What is a normal symmetry difference?</h3><p class='body'>There is no single normal value, and this page does not grade faces. Small left-right differences are normal; photo angle usually matters more than the anatomy.</p><h3>Is my photo uploaded?</h3><p class='body'>No — processing happens on your device; only the model files download from a CDN.</p></div>
 <h2 class="sec">Related tools</h2>
 <div class="tools"><a class='tool' href='/beauty/skincare-routine-builder.html'><span class='tag'>Beauty</span><br><b>Skincare Routine Builder</b><p>Build a morning and evening skincare routine by skin type and main concern, in the right order.</p></a><a class='tool' href='/beauty/sunscreen-amount-calculator.html'><span class='tag'>Beauty</span><br><b>Sunscreen Amount Calculator</b><p>Calculate how much sunscreen to apply to face and body, and when to reapply.</p></a><a class='tool' href='/beauty/makeup-expiry-calculator.html'><span class='tag'>Beauty</span><br><b>Makeup Expiry Calculator</b><p>Check makeup and skincare expiry from product type and opening date (PAO).</p></a></div>
 </main>
@@ -77,7 +77,7 @@ const pct=Math.abs(dl-dr)/((dl+dr)/2)*100;sum+=pct;
 rows+='<tr><td>'+name+'</td><td>'+dl.toFixed(0)+' px</td><td>'+dr.toFixed(0)+' px</td><td>'+pct.toFixed(1)+'%</td><td>'+dy.toFixed(0)+' px</td></tr>';}
 $('out').innerHTML='<table class="tbl"><tr><th>Landmark pair</th><th>Left of center</th><th>Right of center</th><th>Difference</th><th>Height offset</th></tr>'+rows+'</table>'
 +'<p>Average left-right distance difference across these pairs: <b>'+(sum/pairs.length).toFixed(1)+'%</b>. '
-+'For context, published facial-measurement studies find small left-right differences in essentially every face; a few percent is within the range those studies report for the general population. Head rotation of even a few degrees changes these numbers more than anatomy does.</p>';});});});
++'Small left-right differences are normal in human faces, and head rotation of even a few degrees changes these numbers more than anatomy does — read them as photo measurements, not as a judgment of your face.</p>';});});});
 </script>
 </body>
 </html>

@@ -3,34 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Skin Analysis — AI Skin Scan for Redness, Dark Spots, Oil &amp; Dark Circles</title>
-<meta name="description" content="Scan your face photo for visible skin concerns — redness, uneven tone, shine, texture, dark circles — with zone map, severity levels and general care suggestions. Runs on your device, photo never uploaded.">
+<title>AI Skin Scan — Photo-Based Estimate of Redness, Uneven Tone, Shine &amp; Dark Circles</title>
+<meta name="description" content="Photo-based estimate, not a clinical AI: simple pixel measurements of redness, uneven tone, shine, texture and dark circles from one photo, with general care information. Heuristic thresholds, not clinically validated. Runs on your device, photo never uploaded.">
 <link rel="canonical" href="https://tools.starseateam.com/beauty/ai-skin-scan.html">
-<meta property="og:title" content="AI Skin Analysis — AI Skin Scan for Redness, Dark Spots, Oil &amp; Dark Circles">
-<meta property="og:description" content="Scan your face photo for visible skin concerns — redness, uneven tone, shine, texture, dark circles — with zone map, severity levels and general care suggestions. Runs on your device, photo never uploaded.">
+<meta property="og:title" content="AI Skin Scan — Photo-Based Estimate of Redness, Uneven Tone, Shine &amp; Dark Circles">
+<meta property="og:description" content="Photo-based estimate, not a clinical AI: simple pixel measurements of redness, uneven tone, shine, texture and dark circles from one photo, with general care information. Heuristic thresholds, not clinically validated. Runs on your device, photo never uploaded.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tools.starseateam.com/beauty/ai-skin-scan.html">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my photo uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Landmark detection and pixel analysis run in your browser on your device; only the model files download."}}, {"@type": "Question", "name": "Can this diagnose acne, eczema or melasma?", "acceptedAnswer": {"@type": "Answer", "text": "No. It measures visible color and texture patterns in a photo and gives general care information. Skin conditions need a dermatologist."}}, {"@type": "Question", "name": "Why do results change between photos?", "acceptedAnswer": {"@type": "Answer", "text": "Lighting color, shadows, makeup, camera processing and expression all change pixel values. Same conditions \u2014 bare skin, daylight, front-facing \u2014 give comparable readings."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this a clinical AI skin diagnosis?", "acceptedAnswer": {"@type": "Answer", "text": "No. Only the face-landmark model is a trained AI; the skin readings are simple pixel measurements with thresholds we set ourselves. It is not trained on dermatology data, not clinically validated, and cannot diagnose any skin condition."}}, {"@type": "Question", "name": "Is my photo uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Landmark detection and pixel analysis run in your browser on your device; only the model files download."}}, {"@type": "Question", "name": "Can this diagnose acne, eczema or melasma?", "acceptedAnswer": {"@type": "Answer", "text": "No. It measures visible color and texture patterns in a photo and gives general care information. Skin conditions need a dermatologist."}}, {"@type": "Question", "name": "Why do results change between photos?", "acceptedAnswer": {"@type": "Answer", "text": "Lighting color, shadows, makeup, camera processing and expression all change pixel values. Same conditions \u2014 bare skin, daylight, front-facing \u2014 give comparable readings."}}]}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="preconnect" href="https://storage.googleapis.com">
 </head>
 <body>
 <header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
 <nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a></nav></header>
 <main>
-<p class="crumb"><a href="/">Home</a> › Beauty › AI Skin Analysis — Skin Scan</p>
-<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">AI Skin Analysis — Skin Scan</h1>
-<p class="body">Zone-by-zone skin scan from one photo: forehead, T-zone, cheeks, under-eyes and chin, each checked for visible concerns with general care suggestions. Powered by on-device model — your photo never leaves your device.</p>
+<p class="crumb"><a href="/">Home</a> › Beauty › AI Skin Scan — Photo-Based Estimate</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">AI Skin Scan — Photo-Based Estimate</h1>
+<p class="body">A photo-based estimate, not a clinical AI: face landmarks (MediaPipe, on-device) locate forehead, T-zone, cheeks, under-eyes and chin, then simple pixel measurements estimate visible redness, uneven tone, shine, texture and dark circles. The thresholds are our own heuristics, not trained on dermatology data and not clinically validated. Your photo never leaves your device.</p>
 <section class="card">
-<p class="body"><b>For a usable scan:</b> bare skin (no makeup), natural daylight facing a window, front-facing, hair off the forehead, neutral expression. Makeup, warm indoor light and shadows change the readings — the report says so when photo conditions are too poor to judge.</p>
+<p class="body"><b>Before you upload — photo requirements:</b> bare skin (no makeup), no beauty filter, natural daylight facing a window, front-facing, hair off the forehead, neutral expression, face filling most of the frame. Lighting color temperature and exposure, makeup and camera beauty filters change every reading substantially. If the photo is too dark, overexposed or the face is too small, this tool will <b>refuse to give level conclusions</b> and ask for a retake instead of guessing.</p><p class="body"><b>Known biases:</b> redness is less visible in photos of deeper skin tones and can be underestimated; shine readings confuse oil with any bright highlight; fine-line and pore texture are limited by photo resolution and compression. Levels below are relative estimates from this one photo, not medical grades.</p>
 <label>Your photo</label><input id="photo" type="file" accept="image/*">
 <p class="body" style="margin:8px 0">Your photo never leaves your device — landmark detection and pixel analysis run in your browser, nothing is uploaded or stored.</p>
 <canvas id="cv" style="max-width:100%;height:auto;border-radius:12px;display:block;margin-top:12px"></canvas>
 <p id="status" class="body"></p><div id="out" class="body"></div></section>
-<div class='note'>General cosmetic information with care suggestions by ingredient category — no brand or product recommendation, no medical diagnosis, no promised results. Persistent or changing skin conditions belong with a dermatologist.</div>
+<div class='note'>Photo-based estimate with heuristic thresholds — not clinical AI, not a medical diagnosis. General cosmetic information by ingredient category; no brand recommendation, no promised results. Patch test new products; avoid retinoids in pregnancy unless a clinician advises. Persistent or changing skin conditions belong with a dermatologist.</div>
 <h2 class="sec">How it works</h2>
-<p class='body'>MediaPipe Face Landmarker (478 points, powered by on-device model) defines six zones — forehead, T-zone/nose, both cheeks, under-eyes, chin — and each zone is measured directly from pixels: red-dominant share (redness), darker-than-average share (uneven tone), highlight share (oil shine), local contrast (texture/pores and forehead line texture), and under-eye versus cheek brightness (dark circles). Grades use stated thresholds (for example redness: under 14% of cheek pixels mild, 14–30% noticeable, above 30% prominent). Suggestions are general cosmetic information by ingredient category and routine order — no brands, no diagnosis, no promised results. Bare skin in natural daylight gives the most reliable reading.</p>
-<div class="faq"><h2 class="sec">FAQ</h2><h3>Is my photo uploaded?</h3><p class='body'>No. Landmark detection and pixel analysis run in your browser on your device; only the model files download.</p><h3>Can this diagnose acne, eczema or melasma?</h3><p class='body'>No. It measures visible color and texture patterns in a photo and gives general care information. Skin conditions need a dermatologist.</p><h3>Why do results change between photos?</h3><p class='body'>Lighting color, shadows, makeup, camera processing and expression all change pixel values. Same conditions — bare skin, daylight, front-facing — give comparable readings.</p></div>
+<p class='body'>This is a photo-based estimate, not a clinical AI. MediaPipe Face Landmarker (478 points, on-device) only locates six zones — forehead, T-zone/nose, both cheeks, under-eyes, chin. The skin readings are simple pixel heuristics we defined: red-dominant pixel share (R&gt;1.22×G and R&gt;1.28×B; levels at 14%/30%), darker-than-average share (below zone mean −1.15 SD; 7%/13%), highlight share (near-white, low saturation; 6%/16%), local contrast (texture 7/13, forehead line texture 8/15), and under-eye versus cheek brightness (6%/14%). These thresholds are not trained on dermatology-labeled data, not clinically validated, and the levels are relative estimates, not medical grades. Known biases: lighting color/exposure, makeup and beauty filters shift readings; redness may be underestimated on deeper skin tones; shine confuses oil with highlights; texture is resolution-limited. Photos outside usable brightness/size get no conclusions, only a retake prompt. Suggestions are general cosmetic information by ingredient category — no brands, no diagnosis, no promised results.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Is this a clinical AI skin diagnosis?</h3><p class='body'>No. Only the face-landmark model is a trained AI; the skin readings are simple pixel measurements with thresholds we set ourselves. It is not trained on dermatology data, not clinically validated, and cannot diagnose any skin condition.</p><h3>Is my photo uploaded?</h3><p class='body'>No. Landmark detection and pixel analysis run in your browser on your device; only the model files download.</p><h3>Can this diagnose acne, eczema or melasma?</h3><p class='body'>No. It measures visible color and texture patterns in a photo and gives general care information. Skin conditions need a dermatologist.</p><h3>Why do results change between photos?</h3><p class='body'>Lighting color, shadows, makeup, camera processing and expression all change pixel values. Same conditions — bare skin, daylight, front-facing — give comparable readings.</p></div>
 <h2 class="sec">Related tools</h2>
 <div class="tools"><a class='tool' href='/beauty/skincare-routine-builder.html'><span class='tag'>Beauty</span><br><b>Skincare Routine Builder</b><p>Build a morning and evening skincare routine by skin type and main concern, in the right order.</p></a><a class='tool' href='/beauty/sunscreen-amount-calculator.html'><span class='tag'>Beauty</span><br><b>Sunscreen Amount Calculator</b><p>Calculate how much sunscreen to apply to face and body, and when to reapply.</p></a><a class='tool' href='/beauty/makeup-expiry-calculator.html'><span class='tag'>Beauty</span><br><b>Makeup Expiry Calculator</b><p>Check makeup and skincare expiry from product type and opening date (PAO).</p></a></div>
 </main>
@@ -89,7 +89,7 @@ return {meanL:mean,sdL:sd,redPct:red/n*100,shinePct:shine/n*100,
 darkPct:dark/n*100,texture:gn?grad/gn:0,
 meanRGB:[sumR/n,sumG/n,sumB/n],box:[x0,y0,ww,hh]};}
 function grade(v,t1,t2){return v<t1?0:v<t2?1:2;}
-const GNAME=['Mild / not prominent','Noticeable','Prominent'];
+const GNAME=['Lower reading (photo estimate)','Mid reading (photo estimate)','Higher reading (photo estimate)'];
 const GCOL=['#7ba05b','#d9a441','#c0392b'];
 $('photo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;
 loadPhoto(f,$('cv'),(img,ctx0)=>{if(!img){$('status').textContent='Could not read that image.';return;}
@@ -119,53 +119,53 @@ const circleDiff=( (S.cheekL.meanL+S.cheekR.meanL)/2 - underL)/Math.max(1,(S.che
 const issues=[
 {name:'Redness (cheeks)',zone:'cheekL,cheekR',value:cheekRed,unit:'% of cheek pixels strongly red-dominant',
 g:grade(cheekRed,14,30),bar:Math.min(100,cheekRed*2.2),
-tip:'General care commonly used for visible redness: gentle low-foam cleansing, moisturizer with soothing ingredients (e.g. panthenol, centella, oat), avoid stacking multiple strong actives at once, and daily sunscreen — UV is a common redness trigger. Persistent flushing, visible vessels or burning belong with a dermatologist.'},
+tip:'General care commonly used for visible redness: gentle low-foam cleansing, moisturizer with soothing ingredients (e.g. panthenol, centella, oat), avoid stacking multiple strong actives at once, and daily sunscreen — UV is a common redness trigger. Persistent flushing, visible vessels or burning belong with a dermatologist. Patch test any new product; stop and seek advice if burning or swelling occurs.'},
 {name:'Uneven tone / dark spots (cheeks + forehead)',zone:'cheekL,cheekR,forehead',
 value:(cheekDark+S.forehead.darkPct)/2,unit:'% of pixels notably darker than zone average',
 g:grade((cheekDark+S.forehead.darkPct)/2,7,13),bar:Math.min(100,(cheekDark+S.forehead.darkPct)/2*5),
-tip:'General care commonly used for uneven tone: daily broad-spectrum sunscreen (the step most references put first), plus one brightening-category active used consistently — vitamin C in the morning or niacinamide / tranexamic acid / azelaic acid are the common categories. Changes are measured in months. A changing or irregular dark spot needs a dermatologist, not cosmetics.'},
+tip:'General care commonly used for uneven tone: daily broad-spectrum sunscreen (the step most references put first), plus one brightening-category active used consistently — vitamin C in the morning or niacinamide / tranexamic acid / azelaic acid are the common categories. Changes are measured in months. A changing or irregular dark spot needs a dermatologist, not cosmetics. Acids and vitamin C can irritate — patch test and introduce one at a time; no cosmetic is guaranteed to change pigmentation.'},
 {name:'Oil shine (T-zone)',zone:'tzone',value:S.tzone.shinePct,unit:'% of T-zone pixels in highlight range',
 g:grade(S.tzone.shinePct,6,16),bar:Math.min(100,S.tzone.shinePct*4),
-tip:'General care commonly used for shine: cleanse once or twice daily (over-washing can increase oiliness for some people), lightweight gel moisturizer, and niacinamide or salicylic-acid categories are commonly used for oil-prone areas. Blotting papers handle midday shine without disturbing sunscreen as much as re-washing.'},
+tip:'General care commonly used for shine: cleanse once or twice daily (over-washing can increase oiliness for some people), lightweight gel moisturizer, and niacinamide or salicylic-acid categories are commonly used for oil-prone areas. Blotting papers handle midday shine without disturbing sunscreen as much as re-washing. Salicylic acid can irritate — patch test, start infrequently, and avoid combining with other strong exfoliants at first.'},
 {name:'Texture / visible pores (cheeks)',zone:'cheekL,cheekR',value:cheekTex,unit:'mean local contrast (higher = rougher texture in photo)',
 g:grade(cheekTex,7,13),bar:Math.min(100,cheekTex*6),
-tip:'General care commonly used for texture: consistent moisturizing, and gentle exfoliation categories (AHA for surface roughness, BHA where pores look congested) a few times a week rather than daily scrubbing. Pore size itself is largely structural; keeping pores clear changes how visible they look.'},
+tip:'General care commonly used for texture: consistent moisturizing, and gentle exfoliation categories (AHA for surface roughness, BHA where pores look congested) a few times a week rather than daily scrubbing. Pore size itself is largely structural; keeping pores clear changes how visible they look for some people. Exfoliating acids can irritate and increase sun sensitivity — patch test, start slowly, use sunscreen.'},
 {name:'Dark circles (under-eye vs cheek brightness)',zone:'underL,underR',value:Math.max(0,circleDiff),
 unit:'% darker than cheeks',g:grade(circleDiff,6,14),bar:Math.min(100,Math.max(0,circleDiff)*5),
 tip:'General care commonly used for under-eye darkness: sleep regularity, sunscreen and sunglasses (pigment type), and eye products in the caffeine / vitamin C / niacinamide categories. Hollow or shadow-type circles respond little to creams. One-sided or sudden darkening warrants medical advice.'},
 {name:'Fine-line texture (forehead)',zone:'forehead',value:S.forehead.texture,
 unit:'mean local contrast on forehead (includes expression lines and photo grain)',
 g:grade(S.forehead.texture,8,15),bar:Math.min(100,S.forehead.texture*5.5),
-tip:'General care commonly used for fine lines: daily sunscreen, moisturizer, and retinoid-category products in the evening are the most referenced cosmetic category. This reading is the least reliable in a photo — expression and lighting create line-like texture — so treat it as a prompt, not a measurement of wrinkles.'}];
+tip:'General care commonly used for fine lines: daily sunscreen, moisturizer, and retinoid-category products in the evening are the most referenced cosmetic category. This reading is the least reliable in a photo — expression and lighting create line-like texture — so treat it as a prompt, not a measurement of wrinkles. Retinoids can irritate — patch test, introduce gradually, and avoid retinoids during pregnancy or when trying to conceive unless a clinician advises otherwise.'}];
 const drawCtx=cv.getContext('2d');drawCtx.drawImage(base,0,0);
 const zoneGrade={};
 for(const it of issues)for(const zk of it.zone.split(','))
 zoneGrade[zk]=Math.max(zoneGrade[zk]||0,it.g);
 drawCtx.lineWidth=Math.max(2,W*0.004);drawCtx.font='bold '+Math.max(12,W*0.026)+'px sans-serif';
 for(const k in zones){const z=zones[k],g=zoneGrade[k]||0;
-drawCtx.strokeStyle=GCOL[g];
+drawCtx.strokeStyle=poor?'#999999':GCOL[g];
 drawCtx.beginPath();drawCtx.ellipse(z.c[0],z.c[1],z.w/2,z.h/2,0,0,Math.PI*2);drawCtx.stroke();
-drawCtx.fillStyle=GCOL[g];
+drawCtx.fillStyle=poor?'#999999':GCOL[g];
 drawCtx.fillText(z.label,Math.max(4,z.c[0]-z.w/2),Math.max(14,z.c[1]-z.h/2-4));}
 const date=new Date().toISOString().slice(0,10);
 const barHtml=it=>'<div style="background:#eee;border-radius:6px;height:12px;margin:4px 0"><div style="width:'+it.bar.toFixed(0)+'%;height:12px;border-radius:6px;background:'+GCOL[it.g]+'"></div></div>';
 $('out').innerHTML='<div style="border:2px solid #e5e0d8;border-radius:16px;padding:18px;margin-top:14px">'
-+'<h3 style="margin-top:0">AI Skin Scan Report · '+date+'</h3>'
-+(poor?'<p><b>Photo conditions are limited</b> ('+(tooDark?'image is dark':tooBright?'image is overexposed':'face is small in frame')+') — readings below are rough; retake in daylight, bare skin, face filling more of the frame for a more reliable scan.</p>':'')
++'<h3 style="margin-top:0">AI Skin Scan — Photo-Based Estimate · '+date+'</h3>'
++(poor?'<p><b>No level conclusions for this photo.</b> Photo conditions are outside the usable range ('+(tooDark?'image is too dark':tooBright?'image is overexposed':'face is too small in frame')+'), so showing grades would be misleading. Please retake: bare skin, no beauty filter, natural daylight facing a window, front-facing, face filling most of the frame.</p></div>':
 +issues.map(it=>'<h4 style="margin:14px 0 2px">'+it.name+' — <span style="color:'+GCOL[it.g]+'">'+GNAME[it.g]+'</span></h4>'
 +barHtml(it)
 +'<p style="margin:2px 0">Measured: '+it.value.toFixed(1)+' '+it.unit+'.</p>'
 +(it.g>0?'<p style="margin:2px 0">'+it.tip+'</p>':'<p style="margin:2px 0">Not prominent in this photo. '+it.tip.split('.')[0]+'.</p>')).join('')
 +'<h4>General routine order</h4><p><b>Morning:</b> gentle cleanse (or water rinse) → treatment serum if used → moisturizer → sunscreen. '
-+'<b>Evening:</b> cleanser → treatment (one active at a time when starting) → moisturizer. Introduce one new active every 2–3 weeks with patch testing.</p>'
-+'<h4>Method &amp; limits</h4><p>Google MediaPipe Face Landmarker (478 points) locates forehead, T-zone, cheeks, under-eyes and chin; each zone is then measured from the pixels themselves — red-dominant pixel share for redness, darker-than-average pixel share for uneven tone, highlight pixel share for shine, local contrast for texture, under-eye vs cheek brightness for dark circles. Thresholds are stated conventions, not clinical cut-offs. '
-+'Makeup, lighting color, shadows and camera processing shift every reading. This is general cosmetic information: not a medical diagnosis (acne, eczema and pigment conditions need a dermatologist), no brand or product is recommended, and no result is promised. Photo analyzed on your device, never uploaded.</p>'
-+'<button id="dlskin">Download report (PNG)</button></div>';
-$('dlskin').addEventListener('click',()=>{
++'<b>Evening:</b> cleanser → treatment (one active at a time when starting) → moisturizer. Introduce one new active every 2–3 weeks with patch testing. Avoid retinoids during pregnancy or when trying to conceive unless a clinician advises otherwise. If a problem persists or worsens, see a dermatologist rather than adding more products.</p>'
++'<h4>Method &amp; limits</h4><p>Google MediaPipe Face Landmarker (478 points) locates forehead, T-zone, cheeks, under-eyes and chin; each zone is then measured from the pixels themselves — red-dominant pixel share for redness, darker-than-average pixel share for uneven tone, highlight pixel share for shine, local contrast for texture, under-eye vs cheek brightness for dark circles. Every threshold is a heuristic we set ourselves (redness: red-dominant pixels R&gt;1.22×G and R&gt;1.28×B, graded at 14%/30% of cheek pixels; uneven tone: pixels darker than zone mean minus 1.15 standard deviations, graded at 7%/13%; shine: near-white low-saturation highlight pixels, graded at 6%/16%; texture: mean neighboring-pixel contrast, graded at 7/13 on cheeks and 8/15 on forehead; dark circles: under-eye brightness vs cheeks, graded at 6%/14%). This is not a model trained on dermatology-labeled data and it has not been clinically validated — levels are relative photo estimates, not medical grades. '
++'Known biases: lighting color temperature and exposure, makeup, shadows and camera beauty filters shift every reading; redness is less visible in photos of deeper skin tones and may be underestimated; shine cannot be distinguished from any bright highlight; fine-line and pore texture are limited by photo resolution and compression. This is general cosmetic information: not a medical diagnosis (acne, eczema and pigment conditions need a dermatologist), no brand or product is recommended, and no result is promised. Photo analyzed on your device, never uploaded.</p>'
++'<button id="dlskin">Download estimate report (PNG)</button></div>');
+if($('dlskin'))$('dlskin').addEventListener('click',()=>{
 const c=document.createElement('canvas');c.width=900;c.height=1400;const x=c.getContext('2d');
 x.fillStyle='#fffaf3';x.fillRect(0,0,900,1400);
-x.fillStyle='#2b2118';x.font='bold 42px sans-serif';x.fillText('AI Skin Scan Report',52,76);
-x.font='23px sans-serif';x.fillStyle='#8a7a68';x.fillText(date+' · on-device AI skin analysis',52,114);
+x.fillStyle='#2b2118';x.font='bold 42px sans-serif';x.fillText('AI Skin Scan — Photo Estimate',52,76);
+x.font='23px sans-serif';x.fillStyle='#8a7a68';x.fillText(date+' · photo-based estimate, not clinical AI',52,114);
 const tw=320,th=Math.round(tw*cv.height/cv.width);
 x.drawImage(cv,52,142,tw,th);
 let yy=142;
@@ -187,7 +187,7 @@ x.fillText(line,52,y);return y+30;};
 for(const it of issues.filter(i=>i.g>0))yy=wrap('• '+it.name.split(' (')[0]+': '+it.tip.split('. ').slice(0,2).join('. ')+'.',yy)+8;
 yy=wrap('Morning: cleanse → serum → moisturizer → sunscreen. Evening: cleanse → one treatment → moisturizer.',yy)+10;
 x.font='20px sans-serif';x.fillStyle='#8a7a68';
-yy=wrap('Method: MediaPipe Face Landmarker zones + pixel measurement, powered by on-device model. Photo never uploaded. Lighting/makeup affect readings. General cosmetic information — not a medical diagnosis, no brand recommended, no result promised.',yy);
+yy=wrap('Estimate only: MediaPipe landmarks + heuristic pixel measurements with self-set thresholds; not trained on dermatology data, not clinically validated, levels are not medical grades. Photo never uploaded. Lighting, makeup and filters affect readings; redness may be underestimated on deeper skin tones. General cosmetic information — not a medical diagnosis, no brand recommended, no result promised. Patch test new products; avoid retinoids in pregnancy unless a clinician advises.',yy);
 x.font='bold 26px sans-serif';x.fillStyle='#b08968';x.fillText('tools.starseateam.com',52,1346);
 c.toBlob(b=>download(b,'ai-skin-scan-report.png'),'image/png');});});});});
 </script>
