@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retirement Calculator — How Much Will You Have at Retirement?</title>
+<meta name="description" content="Project retirement savings from current balance, monthly contributions and expected return, with inflation adjustment.">
+<link rel="canonical" href="https://tools.starseateam.com/finance/retirement-calculator.html">
+<meta property="og:title" content="Retirement Calculator — How Much Will You Have at Retirement?">
+<meta property="og:description" content="Project retirement savings from current balance, monthly contributions and expected return, with inflation adjustment.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/finance/retirement-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much do I need to retire?", "acceptedAnswer": {"@type": "Answer", "text": "A common target is 25\u00d7 your expected annual spending (the inverse of the 4% rule), before Social Security and pensions."}}, {"@type": "Question", "name": "Is 7% return realistic?", "acceptedAnswer": {"@type": "Answer", "text": "US stocks averaged roughly 10% nominal, about 7% after inflation, over long periods \u2014 with severe swings along the way. Bonds return less with less volatility."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Money › Retirement Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Retirement Calculator</h1>
+<p class="body">See what your current savings habit grows into by retirement — in future dollars and today's purchasing power.</p>
+<section class="card"><div class="grid">
+<div><label>Current age</label><input id="age" type="number" value="35" min="18" max="80"></div>
+<div><label>Retirement age</label><input id="retage" type="number" value="65" min="40" max="90"></div>
+<div><label>Current savings ($)</label><input id="saved" type="number" value="50000" min="0" step="5000"></div>
+<div><label>Monthly contribution ($)</label><input id="monthly" type="number" value="800" min="0" step="50"></div>
+<div><label>Expected return (% / year)</label><input id="rate" type="number" value="7" min="0" step="0.5"></div>
+<div><label>Inflation (% / year)</label><input id="infl" type="number" value="2.5" min="0" step="0.5"></div>
+</div><div class="stats">
+<div class="stat"><b id="final">$0</b><span>at retirement</span></div>
+<div class="stat"><b id="real">$0</b><span>in today's dollars</span></div>
+<div class="stat"><b id="contrib">$0</b><span>you contributed</span></div>
+<div class="stat"><b id="income">$0</b><span>≈ monthly income (4% rule)</span></div>
+</div></section>
+<div class='note'>Hypothetical illustration, not financial advice.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>The 4% rule is a rough planning shortcut: withdrawing about 4% of a diversified portfolio in year one, adjusted for inflation, historically lasted 30 years in most US market periods. It is a starting point, not a guarantee. The biggest lever most people control is the monthly contribution and starting early — compounding rewards time more than timing.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How much do I need to retire?</h3><p class='body'>A common target is 25× your expected annual spending (the inverse of the 4% rule), before Social Security and pensions.</p><h3>Is 7% return realistic?</h3><p class='body'>US stocks averaged roughly 10% nominal, about 7% after inflation, over long periods — with severe swings along the way. Bonds return less with less volatility.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/finance/hourly-to-salary-calculator.html'><span class='tag'>Money</span><br><b>Hourly to Salary Calculator</b><p>Convert any hourly wage to yearly, monthly, biweekly and weekly pay. Free, instant, no signup.</p></a><a class='tool' href='/finance/salary-to-hourly-calculator.html'><span class='tag'>Money</span><br><b>Salary to Hourly Calculator</b><p>Convert a yearly salary to an hourly wage, monthly and biweekly pay. Free and instant.</p></a><a class='tool' href='/finance/mortgage-calculator.html'><span class='tag'>Money</span><br><b>Mortgage Calculator</b><p>Estimate your monthly mortgage payment with principal, interest, property tax, insurance, PMI and HOA. See total interest and amortization.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const years=Math.max(num('retage')-num('age'),0);
+let bal=num('saved');const r=num('rate')/100/12,m=num('monthly');
+for(let i=0;i<years*12;i++)bal=bal*(1+r)+m;
+const real=bal/Math.pow(1+num('infl')/100,years);
+$('final').textContent=fmt$(bal);$('real').textContent=fmt$(real);
+$('contrib').textContent=fmt$(num('saved')+m*years*12);
+$('income').textContent=fmt$(real*0.04/12);}
+onInput(calc);</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Code Generator — Free, No Expiry, No Signup</title>
+<meta name="description" content="Create QR codes for links, Wi-Fi, text and contact details. Free forever, generated in your browser, no tracking redirects.">
+<link rel="canonical" href="https://tools.starseateam.com/pdf/qr-code-generator.html">
+<meta property="og:title" content="QR Code Generator — Free, No Expiry, No Signup">
+<meta property="og:description" content="Create QR codes for links, Wi-Fi, text and contact details. Free forever, generated in your browser, no tracking redirects.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/pdf/qr-code-generator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do these QR codes expire?", "acceptedAnswer": {"@type": "Answer", "text": "No. Static codes work forever because the content is in the code itself."}}, {"@type": "Question", "name": "What size do I need for print?", "acceptedAnswer": {"@type": "Answer", "text": "512px suits most print up to a few inches; choose 1024px for posters. Keep the white margin around the code."}}]}</script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › PDF & Images › QR Code Generator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">QR Code Generator</h1>
+<p class="body">Make a QR code that points straight to your link — no expiry, no redirect tracking, no account.</p>
+<section class="card">
+<label>Text or URL</label>
+<input id="text" type="text" value="https://tools.starseateam.com" style="margin-bottom:14px">
+<div class="grid">
+<div><label>Size (px)</label><select id="size"><option>256</option><option selected>512</option><option>1024</option></select></div>
+<div><label>Error correction</label><select id="ecc"><option value="M">Medium</option><option value="Q">Quartile</option><option value="H">High (logo-friendly)</option><option value="L">Low (smallest)</option></select></div>
+</div>
+<p style="text-align:center;margin:20px 0"><canvas id="qr" style="max-width:100%;border:1px solid var(--line);border-radius:12px"></canvas></p>
+<button class="cta" id="dl">Download PNG</button>
+</section>
+<div class='note'>Generated locally in your browser — your text is not sent anywhere.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>This generates a static QR code: the data is encoded directly in the pattern, so it never expires and nobody can track scans or change the destination later. “Dynamic” QR services insert a redirect they control — convenient for analytics, but the code dies if they do.</p><p class='body'>For Wi-Fi, encode text like <b>WIFI:T:WPA;S:NetworkName;P:password;;</b> and phones will offer to join.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Do these QR codes expire?</h3><p class='body'>No. Static codes work forever because the content is in the code itself.</p><h3>What size do I need for print?</h3><p class='body'>512px suits most print up to a few inches; choose 1024px for posters. Keep the white margin around the code.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/pdf/jpg-to-pdf.html'><span class='tag'>PDF & Images</span><br><b>JPG to PDF Converter</b><p>Convert JPG and PNG images to a PDF in your browser. Free, unlimited, files never leave your device.</p></a><a class='tool' href='/pdf/merge-pdf.html'><span class='tag'>PDF & Images</span><br><b>Merge PDF Files</b><p>Merge multiple PDF files into one in your browser. Free, private, no signup or watermark.</p></a><a class='tool' href='/pdf/split-pdf.html'><span class='tag'>PDF & Images</span><br><b>Split PDF</b><p>Split a PDF into individual pages or extract a page range, entirely in your browser.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const t=$('text').value||' ';
+QRCode.toCanvas($('qr'),t,{width:parseInt($('size').value),margin:2,errorCorrectionLevel:$('ecc').value},()=>{});}
+onInput(calc);
+$('dl').addEventListener('click',()=>$('qr').toBlob(b=>download(b,'qr-code.png')));</script>
+</body>
+</html>

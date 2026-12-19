@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JSON Formatter &amp; Validator — Pretty Print JSON Online</title>
+<meta name="description" content="Format, validate and minify JSON in your browser. Nothing is sent to a server.">
+<link rel="canonical" href="https://tools.starseateam.com/dev/json-formatter.html">
+<meta property="og:title" content="JSON Formatter &amp; Validator — Pretty Print JSON Online">
+<meta property="og:description" content="Format, validate and minify JSON in your browser. Nothing is sent to a server.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/dev/json-formatter.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my JSON uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Parsing uses your browser's built-in JSON engine."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Dev Tools › JSON Formatter &amp; Validator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">JSON Formatter &amp; Validator</h1>
+<p class="body">Paste JSON to pretty-print, validate or minify it. Errors point at the problem; data stays on your device.</p>
+<section class="card">
+<label>JSON</label>
+<textarea id="text" rows="12" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fffdf5;font-family:monospace;font-size:14px">{"name":"Starsea","tools":["calculators","pdf"],"free":true}</textarea>
+<p class="body" id="status"></p>
+<button class="cta" id="pretty">Format</button>
+<button class="cta" id="minify" style="background:#334155">Minify</button>
+</section>
+<div class='note'>Runs locally. Safe for sensitive payloads.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>JSON requires double quotes around keys and strings, no trailing commas, and no comments — the three most common reasons valid-looking data fails to parse. Formatting runs locally, so API keys and customer data in your payload never leave the tab.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Is my JSON uploaded?</h3><p class='body'>No. Parsing uses your browser&#x27;s built-in JSON engine.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/dev/base64-encode-decode.html'><span class='tag'>Dev Tools</span><br><b>Base64 Encode / Decode</b><p>Encode text to Base64 or decode Base64 back to text, with full Unicode support, in your browser.</p></a><a class='tool' href='/dev/uuid-generator.html'><span class='tag'>Dev Tools</span><br><b>UUID Generator</b><p>Generate random version 4 UUIDs in bulk using a cryptographically secure source, in your browser.</p></a><a class='tool' href='/finance/hourly-to-salary-calculator.html'><span class='tag'>Money</span><br><b>Hourly to Salary Calculator</b><p>Convert any hourly wage to yearly, monthly, biweekly and weekly pay. Free, instant, no signup.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function parse(){try{const o=JSON.parse($('text').value);
+$('status').textContent='Valid JSON ✓';$('status').style.color='var(--good)';return o;}
+catch(e){$('status').textContent='Invalid: '+e.message;$('status').style.color='var(--bad)';return null;}}
+$('pretty').addEventListener('click',()=>{const o=parse();if(o!==null)$('text').value=JSON.stringify(o,null,2);});
+$('minify').addEventListener('click',()=>{const o=parse();if(o!==null)$('text').value=JSON.stringify(o);});
+$('text').addEventListener('input',parse);parse();</script>
+</body>
+</html>

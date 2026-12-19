@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paycheck Calculator — Take-Home Pay After Taxes (2025 Estimate)</title>
+<meta name="description" content="Estimate take-home pay from salary: federal income tax, Social Security, Medicare and optional state tax. 2025 figures.">
+<link rel="canonical" href="https://tools.starseateam.com/finance/paycheck-calculator.html">
+<meta property="og:title" content="Paycheck Calculator — Take-Home Pay After Taxes (2025 Estimate)">
+<meta property="og:description" content="Estimate take-home pay from salary: federal income tax, Social Security, Medicare and optional state tax. 2025 figures.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/finance/paycheck-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is my actual paycheck different?", "acceptedAnswer": {"@type": "Answer", "text": "Withholding tables, credits, local taxes, benefits and garnishments all shift the real number. This is a planning estimate, not a payroll calculation."}}, {"@type": "Question", "name": "What is an effective tax rate?", "acceptedAnswer": {"@type": "Answer", "text": "Total tax divided by total income. Because brackets are progressive, it is always lower than your top marginal rate."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Money › Paycheck Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Paycheck Calculator</h1>
+<p class="body">Estimate your real take-home pay. Uses 2025 federal brackets, standard deduction and payroll taxes; add your state rate.</p>
+<section class="card"><div class="grid">
+<div><label>Annual salary ($)</label><input id="salary" type="number" value="70000" min="0" step="1000"></div>
+<div><label>Filing status</label><select id="status"><option value="single">Single</option><option value="married">Married filing jointly</option></select></div>
+<div><label>State tax (% of salary, optional)</label><input id="state" type="number" value="0" min="0" step="0.5"></div>
+<div><label>Pre-tax deductions ($ / year) <small>401(k), HSA, insurance</small></label><input id="pretax" type="number" value="0" min="0" step="500"></div>
+</div><div class="stats">
+<div class="stat"><b id="net">$0</b><span>take-home / year</span></div>
+<div class="stat"><b id="biweekly">$0</b><span>biweekly paycheck</span></div>
+<div class="stat"><b id="monthly">$0</b><span>take-home / month</span></div>
+<div class="stat"><b id="fed">$0</b><span>federal income tax</span></div>
+<div class="stat"><b id="fica">$0</b><span>Social Security + Medicare</span></div>
+<div class="stat"><b id="eff">0%</b><span>effective tax rate</span></div>
+</div></section>
+<div class='note'>2025 federal estimate for general information. Not tax advice.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Federal tax uses 2025 brackets and the standard deduction ($15,750 single / $31,500 married filing jointly). Payroll tax is 6.2% Social Security up to the $176,100 wage base plus 1.45% Medicare (plus 0.9% above $200k/$250k). State tax is a flat rate you enter — real state systems have their own brackets and deductions, and nine states have no income tax at all.</p><p class='body'>Pre-tax 401(k) and HSA contributions reduce income tax but not payroll tax; this estimate follows that rule.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Why is my actual paycheck different?</h3><p class='body'>Withholding tables, credits, local taxes, benefits and garnishments all shift the real number. This is a planning estimate, not a payroll calculation.</p><h3>What is an effective tax rate?</h3><p class='body'>Total tax divided by total income. Because brackets are progressive, it is always lower than your top marginal rate.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/finance/hourly-to-salary-calculator.html'><span class='tag'>Money</span><br><b>Hourly to Salary Calculator</b><p>Convert any hourly wage to yearly, monthly, biweekly and weekly pay. Free, instant, no signup.</p></a><a class='tool' href='/finance/salary-to-hourly-calculator.html'><span class='tag'>Money</span><br><b>Salary to Hourly Calculator</b><p>Convert a yearly salary to an hourly wage, monthly and biweekly pay. Free and instant.</p></a><a class='tool' href='/finance/mortgage-calculator.html'><span class='tag'>Money</span><br><b>Mortgage Calculator</b><p>Estimate your monthly mortgage payment with principal, interest, property tax, insurance, PMI and HOA. See total interest and amortization.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function fedTax(taxable,married){
+const b=married?[[23850,.10],[96950,.12],[206700,.22],[394600,.24],[501050,.32],[751600,.35],[1e12,.37]]
+:[[11925,.10],[48475,.12],[103350,.22],[197300,.24],[250525,.32],[626350,.35],[1e12,.37]];
+let tax=0,prev=0;for(const[cap,rate]of b){if(taxable>prev)tax+=(Math.min(taxable,cap)-prev)*rate;prev=cap;}return tax;}
+function calc(){const s=num('salary'),married=$('status').value==='married';
+const taxable=Math.max(s-num('pretax')-(married?31500:15750),0);
+const fed=fedTax(taxable,married);
+const fica=Math.min(s,176100)*0.062+s*0.0145+Math.max(s-(married?250000:200000),0)*0.009;
+const state=s*num('state')/100;
+const net=s-fed-fica-state-num('pretax');
+$('net').textContent=fmt$(net);$('biweekly').textContent=fmt$(net/26);$('monthly').textContent=fmt$(net/12);
+$('fed').textContent=fmt$(fed);$('fica').textContent=fmt$(fica);
+$('eff').textContent=s?fmtN((fed+fica+state)/s*100,1)+'%':'—';}
+onInput(calc);</script>
+</body>
+</html>

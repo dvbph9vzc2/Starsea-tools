@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit Converter — Length, Weight, Temperature &amp; Volume</title>
+<meta name="description" content="Convert metric and imperial units instantly: miles/km, pounds/kg, Fahrenheit/Celsius, gallons/liters and more.">
+<link rel="canonical" href="https://tools.starseateam.com/everyday/unit-converter.html">
+<meta property="og:title" content="Unit Converter — Length, Weight, Temperature &amp; Volume">
+<meta property="og:description" content="Convert metric and imperial units instantly: miles/km, pounds/kg, Fahrenheit/Celsius, gallons/liters and more.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/everyday/unit-converter.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many kilometers in a mile?", "acceptedAnswer": {"@type": "Answer", "text": "1.609 km. A 5K race is 3.1 miles; a marathon is 42.2 km / 26.2 miles."}}, {"@type": "Question", "name": "What is 72\u00b0F in Celsius?", "acceptedAnswer": {"@type": "Answer", "text": "About 22.2\u00b0C \u2014 comfortable room temperature."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Everyday › Unit Converter</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Unit Converter</h1>
+<p class="body">Metric ↔ imperial without the mental math — length, weight, temperature and volume.</p>
+<section class="card"><div class="grid">
+<div><label>Value</label><input id="val" type="number" value="100"></div>
+<div><label>From</label><select id="from"></select></div>
+<div><label>To</label><select id="to"></select></div>
+</div><div class="stats"><div class="stat"><b id="result">0</b><span id="unitlabel">result</span></div></div>
+<div id="table"></div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Common anchors: 1 mile ≈ 1.61 km, 1 kg ≈ 2.2 lb, 1 gallon ≈ 3.79 L, and 0°C = 32°F with each 5°C step equal to 9°F. Temperature is the odd one out — it converts with an offset, not just a multiplier.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How many kilometers in a mile?</h3><p class='body'>1.609 km. A 5K race is 3.1 miles; a marathon is 42.2 km / 26.2 miles.</p><h3>What is 72°F in Celsius?</h3><p class='body'>About 22.2°C — comfortable room temperature.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/everyday/days-between-dates.html'><span class='tag'>Everyday</span><br><b>Days Between Dates Calculator</b><p>Count days, weeks and business days between any two dates, or add days to a date.</p></a><a class='tool' href='/everyday/fuel-cost-calculator.html'><span class='tag'>Everyday</span><br><b>Fuel Cost Calculator</b><p>Calculate trip fuel cost from distance, MPG and gas price, plus cost per mile and monthly fuel spend.</p></a><a class='tool' href='/everyday/cooking-converter.html'><span class='tag'>Everyday</span><br><b>Cooking Converter</b><p>Convert cups to grams for common ingredients, Fahrenheit to Celsius oven temperatures, and spoon measures.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>const U={length:{m:1,km:1000,cm:0.01,mm:0.001,mi:1609.344,yd:0.9144,ft:0.3048,in:0.0254},
+weight:{kg:1,g:0.001,lb:0.453592,oz:0.0283495,t:1000},
+volume:{L:1,mL:0.001,gal:3.78541,qt:0.946353,cup:0.236588,floz:0.0295735}};
+const names={m:'meters',km:'kilometers',cm:'centimeters',mm:'millimeters',mi:'miles',yd:'yards',ft:'feet',in:'inches',
+kg:'kilograms',g:'grams',lb:'pounds',oz:'ounces',t:'metric tons',L:'liters',mL:'milliliters',gal:'gallons (US)',qt:'quarts',cup:'cups',floz:'fluid ounces','°C':'Celsius','°F':'Fahrenheit',K:'Kelvin'};
+let opts='';for(const cat in U)for(const u in U[cat])opts+='<option value="'+u+'">'+names[u]+' ('+u+')</option>';
+opts+='<option value="°C">Celsius (°C)</option><option value="°F">Fahrenheit (°F)</option><option value="K">Kelvin (K)</option>';
+$('from').innerHTML=opts;$('to').innerHTML=opts;$('from').value='km';$('to').value='mi';
+function catOf(u){for(const c in U)if(u in U[c])return c;return 'temp';}
+function calc(){const v=num('val'),f=$('from').value,t=$('to').value;
+let out;if(catOf(f)==='temp'||catOf(t)==='temp'){
+const c=f==='°C'?v:f==='°F'?(v-32)*5/9:v-273.15;
+out=t==='°C'?c:t==='°F'?c*9/5+32:c+273.15;}
+else if(catOf(f)!==catOf(t)){$('result').textContent='—';$('unitlabel').textContent='different unit types';return;}
+else out=v*U[catOf(f)][f]/U[catOf(f)][t];
+$('result').textContent=fmtN(out,Math.abs(out)<10?4:2);$('unitlabel').textContent=names[t];}
+onInput(calc);</script>
+</body>
+</html>

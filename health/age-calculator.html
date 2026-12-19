@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Age Calculator — Exact Age in Years, Months &amp; Days</title>
+<meta name="description" content="Calculate exact age from date of birth, plus total days lived and days until your next birthday.">
+<link rel="canonical" href="https://tools.starseateam.com/health/age-calculator.html">
+<meta property="og:title" content="Age Calculator — Exact Age in Years, Months &amp; Days">
+<meta property="og:description" content="Calculate exact age from date of birth, plus total days lived and days until your next birthday.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/health/age-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is exact age calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Full years since birth, then full months since the last birthday, then the remaining days."}}, {"@type": "Question", "name": "What day of the week was I born?", "acceptedAnswer": {"@type": "Answer", "text": "Enter your birth date above \u2014 the weekday is shown instantly."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Health › Age Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Age Calculator</h1>
+<p class="body">Your exact age today — years, months and days, total days lived, and the countdown to your next birthday.</p>
+<section class="card"><div class="grid">
+<div><label>Date of birth</label><input id="dob" type="date" value="1990-06-15"></div>
+<div><label>Age at date</label><input id="at" type="date"></div>
+</div><div class="stats">
+<div class="stat"><b id="age">—</b><span>exact age</span></div>
+<div class="stat"><b id="days">0</b><span>total days lived</span></div>
+<div class="stat"><b id="next">—</b><span>until next birthday</span></div>
+<div class="stat"><b id="weekday">—</b><span>born on a</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Exact age counts completed years, then completed months, then remaining days — the same way legal age is determined. Leap-day birthdays (Feb 29) are treated as Mar 1 in non-leap years by most systems; this calculator follows the calendar directly.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How is exact age calculated?</h3><p class='body'>Full years since birth, then full months since the last birthday, then the remaining days.</p><h3>What day of the week was I born?</h3><p class='body'>Enter your birth date above — the weekday is shown instantly.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/health/bmi-calculator.html'><span class='tag'>Health</span><br><b>BMI Calculator</b><p>Calculate your BMI from height and weight and see the standard WHO category ranges. Free and private — nothing is uploaded.</p></a><a class='tool' href='/health/calorie-calculator.html'><span class='tag'>Health</span><br><b>Calorie Calculator (TDEE)</b><p>Estimate daily calorie needs (TDEE) from age, sex, height, weight and activity level using the Mifflin-St Jeor equation.</p></a><a class='tool' href='/health/ideal-weight-calculator.html'><span class='tag'>Health</span><br><b>Ideal Weight Calculator</b><p>See the healthy weight range for your height from BMI 18.5–24.9, plus common formula estimates.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>$('at').value=new Date().toISOString().slice(0,10);
+function calc(){const dob=new Date($('dob').value+'T00:00:00'),at=new Date($('at').value+'T00:00:00');
+if(isNaN(dob)||isNaN(at)||at<dob)return;
+let y=at.getFullYear()-dob.getFullYear(),m=at.getMonth()-dob.getMonth(),d=at.getDate()-dob.getDate();
+if(d<0){m--;d+=new Date(at.getFullYear(),at.getMonth(),0).getDate();}
+if(m<0){y--;m+=12;}
+$('age').textContent=y+'y '+m+'m '+d+'d';
+$('days').textContent=fmtN(Math.round((at-dob)/86400000));
+let nb=new Date(at.getFullYear(),dob.getMonth(),dob.getDate());
+if(nb<=at)nb=new Date(at.getFullYear()+1,dob.getMonth(),dob.getDate());
+$('next').textContent=fmtN(Math.round((nb-at)/86400000))+' days';
+$('weekday').textContent=dob.toLocaleDateString('en-US',{weekday:'long'});}
+onInput(calc);</script>
+</body>
+</html>

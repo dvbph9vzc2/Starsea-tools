@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade Calculator — Weighted Average &amp; Letter Grade</title>
+<meta name="description" content="Calculate your weighted course grade from assignments, quizzes and exams with different weights.">
+<link rel="canonical" href="https://tools.starseateam.com/education/grade-calculator.html">
+<meta property="og:title" content="Grade Calculator — Weighted Average &amp; Letter Grade">
+<meta property="og:description" content="Calculate your weighted course grade from assignments, quizzes and exams with different weights.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/education/grade-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What if weights don't add to 100?", "acceptedAnswer": {"@type": "Answer", "text": "The average is normalized by total weight entered, so partial entry still gives a valid estimate of completed work."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Education › Grade Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Grade Calculator</h1>
+<p class="body">Weighted average across categories — homework, quizzes, exams — with the letter grade it earns.</p>
+<section class="card"><div id="cats"></div>
+<div class="stats">
+<div class="stat"><b id="avg">0%</b><span>weighted grade</span></div>
+<div class="stat"><b id="letter">—</b><span>letter grade</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Each category contributes score × weight; divide by total weight. Weights need not sum to 100 — the calculator normalizes — but checking they do is a good way to confirm you read the syllabus right.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What if weights don&#x27;t add to 100?</h3><p class='body'>The average is normalized by total weight entered, so partial entry still gives a valid estimate of completed work.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/education/gpa-calculator.html'><span class='tag'>Education</span><br><b>GPA Calculator</b><p>Calculate semester GPA from course grades and credits, and combine it with your cumulative GPA.</p></a><a class='tool' href='/education/final-grade-calculator.html'><span class='tag'>Education</span><br><b>Final Grade Calculator</b><p>Work out the final exam score you need to reach your target course grade.</p></a><a class='tool' href='/finance/hourly-to-salary-calculator.html'><span class='tag'>Money</span><br><b>Hourly to Salary Calculator</b><p>Convert any hourly wage to yearly, monthly, biweekly and weekly pay. Free, instant, no signup.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>const names=['Homework','Quizzes','Midterm','Final exam','Projects','Participation'];
+const defs=[[92,20],[85,15],[88,25],[90,30],[95,10],[100,0]];
+$('cats').innerHTML=names.map((n,i)=>'<div class="grid" style="margin-bottom:10px"><div><label>'+n+' score (%)</label><input id="s'+i+'" type="number" value="'+defs[i][0]+'" min="0"></div><div><label>Weight (%)</label><input id="w'+i+'" type="number" value="'+defs[i][1]+'" min="0"></div></div>').join('');
+function calc(){let pts=0,w=0;for(let i=0;i<6;i++){pts+=num('s'+i)*num('w'+i);w+=num('w'+i);}
+const avg=w?pts/w:0;$('avg').textContent=fmtN(avg,1)+'%';
+$('letter').textContent=avg>=90?'A':avg>=80?'B':avg>=70?'C':avg>=60?'D':'F';}
+onInput(calc);</script>
+</body>
+</html>

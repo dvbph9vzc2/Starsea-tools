@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Square Footage Calculator — Flooring, Tile &amp; Carpet Area</title>
+<meta name="description" content="Calculate square footage for rooms and flooring, including waste allowance and box counts.">
+<link rel="canonical" href="https://tools.starseateam.com/home/square-footage-calculator.html">
+<meta property="og:title" content="Square Footage Calculator — Flooring, Tile &amp; Carpet Area">
+<meta property="og:description" content="Calculate square footage for rooms and flooring, including waste allowance and box counts.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/home/square-footage-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much extra flooring should I buy?", "acceptedAnswer": {"@type": "Answer", "text": "10% is the standard allowance; 15% for diagonal patterns or irregular rooms."}}, {"@type": "Question", "name": "How is carpet measured?", "acceptedAnswer": {"@type": "Answer", "text": "In square yards (9 sq ft each), usually from a 12 ft wide roll, so layout affects waste more than raw area."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Home & DIY › Square Footage Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Square Footage Calculator</h1>
+<p class="body">Area for flooring, tile or carpet — plus waste allowance and how many boxes to buy.</p>
+<section class="card"><div class="grid">
+<div><label>Length (ft)</label><input id="len" type="number" value="14" min="0"></div>
+<div><label>Width (ft)</label><input id="wid" type="number" value="12" min="0"></div>
+<div><label>Waste allowance (%)</label><input id="waste" type="number" value="10" min="0"></div>
+<div><label>Coverage per box (sq ft)</label><input id="box" type="number" value="20" min="1"></div>
+</div><div class="stats">
+<div class="stat"><b id="area">0</b><span>square feet</span></div>
+<div class="stat"><b id="withwaste">0</b><span>with waste allowance</span></div>
+<div class="stat"><b id="boxes">0</b><span>boxes to buy</span></div>
+<div class="stat"><b id="yards">0</b><span>square yards (carpet)</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Installers add 5–10% waste for straight layouts, 10–15% for diagonal or herringbone patterns, and more for rooms with many cuts. Keep one spare box from the same dye lot for future repairs — colors shift between production runs.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How much extra flooring should I buy?</h3><p class='body'>10% is the standard allowance; 15% for diagonal patterns or irregular rooms.</p><h3>How is carpet measured?</h3><p class='body'>In square yards (9 sq ft each), usually from a 12 ft wide roll, so layout affects waste more than raw area.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/home/paint-calculator.html'><span class='tag'>Home & DIY</span><br><b>Paint Calculator</b><p>Calculate gallons of paint for any room, including doors, windows, coats and primer.</p></a><a class='tool' href='/home/concrete-calculator.html'><span class='tag'>Home & DIY</span><br><b>Concrete Calculator</b><p>Calculate cubic yards of concrete and number of 60lb/80lb bags for slabs, patios and footings.</p></a><a class='tool' href='/home/mulch-calculator.html'><span class='tag'>Home & DIY</span><br><b>Mulch Calculator</b><p>Calculate how much mulch you need in cubic yards and bags for any bed size and depth.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const a=num('len')*num('wid');
+const w=a*(1+num('waste')/100);
+$('area').textContent=fmtN(a);$('withwaste').textContent=fmtN(w);
+$('boxes').textContent=Math.ceil(w/num('box'));$('yards').textContent=fmtN(w/9,1);}
+onInput(calc);</script>
+</body>
+</html>
