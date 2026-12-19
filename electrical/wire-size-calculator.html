@@ -12,6 +12,7 @@
 <meta property="og:url" content="https://tools.starseateam.com/electrical/wire-size-calculator.html">
 <link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What wire size for 20 A over 100 ft at 120 V with 3% drop?", "acceptedAnswer": {"@type": "Answer", "text": "About 14,300 circular mils are required, so 8 AWG copper \u2014 two sizes up from the 12 AWG ampacity minimum."}}, {"@type": "Question", "name": "Copper or aluminum for long runs?", "acceptedAnswer": {"@type": "Answer", "text": "Aluminum needs a larger gauge for the same drop (K = 21.2 vs 12.9) but is lighter and often cheaper per amp-foot; terminations must be rated for aluminum."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Wire Size Calculator", "url": "https://tools.starseateam.com/electrical/wire-size-calculator.html", "description": "Estimate the AWG wire size needed for a load current, one-way distance and allowed voltage drop, for copper or aluminum.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 
 </head>
 <body>
@@ -20,6 +21,7 @@
 <main>
 <p class="crumb"><a href="/">Home</a> › <a href="/category/electrical.html">Electrical</a> › Wire Size Calculator</p>
 <h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Wire Size Calculator</h1>
+
 <p class="body">Long runs lose voltage in the wire itself. Enter load, distance and your voltage-drop budget to estimate the smallest AWG size that meets it.</p>
 <section class="card"><div class="grid"><div><label>Load current (A)</label><input id="amps" type="number" value="20" step="1"></div><div><label>One-way distance (ft)</label><input id="dist" type="number" value="100" step="1"></div><div><label>System voltage (V)</label><input id="volt" type="number" value="120" step="1"></div><div><label>Allowed voltage drop (%)</label><input id="pct" type="number" value="3" step="0.5"></div><div><label>Conductor</label><select id="mat"><option value="12.9" selected>Copper</option><option value="21.2">Aluminum</option></select></div></div><div class="stats"><div class="stat"><b id="awg">—</b><span>estimated AWG size</span></div><div class="stat"><b id="cm">—</b><span>required circular mils</span></div><div class="stat"><b id="vd">—</b><span>voltage drop at that size (V)</span></div></div></section>
 <div class='note'>General information only, not installation instructions. Mains-voltage work can be lethal — switch off and verify dead before touching conductors, and use a licensed electrician where codes require one. Local codes and the equipment listing govern any real installation.</div>

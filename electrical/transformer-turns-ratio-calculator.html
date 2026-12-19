@@ -12,6 +12,7 @@
 <meta property="og:url" content="https://tools.starseateam.com/electrical/transformer-turns-ratio-calculator.html">
 <link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the turns ratio of a 480 V to 120 V transformer?", "acceptedAnswer": {"@type": "Answer", "text": "4:1 \u2014 the secondary has one quarter the primary turns and carries four times the primary current at the same kVA."}}, {"@type": "Question", "name": "What current does a 10 kVA, 480/120 V transformer draw?", "acceptedAnswer": {"@type": "Answer", "text": "About 20.8 A on the primary and 83.3 A on the secondary at full load, single-phase."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Transformer Turns Ratio Calculator", "url": "https://tools.starseateam.com/electrical/transformer-turns-ratio-calculator.html", "description": "Calculate transformer turns ratio, secondary turns and secondary current from primary/secondary voltage and load.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 
 </head>
 <body>
@@ -20,6 +21,7 @@
 <main>
 <p class="crumb"><a href="/">Home</a> › <a href="/category/electrical.html">Electrical</a> › Transformer Turns Ratio Calculator</p>
 <h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Transformer Turns Ratio Calculator</h1>
+
 <p class="body">A transformer's voltage ratio equals its turns ratio. Enter primary and secondary values to work out turns and currents.</p>
 <section class="card"><div class="grid"><div><label>Primary voltage (V)</label><input id="vp" type="number" value="480" step="1"></div><div><label>Secondary voltage (V)</label><input id="vs" type="number" value="120" step="1"></div><div><label>Primary turns</label><input id="np" type="number" value="400" step="1"></div><div><label>Load (kVA)</label><input id="kva" type="number" value="10" step="0.5"></div></div><div class="stats"><div class="stat"><b id="ratio">—</b><span>turns ratio (Np:Ns)</span></div><div class="stat"><b id="ns">—</b><span>secondary turns</span></div><div class="stat"><b id="ip">—</b><span>primary current (A)</span></div><div class="stat"><b id="is">—</b><span>secondary current (A)</span></div></div></section>
 <div class='note'>General information only, not installation instructions. Mains-voltage work can be lethal — switch off and verify dead before touching conductors, and use a licensed electrician where codes require one. Local codes and the equipment listing govern any real installation.</div>

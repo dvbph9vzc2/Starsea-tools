@@ -12,6 +12,7 @@
 <meta property="og:url" content="https://tools.starseateam.com/beauty/ai-face-shape-analyzer.html">
 <link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my photo uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The AI model runs in your browser and the photo is processed on your device. Only the model files are downloaded."}}, {"@type": "Question", "name": "Why might my result differ between photos?", "acceptedAnswer": {"@type": "Answer", "text": "Lens distance, head tilt, expression and hair covering the forehead or jaw all move the measured ratios. Categories are conventions; the ratios are the underlying measurement."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "AI Face Shape Analyzer", "url": "https://tools.starseateam.com/beauty/ai-face-shape-analyzer.html", "description": "Upload a selfie for a full Scan Face report: face shape, proportions, symmetry and undertone, downloadable as PNG. AI runs on your device \u2014 photo never uploaded.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="preconnect" href="https://storage.googleapis.com">
 </head>
 <body>
@@ -20,6 +21,7 @@
 <main>
 <p class="crumb"><a href="/">Home</a> › <a href="/category/beauty.html">Beauty</a> › AI Face Shape Analyzer</p>
 <h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">AI Face Shape Analyzer</h1>
+
 <p class="body">Face shape from 478 facial landmarks, with the actual ratios shown — measured locally in your browser. Your photo never leaves your device.</p>
 <section class='card'><label>Your photo (front-facing selfie works best)</label><input id='photo' type='file' accept='image/*'><p class='body' style='margin:8px 0'>Your photo never leaves your device — the AI model runs in your browser, nothing is uploaded or stored.</p><canvas id='cv' style='max-width:100%;height:auto;border-radius:12px;display:block;margin-top:12px'></canvas><p id='status' class='body'></p><div id='out' class='body'></div></section>
 <div class='note'>Neutral measurements and general information only — no beauty scoring, ranking or personal recommendation. Results depend on photo angle, lens and lighting.</div>

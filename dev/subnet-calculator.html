@@ -12,6 +12,7 @@
 <meta property="og:url" content="https://tools.starseateam.com/dev/subnet-calculator.html">
 <link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does /24 mean?", "acceptedAnswer": {"@type": "Answer", "text": "The first 24 bits identify the network; the last 8 identify hosts \u2014 256 addresses, 254 usable."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Subnet Calculator", "url": "https://tools.starseateam.com/dev/subnet-calculator.html", "description": "Calculate network address, broadcast, usable hosts and netmask from IP and CIDR prefix.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 
 </head>
 <body>
@@ -20,6 +21,7 @@
 <main>
 <p class="crumb"><a href="/">Home</a> › <a href="/category/dev.html">Dev Tools</a> › Subnet Calculator</p>
 <h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Subnet Calculator</h1>
+
 <p class="body">IP plus prefix in; network, broadcast and host range out.</p>
 <section class="card"><div class="grid">
 <div><label>IP address</label><input id="ip" type="text" value="192.168.1.50"></div>

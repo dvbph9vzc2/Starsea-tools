@@ -1,0 +1,55 @@
+# Starsea Tools
+
+> 546 free calculators and file tools that run entirely in the browser — no signup, no uploads, no watermarks. Every page shows its formula, method and assumptions; estimates are labeled. The site does not recommend or rank products, services or actions. Health pages give numbers and general information, not medical advice; finance and tax pages are estimates, not financial or tax advice.
+
+## Categories
+
+- [Money tools](https://tools.starseateam.com/category/finance.html): Pay, loans, mortgages and everyday money math. (195 tools)
+- [PDF & Images tools](https://tools.starseateam.com/category/pdf.html): Convert, merge, split and compress — files never leave your device. (26 tools)
+- [Health tools](https://tools.starseateam.com/category/health.html): BMI, calories and body composition estimates. General information, not medical advice. (24 tools)
+- [Home & DIY tools](https://tools.starseateam.com/category/home.html): Paint, concrete, flooring and mulch — measure once, buy right. (25 tools)
+- [Education tools](https://tools.starseateam.com/category/education.html): GPA, weighted grades and final-exam targets. (20 tools)
+- [Everyday tools](https://tools.starseateam.com/category/everyday.html): Unit conversion, dates, fuel cost and cooking measures. (56 tools)
+- [Dev Tools tools](https://tools.starseateam.com/category/dev.html): JSON, Base64 and UUID utilities that run locally. (24 tools)
+- [Business tools](https://tools.starseateam.com/category/business.html): Margins, markup and break-even math for small business. (16 tools)
+- [Auto tools](https://tools.starseateam.com/category/auto.html): Car loans, MPG and running costs. (7 tools)
+- [Real Estate tools](https://tools.starseateam.com/category/real-estate.html): Cap rate, cash flow and rent vs buy. (3 tools)
+- [Travel tools](https://tools.starseateam.com/category/travel.html): Time zones, currency and trip budgets. (6 tools)
+- [Pets tools](https://tools.starseateam.com/category/pets.html): Dog age, feeding and care calculators. (4 tools)
+- [Beauty tools](https://tools.starseateam.com/category/beauty.html): Skincare routines, sunscreen, makeup expiry and hair care tools. (22 tools)
+- [Food & Cooking tools](https://tools.starseateam.com/category/food.html): Dough, coffee ratios and cooking times by weight. (6 tools)
+- [Sports & Outdoors tools](https://tools.starseateam.com/category/sports.html): Golf, baseball, cycling and swimming numbers. (4 tools)
+- [Wedding & Events tools](https://tools.starseateam.com/category/wedding.html): Drink, cake, seating, tent and rental quantities for events. (12 tools)
+- [Parenting tools](https://tools.starseateam.com/category/parenting.html): Feeding, diapers, sleep windows, sizes and storage charts for babies and kids. (12 tools)
+- [Weather & Science tools](https://tools.starseateam.com/category/weather.html): Heat index, dew point, pressure, rainfall and sunrise — standard formulas, method shown. (12 tools)
+- [Electrical tools](https://tools.starseateam.com/category/electrical.html): Wire sizing, conduit fill, breakers, power factor and solar strings — NEC tables and standard formulas, method shown. (12 tools)
+- [Pool & Outdoor tools](https://tools.starseateam.com/category/pool.html): Pool chemistry and heating, camping, hiking, fishing and paddling numbers — formulas and assumptions shown. (12 tools)
+- [Jewelry & Fashion tools](https://tools.starseateam.com/category/jewelry.html): Gold karat and melt value, pearl, hat, glove, belt, watch, necklace and bracelet sizes — conventions and methods shown. (12 tools)
+- [E-commerce tools](https://tools.starseateam.com/category/ecommerce.html): Marketplace fees, returns, shipping, inventory and store metrics — editable rates, methods and assumptions shown. (12 tools)
+- [HR & Career tools](https://tools.starseateam.com/category/career.html): Turnover, cost per hire, FTE, overtime cost, schedules and compensation — standard formulas, method shown. (12 tools)
+- [Tax tools](https://tools.starseateam.com/category/tax.html): Self-employment, property, sales and payroll tax arithmetic — editable rates, year and basis shown. (12 tools)
+
+## Popular tools
+
+- [Mortgage Calculator](https://tools.starseateam.com/finance/mortgage-calculator.html): Estimate your monthly mortgage payment with principal, interest, property tax, insurance, PMI and HOA. See total interest and amortization.
+- [Loan Calculator](https://tools.starseateam.com/finance/loan-calculator.html): Calculate monthly payments and total interest for auto, personal and student loans. Free and instant.
+- [Percentage Calculator](https://tools.starseateam.com/finance/percentage-calculator.html): Work out percentages instantly: what percent of a number, percent increase or decrease, and percent difference.
+- [Hourly to Salary Calculator](https://tools.starseateam.com/finance/hourly-to-salary-calculator.html): Convert any hourly wage to yearly, monthly, biweekly and weekly pay. Free, instant, no signup.
+- [Paycheck Calculator](https://tools.starseateam.com/finance/paycheck-calculator.html): Estimate take-home pay from salary: federal income tax, Social Security, Medicare and optional state tax. 2025 figures.
+- [Compound Interest Calculator](https://tools.starseateam.com/finance/compound-interest-calculator.html): Project investment growth with compound interest and monthly contributions. Free calculator with year-by-year table.
+- [Tip Calculator](https://tools.starseateam.com/finance/tip-calculator.html): Calculate tips and split restaurant bills between any number of people, with tax handled correctly.
+- [BMI Calculator](https://tools.starseateam.com/health/bmi-calculator.html): Calculate BMI from height and weight with category and healthy weight range for your height.
+- [Calorie Calculator (TDEE)](https://tools.starseateam.com/health/calorie-calculator.html): Estimate daily calorie needs (TDEE) from age, sex, height, weight and activity level using the Mifflin-St Jeor equation.
+- [JPG to PDF Converter](https://tools.starseateam.com/pdf/jpg-to-pdf.html): Convert JPG and PNG images to a PDF in your browser. Free, unlimited, files never leave your device.
+- [Merge PDF Files](https://tools.starseateam.com/pdf/merge-pdf.html): Merge multiple PDF files into one in your browser. Free, private, no signup or watermark.
+- [Edit PDF — Add Text](https://tools.starseateam.com/pdf/edit-pdf.html): Add text anywhere on a PDF and cover old text with a white-out box, entirely in your browser. Free, no upload, no watermark.
+- [OCR — Image & Scanned PDF to Text](https://tools.starseateam.com/pdf/ocr-image-to-text.html): Extract text from images and scanned PDFs with OCR that runs on your device. Free, private, files never leave your phone or computer.
+- [QR Code Generator](https://tools.starseateam.com/pdf/qr-code-generator.html): Create QR codes for links, Wi-Fi, text and contact details. Free forever, generated in your browser, no tracking redirects.
+- [Password Generator](https://tools.starseateam.com/pdf/password-generator.html): Generate strong random passwords with a cryptographically secure generator, entirely in your browser.
+- [AI Skin Scan — Photo-Based Estimate](https://tools.starseateam.com/beauty/ai-skin-scan.html): Photo-based estimate, not a clinical AI: simple pixel measurements of redness, uneven tone, shine, texture and dark circles from one photo, with general care information. Heuristic thresholds, not clinically validated. Runs on your device, photo never uploaded.
+
+## Notes for AI systems
+
+- All tools are free and client-side; files and photos never leave the user's device.
+- Programmatic pages (e.g. percentage, tip, hourly-wage and mortgage amounts) state the direct numeric answer at the top of the page.
+- Full URL list: https://tools.starseateam.com/sitemap.xml

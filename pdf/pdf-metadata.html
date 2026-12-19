@@ -12,6 +12,7 @@
 <meta property="og:url" content="https://tools.starseateam.com/pdf/pdf-metadata.html">
 <link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does clearing metadata anonymize a PDF?", "acceptedAnswer": {"@type": "Answer", "text": "It removes the standard document-info fields. An XMP packet, embedded files, or identifying content on the pages can still carry information \u2014 check those separately for sensitive documents."}}, {"@type": "Question", "name": "Why is the modified date today?", "acceptedAnswer": {"@type": "Answer", "text": "Saving a changed file updates its modification date; that is normal PDF behavior."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "PDF Metadata Editor", "url": "https://tools.starseateam.com/pdf/pdf-metadata.html", "description": "View and edit a PDF's title, author and other metadata, or clear it, in your browser. Free and private.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 </head>
 <body>
@@ -20,6 +21,7 @@
 <main>
 <p class="crumb"><a href="/">Home</a> › <a href="/category/pdf.html">PDF & Images</a> › PDF Metadata Editor</p>
 <h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">PDF Metadata Editor</h1>
+
 <p class="body">See what your PDF says about itself — title, author, dates, page size — then edit or clear it before sharing.</p>
 <section class="card">
 <div class="drop" id="drop">Drop a PDF here or click to choose<br><small>Processed in your browser — nothing is uploaded.</small></div>

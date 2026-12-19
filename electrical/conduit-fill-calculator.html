@@ -12,6 +12,7 @@
 <meta property="og:url" content="https://tools.starseateam.com/electrical/conduit-fill-calculator.html">
 <link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many 12 AWG THHN wires fit in 1-inch EMT?", "acceptedAnswer": {"@type": "Answer", "text": "At the 40% limit, floor(0.864 \u00d7 0.40 \u00f7 0.0133) = 25 wires by area; ampacity derating for many conductors applies long before that."}}, {"@type": "Question", "name": "Why is two-wire fill limited to 31%?", "acceptedAnswer": {"@type": "Answer", "text": "Two round wires jam against each other and the conduit wall during pulling, so Chapter 9 allows less area than for three or more."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Conduit Fill Calculator", "url": "https://tools.starseateam.com/electrical/conduit-fill-calculator.html", "description": "Check how many THHN conductors fit in EMT conduit under the NEC Chapter 9 fill limits (53% / 31% / 40%).", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 
 </head>
 <body>
@@ -20,6 +21,7 @@
 <main>
 <p class="crumb"><a href="/">Home</a> › <a href="/category/electrical.html">Electrical</a> › Conduit Fill Calculator</p>
 <h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Conduit Fill Calculator</h1>
+
 <p class="body">The NEC limits how much of a conduit's cross-section wires may occupy. Enter conduit and wire sizes to check the fill.</p>
 <section class="card"><div class="grid"><div><label>Conduit (EMT)</label><select id="cond"><option value="0.304">1/2 in EMT</option><option value="0.533">3/4 in EMT</option><option value="0.864" selected>1 in EMT</option><option value="1.496">1-1/4 in EMT</option><option value="2.036">1-1/2 in EMT</option><option value="3.356">2 in EMT</option></select></div><div><label>Wire (THHN)</label><select id="wire"><option value="0.0097">14 AWG</option><option value="0.0133" selected>12 AWG</option><option value="0.0211">10 AWG</option><option value="0.0366">8 AWG</option><option value="0.0507">6 AWG</option><option value="0.0824">4 AWG</option><option value="0.0973">3 AWG</option><option value="0.1158">2 AWG</option></select></div><div><label>Number of wires</label><input id="n" type="number" value="9" step="1"></div></div><div class="stats"><div class="stat"><b id="fill">—</b><span>fill (%)</span></div><div class="stat"><b id="limit">—</b><span>NEC limit (%)</span></div><div class="stat"><b id="maxn">—</b><span>max wires at limit</span></div><div class="stat"><b id="verdict">—</b><span>within limit?</span></div></div></section>
 <div class='note'>General information only, not installation instructions. Mains-voltage work can be lethal — switch off and verify dead before touching conductors, and use a licensed electrician where codes require one. Local codes and the equipment listing govern any real installation.</div>

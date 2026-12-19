@@ -12,6 +12,7 @@
 <meta property="og:url" content="https://tools.starseateam.com/electrical/circuit-breaker-size-calculator.html">
 <link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What breaker for a 1,800 W continuous load at 120 V?", "acceptedAnswer": {"@type": "Answer", "text": "Load current is 15 A; at 125% the design current is 18.75 A, so the next standard size is 20 A \u2014 with 12 AWG copper or larger."}}, {"@type": "Question", "name": "What does the 80% rule mean?", "acceptedAnswer": {"@type": "Answer", "text": "A standard breaker should carry no more than 80% of its rating continuously: 12 A on a 15 A breaker, 16 A on a 20 A breaker."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Circuit Breaker Size Calculator", "url": "https://tools.starseateam.com/electrical/circuit-breaker-size-calculator.html", "description": "Estimate breaker size from load watts and voltage, applying the 125% continuous-load factor from NEC 210.20(A).", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 
 </head>
 <body>
@@ -20,6 +21,7 @@
 <main>
 <p class="crumb"><a href="/">Home</a> › <a href="/category/electrical.html">Electrical</a> › Circuit Breaker Size Calculator</p>
 <h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Circuit Breaker Size Calculator</h1>
+
 <p class="body">Breakers are sized from load current, with continuous loads counted at 125%. Enter the load to see the calculated current and next standard breaker size.</p>
 <section class="card"><div class="grid"><div><label>Load (watts)</label><input id="w" type="number" value="1800" step="50"></div><div><label>Voltage (V)</label><input id="v" type="number" value="120" step="1"></div><div><label>Power factor</label><input id="pf" type="number" value="1" step="0.05"></div><div><label>Load type</label><select id="cont"><option value="1" selected>Non-continuous</option><option value="1.25">Continuous (3+ hours)</option></select></div></div><div class="stats"><div class="stat"><b id="amps">—</b><span>load current (A)</span></div><div class="stat"><b id="design">—</b><span>design current (A)</span></div><div class="stat"><b id="breaker">—</b><span>next standard breaker (A)</span></div></div></section>
 <div class='note'>General information only, not installation instructions. Mains-voltage work can be lethal — switch off and verify dead before touching conductors, and use a licensed electrician where codes require one. Local codes and the equipment listing govern any real installation.</div>

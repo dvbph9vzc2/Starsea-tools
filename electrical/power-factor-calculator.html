@@ -12,6 +12,7 @@
 <meta property="og:url" content="https://tools.starseateam.com/electrical/power-factor-calculator.html">
 <link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the power factor of 75 kW at 100 kVA?", "acceptedAnswer": {"@type": "Answer", "text": "0.75 lagging, with about 66 kVAR of reactive power."}}, {"@type": "Question", "name": "How many kVAR to correct 75 kW from 0.75 to 0.95?", "acceptedAnswer": {"@type": "Answer", "text": "75 \u00d7 (tan(arccos 0.75) \u2212 tan(arccos 0.95)) \u2248 41 kVAR of capacitance."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Power Factor Calculator", "url": "https://tools.starseateam.com/electrical/power-factor-calculator.html", "description": "Calculate power factor, apparent and reactive power, and the capacitor kVAR needed to reach a target power factor.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 
 </head>
 <body>
@@ -20,6 +21,7 @@
 <main>
 <p class="crumb"><a href="/">Home</a> › <a href="/category/electrical.html">Electrical</a> › Power Factor Calculator</p>
 <h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Power Factor Calculator</h1>
+
 <p class="body">Motors draw reactive power that does no work but loads wiring and transformers. Enter real and apparent power to see the power factor and correction needed.</p>
 <section class="card"><div class="grid"><div><label>Real power (kW)</label><input id="kw" type="number" value="75" step="1"></div><div><label>Apparent power (kVA)</label><input id="kva" type="number" value="100" step="1"></div><div><label>Target power factor</label><input id="tpf" type="number" value="0.95" step="0.01"></div></div><div class="stats"><div class="stat"><b id="pf">—</b><span>power factor</span></div><div class="stat"><b id="kvar">—</b><span>reactive power (kVAR)</span></div><div class="stat"><b id="cap">—</b><span>capacitor to target (kVAR)</span></div></div></section>
 <div class='note'>General information only, not installation instructions. Mains-voltage work can be lethal — switch off and verify dead before touching conductors, and use a licensed electrician where codes require one. Local codes and the equipment listing govern any real installation.</div>

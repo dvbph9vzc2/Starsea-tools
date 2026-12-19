@@ -12,6 +12,7 @@
 <meta property="og:url" content="https://tools.starseateam.com/ecommerce/safety-stock-calculator.html">
 <link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I get the standard deviation of daily sales?", "acceptedAnswer": {"@type": "Answer", "text": "From your order history: the standard deviation of units sold per day over a representative period, excluding stockout days when sales were capped by availability."}}, {"@type": "Question", "name": "Does 95% service level mean 95% of orders filled?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 it is the probability of no stockout in a replenishment cycle under the model, which differs from order fill rate."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Safety Stock Calculator", "url": "https://tools.starseateam.com/ecommerce/safety-stock-calculator.html", "description": "Calculate safety stock from demand variability, lead time and a target service level using the standard Z-score formula.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 
 </head>
 <body>
@@ -20,6 +21,7 @@
 <main>
 <p class="crumb"><a href="/">Home</a> › <a href="/category/ecommerce.html">E-commerce</a> › Safety Stock Calculator</p>
 <h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Safety Stock Calculator</h1>
+
 <p class="body">Enter demand variability and lead time, choose a service level, for the buffer stock the standard formula gives.</p>
 <section class="card"><div class="grid">
 <div><label>Average daily sales (units)</label><input id="daily" type="number" value="20" min="0" step="1"></div>

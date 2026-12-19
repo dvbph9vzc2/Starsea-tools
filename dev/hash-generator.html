@@ -12,6 +12,7 @@
 <meta property="og:url" content="https://tools.starseateam.com/dev/hash-generator.html">
 <link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can a hash be reversed?", "acceptedAnswer": {"@type": "Answer", "text": "No. Hashes are one-way. Weak passwords can still be guessed by hashing candidate passwords and comparing, which is why password storage uses slow, salted hashes like bcrypt instead."}}, {"@type": "Question", "name": "Is my text uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Hashing uses the browser's built-in Web Crypto API on your device."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Hash Generator", "url": "https://tools.starseateam.com/dev/hash-generator.html", "description": "Generate SHA-256 and other hashes locally in your browser. Nothing is uploaded.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 
 </head>
 <body>
@@ -20,6 +21,7 @@
 <main>
 <p class="crumb"><a href="/">Home</a> › <a href="/category/dev.html">Dev Tools</a> › Hash Generator</p>
 <h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Hash Generator</h1>
+
 <p class="body">SHA hashes computed on your device — the text never leaves this page.</p>
 <section class="card">
 <div><label>Text to hash</label><textarea id="text" rows="4" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fffdf5;font-size:16px">hello world</textarea></div>

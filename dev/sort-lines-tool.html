@@ -12,6 +12,7 @@
 <meta property="og:url" content="https://tools.starseateam.com/dev/sort-lines-tool.html">
 <link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does alphabetical put 10 before 2?", "acceptedAnswer": {"@type": "Answer", "text": "Text sorting compares character by character, and '1' comes before '2'. Choose numeric sorting for number lists."}}, {"@type": "Question", "name": "Are duplicate lines removed exactly?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 duplicates must match character for character, including capitalization. Trim stray spaces first if near-duplicates survive."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Sort Lines Tool", "url": "https://tools.starseateam.com/dev/sort-lines-tool.html", "description": "Sort lines of text alphabetically, numerically or by length, and remove duplicates.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 
 </head>
 <body>
@@ -20,6 +21,7 @@
 <main>
 <p class="crumb"><a href="/">Home</a> › <a href="/category/dev.html">Dev Tools</a> › Sort Lines Tool</p>
 <h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Sort Lines Tool</h1>
+
 <p class="body">Paste a list, get it sorted — alphabetically, numerically or by length.</p>
 <section class="card">
 <div><label>Your lines</label><textarea id="text" rows="8" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fffdf5;font-size:16px">banana

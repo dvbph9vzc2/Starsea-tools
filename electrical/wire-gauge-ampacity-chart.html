@@ -12,6 +12,7 @@
 <meta property="og:url" content="https://tools.starseateam.com/electrical/wire-gauge-ampacity-chart.html">
 <link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the ampacity of 12 AWG copper wire?", "acceptedAnswer": {"@type": "Answer", "text": "25 A in the 60\u00b0C and 75\u00b0C columns of NEC Table 310.16; general-use breaker limit is 20 A under NEC 240.4(D)."}}, {"@type": "Question", "name": "Why does the same wire have three ampacities?", "acceptedAnswer": {"@type": "Answer", "text": "The columns are insulation temperature ratings. Higher-rated insulation tolerates more heat, but terminations usually limit the circuit to the 60\u00b0C or 75\u00b0C column."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Wire Gauge Ampacity Chart", "url": "https://tools.starseateam.com/electrical/wire-gauge-ampacity-chart.html", "description": "Look up conductor ampacity by AWG size, material and insulation temperature rating from NEC Table 310.16 values.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 
 </head>
 <body>
@@ -20,6 +21,7 @@
 <main>
 <p class="crumb"><a href="/">Home</a> › <a href="/category/electrical.html">Electrical</a> › Wire Gauge Ampacity Chart</p>
 <h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Wire Gauge Ampacity Chart</h1>
+
 <p class="body">How much current a wire can carry depends on its gauge, metal and insulation temperature rating. Pick a size to see the NEC Table 310.16 ampacities.</p>
 <section class="card"><div class="grid"><div><label>Wire size</label><select id="awg"><option value="14">14</option><option value="12" selected>12</option><option value="10">10</option><option value="8">8</option><option value="6">6</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option><option value="1/0">1/0</option><option value="2/0">2/0</option><option value="3/0">3/0</option><option value="4/0">4/0</option></select></div></div><div class="stats"><div class="stat"><b id="cu60">—</b><span>copper 60°C (A)</span></div><div class="stat"><b id="cu75">—</b><span>copper 75°C (A)</span></div><div class="stat"><b id="cu90">—</b><span>copper 90°C (A)</span></div><div class="stat"><b id="al75">—</b><span>aluminum 75°C (A)</span></div></div></section>
 <div class='note'>General information only, not installation instructions. Mains-voltage work can be lethal — switch off and verify dead before touching conductors, and use a licensed electrician where codes require one. Local codes and the equipment listing govern any real installation.</div>

@@ -12,6 +12,7 @@
 <meta property="og:url" content="https://tools.starseateam.com/electrical/solar-panel-string-sizing-calculator.html">
 <link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many 49.5 V Voc panels fit a 600 V inverter at \u221210\u00b0C?", "acceptedAnswer": {"@type": "Answer", "text": "Cold Voc is about 54.2 V per panel, so floor(600 \u00f7 54.2) = 11 panels maximum by voltage."}}, {"@type": "Question", "name": "Why does cold weather matter for solar strings?", "acceptedAnswer": {"@type": "Answer", "text": "Panel voltage rises as temperature falls; a string sized at room temperature can exceed the inverter limit on a clear cold morning."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Solar Panel String Sizing Calculator", "url": "https://tools.starseateam.com/electrical/solar-panel-string-sizing-calculator.html", "description": "Estimate panels per string from panel Voc/Vmp, temperature coefficient, coldest temperature and inverter voltage limits.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 
 </head>
 <body>
@@ -20,6 +21,7 @@
 <main>
 <p class="crumb"><a href="/">Home</a> › <a href="/category/electrical.html">Electrical</a> › Solar Panel String Sizing Calculator</p>
 <h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Solar Panel String Sizing Calculator</h1>
+
 <p class="body">Panels in series add voltage, and cold mornings raise it further. Check string length against the inverter's maximum input voltage.</p>
 <section class="card"><div class="grid"><div><label>Panel Voc (V)</label><input id="voc" type="number" value="49.5" step="0.1"></div><div><label>Panel Vmp (V)</label><input id="vmp" type="number" value="41.5" step="0.1"></div><div><label>Voc temp. coefficient (%/°C)</label><input id="beta" type="number" value="-0.27" step="0.01"></div><div><label>Coldest expected (°C)</label><input id="tmin" type="number" value="-10" step="1"></div><div><label>Inverter max input (V)</label><input id="vmax" type="number" value="600" step="10"></div><div><label>Panels in string</label><input id="n" type="number" value="10" step="1"></div></div><div class="stats"><div class="stat"><b id="voccold">—</b><span>cold Voc per panel (V)</span></div><div class="stat"><b id="stringvoc">—</b><span>string Voc cold (V)</span></div><div class="stat"><b id="stringvmp">—</b><span>string Vmp (V)</span></div><div class="stat"><b id="maxn">—</b><span>max panels by voltage</span></div></div></section>
 <div class='note'>General information only, not installation instructions. Mains-voltage work can be lethal — switch off and verify dead before touching conductors, and use a licensed electrician where codes require one. Local codes and the equipment listing govern any real installation.</div>

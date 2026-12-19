@@ -12,6 +12,7 @@
 <meta property="og:url" content="https://tools.starseateam.com/electrical/battery-runtime-calculator.html">
 <link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long will a 12 V 100 Ah battery run a 200 W load?", "acceptedAnswer": {"@type": "Answer", "text": "Nameplate 1,200 Wh; at 80% usable and 90% efficiency about 864 Wh, or roughly 4.3 hours."}}, {"@type": "Question", "name": "Why not use 100% of a lead-acid battery?", "acceptedAnswer": {"@type": "Answer", "text": "Deep discharge shortens lead-acid cycle life sharply; manufacturers commonly specify around 50% depth of discharge for regular cycling."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Battery Runtime Calculator", "url": "https://tools.starseateam.com/electrical/battery-runtime-calculator.html", "description": "Estimate battery runtime from voltage, amp-hour capacity, load watts, usable depth of discharge and inverter efficiency.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 
 </head>
 <body>
@@ -20,6 +21,7 @@
 <main>
 <p class="crumb"><a href="/">Home</a> › <a href="/category/electrical.html">Electrical</a> › Battery Runtime Calculator</p>
 <h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Battery Runtime Calculator</h1>
+
 <p class="body">Runtime is stored energy divided by load, minus the parts you cannot or should not use. Enter the battery and load for an estimate.</p>
 <section class="card"><div class="grid"><div><label>Battery voltage (V)</label><input id="v" type="number" value="12" step="1"></div><div><label>Capacity (Ah)</label><input id="ah" type="number" value="100" step="5"></div><div><label>Load (W)</label><input id="w" type="number" value="200" step="10"></div><div><label>Usable depth of discharge (%)</label><input id="dod" type="number" value="80" step="5"></div><div><label>Inverter/conversion efficiency (%)</label><input id="eff" type="number" value="90" step="1"></div></div><div class="stats"><div class="stat"><b id="wh">—</b><span>nameplate energy (Wh)</span></div><div class="stat"><b id="usable">—</b><span>usable energy (Wh)</span></div><div class="stat"><b id="hours">—</b><span>runtime (hours)</span></div></div></section>
 <div class='note'>General information only, not installation instructions. Mains-voltage work can be lethal — switch off and verify dead before touching conductors, and use a licensed electrician where codes require one. Local codes and the equipment listing govern any real installation.</div>

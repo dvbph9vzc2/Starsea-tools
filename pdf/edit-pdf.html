@@ -12,6 +12,7 @@
 <meta property="og:url" content="https://tools.starseateam.com/pdf/edit-pdf.html">
 <link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I change the original text in a PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Not in the word-processor sense: a PDF stores positioned glyphs, not flowing paragraphs. This tool covers old text with a white box and writes new text on top \u2014 visually edited, but the original text remains in the file and can be extracted. It is not suitable for hiding sensitive information."}}, {"@type": "Question", "name": "Is my PDF uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Rendering and saving happen in your browser with pdf.js and pdf-lib; the file never leaves your device."}}, {"@type": "Question", "name": "Why does my added text look slightly different from the document font?", "acceptedAnswer": {"@type": "Answer", "text": "Added text uses Helvetica (or Helvetica Bold). Matching an unknown embedded font exactly is not possible without that font file; choose a size and weight close to the surrounding text."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Edit PDF \u2014 Add Text", "url": "https://tools.starseateam.com/pdf/edit-pdf.html", "description": "Add text anywhere on a PDF and cover old text with a white-out box, entirely in your browser. Free, no upload, no watermark.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script><script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
 </head>
 <body>
@@ -20,6 +21,7 @@
 <main>
 <p class="crumb"><a href="/">Home</a> › <a href="/category/pdf.html">PDF & Images</a> › Edit PDF — Add Text</p>
 <h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Edit PDF — Add Text</h1>
+
 <p class="body">Click anywhere on the page to add text, drag it into place, or white-out old text and type over it. Everything runs locally — your file never leaves your device.</p>
 <section class="card">
 <div class="drop" id="drop">Drop a PDF here or click to choose<br><small>Processed in your browser — nothing is uploaded.</small></div>
