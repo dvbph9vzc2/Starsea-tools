@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coffee Urn Calculator — Gallons, Urns &amp; Grounds for Events</title>
+<meta name="description" content="Calculate coffee volume, urn count and grounds weight for an event from guests and cups per guest.">
+<link rel="canonical" href="https://tools.starseateam.com/wedding/coffee-urn-calculator.html">
+<meta property="og:title" content="Coffee Urn Calculator — Gallons, Urns &amp; Grounds for Events">
+<meta property="og:description" content="Calculate coffee volume, urn count and grounds weight for an event from guests and cups per guest.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/wedding/coffee-urn-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much coffee for 80 guests?", "acceptedAnswer": {"@type": "Answer", "text": "At 1.5 cups of 8 oz each: 120 cups, 7.5 gallons, three 3-gallon urns, and about 3.8 lb of grounds at 60 g/L."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Wedding & Events › Coffee Urn Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Coffee Urn Calculator</h1>
+<p class="body">Coffee volume, urn count and grounds from guest count and cups per guest.</p>
+<section class="card"><div class="grid">
+<div><label>Guests</label><input id="guests" type="number" value="80" min="0"></div>
+<div><label>Cups per guest</label><input id="cups" type="number" value="1.5" min="0" step="0.5"></div>
+<div><label>Cup size (fl oz)</label><input id="cupoz" type="number" value="8" min="1"></div>
+<div><label>Urn size (gallons)</label><input id="urn" type="number" value="3" min="0.5" step="0.5"></div>
+<div><label>Grounds ratio (grams per liter)</label><input id="ratio" type="number" value="60" min="0" step="5"></div>
+</div><div class="stats">
+<div class="stat"><b id="gal">—</b><span>gallons of coffee</span></div>
+<div class="stat"><b id="urns">—</b><span>urns</span></div>
+<div class="stat"><b id="grounds">—</b><span>coffee grounds</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: guests × cups per guest × cup size gives total ounces; 128 fl oz make a gallon. Grounds use the ratio you enter — 60 grams per liter is a common filter-coffee ratio (about 1:16.7 by weight); urn and catering brewers often specify their own ratio. Decaf and tea are separate quantities.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How much coffee for 80 guests?</h3><p class='body'>At 1.5 cups of 8 oz each: 120 cups, 7.5 gallons, three 3-gallon urns, and about 3.8 lb of grounds at 60 g/L.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/wedding/wedding-drink-calculator.html'><span class='tag'>Wedding & Events</span><br><b>Wedding Drink Calculator</b><p>Estimate beer, wine and spirits quantities for a wedding or party from guest count, hours and drink split.</p></a><a class='tool' href='/wedding/wedding-cake-servings-calculator.html'><span class='tag'>Wedding & Events</span><br><b>Wedding Cake Servings Calculator</b><p>Calculate wedding cake servings from round tier diameters using the standard 1×2 inch wedding slice.</p></a><a class='tool' href='/wedding/wedding-table-seating-calculator.html'><span class='tag'>Wedding & Events</span><br><b>Wedding Table &amp; Seating Calculator</b><p>Calculate guest tables, chairs and linens from guest count and seats per table.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const oz=num('guests')*num('cups')*num('cupoz');
+const gal=oz/128;
+$('gal').textContent=fmtN(gal,1)+' gal';
+$('urns').textContent=fmtN(Math.ceil(gal/Math.max(0.5,num('urn'))));
+const grams=gal*3.78541*num('ratio');
+$('grounds').textContent=fmtN(grams/453.59,1)+' lb ('+fmtN(Math.round(grams))+' g)';}
+onInput(calc);</script>
+</body>
+</html>

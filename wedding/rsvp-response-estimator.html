@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RSVP Response Estimator — Expected Attendance Range</title>
+<meta name="description" content="Estimate an attendance range from invitations sent and the response-rate range you enter.">
+<link rel="canonical" href="https://tools.starseateam.com/wedding/rsvp-response-estimator.html">
+<meta property="og:title" content="RSVP Response Estimator — Expected Attendance Range">
+<meta property="og:description" content="Estimate an attendance range from invitations sent and the response-rate range you enter.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/wedding/rsvp-response-estimator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What attendance range do 150 invitations give at 70\u201385%?", "acceptedAnswer": {"@type": "Answer", "text": "105 to 128 attending, with a midpoint of about 117."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Wedding & Events › RSVP Response Estimator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">RSVP Response Estimator</h1>
+<p class="body">An attendance range from your invitation count and the response rates you enter — arithmetic on your assumptions, not a prediction.</p>
+<section class="card"><div class="grid">
+<div><label>People invited</label><input id="invited" type="number" value="150" min="0"></div>
+<div><label>Lower response rate (%)</label><input id="low" type="number" value="70" min="0" max="100"></div>
+<div><label>Higher response rate (%)</label><input id="high" type="number" value="85" min="0" max="100"></div>
+</div><div class="stats">
+<div class="stat"><b id="range">—</b><span>expected attending range</span></div>
+<div class="stat"><b id="mid">—</b><span>midpoint of the range</span></div>
+<div class="stat"><b id="declines">—</b><span>declines at the midpoint</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: invited × each response rate you enter, giving a low–high attendance range and its midpoint. This page does not predict a response rate: actual rates vary with distance, timing and the guest list, and published averages describe other events, not yours. Enter rates based on your own knowledge of the list, and count plus-ones in the invited figure if they are invited.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What attendance range do 150 invitations give at 70–85%?</h3><p class='body'>105 to 128 attending, with a midpoint of about 117.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/wedding/wedding-drink-calculator.html'><span class='tag'>Wedding & Events</span><br><b>Wedding Drink Calculator</b><p>Estimate beer, wine and spirits quantities for a wedding or party from guest count, hours and drink split.</p></a><a class='tool' href='/wedding/wedding-cake-servings-calculator.html'><span class='tag'>Wedding & Events</span><br><b>Wedding Cake Servings Calculator</b><p>Calculate wedding cake servings from round tier diameters using the standard 1×2 inch wedding slice.</p></a><a class='tool' href='/wedding/wedding-table-seating-calculator.html'><span class='tag'>Wedding & Events</span><br><b>Wedding Table &amp; Seating Calculator</b><p>Calculate guest tables, chairs and linens from guest count and seats per table.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const inv=num('invited');
+const lo=Math.round(inv*Math.min(num('low'),num('high'))/100);
+const hi=Math.round(inv*Math.max(num('low'),num('high'))/100);
+$('range').textContent=fmtN(lo)+' – '+fmtN(hi);
+$('mid').textContent=fmtN(Math.round((lo+hi)/2));
+$('declines').textContent=fmtN(inv-Math.round((lo+hi)/2));}
+onInput(calc);</script>
+</body>
+</html>

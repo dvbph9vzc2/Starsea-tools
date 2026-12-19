@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Cake Servings Calculator — Servings by Tier Size</title>
+<meta name="description" content="Calculate wedding cake servings from round tier diameters using the standard 1×2 inch wedding slice.">
+<link rel="canonical" href="https://tools.starseateam.com/wedding/wedding-cake-servings-calculator.html">
+<meta property="og:title" content="Wedding Cake Servings Calculator — Servings by Tier Size">
+<meta property="og:description" content="Calculate wedding cake servings from round tier diameters using the standard 1×2 inch wedding slice.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/wedding/wedding-cake-servings-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many servings in a 6 + 8 + 10 inch wedding cake?", "acceptedAnswer": {"@type": "Answer", "text": "About 78 servings: 14 + 25 + 39 by the area method above."}}, {"@type": "Question", "name": "How big is a wedding cake slice?", "acceptedAnswer": {"@type": "Answer", "text": "The industry-standard wedding slice is 1 \u00d7 2 inches, about 4 inches tall."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Wedding & Events › Wedding Cake Servings Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Wedding Cake Servings Calculator</h1>
+<p class="body">Servings for a round tiered cake, based on the standard wedding slice of 1 × 2 inches (about 4 inches tall).</p>
+<section class="card"><div class="grid">
+<div><label>Top tier diameter (inches, 0 = none)</label><input id="t1" type="number" value="6" min="0" step="1"></div>
+<div><label>Middle tier diameter (inches, 0 = none)</label><input id="t2" type="number" value="8" min="0" step="1"></div>
+<div><label>Bottom tier diameter (inches, 0 = none)</label><input id="t3" type="number" value="10" min="0" step="1"></div>
+<div><label>Extra tier diameter (inches, 0 = none)</label><input id="t4" type="number" value="0" min="0" step="1"></div>
+</div><div class="stats">
+<div class="stat"><b id="total">—</b><span>total servings</span></div>
+<div class="stat"><b id="detail">—</b><span>servings per tier</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: each tier's top area (π × radius²) divided by the 2 square inches of a standard 1 × 2 inch wedding slice, rounded down. This geometric estimate lands close to published bakery serving charts (for example, charts commonly list a 10-inch round at about 38 servings; the formula gives 39). Party slices (1.5 × 2 inches) yield roughly a third fewer servings. A saved top tier is not counted unless you include it.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How many servings in a 6 + 8 + 10 inch wedding cake?</h3><p class='body'>About 78 servings: 14 + 25 + 39 by the area method above.</p><h3>How big is a wedding cake slice?</h3><p class='body'>The industry-standard wedding slice is 1 × 2 inches, about 4 inches tall.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/wedding/wedding-drink-calculator.html'><span class='tag'>Wedding & Events</span><br><b>Wedding Drink Calculator</b><p>Estimate beer, wine and spirits quantities for a wedding or party from guest count, hours and drink split.</p></a><a class='tool' href='/wedding/wedding-table-seating-calculator.html'><span class='tag'>Wedding & Events</span><br><b>Wedding Table &amp; Seating Calculator</b><p>Calculate guest tables, chairs and linens from guest count and seats per table.</p></a><a class='tool' href='/wedding/tent-size-calculator.html'><span class='tag'>Wedding & Events</span><br><b>Tent Size Calculator</b><p>Estimate event tent square footage from guest count and layout style, with common tent sizes.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function servings(d){return d>0?Math.floor(Math.PI*Math.pow(d/2,2)/2):0;}
+function calc(){const parts=[num('t1'),num('t2'),num('t3'),num('t4')].map(servings);
+$('total').textContent=fmtN(parts.reduce((a,b)=>a+b,0));
+$('detail').textContent=parts.filter(p=>p>0).join(' + ')||'—';}
+onInput(calc);</script>
+</body>
+</html>

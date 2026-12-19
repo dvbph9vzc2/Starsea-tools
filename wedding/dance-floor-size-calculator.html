@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dance Floor Size Calculator — Area by Guest Count</title>
+<meta name="description" content="Estimate dance floor area from guest count, share of guests dancing and space per dancer.">
+<link rel="canonical" href="https://tools.starseateam.com/wedding/dance-floor-size-calculator.html">
+<meta property="og:title" content="Dance Floor Size Calculator — Area by Guest Count">
+<meta property="og:description" content="Estimate dance floor area from guest count, share of guests dancing and space per dancer.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/wedding/dance-floor-size-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What dance floor for 150 guests?", "acceptedAnswer": {"@type": "Answer", "text": "At 40% dancing and 4.5 sq ft per dancer: 60 dancers and 270 sq ft, so the next listed size is 18 \u00d7 18 ft (324 sq ft)."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Wedding & Events › Dance Floor Size Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Dance Floor Size Calculator</h1>
+<p class="body">Dance floor area from how many guests dance at once and the space allowed per dancer.</p>
+<section class="card"><div class="grid">
+<div><label>Guests</label><input id="guests" type="number" value="150" min="0"></div>
+<div><label>Guests dancing at once (%)</label><input id="share" type="number" value="40" min="0" max="100"></div>
+<div><label>Space per dancer (sq ft)</label><input id="per" type="number" value="4.5" min="1" step="0.5"></div>
+</div><div class="stats">
+<div class="stat"><b id="dancers">—</b><span>dancers at once</span></div>
+<div class="stat"><b id="area">—</b><span>floor area</span></div>
+<div class="stat"><b id="size">—</b><span>next listed floor size</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: guests × share dancing × square feet per dancer. Planning figures commonly assume roughly a third to a half of guests dance at once and about 4.5 sq ft per dancer; both figures here are yours to set. Listed sizes are common rental dance-floor footprints in 3 ft panel increments.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What dance floor for 150 guests?</h3><p class='body'>At 40% dancing and 4.5 sq ft per dancer: 60 dancers and 270 sq ft, so the next listed size is 18 × 18 ft (324 sq ft).</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/wedding/wedding-drink-calculator.html'><span class='tag'>Wedding & Events</span><br><b>Wedding Drink Calculator</b><p>Estimate beer, wine and spirits quantities for a wedding or party from guest count, hours and drink split.</p></a><a class='tool' href='/wedding/wedding-cake-servings-calculator.html'><span class='tag'>Wedding & Events</span><br><b>Wedding Cake Servings Calculator</b><p>Calculate wedding cake servings from round tier diameters using the standard 1×2 inch wedding slice.</p></a><a class='tool' href='/wedding/wedding-table-seating-calculator.html'><span class='tag'>Wedding & Events</span><br><b>Wedding Table &amp; Seating Calculator</b><p>Calculate guest tables, chairs and linens from guest count and seats per table.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const dancers=num('guests')*num('share')/100;
+const area=dancers*num('per');
+$('dancers').textContent=fmtN(Math.round(dancers));
+$('area').textContent=fmtN(Math.round(area))+' sq ft';
+const sides=[12,15,18,21,24,27,30];
+const fit=sides.find(s=>s*s>=area);
+$('size').textContent=fit?fit+' × '+fit+' ft ('+fmtN(fit*fit)+' sq ft)':'larger than listed sizes';}
+onInput(calc);</script>
+</body>
+</html>

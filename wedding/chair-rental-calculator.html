@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chair Rental Calculator — Chairs &amp; Cost for Events</title>
+<meta name="description" content="Calculate rental chairs and cost from guest count, number of seating sets and spare percentage.">
+<link rel="canonical" href="https://tools.starseateam.com/wedding/chair-rental-calculator.html">
+<meta property="og:title" content="Chair Rental Calculator — Chairs &amp; Cost for Events">
+<meta property="og:description" content="Calculate rental chairs and cost from guest count, number of seating sets and spare percentage.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/wedding/chair-rental-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many chairs for 120 guests, ceremony and reception?", "acceptedAnswer": {"@type": "Answer", "text": "With 5% spares: 126 chairs per set, 252 total. At $3.50 per chair the rental subtotal is $882."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Wedding & Events › Chair Rental Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Chair Rental Calculator</h1>
+<p class="body">Rental chairs and cost from guests, seating sets (for example ceremony plus reception) and spares.</p>
+<section class="card"><div class="grid">
+<div><label>Guests</label><input id="guests" type="number" value="120" min="0"></div>
+<div><label>Seating sets</label><input id="sets" type="number" value="2" min="1"></div>
+<div><label>Spare chairs per set (%)</label><input id="spare" type="number" value="5" min="0" step="1"></div>
+<div><label>Rental price per chair ($)</label><input id="price" type="number" value="3.50" min="0" step="0.25"></div>
+</div><div class="stats">
+<div class="stat"><b id="perset">—</b><span>chairs per set</span></div>
+<div class="stat"><b id="total">—</b><span>total chairs</span></div>
+<div class="stat"><b id="cost">—</b><span>rental cost</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: chairs per set = guests plus the spare percentage, rounded up; total = per-set chairs × sets. Two sets covers separate ceremony and reception seating; one set covers a single seating or chairs moved between spaces. Cost uses the per-chair price you enter, before delivery, setup and tax, which rental quotes itemize separately.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How many chairs for 120 guests, ceremony and reception?</h3><p class='body'>With 5% spares: 126 chairs per set, 252 total. At $3.50 per chair the rental subtotal is $882.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/wedding/wedding-drink-calculator.html'><span class='tag'>Wedding & Events</span><br><b>Wedding Drink Calculator</b><p>Estimate beer, wine and spirits quantities for a wedding or party from guest count, hours and drink split.</p></a><a class='tool' href='/wedding/wedding-cake-servings-calculator.html'><span class='tag'>Wedding & Events</span><br><b>Wedding Cake Servings Calculator</b><p>Calculate wedding cake servings from round tier diameters using the standard 1×2 inch wedding slice.</p></a><a class='tool' href='/wedding/wedding-table-seating-calculator.html'><span class='tag'>Wedding & Events</span><br><b>Wedding Table &amp; Seating Calculator</b><p>Calculate guest tables, chairs and linens from guest count and seats per table.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const perset=Math.ceil(num('guests')*(1+num('spare')/100));
+const total=perset*Math.max(1,num('sets'));
+$('perset').textContent=fmtN(perset);
+$('total').textContent=fmtN(total);
+$('cost').textContent=fmt$2(total*num('price'));}
+onInput(calc);</script>
+</body>
+</html>
