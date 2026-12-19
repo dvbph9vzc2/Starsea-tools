@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Molar Mass Calculator — Common Compounds</title>
+<meta name="description" content="Look up molar mass for common compounds and convert grams to moles.">
+<link rel="canonical" href="https://tools.starseateam.com/education/molar-mass-calculator.html">
+<meta property="og:title" content="Molar Mass Calculator — Common Compounds">
+<meta property="og:description" content="Look up molar mass for common compounds and convert grams to moles.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/education/molar-mass-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many moles in 100 g of water?", "acceptedAnswer": {"@type": "Answer", "text": "100 \u00f7 18.015 \u2248 5.55 moles."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Education › Molar Mass Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Molar Mass Calculator</h1>
+<p class="body">Molar mass of common compounds, and grams-to-moles conversion.</p>
+<section class="card"><div class="grid">
+<div><label>Compound</label><select id="compound">
+<option value="18.015">Water H₂O</option>
+<option value="44.01">Carbon dioxide CO₂</option>
+<option value="58.44">Sodium chloride NaCl</option>
+<option value="98.08">Sulfuric acid H₂SO₄</option>
+<option value="180.16">Glucose C₆H₁₂O₆</option>
+<option value="342.30">Sucrose C₁₂H₂₂O₁₁</option>
+<option value="40.00">Sodium hydroxide NaOH</option>
+<option value="100.09">Calcium carbonate CaCO₃</option>
+<option value="17.03">Ammonia NH₃</option>
+<option value="16.04">Methane CH₄</option></select></div>
+<div><label>Mass (g)</label><input id="mass" type="number" value="100" min="0" step="any"></div>
+</div><div class="stats">
+<div class="stat"><b id="mm">—</b><span>molar mass</span></div>
+<div class="stat"><b id="moles">—</b><span>moles</span></div>
+<div class="stat"><b id="molecules">—</b><span>molecules</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Molar mass sums the atomic weights of the atoms in the formula (H 1.008, C 12.011, O 15.999, Na 22.990, Cl 35.45, S 32.06, Ca 40.078, N 14.007). One mole contains 6.022×10²³ particles, Avogadro's number.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How many moles in 100 g of water?</h3><p class='body'>100 ÷ 18.015 ≈ 5.55 moles.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/education/gpa-calculator.html'><span class='tag'>Education</span><br><b>GPA Calculator</b><p>Calculate semester GPA from course grades and credits, and combine it with your cumulative GPA.</p></a><a class='tool' href='/education/grade-calculator.html'><span class='tag'>Education</span><br><b>Grade Calculator</b><p>Calculate your weighted course grade from assignments, quizzes and exams with different weights.</p></a><a class='tool' href='/education/final-grade-calculator.html'><span class='tag'>Education</span><br><b>Final Grade Calculator</b><p>Work out the final exam score you need to reach your target course grade.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const mm=parseFloat($('compound').value);
+const moles=num('mass')/mm;
+$('mm').textContent=fmtN(mm,3)+' g/mol';
+$('moles').textContent=fmtN(moles,4)+' mol';
+$('molecules').textContent=(moles*6.022e23).toExponential(3);}
+onInput(calc);</script>
+</body>
+</html>

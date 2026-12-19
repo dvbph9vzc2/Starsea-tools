@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Schengen 90/180 Calculator — Days Remaining</title>
+<meta name="description" content="Calculate Schengen short-stay days used and remaining under the 90-in-180 rule.">
+<link rel="canonical" href="https://tools.starseateam.com/travel/schengen-calculator.html">
+<meta property="og:title" content="Schengen 90/180 Calculator — Days Remaining">
+<meta property="og:description" content="Calculate Schengen short-stay days used and remaining under the 90-in-180 rule.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/travel/schengen-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do entry and exit days count?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 both the day of entry and the day of exit count as days of stay."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Travel › Schengen 90/180 Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Schengen 90/180 Calculator</h1>
+<p class="body">Days used in the rolling 180-day window, and days remaining.</p>
+<section class="card"><div class="grid">
+<div><label>Entry date (most recent trip)</label><input id="entry" type="date"></div>
+<div><label>Exit date (or today if inside)</label><input id="exit" type="date"></div>
+<div><label>Days already spent in prior trips (within 180 days)</label><input id="prior" type="number" value="0" min="0" max="90"></div>
+</div><div class="stats">
+<div class="stat"><b id="used">—</b><span>days used</span></div>
+<div class="stat"><b id="left">—</b><span>days remaining</span></div>
+</div></section>
+<div class='note'>General information only, not immigration advice; verify with official sources.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>The Schengen short-stay rule allows 90 days in any rolling 180-day period across the Schengen area combined; entry and exit days both count. The window rolls daily, so old days drop out as time passes. Long-stay visas and residence permits follow separate rules, and some nationalities are visa-exempt while others need a visa for the same 90 days.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Do entry and exit days count?</h3><p class='body'>Yes — both the day of entry and the day of exit count as days of stay.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/travel/time-zone-converter.html'><span class='tag'>Travel</span><br><b>Time Zone Converter</b><p>Convert a time between major world cities to schedule calls and meetings without mistakes.</p></a><a class='tool' href='/travel/currency-converter.html'><span class='tag'>Travel</span><br><b>Currency Converter</b><p>Convert between currencies with an editable exchange rate, plus a quick reference table.</p></a><a class='tool' href='/travel/trip-budget-calculator.html'><span class='tag'>Travel</span><br><b>Trip Budget Calculator</b><p>Budget a trip by flights, lodging, food, transport and activities, with per-day and per-person totals.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>const now=new Date();
+$('exit').value=now.toISOString().slice(0,10);
+const e=new Date(now);e.setDate(e.getDate()-20);
+$('entry').value=e.toISOString().slice(0,10);
+function calc(){if(!$('entry').value||!$('exit').value)return;
+const trip=Math.round((new Date($('exit').value)-new Date($('entry').value))/86400000)+1;
+const used=trip+num('prior');
+$('used').textContent=used+' days';
+$('left').textContent=Math.max(90-used,0)+' days';}
+onInput(calc);</script>
+</body>
+</html>

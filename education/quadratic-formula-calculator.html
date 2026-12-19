@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quadratic Formula Calculator — Solve ax² + bx + c = 0</title>
+<meta name="description" content="Solve quadratic equations showing discriminant, roots and vertex.">
+<link rel="canonical" href="https://tools.starseateam.com/education/quadratic-formula-calculator.html">
+<meta property="og:title" content="Quadratic Formula Calculator — Solve ax² + bx + c = 0">
+<meta property="og:description" content="Solve quadratic equations showing discriminant, roots and vertex.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/education/quadratic-formula-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does a negative discriminant mean?", "acceptedAnswer": {"@type": "Answer", "text": "The parabola does not cross the x-axis; roots are complex numbers."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Education › Quadratic Formula Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Quadratic Formula Calculator</h1>
+<p class="body">Roots, discriminant and vertex for ax² + bx + c = 0.</p>
+<section class="card"><div class="grid">
+<div><label>a</label><input id="a" type="number" value="1" step="any"></div>
+<div><label>b</label><input id="b" type="number" value="-5" step="any"></div>
+<div><label>c</label><input id="c" type="number" value="6" step="any"></div>
+</div><div class="stats">
+<div class="stat"><b id="roots">—</b><span>roots</span></div>
+<div class="stat"><b id="disc">—</b><span>discriminant</span></div>
+<div class="stat"><b id="vertex">—</b><span>vertex</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>x = (−b ± √(b²−4ac)) ÷ 2a. The discriminant b²−4ac determines the roots: positive gives two real roots, zero gives one repeated root, negative gives a complex conjugate pair. The vertex sits at x = −b/2a.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What does a negative discriminant mean?</h3><p class='body'>The parabola does not cross the x-axis; roots are complex numbers.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/education/gpa-calculator.html'><span class='tag'>Education</span><br><b>GPA Calculator</b><p>Calculate semester GPA from course grades and credits, and combine it with your cumulative GPA.</p></a><a class='tool' href='/education/grade-calculator.html'><span class='tag'>Education</span><br><b>Grade Calculator</b><p>Calculate your weighted course grade from assignments, quizzes and exams with different weights.</p></a><a class='tool' href='/education/final-grade-calculator.html'><span class='tag'>Education</span><br><b>Final Grade Calculator</b><p>Work out the final exam score you need to reach your target course grade.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const a=num('a'),b=num('b'),c=num('c');
+if(a===0){$('roots').textContent='a ≠ 0 required';return;}
+const d=b*b-4*a*c;
+$('disc').textContent=fmtN(d,3);
+if(d>0){const r1=(-b+Math.sqrt(d))/(2*a),r2=(-b-Math.sqrt(d))/(2*a);
+$('roots').textContent='x = '+fmtN(r1,4)+', '+fmtN(r2,4);}
+else if(d===0){$('roots').textContent='x = '+fmtN(-b/(2*a),4)+' (double root)';}
+else{const re=-b/(2*a),im=Math.sqrt(-d)/(2*a);
+$('roots').textContent='x = '+fmtN(re,4)+' ± '+fmtN(im,4)+'i';}
+const vx=-b/(2*a);
+$('vertex').textContent='('+fmtN(vx,3)+', '+fmtN(a*vx*vx+b*vx+c,3)+')';}
+onInput(calc);</script>
+</body>
+</html>

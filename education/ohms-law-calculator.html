@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ohm&#x27;s Law Calculator — Voltage, Current, Resistance, Power</title>
+<meta name="description" content="Calculate voltage, current, resistance and power from any two values.">
+<link rel="canonical" href="https://tools.starseateam.com/education/ohms-law-calculator.html">
+<meta property="og:title" content="Ohm&#x27;s Law Calculator — Voltage, Current, Resistance, Power">
+<meta property="og:description" content="Calculate voltage, current, resistance and power from any two values.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/education/ohms-law-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many watts is 12V at 2A?", "acceptedAnswer": {"@type": "Answer", "text": "24 watts, with a resistance of 6 ohms."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Education › Ohm&#x27;s Law Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Ohm&#x27;s Law Calculator</h1>
+<p class="body">Enter any two values; the other two follow from V = IR and P = VI.</p>
+<section class="card"><div class="grid">
+<div><label>Voltage (V)</label><input id="v" type="number" value="12" min="0" step="any"></div>
+<div><label>Current (A)</label><input id="i" type="number" value="2" min="0" step="any"></div>
+<div><label>Resistance (Ω) <small>leave 0 to solve</small></label><input id="r" type="number" value="0" min="0" step="any"></div>
+</div><div class="stats">
+<div class="stat"><b id="rout">—</b><span>resistance</span></div>
+<div class="stat"><b id="pout">—</b><span>power</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Ohm's law: V = I × R. Power: P = V × I, equivalently I²R or V²/R. These relations describe resistive DC circuits and resistive AC loads; motors and reactive loads add power-factor considerations.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How many watts is 12V at 2A?</h3><p class='body'>24 watts, with a resistance of 6 ohms.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/education/gpa-calculator.html'><span class='tag'>Education</span><br><b>GPA Calculator</b><p>Calculate semester GPA from course grades and credits, and combine it with your cumulative GPA.</p></a><a class='tool' href='/education/grade-calculator.html'><span class='tag'>Education</span><br><b>Grade Calculator</b><p>Calculate your weighted course grade from assignments, quizzes and exams with different weights.</p></a><a class='tool' href='/education/final-grade-calculator.html'><span class='tag'>Education</span><br><b>Final Grade Calculator</b><p>Work out the final exam score you need to reach your target course grade.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){let v=num('v'),i=num('i'),r=num('r');
+if(r>0&&i>0)v=i*r;
+if(r>0&&v>0)i=v/r;
+if(i>0&&v>0)r=v/i;
+$('rout').textContent=fmtN(r,3)+' Ω';
+$('pout').textContent=fmtN(v*i,3)+' W';}
+onInput(calc);</script>
+</body>
+</html>

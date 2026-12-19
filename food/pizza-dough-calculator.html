@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pizza Dough Calculator — Flour, Water, Yeast &amp; Salt by Weight</title>
+<meta name="description" content="Calculate pizza dough ingredient weights for any number and size of pizzas at your hydration.">
+<link rel="canonical" href="https://tools.starseateam.com/food/pizza-dough-calculator.html">
+<meta property="og:title" content="Pizza Dough Calculator — Flour, Water, Yeast &amp; Salt by Weight">
+<meta property="og:description" content="Calculate pizza dough ingredient weights for any number and size of pizzas at your hydration.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/food/pizza-dough-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much dough for a 12-inch pizza?", "acceptedAnswer": {"@type": "Answer", "text": "Commonly 250\u2013300 g depending on thickness preference."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Food & Cooking › Pizza Dough Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Pizza Dough Calculator</h1>
+<p class="body">Dough ball weight, hydration and ingredient grams — baker's percentages.</p>
+<section class="card"><div class="grid">
+<div><label>Number of pizzas</label><input id="count" type="number" value="4" min="1" max="50"></div>
+<div><label>Dough ball weight (g each)</label><input id="ball" type="number" value="250" min="100" max="600" step="10"></div>
+<div><label>Hydration (%)</label><input id="hyd" type="number" value="65" min="50" max="85"></div>
+<div><label>Salt (%)</label><input id="salt" type="number" value="2.5" min="0" max="4" step="0.1"></div>
+<div><label>Yeast (%)</label><input id="yeast" type="number" value="0.5" min="0" max="3" step="0.1"></div>
+</div><div class="stats">
+<div class="stat"><b id="flour">0 g</b><span>flour</span></div>
+<div class="stat"><b id="water">0 g</b><span>water</span></div>
+<div class="stat"><b id="saltg">0 g</b><span>salt</span></div>
+<div class="stat"><b id="yeastg">0 g</b><span>instant yeast</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Baker's percentage expresses every ingredient as a percentage of flour weight; hydration is water ÷ flour. Neapolitan dough is commonly 60–65% hydration, New York style around 62–65%, and high-hydration pan styles 70% and above. A 250 g ball typically stretches to about a 10–12 inch pizza.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How much dough for a 12-inch pizza?</h3><p class='body'>Commonly 250–300 g depending on thickness preference.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/food/sourdough-hydration-calculator.html'><span class='tag'>Food & Cooking</span><br><b>Sourdough Hydration Calculator</b><p>Calculate true sourdough hydration including flour and water from your starter.</p></a><a class='tool' href='/food/turkey-cooking-time-calculator.html'><span class='tag'>Food & Cooking</span><br><b>Turkey Cooking Time Calculator</b><p>Calculate turkey roasting time by weight, stuffed or unstuffed, at 325°F.</p></a><a class='tool' href='/food/coffee-ratio-calculator.html'><span class='tag'>Food & Cooking</span><br><b>Coffee Ratio Calculator</b><p>Calculate coffee and water amounts for pour over, French press and drip at any ratio.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const total=num('count')*num('ball');
+const parts=100+num('hyd')+num('salt')+num('yeast');
+const flour=total*100/parts;
+$('flour').textContent=fmtN(flour)+' g';
+$('water').textContent=fmtN(flour*num('hyd')/100)+' g';
+$('saltg').textContent=fmtN(flour*num('salt')/100,1)+' g';
+$('yeastg').textContent=fmtN(flour*num('yeast')/100,1)+' g';}
+onInput(calc);</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diamond Carat to mm Calculator — Size by Carat Weight</title>
+<meta name="description" content="Convert diamond carat weight to approximate diameter in millimeters for round stones.">
+<link rel="canonical" href="https://tools.starseateam.com/beauty/diamond-carat-calculator.html">
+<meta property="og:title" content="Diamond Carat to mm Calculator — Size by Carat Weight">
+<meta property="og:description" content="Convert diamond carat weight to approximate diameter in millimeters for round stones.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/beauty/diamond-carat-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How big is a 1 carat diamond in mm?", "acceptedAnswer": {"@type": "Answer", "text": "About 6.5 mm diameter for a round brilliant of standard proportions."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Beauty › Diamond Carat Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Diamond Carat Calculator</h1>
+<p class="body">Carat weight to millimeter diameter for round brilliant diamonds.</p>
+<section class="card"><div class="grid">
+<div><label>Carat weight</label><input id="carat" type="number" value="1" min="0.1" max="5" step="0.1"></div>
+</div><div class="stats">
+<div class="stat"><b id="mm">—</b><span>diameter (round)</span></div>
+<div class="stat"><b id="grams">—</b><span>weight in grams</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>One carat is 0.2 grams. A well-proportioned 1.00 ct round brilliant measures about 6.5 mm across; diameter scales with the cube root of weight, so a 2 ct stone is about 8.2 mm — roughly 26% wider, not twice. Cut proportions shift face-up size at the same carat weight.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How big is a 1 carat diamond in mm?</h3><p class='body'>About 6.5 mm diameter for a round brilliant of standard proportions.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/beauty/skincare-routine-builder.html'><span class='tag'>Beauty</span><br><b>Skincare Routine Builder</b><p>Build a morning and evening skincare routine by skin type and main concern, in the right order.</p></a><a class='tool' href='/beauty/sunscreen-amount-calculator.html'><span class='tag'>Beauty</span><br><b>Sunscreen Amount Calculator</b><p>Calculate how much sunscreen to apply to face and body, and when to reapply.</p></a><a class='tool' href='/beauty/makeup-expiry-calculator.html'><span class='tag'>Beauty</span><br><b>Makeup Expiry Calculator</b><p>Check makeup and skincare expiry from product type and opening date (PAO).</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const c=num('carat');
+$('mm').textContent=fmtN(6.5*Math.cbrt(c),2)+' mm';
+$('grams').textContent=fmtN(c*0.2,3)+' g';}
+onInput(calc);</script>
+</body>
+</html>

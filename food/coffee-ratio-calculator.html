@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coffee Ratio Calculator — Grams of Coffee to Water</title>
+<meta name="description" content="Calculate coffee and water amounts for pour over, French press and drip at any ratio.">
+<link rel="canonical" href="https://tools.starseateam.com/food/coffee-ratio-calculator.html">
+<meta property="og:title" content="Coffee Ratio Calculator — Grams of Coffee to Water">
+<meta property="og:description" content="Calculate coffee and water amounts for pour over, French press and drip at any ratio.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/food/coffee-ratio-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much coffee for 500 ml of water?", "acceptedAnswer": {"@type": "Answer", "text": "At 1:16, about 31 g of ground coffee."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Food & Cooking › Coffee Ratio Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Coffee Ratio Calculator</h1>
+<p class="body">Coffee-to-water ratios in grams — 1:15, 1:16, 1:17 and beyond.</p>
+<section class="card"><div class="grid">
+<div><label>Water (ml / g)</label><input id="water" type="number" value="500" min="0" step="50"></div>
+<div><label>Ratio (1 : x)</label><input id="ratio" type="number" value="16" min="10" max="20" step="0.5"></div>
+</div><div class="stats">
+<div class="stat"><b id="coffee">0 g</b><span>ground coffee</span></div>
+<div class="stat"><b id="tbsp">0</b><span>tablespoons (approx)</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Ratios are by weight: 1:15 is stronger, 1:17 lighter. Pour-over recipes commonly use 1:15 to 1:17; French press often 1:12 to 1:15; espresso is a different system entirely at roughly 1:2 coffee to liquid out. One tablespoon of ground coffee weighs about 5–6 g, varying with grind and roast.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How much coffee for 500 ml of water?</h3><p class='body'>At 1:16, about 31 g of ground coffee.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/food/pizza-dough-calculator.html'><span class='tag'>Food & Cooking</span><br><b>Pizza Dough Calculator</b><p>Calculate pizza dough ingredient weights for any number and size of pizzas at your hydration.</p></a><a class='tool' href='/food/sourdough-hydration-calculator.html'><span class='tag'>Food & Cooking</span><br><b>Sourdough Hydration Calculator</b><p>Calculate true sourdough hydration including flour and water from your starter.</p></a><a class='tool' href='/food/turkey-cooking-time-calculator.html'><span class='tag'>Food & Cooking</span><br><b>Turkey Cooking Time Calculator</b><p>Calculate turkey roasting time by weight, stuffed or unstuffed, at 325°F.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const g=num('water')/num('ratio');
+$('coffee').textContent=fmtN(g,1)+' g';
+$('tbsp').textContent=fmtN(g/5.5,1);}
+onInput(calc);</script>
+</body>
+</html>

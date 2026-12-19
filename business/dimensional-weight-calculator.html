@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dimensional Weight Calculator — Shipping DIM Weight</title>
+<meta name="description" content="Calculate dimensional (volumetric) weight and billable weight for parcels.">
+<link rel="canonical" href="https://tools.starseateam.com/business/dimensional-weight-calculator.html">
+<meta property="og:title" content="Dimensional Weight Calculator — Shipping DIM Weight">
+<meta property="og:description" content="Calculate dimensional (volumetric) weight and billable weight for parcels.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/business/dimensional-weight-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is DIM weight for a 20\u00d716\u00d712 box?", "acceptedAnswer": {"@type": "Answer", "text": "20\u00d716\u00d712 \u00f7 139 \u2248 27.6 lb, billed as 28 lb if heavier than actual weight."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Business › Dimensional Weight Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Dimensional Weight Calculator</h1>
+<p class="body">Carriers bill the greater of actual and dimensional weight — here is both.</p>
+<section class="card"><div class="grid">
+<div><label>Length (in)</label><input id="l" type="number" value="20" min="0" step="0.5"></div>
+<div><label>Width (in)</label><input id="w" type="number" value="16" min="0" step="0.5"></div>
+<div><label>Height (in)</label><input id="h" type="number" value="12" min="0" step="0.5"></div>
+<div><label>Actual weight (lb)</label><input id="actual" type="number" value="15" min="0" step="0.5"></div>
+<div><label>DIM divisor</label><select id="divisor">
+<option value="139" selected>139 (UPS/FedEx domestic)</option>
+<option value="166">166 (international air)</option>
+<option value="194">194 (some postal)</option></select></div>
+</div><div class="stats">
+<div class="stat"><b id="dim">—</b><span>dimensional weight</span></div>
+<div class="stat"><b id="billable">—</b><span>billable weight</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Dimensional weight = length × width × height ÷ divisor, with dimensions in inches and result in pounds. Major US carriers use a divisor of 139 for domestic ground and air; international air freight commonly uses 166 (equivalent to 6,000 cm³/kg). Carriers round dimensions and billable weight up to the next whole pound.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What is DIM weight for a 20×16×12 box?</h3><p class='body'>20×16×12 ÷ 139 ≈ 27.6 lb, billed as 28 lb if heavier than actual weight.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/business/profit-margin-calculator.html'><span class='tag'>Business</span><br><b>Profit Margin Calculator</b><p>Calculate profit margin, markup and the selling price needed for any target margin.</p></a><a class='tool' href='/business/youtube-money-calculator.html'><span class='tag'>Business</span><br><b>YouTube Money Calculator</b><p>Estimate YouTube ad revenue from monthly views and RPM by niche, plus sponsorship value.</p></a><a class='tool' href='/business/etsy-fee-calculator.html'><span class='tag'>Business</span><br><b>Etsy Fee Calculator</b><p>Calculate Etsy fees per sale: listing, transaction and payment processing, plus your profit after costs.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const dim=num('l')*num('w')*num('h')/parseFloat($('divisor').value);
+$('dim').textContent=fmtN(dim,1)+' lb';
+$('billable').textContent=fmtN(Math.max(dim,num('actual')),1)+' lb';}
+onInput(calc);</script>
+</body>
+</html>

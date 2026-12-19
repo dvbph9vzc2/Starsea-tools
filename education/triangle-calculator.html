@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Triangle Calculator — Area, Perimeter &amp; Angles</title>
+<meta name="description" content="Calculate triangle area, perimeter and angles from three side lengths.">
+<link rel="canonical" href="https://tools.starseateam.com/education/triangle-calculator.html">
+<meta property="og:title" content="Triangle Calculator — Area, Perimeter &amp; Angles">
+<meta property="og:description" content="Calculate triangle area, perimeter and angles from three side lengths.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/education/triangle-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the area of a 3-4-5 triangle?", "acceptedAnswer": {"@type": "Answer", "text": "6 square units, with angles about 36.9\u00b0, 53.1\u00b0 and 90\u00b0."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Education › Triangle Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Triangle Calculator</h1>
+<p class="body">Three sides in: area, perimeter and all three angles out.</p>
+<section class="card"><div class="grid">
+<div><label>Side a</label><input id="a" type="number" value="3" min="0" step="any"></div>
+<div><label>Side b</label><input id="b" type="number" value="4" min="0" step="any"></div>
+<div><label>Side c</label><input id="c" type="number" value="5" min="0" step="any"></div>
+</div><div class="stats">
+<div class="stat"><b id="area">—</b><span>area</span></div>
+<div class="stat"><b id="perim">—</b><span>perimeter</span></div>
+<div class="stat"><b id="angles">—</b><span>angles (°)</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Area uses Heron's formula with semiperimeter s = (a+b+c)/2. Angles come from the law of cosines. Three lengths form a triangle only when each pair sums to more than the third side.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What is the area of a 3-4-5 triangle?</h3><p class='body'>6 square units, with angles about 36.9°, 53.1° and 90°.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/education/gpa-calculator.html'><span class='tag'>Education</span><br><b>GPA Calculator</b><p>Calculate semester GPA from course grades and credits, and combine it with your cumulative GPA.</p></a><a class='tool' href='/education/grade-calculator.html'><span class='tag'>Education</span><br><b>Grade Calculator</b><p>Calculate your weighted course grade from assignments, quizzes and exams with different weights.</p></a><a class='tool' href='/education/final-grade-calculator.html'><span class='tag'>Education</span><br><b>Final Grade Calculator</b><p>Work out the final exam score you need to reach your target course grade.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const a=num('a'),b=num('b'),c=num('c');
+if(a+b<=c||a+c<=b||b+c<=a){$('area').textContent='invalid triangle';
+$('perim').textContent='—';$('angles').textContent='—';return;}
+const s=(a+b+c)/2;
+$('area').textContent=fmtN(Math.sqrt(s*(s-a)*(s-b)*(s-c)),4);
+$('perim').textContent=fmtN(a+b+c,4);
+const A=Math.acos((b*b+c*c-a*a)/(2*b*c))*180/Math.PI;
+const B=Math.acos((a*a+c*c-b*b)/(2*a*c))*180/Math.PI;
+$('angles').textContent=fmtN(A,1)+', '+fmtN(B,1)+', '+fmtN(180-A-B,1);}
+onInput(calc);</script>
+</body>
+</html>
