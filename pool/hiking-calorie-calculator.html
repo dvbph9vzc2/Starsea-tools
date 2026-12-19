@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hiking Calorie Calculator — Distance, Elevation and Pack</title>
+<meta name="description" content="Estimate hiking calories burned from body weight, distance, elevation gain and pack weight, with the model stated.">
+<link rel="canonical" href="https://tools.starseateam.com/pool/hiking-calorie-calculator.html">
+<meta property="og:title" content="Hiking Calorie Calculator — Distance, Elevation and Pack">
+<meta property="og:description" content="Estimate hiking calories burned from body weight, distance, elevation gain and pack weight, with the model stated.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/pool/hiking-calorie-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many calories does a 10 km hike with 500 m gain burn?", "acceptedAnswer": {"@type": "Answer", "text": "For a 70 kg hiker with a 10 kg pack, roughly 950\u20131,000 kcal by this model."}}, {"@type": "Question", "name": "Does downhill burn calories too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, eccentric braking costs energy, but this simple model does not add a separate downhill term."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a><a href="/#weather">Weather</a><a href="/#electrical">Electrical</a><a href="/#pool">Pool &amp; Outdoor</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Pool & Outdoor › Hiking Calorie Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Hiking Calorie Calculator</h1>
+<p class="body">Distance sets the base cost of a hike; climbing adds the rest. Enter your numbers for an estimate with its assumptions shown.</p>
+<section class="card"><div class="grid">
+<div><label>Body weight (kg)</label><input id="w" type="number" value="70" min="20" step="1"></div>
+<div><label>Pack weight (kg)</label><input id="pack" type="number" value="10" min="0" step="1"></div>
+<div><label>Distance (km)</label><input id="dist" type="number" value="10" min="0" step="0.5"></div>
+<div><label>Elevation gain (m)</label><input id="gain" type="number" value="500" min="0" step="50"></div>
+</div><div class="stats">
+<div class="stat"><b id="tot">—</b><span>estimated calories (kcal)</span></div>
+<div class="stat"><b id="flat">—</b><span>distance part (kcal)</span></div>
+<div class="stat"><b id="climb">—</b><span>climbing part (kcal)</span></div>
+</div></section>
+<div class='note'>Estimate from the stated assumptions — actual needs vary with weather, terrain, fitness and conditions. General information only, not medical or safety advice.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: distance cost ≈ 0.75 kcal per kg of total mass (body + pack) per km on moderate trail; climbing cost = mass × 9.81 × gain ÷ 4184 ÷ 0.25, using about 25% muscular efficiency for lifting mass against gravity. Example: 70 kg hiker, 10 kg pack, 10 km, 500 m gain ≈ 600 + 375 ≈ 975 kcal. Rough terrain, snow, pace and downhill braking all move the real number; treat the result as a planning estimate with wide error bars, not a measurement.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How many calories does a 10 km hike with 500 m gain burn?</h3><p class='body'>For a 70 kg hiker with a 10 kg pack, roughly 950–1,000 kcal by this model.</p><h3>Does downhill burn calories too?</h3><p class='body'>Yes, eccentric braking costs energy, but this simple model does not add a separate downhill term.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/pool/pool-chlorine-calculator.html'><span class='tag'>Pool & Outdoor</span><br><b>Pool Chlorine Calculator</b><p>Calculate how much liquid or granular chlorine raises free chlorine by a target ppm for your pool volume, with concentration assumptions stated.</p></a><a class='tool' href='/pool/pool-heating-cost-calculator.html'><span class='tag'>Pool & Outdoor</span><br><b>Pool Heating Cost Calculator</b><p>Estimate the energy, heating time and fuel cost to raise pool water temperature, from volume, heater size and efficiency.</p></a><a class='tool' href='/pool/pool-pump-flow-calculator.html'><span class='tag'>Pool & Outdoor</span><br><b>Pool Pump Flow Calculator</b><p>Calculate the pump flow rate in gallons per minute for a target pool turnover time, plus daily running cost from pump watts.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const m=Math.max(0,num('w'))+Math.max(0,num('pack'));
+const flat=0.75*m*Math.max(0,num('dist'));
+const climb=m*9.81*Math.max(0,num('gain'))/4184/0.25;
+$('flat').textContent=fmtN(flat);$('climb').textContent=fmtN(climb);$('tot').textContent=fmtN(flat+climb);}
+onInput(calc);</script>
+</body>
+</html>

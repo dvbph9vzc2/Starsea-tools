@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campfire Wood Calculator — Firewood by Hours and Fire Size</title>
+<meta name="description" content="Estimate firewood weight and bundles for a campfire from burn hours and fire size, with burn-rate assumptions stated.">
+<link rel="canonical" href="https://tools.starseateam.com/pool/campfire-wood-calculator.html">
+<meta property="og:title" content="Campfire Wood Calculator — Firewood by Hours and Fire Size">
+<meta property="og:description" content="Estimate firewood weight and bundles for a campfire from burn hours and fire size, with burn-rate assumptions stated.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/pool/campfire-wood-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much wood for a 4-hour medium campfire?", "acceptedAnswer": {"@type": "Answer", "text": "About 24 lb at 6 lb per hour \u2014 roughly two 15 lb bundles with margin."}}, {"@type": "Question", "name": "Does wood species matter?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Dense hardwoods burn longer per pound than softwoods, and wet wood wastes heat boiling off water."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a><a href="/#weather">Weather</a><a href="/#electrical">Electrical</a><a href="/#pool">Pool &amp; Outdoor</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Pool & Outdoor › Campfire Wood Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Campfire Wood Calculator</h1>
+<p class="body">Firewood planning is burn rate times hours. Pick a fire size and duration for weight and bundle equivalents.</p>
+<section class="card"><div class="grid">
+<div><label>Fire duration (hours)</label><input id="hrs" type="number" value="4" min="0" step="0.5"></div>
+<div><label>Fire size</label><select id="size">
+<option value="3">Small (cooking fire)</option>
+<option value="6" selected>Medium (campfire)</option>
+<option value="10">Large (group fire)</option>
+</select></div>
+<div><label>Bundle weight (lb)</label><input id="bundle" type="number" value="15" min="1" step="1"></div>
+</div><div class="stats">
+<div class="stat"><b id="lb">—</b><span>firewood (lb)</span></div>
+<div class="stat"><b id="kg">—</b><span>firewood (kg)</span></div>
+<div class="stat"><b id="bundles">—</b><span>bundles</span></div>
+</div></section>
+<div class='note'>Estimate from the stated assumptions — actual needs vary with weather, terrain, fitness and conditions. General information only, not medical or safety advice.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Assumptions: burn rates of roughly 3 lb/hour for a small cooking fire, 6 lb/hour for a medium campfire and 10 lb/hour for a large group fire, using seasoned hardwood. Softwood, wet wood and wind all change the rate substantially. A full cord of seasoned hardwood typically weighs on the order of 2,000–3,000 lb depending on species and moisture. Follow local fire rules, burn bans and Leave No Trace guidance; this page only estimates quantity.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How much wood for a 4-hour medium campfire?</h3><p class='body'>About 24 lb at 6 lb per hour — roughly two 15 lb bundles with margin.</p><h3>Does wood species matter?</h3><p class='body'>Yes. Dense hardwoods burn longer per pound than softwoods, and wet wood wastes heat boiling off water.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/pool/pool-chlorine-calculator.html'><span class='tag'>Pool & Outdoor</span><br><b>Pool Chlorine Calculator</b><p>Calculate how much liquid or granular chlorine raises free chlorine by a target ppm for your pool volume, with concentration assumptions stated.</p></a><a class='tool' href='/pool/pool-heating-cost-calculator.html'><span class='tag'>Pool & Outdoor</span><br><b>Pool Heating Cost Calculator</b><p>Estimate the energy, heating time and fuel cost to raise pool water temperature, from volume, heater size and efficiency.</p></a><a class='tool' href='/pool/pool-pump-flow-calculator.html'><span class='tag'>Pool & Outdoor</span><br><b>Pool Pump Flow Calculator</b><p>Calculate the pump flow rate in gallons per minute for a target pool turnover time, plus daily running cost from pump watts.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const rate=parseFloat(document.getElementById('size').value);
+const lb=rate*Math.max(0,num('hrs'));
+$('lb').textContent=fmtN(lb);$('kg').textContent=fmtN(lb*0.4536);
+$('bundles').textContent=fmtN(lb/Math.max(1,num('bundle')),1);}
+onInput(calc);</script>
+</body>
+</html>

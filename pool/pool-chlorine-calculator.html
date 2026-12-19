@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pool Chlorine Calculator — Dose by Gallons and Target ppm</title>
+<meta name="description" content="Calculate how much liquid or granular chlorine raises free chlorine by a target ppm for your pool volume, with concentration assumptions stated.">
+<link rel="canonical" href="https://tools.starseateam.com/pool/pool-chlorine-calculator.html">
+<meta property="og:title" content="Pool Chlorine Calculator — Dose by Gallons and Target ppm">
+<meta property="og:description" content="Calculate how much liquid or granular chlorine raises free chlorine by a target ppm for your pool volume, with concentration assumptions stated.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/pool/pool-chlorine-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much 12.5% liquid chlorine raises 15,000 gallons by 2 ppm?", "acceptedAnswer": {"@type": "Answer", "text": "About 26 fluid ounces by the mass calculation above, assuming fresh product at full labeled strength."}}, {"@type": "Question", "name": "Why did my chlorine drop faster than expected?", "acceptedAnswer": {"@type": "Answer", "text": "Sunlight without stabilizer, warm water, algae and heavy use all consume chlorine. The dose math sets the starting level; consumption rate is separate."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a><a href="/#weather">Weather</a><a href="/#electrical">Electrical</a><a href="/#pool">Pool &amp; Outdoor</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Pool & Outdoor › Pool Chlorine Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Pool Chlorine Calculator</h1>
+<p class="body">Enter pool volume, current and target free chlorine, and product strength for the dose that bridges the gap.</p>
+<section class="card"><div class="grid">
+<div><label>Pool volume (gallons)</label><input id="gal" type="number" value="15000" min="0" step="500"></div>
+<div><label>Current free chlorine (ppm)</label><input id="cur" type="number" value="1" min="0" step="0.5"></div>
+<div><label>Target free chlorine (ppm)</label><input id="tgt" type="number" value="3" min="0" step="0.5"></div>
+<div><label>Product</label><select id="prod">
+<option value="liq125">Liquid chlorine 12.5%</option>
+<option value="liq10">Liquid chlorine 10%</option>
+<option value="calhypo">Cal-hypo granular 65%</option>
+<option value="dichlor">Dichlor granular 56%</option>
+</select></div>
+</div><div class="stats">
+<div class="stat"><b id="dose">—</b><span id="doseunit">dose</span></div>
+<div class="stat"><b id="pure">—</b><span>pure chlorine needed (g)</span></div>
+<div class="stat"><b id="delta">—</b><span>increase (ppm)</span></div>
+</div></section>
+<div class='note'>General information only — pool chemicals are hazardous: follow the product label and safety instructions, never mix chemicals, and test water after dosing. This page does arithmetic, not a dosing prescription.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: 1 ppm = 1 mg of chlorine per liter, so pure chlorine needed (g) = gallons × 3.785 × ppm increase ÷ 1000. Product dose divides by the labeled available-chlorine fraction; liquid results assume solution density ≈ 1.2 g/ml and are approximate — check the strength printed on your container, since liquid chlorine weakens with age and heat. Worked check: 15,000 gallons raised 2 ppm needs about 114 g pure chlorine, roughly 26 fl oz of fresh 12.5% liquid. Sunlight, bather load and stabilizer (CYA) change how long the level holds; this calculation only covers the immediate increase.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How much 12.5% liquid chlorine raises 15,000 gallons by 2 ppm?</h3><p class='body'>About 26 fluid ounces by the mass calculation above, assuming fresh product at full labeled strength.</p><h3>Why did my chlorine drop faster than expected?</h3><p class='body'>Sunlight without stabilizer, warm water, algae and heavy use all consume chlorine. The dose math sets the starting level; consumption rate is separate.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/pool/pool-heating-cost-calculator.html'><span class='tag'>Pool & Outdoor</span><br><b>Pool Heating Cost Calculator</b><p>Estimate the energy, heating time and fuel cost to raise pool water temperature, from volume, heater size and efficiency.</p></a><a class='tool' href='/pool/pool-pump-flow-calculator.html'><span class='tag'>Pool & Outdoor</span><br><b>Pool Pump Flow Calculator</b><p>Calculate the pump flow rate in gallons per minute for a target pool turnover time, plus daily running cost from pump watts.</p></a><a class='tool' href='/pool/saltwater-pool-salt-calculator.html'><span class='tag'>Pool & Outdoor</span><br><b>Saltwater Pool Salt Calculator</b><p>Calculate pounds of pool salt needed to reach a target salinity in ppm from current reading and pool volume.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const gal=Math.max(0,num('gal')),d=Math.max(0,num('tgt')-num('cur'));
+const pure=gal*3.785*d/1000;const p=document.getElementById('prod').value;let dose,unit;
+if(p==='liq125'||p==='liq10'){const s=p==='liq125'?0.125:0.10;dose=pure/s/1.2/29.57;unit='liquid chlorine (fl oz)';}
+else{const s=p==='calhypo'?0.65:0.56;dose=pure/s/28.35;unit='granular chlorine (oz by weight)';}
+$('dose').textContent=fmtN(dose,1);$('doseunit').textContent=unit;
+$('pure').textContent=fmtN(pure);$('delta').textContent=fmtN(d,1);}
+onInput(calc);</script>
+</body>
+</html>

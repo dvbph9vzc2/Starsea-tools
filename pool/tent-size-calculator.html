@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tent Size Calculator — Floor Area per Person</title>
+<meta name="description" content="Estimate tent floor area and footprint dimensions from number of sleepers and space allowance per person.">
+<link rel="canonical" href="https://tools.starseateam.com/pool/tent-size-calculator.html">
+<meta property="og:title" content="Tent Size Calculator — Floor Area per Person">
+<meta property="og:description" content="Estimate tent floor area and footprint dimensions from number of sleepers and space allowance per person.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/pool/tent-size-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much floor area for two sleepers?", "acceptedAnswer": {"@type": "Answer", "text": "At 25 sq ft each plus 5 sq ft of gear, about 55 sq ft \u2014 roughly an 8.6 \u00d7 6.4 ft footprint."}}, {"@type": "Question", "name": "Why do 2-person tents feel tight?", "acceptedAnswer": {"@type": "Answer", "text": "Ratings are usually based on pad width side by side, with little allowance for gear or sitting room."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a><a href="/#weather">Weather</a><a href="/#electrical">Electrical</a><a href="/#pool">Pool &amp; Outdoor</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Pool & Outdoor › Tent Size Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Tent Size Calculator</h1>
+<p class="body">Tent person ratings assume tight sleeping-pad spacing. Enter sleepers and your space allowance for a realistic floor area.</p>
+<section class="card"><div class="grid">
+<div><label>Sleepers</label><input id="ppl" type="number" value="2" min="1" step="1"></div>
+<div><label>Space per person (sq ft)</label><input id="sp" type="number" value="25" min="10" step="1"></div>
+<div><label>Extra gear area (sq ft)</label><input id="gear" type="number" value="5" min="0" step="1"></div>
+</div><div class="stats">
+<div class="stat"><b id="area">—</b><span>floor area (sq ft)</span></div>
+<div class="stat"><b id="m2">—</b><span>floor area (m²)</span></div>
+<div class="stat"><b id="dims">—</b><span>example footprint (ft, 4:3)</span></div>
+</div></section>
+<div class='note'>Estimate from the stated assumptions — actual needs vary with weather, terrain, fitness and conditions. General information only, not medical or safety advice.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: floor area = sleepers × allowance + gear area. A standard sleeping pad is about 20 × 72 in (10 sq ft), so manufacturer person ratings near 15–20 sq ft per person leave little room beyond pads; 25–30 sq ft per person is a common comfort planning value. The example footprint keeps a 4:3 ratio purely for scale. Vestibules, wall slope and peak height change usable space in ways floor area alone does not capture.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How much floor area for two sleepers?</h3><p class='body'>At 25 sq ft each plus 5 sq ft of gear, about 55 sq ft — roughly an 8.6 × 6.4 ft footprint.</p><h3>Why do 2-person tents feel tight?</h3><p class='body'>Ratings are usually based on pad width side by side, with little allowance for gear or sitting room.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/pool/pool-chlorine-calculator.html'><span class='tag'>Pool & Outdoor</span><br><b>Pool Chlorine Calculator</b><p>Calculate how much liquid or granular chlorine raises free chlorine by a target ppm for your pool volume, with concentration assumptions stated.</p></a><a class='tool' href='/pool/pool-heating-cost-calculator.html'><span class='tag'>Pool & Outdoor</span><br><b>Pool Heating Cost Calculator</b><p>Estimate the energy, heating time and fuel cost to raise pool water temperature, from volume, heater size and efficiency.</p></a><a class='tool' href='/pool/pool-pump-flow-calculator.html'><span class='tag'>Pool & Outdoor</span><br><b>Pool Pump Flow Calculator</b><p>Calculate the pump flow rate in gallons per minute for a target pool turnover time, plus daily running cost from pump watts.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const a=Math.max(0,num('ppl'))*Math.max(0,num('sp'))+Math.max(0,num('gear'));
+$('area').textContent=fmtN(a);$('m2').textContent=fmtN(a*0.0929,1);
+const w=Math.sqrt(a*4/3),l=a/Math.max(w,0.1);
+$('dims').textContent=fmtN(w,1)+' × '+fmtN(l,1);}
+onInput(calc);</script>
+</body>
+</html>

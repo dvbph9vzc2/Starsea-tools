@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Camping Food Planner — Calories and Food Weight by Days</title>
+<meta name="description" content="Estimate total food calories and pack weight for a camping trip from people, days and daily calorie target.">
+<link rel="canonical" href="https://tools.starseateam.com/pool/camping-food-planner.html">
+<meta property="og:title" content="Camping Food Planner — Calories and Food Weight by Days">
+<meta property="og:description" content="Estimate total food calories and pack weight for a camping trip from people, days and daily calorie target.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/pool/camping-food-planner.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much food for 2 people, 3 days at 3,000 kcal?", "acceptedAnswer": {"@type": "Answer", "text": "18,000 kcal total; at 4.5 kcal/g that is about 4.0 kg (8.8 lb) of food before packaging."}}, {"@type": "Question", "name": "What calorie density should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Weigh a sample day of your actual menu and divide its calories by grams \u2014 that beats any generic value."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a><a href="/#weather">Weather</a><a href="/#electrical">Electrical</a><a href="/#pool">Pool &amp; Outdoor</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Pool & Outdoor › Camping Food Planner</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Camping Food Planner</h1>
+<p class="body">Backpacking food planning is calories divided by calorie density. Enter group size and trip length for totals.</p>
+<section class="card"><div class="grid">
+<div><label>People</label><input id="ppl" type="number" value="2" min="1" step="1"></div>
+<div><label>Days</label><input id="days" type="number" value="3" min="1" step="1"></div>
+<div><label>Calories per person per day</label><input id="kcal" type="number" value="3000" min="1000" step="100"></div>
+<div><label>Food calorie density (kcal per gram)</label><input id="dens" type="number" value="4.5" min="1" max="9" step="0.1"></div>
+</div><div class="stats">
+<div class="stat"><b id="tot">—</b><span>total calories (kcal)</span></div>
+<div class="stat"><b id="kg">—</b><span>food weight (kg)</span></div>
+<div class="stat"><b id="lb">—</b><span>food weight (lb)</span></div>
+</div></section>
+<div class='note'>Estimate from the stated assumptions — actual needs vary with weather, terrain, fitness and conditions. General information only, not medical or safety advice.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: total kcal = people × days × kcal per person per day; food weight = total kcal ÷ calorie density. Dry trail foods run roughly 4–5.5 kcal/g (nuts and oils higher, fresh food far lower). Daily needs vary widely with body size, distance, elevation and temperature — 3,000 kcal is a planning placeholder, not a prescription. Packaging, water for rehydrating and a safety margin add weight beyond the food itself.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How much food for 2 people, 3 days at 3,000 kcal?</h3><p class='body'>18,000 kcal total; at 4.5 kcal/g that is about 4.0 kg (8.8 lb) of food before packaging.</p><h3>What calorie density should I use?</h3><p class='body'>Weigh a sample day of your actual menu and divide its calories by grams — that beats any generic value.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/pool/pool-chlorine-calculator.html'><span class='tag'>Pool & Outdoor</span><br><b>Pool Chlorine Calculator</b><p>Calculate how much liquid or granular chlorine raises free chlorine by a target ppm for your pool volume, with concentration assumptions stated.</p></a><a class='tool' href='/pool/pool-heating-cost-calculator.html'><span class='tag'>Pool & Outdoor</span><br><b>Pool Heating Cost Calculator</b><p>Estimate the energy, heating time and fuel cost to raise pool water temperature, from volume, heater size and efficiency.</p></a><a class='tool' href='/pool/pool-pump-flow-calculator.html'><span class='tag'>Pool & Outdoor</span><br><b>Pool Pump Flow Calculator</b><p>Calculate the pump flow rate in gallons per minute for a target pool turnover time, plus daily running cost from pump watts.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const tot=Math.max(0,num('ppl'))*Math.max(0,num('days'))*Math.max(0,num('kcal'));
+const g=tot/Math.max(1,num('dens'));
+$('tot').textContent=fmtN(tot);$('kg').textContent=fmtN(g/1000,1);$('lb').textContent=fmtN(g/453.6,1);}
+onInput(calc);</script>
+</body>
+</html>
