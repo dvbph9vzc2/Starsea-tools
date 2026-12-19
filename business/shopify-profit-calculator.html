@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopify Profit Calculator — Fees &amp; Margin Per Order</title>
+<meta name="description" content="Calculate Shopify transaction fees and true profit per order after product and shipping costs.">
+<link rel="canonical" href="https://tools.starseateam.com/business/shopify-profit-calculator.html">
+<meta property="og:title" content="Shopify Profit Calculator — Fees &amp; Margin Per Order">
+<meta property="og:description" content="Calculate Shopify transaction fees and true profit per order after product and shipping costs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/business/shopify-profit-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Shopify take a cut of sales?", "acceptedAnswer": {"@type": "Answer", "text": "With Shopify Payments, only the card processing fee. Using external gateways adds a transaction fee on top."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Business › Shopify Profit Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Shopify Profit Calculator</h1>
+<p class="body">Subscription aside, what does each order actually leave you?</p>
+<section class="card"><div class="grid">
+<div><label>Order value ($)</label><input id="order" type="number" value="60" min="0" step="1"></div>
+<div><label>Product cost ($)</label><input id="cost" type="number" value="22" min="0" step="1"></div>
+<div><label>Shipping cost ($)</label><input id="ship" type="number" value="6" min="0" step="0.5"></div>
+<div><label>Plan</label><select id="plan">
+<option value="0.029">Basic — 2.9% + 30¢</option>
+<option value="0.026">Shopify — 2.6% + 30¢</option>
+<option value="0.024">Advanced — 2.4% + 30¢</option></select></div>
+</div><div class="stats">
+<div class="stat"><b id="fee">$0</b><span>payment fee</span></div>
+<div class="stat"><b id="profit">$0</b><span>profit per order</span></div>
+<div class="stat"><b id="margin">0%</b><span>margin</span></div>
+</div></section>
+<div class='note'>US rates; verify current pricing.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Shopify Payments rates step down with plan tier, but the subscription steps up — the crossover is roughly $15k–25k monthly volume between Basic and the middle plan. Unlike marketplaces, Shopify charges no percentage of sale beyond payment processing; your real costs are ads and apps.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Does Shopify take a cut of sales?</h3><p class='body'>With Shopify Payments, only the card processing fee. Using external gateways adds a transaction fee on top.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/business/profit-margin-calculator.html'><span class='tag'>Business</span><br><b>Profit Margin Calculator</b><p>Calculate profit margin, markup and the selling price needed for any target margin.</p></a><a class='tool' href='/business/break-even-calculator.html'><span class='tag'>Business</span><br><b>Break-Even Calculator</b><p>Calculate break-even units and revenue from fixed costs, price and variable cost per unit.</p></a><a class='tool' href='/business/youtube-money-calculator.html'><span class='tag'>Business</span><br><b>YouTube Money Calculator</b><p>Estimate YouTube ad revenue from monthly views and RPM by niche, plus sponsorship value.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const fee=num('order')*parseFloat($('plan').value)+0.30;
+const profit=num('order')-fee-num('cost')-num('ship');
+$('fee').textContent=fmt$2(fee);
+$('profit').textContent=fmt$2(profit);
+$('margin').textContent=num('order')?fmtN(profit/num('order')*100,1)+'%':'—';}
+onInput(calc);</script>
+</body>
+</html>

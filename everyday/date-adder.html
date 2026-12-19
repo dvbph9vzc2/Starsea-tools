@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Date Adder — Add Days, Weeks &amp; Months to Any Date</title>
+<meta name="description" content="Add or subtract days, weeks, months and years from any date, with weekday result.">
+<link rel="canonical" href="https://tools.starseateam.com/everyday/date-adder.html">
+<meta property="og:title" content="Date Adder — Add Days, Weeks &amp; Months to Any Date">
+<meta property="og:description" content="Add or subtract days, weeks, months and years from any date, with weekday result.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/everyday/date-adder.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What date is 90 days from today?", "acceptedAnswer": {"@type": "Answer", "text": "Set days to 90 \u2014 the result above updates from today's date automatically."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Everyday › Date Adder / Subtractor</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Date Adder / Subtractor</h1>
+<p class="body">90 days from signing, 6 weeks from today — exact calendar dates.</p>
+<section class="card"><div class="grid">
+<div><label>Start date</label><input id="start" type="date"></div>
+<div><label>Add days</label><input id="days" type="number" value="90"></div>
+<div><label>Add weeks</label><input id="weeks" type="number" value="0"></div>
+<div><label>Add months</label><input id="months" type="number" value="0"></div>
+<div><label>Add years</label><input id="years" type="number" value="0"></div>
+</div><div class="stats">
+<div class="stat"><b id="result">—</b><span>resulting date</span></div>
+<div class="stat"><b id="weekday">—</b><span>weekday</span></div>
+</div><p class="body">Use negative numbers to go backwards.</p></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Contracts, warranties, return windows and visa stays all run on day counts. Month arithmetic is handled by the calendar (Jan 31 plus one month lands at end of February), matching how most legal deadlines are computed.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What date is 90 days from today?</h3><p class='body'>Set days to 90 — the result above updates from today&#x27;s date automatically.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/everyday/unit-converter.html'><span class='tag'>Everyday</span><br><b>Unit Converter</b><p>Convert metric and imperial units instantly: miles/km, pounds/kg, Fahrenheit/Celsius, gallons/liters and more.</p></a><a class='tool' href='/everyday/days-between-dates.html'><span class='tag'>Everyday</span><br><b>Days Between Dates Calculator</b><p>Count days, weeks and business days between any two dates, or add days to a date.</p></a><a class='tool' href='/everyday/fuel-cost-calculator.html'><span class='tag'>Everyday</span><br><b>Fuel Cost Calculator</b><p>Calculate trip fuel cost from distance, MPG and gas price, plus cost per mile and monthly fuel spend.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>$('start').value=new Date().toISOString().slice(0,10);
+function calc(){if(!$('start').value)return;
+const d=new Date($('start').value+'T12:00:00');
+d.setFullYear(d.getFullYear()+num('years'));
+d.setMonth(d.getMonth()+num('months'));
+d.setDate(d.getDate()+num('days')+num('weeks')*7);
+$('result').textContent=d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+$('weekday').textContent=d.toLocaleDateString('en-US',{weekday:'long'});}
+onInput(calc);</script>
+</body>
+</html>

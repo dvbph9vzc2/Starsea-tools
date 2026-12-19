@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Car Depreciation Calculator — Value Loss Over Time</title>
+<meta name="description" content="Estimate how much a car loses in value each year and what it will be worth when you sell.">
+<link rel="canonical" href="https://tools.starseateam.com/auto/car-depreciation-calculator.html">
+<meta property="og:title" content="Car Depreciation Calculator — Value Loss Over Time">
+<meta property="og:description" content="Estimate how much a car loses in value each year and what it will be worth when you sell.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/auto/car-depreciation-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When is the cheapest time to buy a car?", "acceptedAnswer": {"@type": "Answer", "text": "Around 2\u20134 years old: steepest depreciation passed, modern safety tech included, warranty often remaining."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Auto › Car Depreciation Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Car Depreciation Calculator</h1>
+<p class="body">The biggest cost of car ownership is invisible: value evaporating yearly.</p>
+<section class="card"><div class="grid">
+<div><label>Purchase price ($)</label><input id="price" type="number" value="40000" min="0" step="1000"></div>
+<div><label>Years owned</label><input id="years" type="number" value="5" min="1" max="20"></div>
+<div><label>Annual depreciation (%)</label><input id="rate" type="number" value="15" min="0" max="40"></div>
+</div><div class="stats">
+<div class="stat"><b id="value">$0</b><span>value after period</span></div>
+<div class="stat"><b id="lost">$0</b><span>total depreciation</span></div>
+<div class="stat"><b id="peryear">$0</b><span>average / year</span></div>
+<div class="stat"><b id="permonth">$0</b><span>average / month</span></div>
+</div><div id="table"></div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>New cars typically lose about 20% in year one and 15% a year after, leaving roughly 40% of value at year five. Buying 2–3 years old lets the first owner pay the steepest part of the curve. Trucks and some Japanese brands hold value best; luxury sedans and EVs (so far) fall fastest.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>When is the cheapest time to buy a car?</h3><p class='body'>Around 2–4 years old: steepest depreciation passed, modern safety tech included, warranty often remaining.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/auto/car-loan-calculator.html'><span class='tag'>Auto</span><br><b>Car Loan Calculator</b><p>Calculate car loan payments including down payment, trade-in, sales tax and fees. See total interest before you visit the dealer.</p></a><a class='tool' href='/auto/mpg-calculator.html'><span class='tag'>Auto</span><br><b>MPG Calculator</b><p>Calculate your car&#x27;s real MPG from trip miles and gallons used, plus cost per mile.</p></a><a class='tool' href='/auto/ev-charging-cost-calculator.html'><span class='tag'>Auto</span><br><b>EV Charging Cost Calculator</b><p>Calculate EV charging cost per charge, per mile and per year, compared with gasoline.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){let v=num('price');const rows=[];
+for(let y=1;y<=num('years');y++){const drop=y===1?v*0.20:v*num('rate')/100;
+v-=drop;rows.push('<tr><td>Year '+y+'</td><td>'+fmt$(v)+'</td><td>-'+fmt$(drop)+'</td></tr>');}
+$('value').textContent=fmt$(v);
+$('lost').textContent=fmt$(num('price')-v);
+$('peryear').textContent=fmt$((num('price')-v)/num('years'));
+$('permonth').textContent=fmt$((num('price')-v)/num('years')/12);
+$('table').innerHTML='<table><tr><th>Year</th><th>Value</th><th>Lost</th></tr>'+rows.join('')+'</table>';}
+onInput(calc);</script>
+</body>
+</html>

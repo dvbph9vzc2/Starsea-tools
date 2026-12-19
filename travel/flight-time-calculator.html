@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flight Time Calculator — Duration &amp; Arrival Time Zones</title>
+<meta name="description" content="Estimate flight duration from distance and see arrival time across time zones.">
+<link rel="canonical" href="https://tools.starseateam.com/travel/flight-time-calculator.html">
+<meta property="og:title" content="Flight Time Calculator — Duration &amp; Arrival Time Zones">
+<meta property="og:description" content="Estimate flight duration from distance and see arrival time across time zones.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/travel/flight-time-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long is a coast-to-coast US flight?", "acceptedAnswer": {"@type": "Answer", "text": "About 5.5 hours eastbound, 6.5 westbound for ~2,500 miles."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Travel › Flight Time Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Flight Time Calculator</h1>
+<p class="body">Block time from distance, plus what the clock says when you land.</p>
+<section class="card"><div class="grid">
+<div><label>Distance (miles)</label><input id="dist" type="number" value="2475" min="0" step="25"></div>
+<div><label>Departure (local)</label><input id="dep" type="datetime-local"></div>
+<div><label>Time zones crossed (east +)</label><input id="zones" type="number" value="3" min="-12" max="12"></div>
+</div><div class="stats">
+<div class="stat"><b id="duration">—</b><span>flight duration</span></div>
+<div class="stat"><b id="arrival">—</b><span>arrival local time</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Jets cruise near 500 mph; add about 30 minutes for taxi, climb and descent. Eastbound flights gain tailwinds and often land 30–60 minutes faster than westbound on the same route. Jet lag runs roughly one day per time zone crossed, worse eastbound.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How long is a coast-to-coast US flight?</h3><p class='body'>About 5.5 hours eastbound, 6.5 westbound for ~2,500 miles.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/travel/time-zone-converter.html'><span class='tag'>Travel</span><br><b>Time Zone Converter</b><p>Convert a time between major world cities to schedule calls and meetings without mistakes.</p></a><a class='tool' href='/travel/currency-converter.html'><span class='tag'>Travel</span><br><b>Currency Converter</b><p>Convert between currencies with an editable exchange rate, plus a quick reference table.</p></a><a class='tool' href='/travel/trip-budget-calculator.html'><span class='tag'>Travel</span><br><b>Trip Budget Calculator</b><p>Budget a trip by flights, lodging, food, transport and activities, with per-day and per-person totals.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>const now=new Date();now.setMinutes(0,0,0);
+$('dep').value=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,16);
+function calc(){const hours=num('dist')/500+0.5;
+const h=Math.floor(hours),m=Math.round((hours-h)*60);
+$('duration').textContent=h+'h '+m+'m';
+if($('dep').value){const arr=new Date(new Date($('dep').value).getTime()+(hours+num('zones'))*3600000);
+$('arrival').textContent=arr.toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'});}}
+onInput(calc);</script>
+</body>
+</html>

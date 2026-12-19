@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calories Burned Calculator — Running, Walking, Cycling &amp; More</title>
+<meta name="description" content="Estimate calories burned by activity, duration and body weight using MET values.">
+<link rel="canonical" href="https://tools.starseateam.com/health/calories-burned-calculator.html">
+<meta property="og:title" content="Calories Burned Calculator — Running, Walking, Cycling &amp; More">
+<meta property="og:description" content="Estimate calories burned by activity, duration and body weight using MET values.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/health/calories-burned-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What exercise burns the most calories?", "acceptedAnswer": {"@type": "Answer", "text": "Running and vigorous cycling or swimming, roughly 600\u2013900 kcal/hour for most adults."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Health › Calories Burned Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Calories Burned Calculator</h1>
+<p class="body">Energy cost of exercise by activity and body weight — the MET method researchers use.</p>
+<section class="card"><div class="grid">
+<div><label>Activity</label><select id="met">
+<option value="9.8">Running (6 mph)</option>
+<option value="11.5">Running (7.5 mph)</option>
+<option value="3.5">Walking (3 mph)</option>
+<option value="4.3">Walking (3.5 mph)</option>
+<option value="7.5">Cycling (moderate)</option>
+<option value="8.0">Swimming laps</option>
+<option value="6.0">Weight lifting</option>
+<option value="3.0">Yoga</option>
+<option value="8.5">HIIT / aerobics</option>
+<option value="4.0">Gardening</option>
+</select></div>
+<div><label>Duration (minutes)</label><input id="mins" type="number" value="30" min="1"></div>
+<div><label>Body weight (lb)</label><input id="weight" type="number" value="170" min="50"></div>
+</div><div class="stats">
+<div class="stat"><b id="cal">0</b><span>calories burned</span></div>
+<div class="stat"><b id="perhour">0</b><span>per hour</span></div>
+</div></section>
+<div class='note'>This tool shows general information from standard formulas. It is not medical advice and does not diagnose or treat anything. For personal health decisions, talk to a qualified professional.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Calories = MET × weight (kg) × hours, where MET measures intensity relative to rest. Fitness trackers routinely overestimate by 20–40%; treat any number as a range. Weight loss is driven mostly by intake — exercise's bigger gifts are health, mood and keeping weight off.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What exercise burns the most calories?</h3><p class='body'>Running and vigorous cycling or swimming, roughly 600–900 kcal/hour for most adults.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/health/bmi-calculator.html'><span class='tag'>Health</span><br><b>BMI Calculator</b><p>Calculate your BMI from height and weight and see the standard WHO category ranges. Free and private — nothing is uploaded.</p></a><a class='tool' href='/health/calorie-calculator.html'><span class='tag'>Health</span><br><b>Calorie Calculator (TDEE)</b><p>Estimate daily calorie needs (TDEE) from age, sex, height, weight and activity level using the Mifflin-St Jeor equation.</p></a><a class='tool' href='/health/ideal-weight-calculator.html'><span class='tag'>Health</span><br><b>Ideal Weight Calculator</b><p>See the healthy weight range for your height from BMI 18.5–24.9, plus common formula estimates.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const kg=num('weight')/2.20462;
+const cal=parseFloat($('met').value)*kg*(num('mins')/60);
+$('cal').textContent=fmtN(cal);
+$('perhour').textContent=fmtN(cal/num('mins')*60);}
+onInput(calc);</script>
+</body>
+</html>

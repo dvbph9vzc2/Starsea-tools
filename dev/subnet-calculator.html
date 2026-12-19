@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subnet Calculator — CIDR, Network &amp; Host Range</title>
+<meta name="description" content="Calculate network address, broadcast, usable hosts and netmask from IP and CIDR prefix.">
+<link rel="canonical" href="https://tools.starseateam.com/dev/subnet-calculator.html">
+<meta property="og:title" content="Subnet Calculator — CIDR, Network &amp; Host Range">
+<meta property="og:description" content="Calculate network address, broadcast, usable hosts and netmask from IP and CIDR prefix.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/dev/subnet-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does /24 mean?", "acceptedAnswer": {"@type": "Answer", "text": "The first 24 bits identify the network; the last 8 identify hosts \u2014 256 addresses, 254 usable."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Dev Tools › Subnet Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Subnet Calculator</h1>
+<p class="body">IP plus prefix in; network, broadcast and host range out.</p>
+<section class="card"><div class="grid">
+<div><label>IP address</label><input id="ip" type="text" value="192.168.1.50"></div>
+<div><label>Prefix (CIDR)</label><input id="prefix" type="number" value="24" min="0" max="32"></div>
+</div><div id="table"></div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>CIDR prefix counts network bits: /24 leaves 8 host bits (254 usable), /16 leaves 16 (65,534). Private ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16. Cloud VPCs are typically carved as /16s subnetted into /24s per availability zone.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What does /24 mean?</h3><p class='body'>The first 24 bits identify the network; the last 8 identify hosts — 256 addresses, 254 usable.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/dev/json-formatter.html'><span class='tag'>Dev Tools</span><br><b>JSON Formatter &amp; Validator</b><p>Format, validate and minify JSON in your browser. Nothing is sent to a server.</p></a><a class='tool' href='/dev/base64-encode-decode.html'><span class='tag'>Dev Tools</span><br><b>Base64 Encode / Decode</b><p>Encode text to Base64 or decode Base64 back to text, with full Unicode support, in your browser.</p></a><a class='tool' href='/dev/uuid-generator.html'><span class='tag'>Dev Tools</span><br><b>UUID Generator</b><p>Generate random version 4 UUIDs in bulk using a cryptographically secure source, in your browser.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function toInt(ip){return ip.split('.').reduce((a,o)=>(a<<8)+parseInt(o),0)>>>0;}
+function toIp(n){return [24,16,8,0].map(s=>(n>>>s)&255).join('.');}
+function calc(){const parts=$('ip').value.trim().split('.');
+if(parts.length!==4||parts.some(p=>isNaN(p)||p<0||p>255)){$('table').innerHTML='<p class="body">Enter a valid IPv4 address.</p>';return;}
+const ip=toInt($('ip').value.trim()),prefix=num('prefix');
+const mask=prefix===0?0:(0xFFFFFFFF<<(32-prefix))>>>0;
+const network=(ip&mask)>>>0,broadcast=(network|(~mask>>>0))>>>0;
+const hosts=prefix>=31?0:Math.pow(2,32-prefix)-2;
+$('table').innerHTML='<table>'
++'<tr><td>Netmask</td><td><b>'+toIp(mask)+'</b></td></tr>'
++'<tr><td>Network</td><td><b>'+toIp(network)+'/'+prefix+'</b></td></tr>'
++'<tr><td>Broadcast</td><td><b>'+toIp(broadcast)+'</b></td></tr>'
++'<tr><td>Usable range</td><td><b>'+(hosts?toIp(network+1)+' – '+toIp(broadcast-1):'—')+'</b></td></tr>'
++'<tr><td>Usable hosts</td><td><b>'+fmtN(hosts)+'</b></td></tr></table>';}
+onInput(calc);</script>
+</body>
+</html>

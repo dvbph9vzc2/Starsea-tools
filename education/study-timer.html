@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pomodoro Study Timer — Focus Sessions With Breaks</title>
+<meta name="description" content="A Pomodoro timer: 25-minute focus sessions, 5-minute breaks, session counter.">
+<link rel="canonical" href="https://tools.starseateam.com/education/study-timer.html">
+<meta property="og:title" content="Pomodoro Study Timer — Focus Sessions With Breaks">
+<meta property="og:description" content="A Pomodoro timer: 25-minute focus sessions, 5-minute breaks, session counter.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/education/study-timer.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many Pomodoros per day?", "acceptedAnswer": {"@type": "Answer", "text": "Eight to twelve focused sessions is a strong day for most knowledge work."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Education › Pomodoro Study Timer</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Pomodoro Study Timer</h1>
+<p class="body">25 minutes on, 5 off. The timer that makes starting easy.</p>
+<section class="card">
+<p style="font-size:72px;font-weight:800;text-align:center;margin:10px 0" id="clock">25:00</p>
+<p class="body" style="text-align:center" id="phase">Focus session</p>
+<div style="display:flex;gap:10px;justify-content:center">
+<button class="cta" id="start">Start</button>
+<button class="cta" id="reset" style="background:#e2e8f0;color:#334155">Reset</button>
+</div>
+<div class="stats"><div class="stat"><b id="done">0</b><span>sessions completed</span></div></div>
+</section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>The Pomodoro Technique breaks work into 25-minute sprints with 5-minute breaks, and a longer break after four sessions. It works because starting is the hard part and 25 minutes feels survivable; the ticking clock adds gentle urgency.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How many Pomodoros per day?</h3><p class='body'>Eight to twelve focused sessions is a strong day for most knowledge work.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/education/gpa-calculator.html'><span class='tag'>Education</span><br><b>GPA Calculator</b><p>Calculate semester GPA from course grades and credits, and combine it with your cumulative GPA.</p></a><a class='tool' href='/education/grade-calculator.html'><span class='tag'>Education</span><br><b>Grade Calculator</b><p>Calculate your weighted course grade from assignments, quizzes and exams with different weights.</p></a><a class='tool' href='/education/final-grade-calculator.html'><span class='tag'>Education</span><br><b>Final Grade Calculator</b><p>Work out the final exam score you need to reach your target course grade.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>let total=25*60,left=total,running=false,timer=null,sessions=0,breakMode=false;
+function render(){const m=Math.floor(left/60),s=left%60;
+$('clock').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+$('phase').textContent=breakMode?'Break — step away':'Focus session';}
+$('start').addEventListener('click',()=>{
+if(running){clearInterval(timer);running=false;$('start').textContent='Resume';return;}
+running=true;$('start').textContent='Pause';
+timer=setInterval(()=>{left--;
+if(left<0){if(!breakMode){sessions++;$('done').textContent=sessions;}
+breakMode=!breakMode;total=breakMode?5*60:25*60;left=total;
+try{new AudioContext().createOscillator().start();}catch(e){}}
+render();},1000);});
+$('reset').addEventListener('click',()=>{clearInterval(timer);running=false;
+breakMode=false;total=25*60;left=total;$('start').textContent='Start';render();});
+render();</script>
+</body>
+</html>

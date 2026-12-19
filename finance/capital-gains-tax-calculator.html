@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capital Gains Tax Calculator — Short vs Long Term</title>
+<meta name="description" content="Estimate US federal capital gains tax on stocks and crypto by holding period and income.">
+<link rel="canonical" href="https://tools.starseateam.com/finance/capital-gains-tax-calculator.html">
+<meta property="og:title" content="Capital Gains Tax Calculator — Short vs Long Term">
+<meta property="og:description" content="Estimate US federal capital gains tax on stocks and crypto by holding period and income.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/finance/capital-gains-tax-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What counts as long-term?", "acceptedAnswer": {"@type": "Answer", "text": "Held more than one year \u2014 buy January 1, sell January 2 next year or later."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Money › Capital Gains Tax Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Capital Gains Tax Calculator</h1>
+<p class="body">Long-term gains get preferential rates — see the difference holding one more day can make.</p>
+<section class="card"><div class="grid">
+<div><label>Sale proceeds ($)</label><input id="proceeds" type="number" value="80000" min="0" step="1000"></div>
+<div><label>Cost basis ($)</label><input id="basis" type="number" value="50000" min="0" step="1000"></div>
+<div><label>Holding period</label><select id="term">
+<option value="long" selected>Long-term (over 1 year)</option>
+<option value="short">Short-term (1 year or less)</option></select></div>
+<div><label>Taxable income ($)</label><input id="income" type="number" value="120000" min="0" step="5000"></div>
+<div><label>Filing status</label><select id="status">
+<option value="single">Single</option><option value="married">Married filing jointly</option></select></div>
+</div><div class="stats">
+<div class="stat"><b id="gain">$0</b><span>capital gain</span></div>
+<div class="stat"><b id="tax">$0</b><span>estimated federal tax</span></div>
+<div class="stat"><b id="rate">0%</b><span>effective rate on gain</span></div>
+<div class="stat"><b id="after">$0</b><span>after tax</span></div>
+</div></section>
+<div class='note'>Simplified 2024-style thresholds; not tax advice.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Assets held over one year qualify for 0/15/20% federal rates depending on income, plus a possible 3.8% net investment income tax at higher incomes. Short-term gains are taxed as ordinary income. State tax is extra, and crypto follows the same rules as stocks in the US.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What counts as long-term?</h3><p class='body'>Held more than one year — buy January 1, sell January 2 next year or later.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/finance/hourly-to-salary-calculator.html'><span class='tag'>Money</span><br><b>Hourly to Salary Calculator</b><p>Convert any hourly wage to yearly, monthly, biweekly and weekly pay. Free, instant, no signup.</p></a><a class='tool' href='/finance/salary-to-hourly-calculator.html'><span class='tag'>Money</span><br><b>Salary to Hourly Calculator</b><p>Convert a yearly salary to an hourly wage, monthly and biweekly pay. Free and instant.</p></a><a class='tool' href='/finance/mortgage-calculator.html'><span class='tag'>Money</span><br><b>Mortgage Calculator</b><p>Estimate your monthly mortgage payment with principal, interest, property tax, insurance, PMI and HOA. See total interest and amortization.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const gain=Math.max(num('proceeds')-num('basis'),0);
+let tax;
+if($('term').value==='short'){tax=gain*0.24;}
+else{const married=$('status').value==='married';
+const t0=married?94050:47025,t1=married?583750:518900;
+const inc=num('income');
+const at0=Math.max(Math.min(inc+gain,t0)-inc,0);
+const at20=Math.max(inc+gain-Math.max(inc,t1),0);
+const at15=Math.max(gain-at0-at20,0);
+tax=at15*0.15+at20*0.20;
+if(inc>200000)tax+=gain*0.038;}
+$('gain').textContent=fmt$(gain);$('tax').textContent=fmt$(tax);
+$('rate').textContent=gain?fmtN(tax/gain*100,1)+'%':'—';
+$('after').textContent=fmt$(num('proceeds')-tax);}
+onInput(calc);</script>
+</body>
+</html>
