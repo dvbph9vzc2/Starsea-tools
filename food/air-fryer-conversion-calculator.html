@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Air Fryer Conversion Calculator — Oven to Air Fryer</title>
+<meta name="description" content="Convert oven temperature and cooking time to common air fryer settings.">
+<link rel="canonical" href="https://tools.starseateam.com/food/air-fryer-conversion-calculator.html">
+<meta property="og:title" content="Air Fryer Conversion Calculator — Oven to Air Fryer">
+<meta property="og:description" content="Convert oven temperature and cooking time to common air fryer settings.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/food/air-fryer-conversion-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do 400\u00b0F for 30 minutes convert?", "acceptedAnswer": {"@type": "Answer", "text": "About 375\u00b0F for 24 minutes by the common rule of thumb."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Food & Cooking › Air Fryer Conversion Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Air Fryer Conversion Calculator</h1>
+<p class="body">Oven temperature and time converted with the common air fryer rule of thumb.</p>
+<section class="card"><div class="grid">
+<div><label>Oven temperature (°F)</label><input id="temp" type="number" value="400" min="200" max="550" step="5"></div>
+<div><label>Oven time (minutes)</label><input id="mins" type="number" value="30" min="1"></div>
+</div><div class="stats">
+<div class="stat"><b id="atemp">—</b><span>air fryer temperature</span></div>
+<div class="stat"><b id="atime">—</b><span>air fryer time (estimate)</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>The widely used conversion rule is to reduce oven temperature by 25 °F and cooking time by about 20%, because an air fryer's fan circulates hot air in a small cavity. It is an estimate: food thickness, starting temperature and how full the basket is all shift the result, so internal temperature checks govern doneness for meats.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How do 400°F for 30 minutes convert?</h3><p class='body'>About 375°F for 24 minutes by the common rule of thumb.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/food/pizza-dough-calculator.html'><span class='tag'>Food & Cooking</span><br><b>Pizza Dough Calculator</b><p>Calculate pizza dough ingredient weights for any number and size of pizzas at your hydration.</p></a><a class='tool' href='/food/sourdough-hydration-calculator.html'><span class='tag'>Food & Cooking</span><br><b>Sourdough Hydration Calculator</b><p>Calculate true sourdough hydration including flour and water from your starter.</p></a><a class='tool' href='/food/turkey-cooking-time-calculator.html'><span class='tag'>Food & Cooking</span><br><b>Turkey Cooking Time Calculator</b><p>Calculate turkey roasting time by weight, stuffed or unstuffed, at 325°F.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){$('atemp').textContent=fmtN(num('temp')-25)+'°F';
+$('atime').textContent=fmtN(num('mins')*0.8)+' min';}
+onInput(calc);</script>
+</body>
+</html>

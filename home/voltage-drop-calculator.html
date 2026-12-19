@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voltage Drop Calculator — Copper Wire by AWG</title>
+<meta name="description" content="Calculate voltage drop and percent drop for a copper circuit run by wire gauge, length and current.">
+<link rel="canonical" href="https://tools.starseateam.com/home/voltage-drop-calculator.html">
+<meta property="og:title" content="Voltage Drop Calculator — Copper Wire by AWG">
+<meta property="og:description" content="Calculate voltage drop and percent drop for a copper circuit run by wire gauge, length and current.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/home/voltage-drop-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the drop on 100 ft of 12 AWG at 15 A?", "acceptedAnswer": {"@type": "Answer", "text": "2 \u00d7 100/1000 \u00d7 1.588 \u00d7 15 \u2248 4.8 V, about 4% of 120 V."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Home & DIY › Voltage Drop Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Voltage Drop Calculator</h1>
+<p class="body">Voltage lost in a copper run, by gauge, length and load current.</p>
+<section class="card"><div class="grid">
+<div><label>Supply voltage (V)</label><input id="v" type="number" value="120" min="1"></div>
+<div><label>Load current (A)</label><input id="i" type="number" value="15" min="0" step="0.5"></div>
+<div><label>One-way length (ft)</label><input id="l" type="number" value="100" min="0"></div>
+<div><label>Copper wire gauge</label><select id="awg">
+<option value="2.525">14 AWG</option><option value="1.588" selected>12 AWG</option>
+<option value="0.999">10 AWG</option><option value="0.628">8 AWG</option>
+<option value="0.395">6 AWG</option><option value="0.249">4 AWG</option></select></div>
+</div><div class="stats">
+<div class="stat"><b id="drop">—</b><span>voltage drop</span></div>
+<div class="stat"><b id="pct">—</b><span>percent of supply</span></div>
+<div class="stat"><b id="end">—</b><span>voltage at load</span></div>
+</div></section>
+<div class='note'>General information only; electrical work is governed by local code and licensing rules.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Voltage drop = 2 × one-way length × conductor resistance per unit length × current; the factor 2 covers the return conductor. Resistances used are standard copper values at 20 °C in ohms per 1,000 ft (12 AWG ≈ 1.588 Ω). The US National Electrical Code's informational notes commonly reference 3% for branch circuits and 5% total as design targets; actual requirements depend on the adopted code and circuit type.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What is the drop on 100 ft of 12 AWG at 15 A?</h3><p class='body'>2 × 100/1000 × 1.588 × 15 ≈ 4.8 V, about 4% of 120 V.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/home/paint-calculator.html'><span class='tag'>Home & DIY</span><br><b>Paint Calculator</b><p>Calculate gallons of paint for any room, including doors, windows, coats and primer.</p></a><a class='tool' href='/home/concrete-calculator.html'><span class='tag'>Home & DIY</span><br><b>Concrete Calculator</b><p>Calculate cubic yards of concrete and number of 60lb/80lb bags for slabs, patios and footings.</p></a><a class='tool' href='/home/square-footage-calculator.html'><span class='tag'>Home & DIY</span><br><b>Square Footage Calculator</b><p>Calculate square footage for rooms and flooring, including waste allowance and box counts.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const r=parseFloat($('awg').value);
+const drop=2*num('l')/1000*r*num('i');
+$('drop').textContent=fmtN(drop,2)+' V';
+$('pct').textContent=fmtN(drop/num('v')*100,2)+'%';
+$('end').textContent=fmtN(num('v')-drop,1)+' V';}
+onInput(calc);</script>
+</body>
+</html>

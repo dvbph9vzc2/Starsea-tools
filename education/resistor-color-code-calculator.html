@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resistor Color Code Calculator — 4-Band Resistors</title>
+<meta name="description" content="Decode a 4-band resistor color code into resistance in ohms and tolerance.">
+<link rel="canonical" href="https://tools.starseateam.com/education/resistor-color-code-calculator.html">
+<meta property="og:title" content="Resistor Color Code Calculator — 4-Band Resistors">
+<meta property="og:description" content="Decode a 4-band resistor color code into resistance in ohms and tolerance.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/education/resistor-color-code-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What resistor is yellow violet red gold?", "acceptedAnswer": {"@type": "Answer", "text": "47 \u00d7 100 = 4,700 \u03a9 (4.7 k\u03a9) at \u00b15% tolerance."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Education › Resistor Color Code Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Resistor Color Code Calculator</h1>
+<p class="body">Four bands in: ohms and tolerance out.</p>
+<section class="card"><div class="grid">
+<div><label>Band 1 (first digit)</label><select id="b1"></select></div>
+<div><label>Band 2 (second digit)</label><select id="b2"></select></div>
+<div><label>Band 3 (multiplier)</label><select id="b3"></select></div>
+<div><label>Band 4 (tolerance)</label><select id="b4">
+<option value="1">Brown ±1%</option><option value="2">Red ±2%</option>
+<option value="5" selected>Gold ±5%</option><option value="10">Silver ±10%</option></select></div>
+</div><div class="stats">
+<div class="stat"><b id="ohms">—</b><span>resistance</span></div>
+<div class="stat"><b id="range">—</b><span>tolerance range</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>In a 4-band code the first two bands are digits (black 0 through white 9), the third is a power-of-ten multiplier, and the fourth is tolerance. Yellow-violet-red-gold reads 4, 7, ×100, ±5% — a 4.7 kΩ resistor. Five-band resistors add a third digit band before the multiplier.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What resistor is yellow violet red gold?</h3><p class='body'>47 × 100 = 4,700 Ω (4.7 kΩ) at ±5% tolerance.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/education/gpa-calculator.html'><span class='tag'>Education</span><br><b>GPA Calculator</b><p>Calculate semester GPA from course grades and credits, and combine it with your cumulative GPA.</p></a><a class='tool' href='/education/grade-calculator.html'><span class='tag'>Education</span><br><b>Grade Calculator</b><p>Calculate your weighted course grade from assignments, quizzes and exams with different weights.</p></a><a class='tool' href='/education/final-grade-calculator.html'><span class='tag'>Education</span><br><b>Final Grade Calculator</b><p>Work out the final exam score you need to reach your target course grade.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>const colors=['Black','Brown','Red','Orange','Yellow','Green','Blue','Violet','Gray','White'];
+['b1','b2'].forEach(id=>{colors.forEach((c,i)=>{const o=document.createElement('option');
+o.value=i;o.textContent=c+' ('+i+')';$(id).appendChild(o);});});
+colors.forEach((c,i)=>{const o=document.createElement('option');
+o.value=Math.pow(10,i);o.textContent=c+' (×10^'+i+')';$('b3').appendChild(o);});
+const gold=document.createElement('option');gold.value=0.1;gold.textContent='Gold (×0.1)';$('b3').appendChild(gold);
+const sil=document.createElement('option');sil.value=0.01;sil.textContent='Silver (×0.01)';$('b3').appendChild(sil);
+$('b1').value=4;$('b2').value=7;$('b3').value=100;
+function fmtR(v){if(v>=1e6)return fmtN(v/1e6,2)+' MΩ';
+if(v>=1000)return fmtN(v/1000,2)+' kΩ';return fmtN(v,2)+' Ω';}
+function calc(){const v=(parseInt($('b1').value)*10+parseInt($('b2').value))*parseFloat($('b3').value);
+const t=parseFloat($('b4').value)/100;
+$('ohms').textContent=fmtR(v);
+$('range').textContent=fmtR(v*(1-t))+' – '+fmtR(v*(1+t));}
+onInput(calc);</script>
+</body>
+</html>

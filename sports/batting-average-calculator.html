@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Batting Average Calculator — AVG, OBP, SLG &amp; OPS</title>
+<meta name="description" content="Calculate batting average, on-base percentage, slugging percentage and OPS from season totals.">
+<link rel="canonical" href="https://tools.starseateam.com/sports/batting-average-calculator.html">
+<meta property="og:title" content="Batting Average Calculator — AVG, OBP, SLG &amp; OPS">
+<meta property="og:description" content="Calculate batting average, on-base percentage, slugging percentage and OPS from season totals.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/sports/batting-average-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is 150 hits in 500 at-bats?", "acceptedAnswer": {"@type": "Answer", "text": "A .300 batting average."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Sports & Outdoors › Batting Average Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Batting Average Calculator</h1>
+<p class="body">AVG, OBP, SLG and OPS from hits, at-bats and the rest of the line.</p>
+<section class="card"><div class="grid">
+<div><label>Hits (H)</label><input id="h" type="number" value="150" min="0"></div>
+<div><label>At-bats (AB)</label><input id="ab" type="number" value="500" min="0"></div>
+<div><label>Walks (BB)</label><input id="bb" type="number" value="60" min="0"></div>
+<div><label>Hit by pitch (HBP)</label><input id="hbp" type="number" value="5" min="0"></div>
+<div><label>Sacrifice flies (SF)</label><input id="sf" type="number" value="4" min="0"></div>
+<div><label>Total bases (TB)</label><input id="tb" type="number" value="240" min="0"></div>
+</div><div class="stats">
+<div class="stat"><b id="avg">—</b><span>batting average</span></div>
+<div class="stat"><b id="obp">—</b><span>on-base %</span></div>
+<div class="stat"><b id="slg">—</b><span>slugging %</span></div>
+<div class="stat"><b id="ops">—</b><span>OPS</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Batting average = hits ÷ at-bats. On-base percentage = (H + BB + HBP) ÷ (AB + BB + HBP + SF). Slugging = total bases ÷ at-bats, where total bases count singles as 1, doubles 2, triples 3 and home runs 4. OPS is the sum of OBP and SLG. Walks do not count as at-bats, which is why OBP can be well above batting average.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What is 150 hits in 500 at-bats?</h3><p class='body'>A .300 batting average.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/sports/golf-handicap-calculator.html'><span class='tag'>Sports & Outdoors</span><br><b>Golf Handicap Differential Calculator</b><p>Calculate a golf score differential from adjusted gross score, course rating and slope rating.</p></a><a class='tool' href='/sports/cycling-speed-calculator.html'><span class='tag'>Sports & Outdoors</span><br><b>Cycling Speed Calculator</b><p>Calculate average cycling speed in mph and km/h and pace per mile from distance and time.</p></a><a class='tool' href='/sports/swimming-pace-calculator.html'><span class='tag'>Sports & Outdoors</span><br><b>Swimming Pace Calculator</b><p>Calculate swimming pace per 100 yards or meters from distance and time.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const h=num('h'),ab=num('ab');
+const avg=ab?h/ab:0;
+const obp=(h+num('bb')+num('hbp'))/(ab+num('bb')+num('hbp')+num('sf'));
+const slg=ab?num('tb')/ab:0;
+const f=v=>v.toFixed(3).replace(/^0/,'');
+$('avg').textContent=f(avg);$('obp').textContent=f(obp);
+$('slg').textContent=f(slg);$('ops').textContent=f(obp+slg);}
+onInput(calc);</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swimming Pace Calculator — Pace per 100</title>
+<meta name="description" content="Calculate swimming pace per 100 yards or meters from distance and time.">
+<link rel="canonical" href="https://tools.starseateam.com/sports/swimming-pace-calculator.html">
+<meta property="og:title" content="Swimming Pace Calculator — Pace per 100">
+<meta property="og:description" content="Calculate swimming pace per 100 yards or meters from distance and time.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/sports/swimming-pace-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What pace is a 30-minute mile swim?", "acceptedAnswer": {"@type": "Answer", "text": "1,650 yards in 30:00 is about 1:49 per 100 yards."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Sports & Outdoors › Swimming Pace Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Swimming Pace Calculator</h1>
+<p class="body">Pace per 100 from any swim distance and time.</p>
+<section class="card"><div class="grid">
+<div><label>Distance</label><input id="dist" type="number" value="1650" min="0" step="25"></div>
+<div><label>Unit</label><select id="unit"><option value="yd" selected>yards</option><option value="m">meters</option></select></div>
+<div><label>Minutes</label><input id="mins" type="number" value="30" min="0"></div>
+<div><label>Seconds</label><input id="secs" type="number" value="0" min="0" max="59"></div>
+</div><div class="stats">
+<div class="stat"><b id="pace">—</b><span>pace per 100</span></div>
+<div class="stat"><b id="per50">—</b><span>pace per 50</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Pace per 100 = total seconds ÷ (distance ÷ 100). A 1,650-yard swim (the pool mile, 66 lengths of a 25-yard pool) in 30:00 works out to 1:49 per 100 yards. Pace in a 25-yard pool reads faster than the same effort in a 50-meter pool because turns add push-off distance.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What pace is a 30-minute mile swim?</h3><p class='body'>1,650 yards in 30:00 is about 1:49 per 100 yards.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/sports/golf-handicap-calculator.html'><span class='tag'>Sports & Outdoors</span><br><b>Golf Handicap Differential Calculator</b><p>Calculate a golf score differential from adjusted gross score, course rating and slope rating.</p></a><a class='tool' href='/sports/batting-average-calculator.html'><span class='tag'>Sports & Outdoors</span><br><b>Batting Average Calculator</b><p>Calculate batting average, on-base percentage, slugging percentage and OPS from season totals.</p></a><a class='tool' href='/sports/cycling-speed-calculator.html'><span class='tag'>Sports & Outdoors</span><br><b>Cycling Speed Calculator</b><p>Calculate average cycling speed in mph and km/h and pace per mile from distance and time.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const total=num('mins')*60+num('secs');
+const p100=num('dist')?total/(num('dist')/100):0;
+const f=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
+$('pace').textContent=f(p100)+' /100'+$('unit').value;
+$('per50').textContent=f(p100/2)+' /50'+$('unit').value;}
+onInput(calc);</script>
+</body>
+</html>

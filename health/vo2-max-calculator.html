@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VO2 Max Calculator — Cooper 12-Minute Run Test</title>
+<meta name="description" content="Estimate VO2 max from distance covered in the Cooper 12-minute run test.">
+<link rel="canonical" href="https://tools.starseateam.com/health/vo2-max-calculator.html">
+<meta property="og:title" content="VO2 Max Calculator — Cooper 12-Minute Run Test">
+<meta property="og:description" content="Estimate VO2 max from distance covered in the Cooper 12-minute run test.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/health/vo2-max-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What VO2 max does 1.5 miles in 12 minutes give?", "acceptedAnswer": {"@type": "Answer", "text": "About 42.7 ml/kg/min by the Cooper formula."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Health › VO2 Max Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">VO2 Max Calculator</h1>
+<p class="body">Cooper test estimate: distance run in 12 minutes to VO2 max.</p>
+<section class="card"><div class="grid">
+<div><label>Distance in 12 minutes (miles)</label><input id="dist" type="number" value="1.5" min="0.3" max="3" step="0.01"></div>
+</div><div class="stats">
+<div class="stat"><b id="vo2">—</b><span>estimated VO2 max</span></div>
+<div class="stat"><b id="pace">—</b><span>average pace</span></div>
+</div></section>
+<div class='note'>Fitness estimate for general information, not a medical measurement.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>The Cooper test (1968) estimates VO2 max as (distance in meters − 504.9) ÷ 44.73 from a maximal 12-minute run. It is a field estimate: pacing, weather, surface and motivation all affect the result, and laboratory gas-analysis measurement differs. Published population tables place average values roughly in the 30s–40s ml/kg/min for adults, varying by age and sex.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What VO2 max does 1.5 miles in 12 minutes give?</h3><p class='body'>About 42.7 ml/kg/min by the Cooper formula.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/health/calorie-calculator.html'><span class='tag'>Health</span><br><b>Calorie Calculator (TDEE)</b><p>Estimate daily calorie needs (TDEE) from age, sex, height, weight and activity level using the Mifflin-St Jeor equation.</p></a><a class='tool' href='/health/ideal-weight-calculator.html'><span class='tag'>Health</span><br><b>Ideal Weight Calculator</b><p>See the healthy weight range for your height from BMI 18.5–24.9, plus common formula estimates.</p></a><a class='tool' href='/health/body-fat-calculator.html'><span class='tag'>Health</span><br><b>Body Fat Calculator</b><p>Estimate body fat percentage from waist, neck and height measurements using the US Navy circumference method.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const meters=num('dist')*1609.34;
+const vo2=(meters-504.9)/44.73;
+$('vo2').textContent=fmtN(vo2,1)+' ml/kg/min';
+const p=12/num('dist');
+$('pace').textContent=Math.floor(p)+':'+String(Math.round((p%1)*60)).padStart(2,'0')+' /mi';}
+onInput(calc);</script>
+</body>
+</html>

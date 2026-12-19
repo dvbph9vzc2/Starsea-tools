@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Printing Filament Calculator — Length &amp; Cost by Weight</title>
+<meta name="description" content="Calculate filament length remaining and print cost from spool weight, diameter and material.">
+<link rel="canonical" href="https://tools.starseateam.com/everyday/3d-printing-filament-calculator.html">
+<meta property="og:title" content="3D Printing Filament Calculator — Length &amp; Cost by Weight">
+<meta property="og:description" content="Calculate filament length remaining and print cost from spool weight, diameter and material.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/everyday/3d-printing-filament-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many meters in 200 g of 1.75 mm PLA?", "acceptedAnswer": {"@type": "Answer", "text": "About 67 meters."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Everyday › 3D Printing Filament Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">3D Printing Filament Calculator</h1>
+<p class="body">Meters of filament and cost per print from weight and material.</p>
+<section class="card"><div class="grid">
+<div><label>Filament weight (g)</label><input id="weight" type="number" value="200" min="0" step="10"></div>
+<div><label>Material</label><select id="mat">
+<option value="1.24" selected>PLA (1.24 g/cm³)</option><option value="1.27">PETG (1.27 g/cm³)</option>
+<option value="1.04">ABS (1.04 g/cm³)</option><option value="1.21">TPU (1.21 g/cm³)</option></select></div>
+<div><label>Diameter (mm)</label><select id="dia">
+<option value="1.75" selected>1.75 mm</option><option value="2.85">2.85 mm</option></select></div>
+<div><label>Spool price ($)</label><input id="price" type="number" value="20" min="0" step="1"></div>
+<div><label>Spool weight (g)</label><input id="spool" type="number" value="1000" min="100" step="50"></div>
+</div><div class="stats">
+<div class="stat"><b id="length">—</b><span>filament length</span></div>
+<div class="stat"><b id="cost">—</b><span>material cost</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Length = volume ÷ cross-sectional area, where volume = weight ÷ material density. A full 1 kg spool of 1.75 mm PLA holds roughly 335 meters. Material cost here counts filament only; electricity, failed prints and machine wear are separate cost components.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How many meters in 200 g of 1.75 mm PLA?</h3><p class='body'>About 67 meters.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/everyday/unit-converter.html'><span class='tag'>Everyday</span><br><b>Unit Converter</b><p>Convert metric and imperial units instantly: miles/km, pounds/kg, Fahrenheit/Celsius, gallons/liters and more.</p></a><a class='tool' href='/everyday/days-between-dates.html'><span class='tag'>Everyday</span><br><b>Days Between Dates Calculator</b><p>Count days, weeks and business days between any two dates, or add days to a date.</p></a><a class='tool' href='/everyday/fuel-cost-calculator.html'><span class='tag'>Everyday</span><br><b>Fuel Cost Calculator</b><p>Calculate trip fuel cost from distance, MPG and gas price, plus cost per mile and monthly fuel spend.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const density=parseFloat($('mat').value);
+const radiusCm=parseFloat($('dia').value)/10/2;
+const vol=num('weight')/density;
+const lengthM=vol/(Math.PI*radiusCm*radiusCm)/100;
+$('length').textContent=fmtN(lengthM,1)+' m';
+$('cost').textContent=fmt$2(num('weight')/num('spool')*num('price'));}
+onInput(calc);</script>
+</body>
+</html>
