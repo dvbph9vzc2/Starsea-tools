@@ -1,6 +1,6 @@
 # Starsea Tools
 
-> 546 free calculators and file tools that run entirely in the browser — no signup, no uploads, no watermarks. Every page shows its formula, method and assumptions; estimates are labeled. The site does not recommend or rank products, services or actions. Health pages give numbers and general information, not medical advice; finance and tax pages are estimates, not financial or tax advice.
+> 558 free calculators and file tools that run entirely in the browser — no signup, no uploads, no watermarks. Every page shows its formula, method and assumptions; estimates are labeled. The site does not recommend or rank products, services or actions. Health pages give numbers and general information, not medical advice; finance and tax pages are estimates, not financial or tax advice.
 
 ## Categories
 
@@ -28,6 +28,7 @@
 - [E-commerce tools](https://tools.starseateam.com/category/ecommerce.html): Marketplace fees, returns, shipping, inventory and store metrics — editable rates, methods and assumptions shown. (12 tools)
 - [HR & Career tools](https://tools.starseateam.com/category/career.html): Turnover, cost per hire, FTE, overtime cost, schedules and compensation — standard formulas, method shown. (12 tools)
 - [Tax tools](https://tools.starseateam.com/category/tax.html): Self-employment, property, sales and payroll tax arithmetic — editable rates, year and basis shown. (12 tools)
+- [Personalized Gifts tools](https://tools.starseateam.com/category/gifts.html): Star maps, moon phases, birth posters and gift cards — personalized prints drawn locally, nothing uploaded. (12 tools)
 
 ## Popular tools
 
