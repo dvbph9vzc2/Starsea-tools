@@ -20,7 +20,7 @@
 <main>
 <p class="crumb"><a href="/">Home</a> › Beauty › Skincare Routine Builder</p>
 <h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Skincare Routine Builder</h1>
-<p class="body">The right products in the right order — cleanser to sunscreen, AM and PM.</p>
+<p class="body">A common AM/PM product order by skin type and concern — general information, not a personal recommendation.</p>
 <section class="card"><div class="grid">
 <div><label>Skin type</label><select id="skin">
 <option value="dry">Dry</option><option value="oily">Oily</option>
@@ -38,7 +38,7 @@
 </main>
 <footer>Free tools that run in your browser — no signup, no uploads.
 <br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
-<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<br>Calculations and general information only — we do not recommend products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
 <script src="/assets/app.js"></script>
 <script>function calc(){const skin=$('skin').value,concern=$('concern').value;
 const cleanser=skin==='dry'||skin==='sensitive'?'gentle cream cleanser':'gel cleanser';
@@ -47,7 +47,7 @@ const treatAM={acne:'niacinamide serum',aging:'vitamin C serum',darkspots:'vitam
 const treatPM={acne:'salicylic acid (2–3×/week) or adapalene',aging:'retinoid (start 2×/week, build up)',darkspots:'retinoid or azelaic acid',dullness:'AHA exfoliant (2×/week)'}[concern];
 $('out').innerHTML='<h3>Morning</h3><ol><li>'+cleanser+' (or water rinse if dry)</li><li>'+treatAM+'</li><li>'+moisturizer+'</li><li><b>Sunscreen SPF 30+</b> — two finger lengths for face and neck</li></ol>'
 +'<h3>Evening</h3><ol><li>'+cleanser+'</li><li>'+treatPM+'</li><li>'+moisturizer+'</li></ol>'
-+'<p>Introduce one active at a time, 2–3 weeks apart. Patch test new products.</p>';}
++'<p>Common practice is introducing one active at a time, 2–3 weeks apart, with patch testing.</p>';}
 onInput(calc);</script>
 </body>
 </html>

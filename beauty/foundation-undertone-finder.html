@@ -43,15 +43,15 @@
 </main>
 <footer>Free tools that run in your browser — no signup, no uploads.
 <br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
-<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<br>Calculations and general information only — we do not recommend products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
 <script src="/assets/app.js"></script>
 <script>function calc(){const votes=[$('veins').value,$('jewelry').value,$('sun').value];
 const counts={warm:0,cool:0,neutral:0};votes.forEach(v=>counts[v]++);
 const winner=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0];
 $('result').textContent=winner[0].toUpperCase()+winner.slice(1);
-$('advice').textContent={warm:'Choose foundations labeled warm, golden or yellow-based (W/Y shades). Peach and golden bronzers will harmonize.',
-cool:'Choose foundations labeled cool, pink or rosy (C/R shades). Silver jewelry and berry lip colors flatter.',
-neutral:'Neutral (N) shades fit best; you can borrow slightly warm or cool shades seasonally as skin tone shifts.'}[winner];}
+$('advice').textContent={warm:'Foundation shades for this undertone are commonly labeled warm, golden or yellow-based (W/Y).',
+cool:'Foundation shades for this undertone are commonly labeled cool, pink or rosy (C/R).',
+neutral:'Foundation shades for this undertone are commonly labeled neutral (N).'}[winner];}
 onInput(calc);</script>
 </body>
 </html>

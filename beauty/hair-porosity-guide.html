@@ -42,15 +42,15 @@
 </main>
 <footer>Free tools that run in your browser — no signup, no uploads.
 <br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
-<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<br>Calculations and general information only — we do not recommend products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
 <script src="/assets/app.js"></script>
 <script>function calc(){const score={low:0,medium:1,high:2};
 const avg=(score[$('float').value]+score[$('behavior').value])/2;
 const level=avg<0.75?'Low':avg>1.25?'High':'Medium';
 $('result').textContent=level+' porosity';
-$('advice').textContent={Low:'Cuticle lies flat and resists moisture. Use lightweight, water-based products, apply to damp hair, and use gentle heat to help conditioners absorb. Avoid heavy butters and protein overload.',
-Medium:'The balanced state — most products work as intended. Maintain with regular conditioning and occasional protein.',
-High:'Cuticle is raised or damaged (bleach, heat). Layer leave-in plus cream plus oil (LOC method), add protein treatments, and seal with heavier products to slow moisture loss.'}[level];}
+$('advice').textContent={Low:'Cuticle lies flat and resists moisture. Lightweight, water-based products are commonly used for this type; heavy butters tend to sit on the surface.',
+Medium:'The balanced state — a wide range of product types is commonly used with this porosity.',
+High:'Cuticle is raised or damaged (bleach, heat). Layering methods (leave-in, cream, oil) and protein treatments are commonly used for this type.'}[level];}
 onInput(calc);</script>
 </body>
 </html>
