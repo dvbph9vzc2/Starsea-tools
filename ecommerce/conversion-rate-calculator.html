@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conversion Rate Calculator — Orders per Visitor and Revenue per Visitor</title>
+<meta name="description" content="Calculate store conversion rate, revenue per visitor and orders needed for a revenue target.">
+<link rel="canonical" href="https://tools.starseateam.com/ecommerce/conversion-rate-calculator.html">
+<meta property="og:title" content="Conversion Rate Calculator — Orders per Visitor and Revenue per Visitor">
+<meta property="og:description" content="Calculate store conversion rate, revenue per visitor and orders needed for a revenue target.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/ecommerce/conversion-rate-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Sessions or users in the denominator?", "acceptedAnswer": {"@type": "Answer", "text": "Either works if used consistently; sessions is the common store-analytics convention. Switching definitions changes the rate without any real change in performance."}}, {"@type": "Question", "name": "Why track revenue per visitor as well?", "acceptedAnswer": {"@type": "Answer", "text": "It combines conversion rate and order value, so a change that raises one while lowering the other shows its net effect."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a><a href="/#weather">Weather</a><a href="/#electrical">Electrical</a><a href="/#pool">Pool &amp; Outdoor</a><a href="/#jewelry">Jewelry &amp; Fashion</a><a href="/#ecommerce">E-commerce</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › E-commerce › Conversion Rate Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Conversion Rate Calculator</h1>
+<p class="body">Enter visitors and orders for conversion rate, plus revenue per visitor at your average order value.</p>
+<section class="card"><div class="grid">
+<div><label>Visitors (sessions)</label><input id="vis" type="number" value="10000" min="0" step="100"></div>
+<div><label>Orders</label><input id="orders" type="number" value="250" min="0" step="5"></div>
+<div><label>Average order value ($)</label><input id="aov" type="number" value="60" min="0" step="1"></div>
+<div><label>Revenue target ($)</label><input id="target" type="number" value="30000" min="0" step="1000"></div>
+</div><div class="stats">
+<div class="stat"><b id="cr">—</b><span>conversion rate (%)</span></div>
+<div class="stat"><b id="rpv">—</b><span>revenue per visitor ($)</span></div>
+<div class="stat"><b id="rev">—</b><span>revenue ($)</span></div>
+<div class="stat"><b id="need">—</b><span>visitors for target</span></div>
+</div></section>
+<div class='note'>Fees, rates and carrier rules change and vary by category, plan and account — defaults are editable examples, so verify current figures with the platform or carrier. Estimates only; we do not recommend or rank platforms or services.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: conversion rate = orders ÷ visitors; revenue per visitor = revenue ÷ visitors; visitors needed = target ÷ (conversion rate × average order value). Worked check: 250 orders from 10,000 visitors is a 2.50% conversion rate; at $60 AOV that is $15,000 revenue and $1.50 per visitor. Define visitors consistently — sessions, users and product-page views give different rates for the same store — and compare like with like over time. Published benchmark conversion rates vary by category, device and traffic source, so this page reports your arithmetic without grading it against a universal norm.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Sessions or users in the denominator?</h3><p class='body'>Either works if used consistently; sessions is the common store-analytics convention. Switching definitions changes the rate without any real change in performance.</p><h3>Why track revenue per visitor as well?</h3><p class='body'>It combines conversion rate and order value, so a change that raises one while lowering the other shows its net effect.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/ecommerce/ebay-fee-calculator.html'><span class='tag'>E-commerce</span><br><b>eBay Fee Calculator</b><p>Estimate eBay final value fees and net proceeds from sale price, shipping charged and an editable fee rate.</p></a><a class='tool' href='/ecommerce/return-cost-calculator.html'><span class='tag'>E-commerce</span><br><b>Return Cost Calculator</b><p>Estimate the cost of product returns from order volume, return rate, shipping, restocking and refund handling.</p></a><a class='tool' href='/ecommerce/shipping-cost-estimator.html'><span class='tag'>E-commerce</span><br><b>Shipping Cost Estimator</b><p>Estimate parcel shipping cost from actual and dimensional weight with an editable per-pound zone rate.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const vis=Math.max(0,num('vis')),orders=Math.max(0,num('orders'));
+const cr=vis>0?orders/vis:0,rev=orders*num('aov');
+$('cr').textContent=fmtN(cr*100,2)+'%';
+$('rpv').textContent=vis>0?fmtN(rev/vis,2):'—';
+$('rev').textContent=fmtN(rev);
+$('need').textContent=cr>0&&num('aov')>0?fmtN(Math.ceil(num('target')/(cr*num('aov')))):'—';}
+onInput(calc);</script>
+</body>
+</html>
