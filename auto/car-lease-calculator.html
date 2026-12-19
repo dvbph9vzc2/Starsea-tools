@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Car Lease Calculator — Monthly Payment &amp; Money Factor</title>
+<meta name="description" content="Calculate lease payments from MSRP, residual value, money factor and term.">
+<link rel="canonical" href="https://tools.starseateam.com/auto/car-lease-calculator.html">
+<meta property="og:title" content="Car Lease Calculator — Monthly Payment &amp; Money Factor">
+<meta property="og:description" content="Calculate lease payments from MSRP, residual value, money factor and term.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/auto/car-lease-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Lease or buy?", "acceptedAnswer": {"@type": "Answer", "text": "Leasing suits drivers who want a new car every 3 years and stay under mileage limits; buying wins for long-term ownership and high mileage."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Auto › Car Lease Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Car Lease Calculator</h1>
+<p class="body">Decode the lease: depreciation plus finance charge, with the money factor translated to APR.</p>
+<section class="card"><div class="grid">
+<div><label>MSRP ($)</label><input id="msrp" type="number" value="42000" min="0" step="500"></div>
+<div><label>Negotiated price ($)</label><input id="price" type="number" value="40000" min="0" step="500"></div>
+<div><label>Down payment / cap reduction ($)</label><input id="down" type="number" value="3000" min="0" step="500"></div>
+<div><label>Residual value (%)</label><input id="residual" type="number" value="58" min="0" max="90"></div>
+<div><label>Money factor</label><input id="mf" type="number" value="0.0025" min="0" step="0.0001"></div>
+<div><label>Term (months)</label><select id="term"><option>24</option><option selected>36</option><option>39</option><option>48</option></select></div>
+<div><label>Sales tax (%)</label><input id="tax" type="number" value="7" min="0" step="0.5"></div>
+</div><div class="stats">
+<div class="stat"><b id="pay">$0</b><span>monthly payment</span></div>
+<div class="stat"><b id="apr">0%</b><span>money factor as APR</span></div>
+<div class="stat"><b id="totalcost">$0</b><span>total lease cost</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>A lease payment is depreciation (price minus residual, spread over the term) plus a finance charge. Money factor × 2400 ≈ APR, so 0.0025 is about 6%. Negotiate the selling price exactly as if buying, and be wary of large down payments on leases — if the car is totaled, that money is usually gone.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Lease or buy?</h3><p class='body'>Leasing suits drivers who want a new car every 3 years and stay under mileage limits; buying wins for long-term ownership and high mileage.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/auto/car-loan-calculator.html'><span class='tag'>Auto</span><br><b>Car Loan Calculator</b><p>Calculate car loan payments including down payment, trade-in, sales tax and fees. See total interest before you visit the dealer.</p></a><a class='tool' href='/auto/mpg-calculator.html'><span class='tag'>Auto</span><br><b>MPG Calculator</b><p>Calculate your car&#x27;s real MPG from trip miles and gallons used, plus cost per mile.</p></a><a class='tool' href='/auto/ev-charging-cost-calculator.html'><span class='tag'>Auto</span><br><b>EV Charging Cost Calculator</b><p>Calculate EV charging cost per charge, per mile and per year, compared with gasoline.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const cap=num('price')-num('down');
+const residual=num('msrp')*num('residual')/100;
+const dep=(cap-residual)/num('term');
+const fin=(cap+residual)*num('mf');
+const pay=(dep+fin)*(1+num('tax')/100);
+$('pay').textContent=fmt$2(pay);
+$('apr').textContent=fmtN(num('mf')*2400,2)+'%';
+$('totalcost').textContent=fmt$(pay*num('term')+num('down'));}
+onInput(calc);</script>
+</body>
+</html>

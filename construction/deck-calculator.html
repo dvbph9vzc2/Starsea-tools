@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deck Calculator — Boards, Joists &amp; Material Cost</title>
+<meta name="description" content="Estimate deck boards, joists, screws and material cost from deck dimensions.">
+<link rel="canonical" href="https://tools.starseateam.com/construction/deck-calculator.html">
+<meta property="og:title" content="Deck Calculator — Boards, Joists &amp; Material Cost">
+<meta property="og:description" content="Estimate deck boards, joists, screws and material cost from deck dimensions.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/construction/deck-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many screws per deck board?", "acceptedAnswer": {"@type": "Answer", "text": "Two per joist crossing \u2014 a 16 ft board over 13 joists takes about 26 screws."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Home & DIY › Deck Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Deck Calculator</h1>
+<p class="body">Boards, joists and fasteners for a rectangular deck, waste included.</p>
+<section class="card"><div class="grid">
+<div><label>Deck length (ft)</label><input id="len" type="number" value="16" min="0"></div>
+<div><label>Deck width (ft)</label><input id="wid" type="number" value="12" min="0"></div>
+<div><label>Board width (inches)</label><select id="board">
+<option value="5.5" selected>5.5 in (2×6 / composite)</option>
+<option value="3.5">3.5 in (2×4)</option></select></div>
+<div><label>Joist spacing (inches)</label><select id="joist">
+<option value="12">12 in</option><option value="16" selected>16 in</option><option value="24">24 in</option></select></div>
+<div><label>Material cost ($ / sq ft)</label><input id="cost" type="number" value="14" min="0"></div>
+</div><div class="stats">
+<div class="stat"><b id="area">0</b><span>square feet</span></div>
+<div class="stat"><b id="boards">0</b><span>deck boards (16 ft)</span></div>
+<div class="stat"><b id="joists">0</b><span>joists</span></div>
+<div class="stat"><b id="total">$0</b><span>materials estimate</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Deck boards run perpendicular to joists; 16-inch joist spacing suits most boards, composite often needs 12–16. Add 10% waste for cuts and defects. Pressure-treated lumber materials run roughly $10–18/sq ft; composite $18–30. Railings, stairs and footings are extra.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How many screws per deck board?</h3><p class='body'>Two per joist crossing — a 16 ft board over 13 joists takes about 26 screws.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/home/paint-calculator.html'><span class='tag'>Home & DIY</span><br><b>Paint Calculator</b><p>Calculate gallons of paint for any room, including doors, windows, coats and primer.</p></a><a class='tool' href='/home/concrete-calculator.html'><span class='tag'>Home & DIY</span><br><b>Concrete Calculator</b><p>Calculate cubic yards of concrete and number of 60lb/80lb bags for slabs, patios and footings.</p></a><a class='tool' href='/home/square-footage-calculator.html'><span class='tag'>Home & DIY</span><br><b>Square Footage Calculator</b><p>Calculate square footage for rooms and flooring, including waste allowance and box counts.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const area=num('len')*num('wid');
+const boardFt=parseFloat($('board').value)/12+0.02;
+const linearFt=area/boardFt*1.1;
+$('area').textContent=fmtN(area);
+$('boards').textContent=Math.ceil(linearFt/16);
+$('joists').textContent=Math.floor(num('len')*12/parseFloat($('joist').value))+1;
+$('total').textContent=fmt$(area*num('cost'));}
+onInput(calc);</script>
+</body>
+</html>

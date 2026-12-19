@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PTO Accrual Calculator — Vacation Hours Earned</title>
+<meta name="description" content="Calculate PTO accrual per pay period and your balance by any date.">
+<link rel="canonical" href="https://tools.starseateam.com/career/pto-accrual-calculator.html">
+<meta property="og:title" content="PTO Accrual Calculator — Vacation Hours Earned">
+<meta property="og:description" content="Calculate PTO accrual per pay period and your balance by any date.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/career/pto-accrual-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Use-it-or-lose-it vs payout?", "acceptedAnswer": {"@type": "Answer", "text": "Depends on state law and policy; some states require payout of accrued vacation at termination."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Business › PTO Accrual Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">PTO Accrual Calculator</h1>
+<p class="body">How fast vacation time builds up, and what you will have by your trip.</p>
+<section class="card"><div class="grid">
+<div><label>Annual PTO (days)</label><input id="days" type="number" value="20" min="0"></div>
+<div><label>Hours per workday</label><input id="hpd" type="number" value="8" min="1"></div>
+<div><label>Pay periods / year</label><select id="periods">
+<option value="26" selected>26 (biweekly)</option><option value="24">24 (semi-monthly)</option>
+<option value="12">12 (monthly)</option><option value="52">52 (weekly)</option></select></div>
+<div><label>Current balance (hours)</label><input id="balance" type="number" value="40" min="0"></div>
+<div><label>Months from now</label><input id="months" type="number" value="6" min="0"></div>
+</div><div class="stats">
+<div class="stat"><b id="per">0</b><span>hours / pay period</span></div>
+<div class="stat"><b id="permonth">0</b><span>hours / month</span></div>
+<div class="stat"><b id="future">0</b><span>balance then (hours)</span></div>
+<div class="stat"><b id="futuredays">0</b><span>balance then (days)</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Accrual spreads your annual allowance across pay periods, so a January hire does not have 20 days available in February. Watch accrual caps — many employers stop accrual at 1.5–2× the annual amount, silently forfeiting further earning until you take time off.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Use-it-or-lose-it vs payout?</h3><p class='body'>Depends on state law and policy; some states require payout of accrued vacation at termination.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/business/profit-margin-calculator.html'><span class='tag'>Business</span><br><b>Profit Margin Calculator</b><p>Calculate profit margin, markup and the selling price needed for any target margin.</p></a><a class='tool' href='/business/break-even-calculator.html'><span class='tag'>Business</span><br><b>Break-Even Calculator</b><p>Calculate break-even units and revenue from fixed costs, price and variable cost per unit.</p></a><a class='tool' href='/business/youtube-money-calculator.html'><span class='tag'>Business</span><br><b>YouTube Money Calculator</b><p>Estimate YouTube ad revenue from monthly views and RPM by niche, plus sponsorship value.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const annual=num('days')*num('hpd');
+$('per').textContent=fmtN(annual/parseFloat($('periods').value),2);
+$('permonth').textContent=fmtN(annual/12,2);
+const future=num('balance')+annual/12*num('months');
+$('future').textContent=fmtN(future,1);
+$('futuredays').textContent=fmtN(future/num('hpd'),1);}
+onInput(calc);</script>
+</body>
+</html>

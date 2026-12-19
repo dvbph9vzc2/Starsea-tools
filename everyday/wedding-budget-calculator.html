@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Budget Calculator — Cost by Category &amp; Guests</title>
+<meta name="description" content="Estimate wedding cost from guest count and style, broken down by venue, catering, photo and more.">
+<link rel="canonical" href="https://tools.starseateam.com/everyday/wedding-budget-calculator.html">
+<meta property="og:title" content="Wedding Budget Calculator — Cost by Category &amp; Guests">
+<meta property="og:description" content="Estimate wedding cost from guest count and style, broken down by venue, catering, photo and more.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/everyday/wedding-budget-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the biggest wedding cost?", "acceptedAnswer": {"@type": "Answer", "text": "Venue plus catering and drinks \u2014 usually 45\u201355% of the total, and both grow with guest count."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Everyday › Wedding Budget Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Wedding Budget Calculator</h1>
+<p class="body">Guest count drives everything. See the full budget by category before the venue tour.</p>
+<section class="card"><div class="grid">
+<div><label>Guests</label><input id="guests" type="number" value="120" min="0" step="10"></div>
+<div><label>Style</label><select id="style">
+<option value="0.55">Simple / DIY</option>
+<option value="1" selected>Classic</option>
+<option value="1.8">Upscale</option>
+<option value="3">Luxury</option></select></div>
+<div><label>Your total budget ($, optional)</label><input id="budget" type="number" value="35000" min="0" step="1000"></div>
+</div><div class="stats">
+<div class="stat"><b id="total">$0</b><span>estimated total</span></div>
+<div class="stat"><b id="perguest">$0</b><span>per guest</span></div>
+<div class="stat"><b id="diff">$0</b><span>vs your budget</span></div>
+</div><div id="table"></div></section>
+<div class='note'>Rough planning estimates; prices vary widely by region.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Catering, drinks, cake and rentals scale with every guest, which is why the guest list is the budget. Industry surveys put the average US wedding around $30,000–35,000, with venue and catering taking roughly half. Trimming 20 guests typically saves more than downgrading any single vendor.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What is the biggest wedding cost?</h3><p class='body'>Venue plus catering and drinks — usually 45–55% of the total, and both grow with guest count.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/everyday/unit-converter.html'><span class='tag'>Everyday</span><br><b>Unit Converter</b><p>Convert metric and imperial units instantly: miles/km, pounds/kg, Fahrenheit/Celsius, gallons/liters and more.</p></a><a class='tool' href='/everyday/days-between-dates.html'><span class='tag'>Everyday</span><br><b>Days Between Dates Calculator</b><p>Count days, weeks and business days between any two dates, or add days to a date.</p></a><a class='tool' href='/everyday/fuel-cost-calculator.html'><span class='tag'>Everyday</span><br><b>Fuel Cost Calculator</b><p>Calculate trip fuel cost from distance, MPG and gas price, plus cost per mile and monthly fuel spend.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const g=num('guests'),k=parseFloat($('style').value);
+const cats=[['Venue & rentals',6000+g*20],['Catering & drinks',g*95],['Photography & video',3500],
+['Attire & beauty',2500],['Flowers & decor',2200],['Music / DJ',1500],
+['Cake',g*6],['Stationery & favors',g*8],['Planner / coordinator',2000],['Misc & buffer',2500]];
+const total=cats.reduce((a,c)=>a+c[1]*k,0);
+$('total').textContent=fmt$(total);
+$('perguest').textContent=g?fmt$(total/g):'—';
+const diff=num('budget')-total;
+$('diff').textContent=(diff>=0?fmt$(diff)+' under':fmt$(-diff)+' over');
+$('table').innerHTML='<table><tr><th>Category</th><th>Estimate</th></tr>'
++cats.map(c=>'<tr><td>'+c[0]+'</td><td>'+fmt$(c[1]*k)+'</td></tr>').join('')+'</table>';}
+onInput(calc);</script>
+</body>
+</html>

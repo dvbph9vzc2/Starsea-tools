@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gravel Calculator — Tons &amp; Cubic Yards for Driveways</title>
+<meta name="description" content="Calculate gravel volume, tons and cost for driveways, paths and bases by area and depth.">
+<link rel="canonical" href="https://tools.starseateam.com/construction/gravel-calculator.html">
+<meta property="og:title" content="Gravel Calculator — Tons &amp; Cubic Yards for Driveways">
+<meta property="og:description" content="Calculate gravel volume, tons and cost for driveways, paths and bases by area and depth.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/construction/gravel-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does a ton of gravel cover?", "acceptedAnswer": {"@type": "Answer", "text": "At 2 inches deep, roughly 100 sq ft; at 4 inches, about 50 sq ft."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Home & DIY › Gravel Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Gravel Calculator</h1>
+<p class="body">Cubic yards and tons for driveways and paths — order once, order right.</p>
+<section class="card"><div class="grid">
+<div><label>Length (ft)</label><input id="len" type="number" value="40" min="0"></div>
+<div><label>Width (ft)</label><input id="wid" type="number" value="10" min="0"></div>
+<div><label>Depth (inches)</label><input id="depth" type="number" value="4" min="1"></div>
+<div><label>Price ($ / ton)</label><input id="price" type="number" value="45" min="0"></div>
+</div><div class="stats">
+<div class="stat"><b id="yards">0</b><span>cubic yards</span></div>
+<div class="stat"><b id="tons">0</b><span>tons</span></div>
+<div class="stat"><b id="cost">$0</b><span>material cost</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Gravel weighs about 1.4 tons per cubic yard. Driveways want 4–6 inches over a compacted base; paths 2–3 inches. Order 5–10% extra — gravel settles and compacts, and a second delivery fee costs more than the surplus.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How much does a ton of gravel cover?</h3><p class='body'>At 2 inches deep, roughly 100 sq ft; at 4 inches, about 50 sq ft.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/home/paint-calculator.html'><span class='tag'>Home & DIY</span><br><b>Paint Calculator</b><p>Calculate gallons of paint for any room, including doors, windows, coats and primer.</p></a><a class='tool' href='/home/concrete-calculator.html'><span class='tag'>Home & DIY</span><br><b>Concrete Calculator</b><p>Calculate cubic yards of concrete and number of 60lb/80lb bags for slabs, patios and footings.</p></a><a class='tool' href='/home/square-footage-calculator.html'><span class='tag'>Home & DIY</span><br><b>Square Footage Calculator</b><p>Calculate square footage for rooms and flooring, including waste allowance and box counts.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const yards=num('len')*num('wid')*(num('depth')/12)/27;
+$('yards').textContent=fmtN(yards,1);
+$('tons').textContent=fmtN(yards*1.4,1);
+$('cost').textContent=fmt$(yards*1.4*num('price'));}
+onInput(calc);</script>
+</body>
+</html>

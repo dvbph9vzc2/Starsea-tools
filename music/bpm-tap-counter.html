@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BPM Tap Counter — Tap the Beat, Get the Tempo</title>
+<meta name="description" content="Tap along to music to measure beats per minute instantly, with average and stability.">
+<link rel="canonical" href="https://tools.starseateam.com/music/bpm-tap-counter.html">
+<meta property="og:title" content="BPM Tap Counter — Tap the Beat, Get the Tempo">
+<meta property="og:description" content="Tap along to music to measure beats per minute instantly, with average and stability.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/music/bpm-tap-counter.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What BPM is most pop music?", "acceptedAnswer": {"@type": "Answer", "text": "Roughly 100\u2013130 BPM, with 120 a very common production tempo."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Everyday › BPM Tap Counter</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">BPM Tap Counter</h1>
+<p class="body">Tap the button (or spacebar) in time with the music.</p>
+<section class="card">
+<button class="cta" id="tap" style="width:100%;padding:44px 0;font-size:22px">TAP</button>
+<div class="stats">
+<div class="stat"><b id="bpm">—</b><span>BPM</span></div>
+<div class="stat"><b id="taps">0</b><span>taps</span></div>
+</div>
+<button class="cta" id="reset" style="background:#e2e8f0;color:#334155">Reset</button>
+</section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Tempo markings: 60 BPM is one beat per second (ballad), 90–110 pop, 120–130 dance, 140+ drum and bass. Tap at least 8 beats for a stable reading; the average smooths out human timing wobble.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What BPM is most pop music?</h3><p class='body'>Roughly 100–130 BPM, with 120 a very common production tempo.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/everyday/unit-converter.html'><span class='tag'>Everyday</span><br><b>Unit Converter</b><p>Convert metric and imperial units instantly: miles/km, pounds/kg, Fahrenheit/Celsius, gallons/liters and more.</p></a><a class='tool' href='/everyday/days-between-dates.html'><span class='tag'>Everyday</span><br><b>Days Between Dates Calculator</b><p>Count days, weeks and business days between any two dates, or add days to a date.</p></a><a class='tool' href='/everyday/fuel-cost-calculator.html'><span class='tag'>Everyday</span><br><b>Fuel Cost Calculator</b><p>Calculate trip fuel cost from distance, MPG and gas price, plus cost per mile and monthly fuel spend.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>let times=[];
+function tap(){const now=performance.now();
+if(times.length&&now-times[times.length-1]>3000)times=[];
+times.push(now);if(times.length>32)times.shift();
+$('taps').textContent=times.length;
+if(times.length>1){const span=(times[times.length-1]-times[0])/1000;
+$('bpm').textContent=fmtN((times.length-1)/span*60,1);}}
+$('tap').addEventListener('click',tap);
+document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();tap();}});
+$('reset').addEventListener('click',()=>{times=[];$('bpm').textContent='—';$('taps').textContent='0';});</script>
+</body>
+</html>

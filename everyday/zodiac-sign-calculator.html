@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zodiac Sign Calculator — Star Sign by Birth Date</title>
+<meta name="description" content="Find your zodiac sign, element and date range from your birth date. For entertainment.">
+<link rel="canonical" href="https://tools.starseateam.com/everyday/zodiac-sign-calculator.html">
+<meta property="og:title" content="Zodiac Sign Calculator — Star Sign by Birth Date">
+<meta property="og:description" content="Find your zodiac sign, element and date range from your birth date. For entertainment.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/everyday/zodiac-sign-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a cusp?", "acceptedAnswer": {"@type": "Answer", "text": "The boundary days between two signs, where people are said to blend traits of both."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Everyday › Zodiac Sign Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Zodiac Sign Calculator</h1>
+<p class="body">Your sun sign from your birth date — cusps included.</p>
+<section class="card"><div class="grid">
+<div><label>Birth date</label><input id="birth" type="date" value="1995-08-10"></div>
+</div><div class="stats">
+<div class="stat"><b id="sign">—</b><span>zodiac sign</span></div>
+<div class="stat"><b id="element">—</b><span>element</span></div>
+<div class="stat"><b id="dates">—</b><span>date range</span></div>
+</div></section>
+<div class='note'>For entertainment purposes.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Sun signs divide the year into twelve date ranges. Born within a day of a boundary (a cusp)? Exact sign depends on birth year and time, since the sun's entry moment shifts slightly. This is entertainment, not astronomy — the constellations have drifted since the system was codified.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What is a cusp?</h3><p class='body'>The boundary days between two signs, where people are said to blend traits of both.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/everyday/unit-converter.html'><span class='tag'>Everyday</span><br><b>Unit Converter</b><p>Convert metric and imperial units instantly: miles/km, pounds/kg, Fahrenheit/Celsius, gallons/liters and more.</p></a><a class='tool' href='/everyday/days-between-dates.html'><span class='tag'>Everyday</span><br><b>Days Between Dates Calculator</b><p>Count days, weeks and business days between any two dates, or add days to a date.</p></a><a class='tool' href='/everyday/fuel-cost-calculator.html'><span class='tag'>Everyday</span><br><b>Fuel Cost Calculator</b><p>Calculate trip fuel cost from distance, MPG and gas price, plus cost per mile and monthly fuel spend.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>const SIGNS=[['Capricorn','Earth','Dec 22 – Jan 19',1222],['Aquarius','Air','Jan 20 – Feb 18',120],
+['Pisces','Water','Feb 19 – Mar 20',219],['Aries','Fire','Mar 21 – Apr 19',321],
+['Taurus','Earth','Apr 20 – May 20',420],['Gemini','Air','May 21 – Jun 20',521],
+['Cancer','Water','Jun 21 – Jul 22',621],['Leo','Fire','Jul 23 – Aug 22',723],
+['Virgo','Earth','Aug 23 – Sep 22',823],['Libra','Air','Sep 23 – Oct 22',923],
+['Scorpio','Water','Oct 23 – Nov 21',1023],['Sagittarius','Fire','Nov 22 – Dec 21',1122]];
+function calc(){if(!$('birth').value)return;
+const[,m,d]=$('birth').value.split('-').map(Number);const md=m*100+d;
+let sign=SIGNS[0];
+for(const s of SIGNS){if(s[3]<=md&&(s[0]!=='Capricorn'||md>=1222))sign=s;}
+if(md<120)sign=SIGNS[0];
+$('sign').textContent=sign[0];$('element').textContent=sign[1];$('dates').textContent=sign[2];}
+onInput(calc);</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crypto Profit Calculator — Gains, ROI &amp; Break-Even</title>
+<meta name="description" content="Calculate crypto profit or loss, ROI and break-even price including fees.">
+<link rel="canonical" href="https://tools.starseateam.com/finance/crypto-profit-calculator.html">
+<meta property="og:title" content="Crypto Profit Calculator — Gains, ROI &amp; Break-Even">
+<meta property="og:description" content="Calculate crypto profit or loss, ROI and break-even price including fees.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/finance/crypto-profit-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I owe tax if I swap one crypto for another?", "acceptedAnswer": {"@type": "Answer", "text": "In the US, yes \u2014 crypto-to-crypto trades are taxable dispositions. Consult a tax professional."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Money › Crypto Profit Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Crypto Profit Calculator</h1>
+<p class="body">Profit, ROI and break-even after exchange fees — the number that matters.</p>
+<section class="card"><div class="grid">
+<div><label>Amount invested ($)</label><input id="inv" type="number" value="1000" min="0" step="100"></div>
+<div><label>Buy price ($)</label><input id="buy" type="number" value="60000" min="0" step="100"></div>
+<div><label>Sell / current price ($)</label><input id="sell" type="number" value="75000" min="0" step="100"></div>
+<div><label>Fees (% each side)</label><input id="fee" type="number" value="0.5" min="0" step="0.1"></div>
+</div><div class="stats">
+<div class="stat"><b id="coins">0</b><span>coins bought</span></div>
+<div class="stat"><b id="value">$0</b><span>value after sell fee</span></div>
+<div class="stat"><b id="profit">$0</b><span>profit / loss</span></div>
+<div class="stat"><b id="roi">0%</b><span>ROI</span></div>
+<div class="stat"><b id="breakeven">$0</b><span>break-even price</span></div>
+</div></section>
+<div class='note'>General information, not investment or tax advice.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Fees on both sides mean the price must rise about twice the fee rate just to break even — at 0.5% fees, roughly 1%. Spread and slippage add more on small or illiquid coins. Crypto gains are taxable events in most countries; keep records of every trade.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Do I owe tax if I swap one crypto for another?</h3><p class='body'>In the US, yes — crypto-to-crypto trades are taxable dispositions. Consult a tax professional.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/finance/hourly-to-salary-calculator.html'><span class='tag'>Money</span><br><b>Hourly to Salary Calculator</b><p>Convert any hourly wage to yearly, monthly, biweekly and weekly pay. Free, instant, no signup.</p></a><a class='tool' href='/finance/salary-to-hourly-calculator.html'><span class='tag'>Money</span><br><b>Salary to Hourly Calculator</b><p>Convert a yearly salary to an hourly wage, monthly and biweekly pay. Free and instant.</p></a><a class='tool' href='/finance/mortgage-calculator.html'><span class='tag'>Money</span><br><b>Mortgage Calculator</b><p>Estimate your monthly mortgage payment with principal, interest, property tax, insurance, PMI and HOA. See total interest and amortization.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const f=num('fee')/100;
+const coins=num('inv')*(1-f)/num('buy');
+const value=coins*num('sell')*(1-f);
+$('coins').textContent=fmtN(coins,6);
+$('value').textContent=fmt$2(value);
+$('profit').textContent=fmt$2(value-num('inv'));
+$('roi').textContent=num('inv')?fmtN((value-num('inv'))/num('inv')*100,1)+'%':'—';
+$('breakeven').textContent=fmt$2(num('buy')/((1-f)*(1-f)));}
+onInput(calc);</script>
+</body>
+</html>

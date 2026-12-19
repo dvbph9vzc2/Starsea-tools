@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wind Chill Calculator — How Cold It Really Feels</title>
+<meta name="description" content="Calculate wind chill temperature and frostbite time from air temperature and wind speed.">
+<link rel="canonical" href="https://tools.starseateam.com/everyday/wind-chill-calculator.html">
+<meta property="og:title" content="Wind Chill Calculator — How Cold It Really Feels">
+<meta property="og:description" content="Calculate wind chill temperature and frostbite time from air temperature and wind speed.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/everyday/wind-chill-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does wind chill affect objects like cars?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 inanimate objects cool to air temperature faster in wind, but never below it. Wind chill describes skin heat loss."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Everyday › Wind Chill Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Wind Chill Calculator</h1>
+<p class="body">Wind strips heat from skin — this is the temperature your face actually experiences.</p>
+<section class="card"><div class="grid">
+<div><label>Air temperature (°F)</label><input id="temp" type="number" value="20"></div>
+<div><label>Wind speed (mph)</label><input id="wind" type="number" value="25" min="0"></div>
+</div><div class="stats">
+<div class="stat"><b id="chill">—</b><span>wind chill</span></div>
+<div class="stat"><b id="frost">—</b><span>frostbite risk</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>The National Weather Service formula models heat loss from exposed skin. At a wind chill of −20°F, frostbite can occur in about 30 minutes; at −40°F, around 10 minutes. Layers that block wind matter more than thickness alone.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Does wind chill affect objects like cars?</h3><p class='body'>No — inanimate objects cool to air temperature faster in wind, but never below it. Wind chill describes skin heat loss.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/everyday/unit-converter.html'><span class='tag'>Everyday</span><br><b>Unit Converter</b><p>Convert metric and imperial units instantly: miles/km, pounds/kg, Fahrenheit/Celsius, gallons/liters and more.</p></a><a class='tool' href='/everyday/days-between-dates.html'><span class='tag'>Everyday</span><br><b>Days Between Dates Calculator</b><p>Count days, weeks and business days between any two dates, or add days to a date.</p></a><a class='tool' href='/everyday/fuel-cost-calculator.html'><span class='tag'>Everyday</span><br><b>Fuel Cost Calculator</b><p>Calculate trip fuel cost from distance, MPG and gas price, plus cost per mile and monthly fuel spend.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const t=num('temp'),v=num('wind');
+if(t>50||v<3){$('chill').textContent=fmtN(t)+'°F';$('frost').textContent='Minimal';return;}
+const wc=35.74+0.6215*t-35.75*Math.pow(v,0.16)+0.4275*t*Math.pow(v,0.16);
+$('chill').textContent=fmtN(wc)+'°F';
+$('frost').textContent=wc>-18?'Low':wc>-35?'30 min':wc>-48?'10 min':'5 min';}
+onInput(calc);</script>
+</body>
+</html>

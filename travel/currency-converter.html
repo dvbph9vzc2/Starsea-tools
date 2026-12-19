@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Currency Converter — Convert Money at Your Rate</title>
+<meta name="description" content="Convert between currencies with an editable exchange rate, plus a quick reference table.">
+<link rel="canonical" href="https://tools.starseateam.com/travel/currency-converter.html">
+<meta property="og:title" content="Currency Converter — Convert Money at Your Rate">
+<meta property="og:description" content="Convert between currencies with an editable exchange rate, plus a quick reference table.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/travel/currency-converter.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is the airport exchange rate so bad?", "acceptedAnswer": {"@type": "Answer", "text": "Captive audience plus cash handling costs. ATMs and no-foreign-transaction-fee cards usually beat kiosks by several percent."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Travel › Currency Converter</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Currency Converter</h1>
+<p class="body">Convert at the rate you actually got — bank, card or cash — not the fantasy mid-market rate.</p>
+<section class="card"><div class="grid">
+<div><label>Amount</label><input id="amount" type="number" value="100" min="0"></div>
+<div><label>From</label><select id="from">
+<option value="USD">USD — US Dollar</option><option value="EUR">EUR — Euro</option>
+<option value="GBP">GBP — British Pound</option><option value="JPY">JPY — Japanese Yen</option>
+<option value="CNY">CNY — Chinese Yuan</option><option value="CAD">CAD — Canadian Dollar</option>
+<option value="AUD">AUD — Australian Dollar</option><option value="MXN">MXN — Mexican Peso</option>
+<option value="INR">INR — Indian Rupee</option><option value="KRW">KRW — Korean Won</option>
+</select></div>
+<div><label>To</label><select id="to">
+<option value="EUR">EUR — Euro</option><option value="USD">USD — US Dollar</option>
+<option value="GBP">GBP — British Pound</option><option value="JPY">JPY — Japanese Yen</option>
+<option value="CNY">CNY — Chinese Yuan</option><option value="CAD">CAD — Canadian Dollar</option>
+<option value="AUD">AUD — Australian Dollar</option><option value="MXN">MXN — Mexican Peso</option>
+<option value="INR">INR — Indian Rupee</option><option value="KRW">KRW — Korean Won</option>
+</select></div>
+<div><label>Exchange rate (1 from = ? to) <small>edit to match your bank/card rate</small></label><input id="rate" type="number" value="0.92" min="0" step="0.0001"></div>
+</div><div class="stats">
+<div class="stat"><b id="result">0</b><span id="resultLabel">converted</span></div>
+<div class="stat"><b id="inverse">0</b><span>inverse rate</span></div>
+</div><div id="table"></div></section>
+<div class='note'>Enter your own rate — this tool does not fetch live rates.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>The rate that matters is the one your bank or card actually applies, which includes their markup over the mid-market rate — often 1–3% at banks and far worse at airport kiosks. Enter your real rate and the table becomes a pocket cheat sheet for the trip.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Why is the airport exchange rate so bad?</h3><p class='body'>Captive audience plus cash handling costs. ATMs and no-foreign-transaction-fee cards usually beat kiosks by several percent.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/travel/time-zone-converter.html'><span class='tag'>Travel</span><br><b>Time Zone Converter</b><p>Convert a time between major world cities to schedule calls and meetings without mistakes.</p></a><a class='tool' href='/travel/trip-budget-calculator.html'><span class='tag'>Travel</span><br><b>Trip Budget Calculator</b><p>Budget a trip by flights, lodging, food, transport and activities, with per-day and per-person totals.</p></a><a class='tool' href='/finance/hourly-to-salary-calculator.html'><span class='tag'>Money</span><br><b>Hourly to Salary Calculator</b><p>Convert any hourly wage to yearly, monthly, biweekly and weekly pay. Free, instant, no signup.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const amt=num('amount'),rate=num('rate');
+$('result').textContent=fmtN(amt*rate,2)+' '+$('to').value;
+$('resultLabel').textContent=fmtN(amt,2)+' '+$('from').value+' =';
+$('inverse').textContent=rate?fmtN(1/rate,4):'—';
+const rows=[1,5,10,20,50,100,500,1000].map(v=>'<tr><td>'+fmtN(v)+' '+$('from').value
++'</td><td>'+fmtN(v*rate,2)+' '+$('to').value+'</td></tr>').join('');
+$('table').innerHTML='<table><tr><th>Amount</th><th>Converted</th></tr>'+rows+'</table>';}
+onInput(calc);</script>
+</body>
+</html>

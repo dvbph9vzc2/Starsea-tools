@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales Tax Calculator — Add or Remove Tax From Any Price</title>
+<meta name="description" content="Calculate sales tax on a purchase, or back the tax out of a total you already paid.">
+<link rel="canonical" href="https://tools.starseateam.com/finance/sales-tax-calculator.html">
+<meta property="og:title" content="Sales Tax Calculator — Add or Remove Tax From Any Price">
+<meta property="og:description" content="Calculate sales tax on a purchase, or back the tax out of a total you already paid.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/finance/sales-tax-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I remove tax from a total?", "acceptedAnswer": {"@type": "Answer", "text": "Divide by 1 plus the rate: $108.25 at 8.25% tax is $100 pre-tax, not $99.74."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Money › Sales Tax Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Sales Tax Calculator</h1>
+<p class="body">Tax on top of a price, or tax hidden inside a total — both directions.</p>
+<section class="card"><div class="grid">
+<div><label>Amount ($)</label><input id="amount" type="number" value="199.99" min="0" step="0.01"></div>
+<div><label>Tax rate (%)</label><input id="rate" type="number" value="8.25" min="0" step="0.25"></div>
+</div><div class="stats">
+<div class="stat"><b id="withtax">$0</b><span>total with tax added</span></div>
+<div class="stat"><b id="taxamt">$0</b><span>tax amount</span></div>
+<div class="stat"><b id="pretax">$0</b><span>if amount includes tax: pre-tax price</span></div>
+<div class="stat"><b id="taxinside">$0</b><span>tax inside that total</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>US sales tax is state plus local, ranging from 0% (Oregon, Montana, New Hampshire, Delaware, Alaska state level) to over 10% in some cities. Removing tax from a total means dividing by (1 + rate), not subtracting the rate — a common bookkeeping error.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How do I remove tax from a total?</h3><p class='body'>Divide by 1 plus the rate: $108.25 at 8.25% tax is $100 pre-tax, not $99.74.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/finance/hourly-to-salary-calculator.html'><span class='tag'>Money</span><br><b>Hourly to Salary Calculator</b><p>Convert any hourly wage to yearly, monthly, biweekly and weekly pay. Free, instant, no signup.</p></a><a class='tool' href='/finance/salary-to-hourly-calculator.html'><span class='tag'>Money</span><br><b>Salary to Hourly Calculator</b><p>Convert a yearly salary to an hourly wage, monthly and biweekly pay. Free and instant.</p></a><a class='tool' href='/finance/mortgage-calculator.html'><span class='tag'>Money</span><br><b>Mortgage Calculator</b><p>Estimate your monthly mortgage payment with principal, interest, property tax, insurance, PMI and HOA. See total interest and amortization.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const a=num('amount'),r=num('rate')/100;
+$('withtax').textContent=fmt$2(a*(1+r));
+$('taxamt').textContent=fmt$2(a*r);
+$('pretax').textContent=fmt$2(a/(1+r));
+$('taxinside').textContent=fmt$2(a-a/(1+r));}
+onInput(calc);</script>
+</body>
+</html>

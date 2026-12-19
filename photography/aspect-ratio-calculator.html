@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aspect Ratio Calculator — Resize Images &amp; Video</title>
+<meta name="description" content="Calculate missing width or height for any aspect ratio, and simplify ratios like 16:9.">
+<link rel="canonical" href="https://tools.starseateam.com/photography/aspect-ratio-calculator.html">
+<meta property="og:title" content="Aspect Ratio Calculator — Resize Images &amp; Video">
+<meta property="og:description" content="Calculate missing width or height for any aspect ratio, and simplify ratios like 16:9.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/photography/aspect-ratio-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What ratio is a phone photo?", "acceptedAnswer": {"@type": "Answer", "text": "Usually 4:3 or 16:9 depending on settings; social feeds crop to 4:5 or 1:1."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › PDF & Images › Aspect Ratio Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Aspect Ratio Calculator</h1>
+<p class="body">Keep proportions exact when resizing images, video and designs.</p>
+<section class="card"><div class="grid">
+<div><label>Original width</label><input id="w1" type="number" value="1920" min="1"></div>
+<div><label>Original height</label><input id="h1" type="number" value="1080" min="1"></div>
+<div><label>New width</label><input id="w2" type="number" value="1280" min="0"></div>
+<div><label>New height</label><input id="h2" type="number" value="720" min="0"></div>
+</div><div class="stats">
+<div class="stat"><b id="ratio">—</b><span>aspect ratio</span></div>
+<div class="stat"><b id="decimal">0</b><span>as decimal</span></div>
+</div><p class="body">Edit any one of the new dimensions and the other follows.</p></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Common ratios: 16:9 video, 4:5 Instagram portrait, 1:1 square, 9:16 vertical video, 3:2 most cameras, 2.39:1 cinema. Resizing to a different ratio means cropping or letterboxing — never stretch, faces notice first.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What ratio is a phone photo?</h3><p class='body'>Usually 4:3 or 16:9 depending on settings; social feeds crop to 4:5 or 1:1.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/pdf/jpg-to-pdf.html'><span class='tag'>PDF & Images</span><br><b>JPG to PDF Converter</b><p>Convert JPG and PNG images to a PDF in your browser. Free, unlimited, files never leave your device.</p></a><a class='tool' href='/pdf/merge-pdf.html'><span class='tag'>PDF & Images</span><br><b>Merge PDF Files</b><p>Merge multiple PDF files into one in your browser. Free, private, no signup or watermark.</p></a><a class='tool' href='/pdf/split-pdf.html'><span class='tag'>PDF & Images</span><br><b>Split PDF</b><p>Split a PDF into individual pages or extract a page range, entirely in your browser.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function gcd(a,b){return b?gcd(b,a%b):a;}
+let lock=false;
+function show(){const w=num('w1'),h=num('h1');const g=gcd(Math.round(w),Math.round(h));
+$('ratio').textContent=Math.round(w/g)+':'+Math.round(h/g);
+$('decimal').textContent=fmtN(w/h,3);}
+$('w2').addEventListener('input',()=>{if(lock)return;lock=true;
+$('h2').value=Math.round(num('w2')*num('h1')/num('w1'));lock=false;});
+$('h2').addEventListener('input',()=>{if(lock)return;lock=true;
+$('w2').value=Math.round(num('h2')*num('w1')/num('h1'));lock=false;});
+$('w1').addEventListener('input',show);$('h1').addEventListener('input',show);show();</script>
+</body>
+</html>
