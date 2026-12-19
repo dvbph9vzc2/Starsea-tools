@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reorder PDF Pages — Rearrange Pages Free, No Upload</title>
+<meta name="description" content="Rearrange the pages of a PDF into any order in your browser. Free, private, lossless.">
+<link rel="canonical" href="https://tools.starseateam.com/pdf/reorder-pdf-pages.html">
+<meta property="og:title" content="Reorder PDF Pages — Rearrange Pages Free, No Upload">
+<meta property="og:description" content="Rearrange the pages of a PDF into any order in your browser. Free, private, lossless.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/pdf/reorder-pdf-pages.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I move one page to the front?", "acceptedAnswer": {"@type": "Answer", "text": "Put its number first and keep the rest in sequence, for example 5,1,2,3,4,6."}}, {"@type": "Question", "name": "Does reordering change quality?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 pages are copied as-is."}}]}</script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › PDF & Images › Reorder PDF Pages</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Reorder PDF Pages</h1>
+<p class="body">Type the new page order — for example 3,1,2 — or reverse the document, then download.</p>
+<section class="card">
+<div class="drop" id="drop">Drop a PDF here or click to choose<br><small>Processed in your browser — nothing is uploaded.</small></div>
+<input id="files" type="file" accept="application/pdf"  style="display:none">
+
+<div class="grid" style="margin-top:16px">
+<div><label>New page order (e.g. 3,1,2)</label><input id="order" type="text" placeholder="Load a PDF first"></div>
+<div><label>&nbsp;</label><button class="cta" id="reverse" type="button" style="background:#475569">Reverse order</button></div>
+</div>
+<p class="body" id="status"></p>
+<button class="cta" id="go" style="display:none">Reorder & download</button>
+</section>
+<div class='note'>Privacy: your files never leave your device. All processing happens locally in this browser tab — no upload, no watermark, no page limit.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Pages are copied losslessly in exactly the order you type. The list does not have to include every page — pages you leave out are omitted, which makes this a combined reorder-and-trim. A page listed twice appears twice. Bookmarks and links that pointed to moved pages may no longer land where they did.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How do I move one page to the front?</h3><p class='body'>Put its number first and keep the rest in sequence, for example 5,1,2,3,4,6.</p><h3>Does reordering change quality?</h3><p class='body'>No — pages are copied as-is.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/pdf/jpg-to-pdf.html'><span class='tag'>PDF & Images</span><br><b>JPG to PDF Converter</b><p>Convert JPG and PNG images to a PDF in your browser. Free, unlimited, files never leave your device.</p></a><a class='tool' href='/pdf/merge-pdf.html'><span class='tag'>PDF & Images</span><br><b>Merge PDF Files</b><p>Merge multiple PDF files into one in your browser. Free, private, no signup or watermark.</p></a><a class='tool' href='/pdf/split-pdf.html'><span class='tag'>PDF & Images</span><br><b>Split PDF</b><p>Split a PDF into individual pages or extract a page range, entirely in your browser.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>
+function setupDrop(id,inputId,onFiles){const d=$(id),inp=$(inputId);
+d.addEventListener('click',()=>inp.click());
+inp.addEventListener('change',()=>onFiles([...inp.files]));
+['dragover','dragleave','drop'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();
+d.classList.toggle('over',ev==='dragover');
+if(ev==='drop')onFiles([...e.dataTransfer.files]);}));}
+
+function parseSpec(spec,total){const out=[];if(!spec||!spec.trim())return null;
+spec.split(',').forEach(part=>{const m=part.trim().match(/^(\d+)(?:-(\d+))?$/);if(!m)return;
+const a=+m[1],b=m[2]?+m[2]:a;for(let i=Math.min(a,b);i<=Math.max(a,b);i++)if(i>=1&&i<=total&&!out.includes(i-1))out.push(i-1);});
+return out;}
+function hexRgb(hex){const n=parseInt(hex.slice(1),16);return PDFLib.rgb(((n>>16)&255)/255,((n>>8)&255)/255,(n&255)/255);}
+
+let chosen=null,totalPages=0;
+setupDrop('drop','files',async fs=>{chosen=fs.find(f=>f.type==='application/pdf')||null;
+if(chosen){try{const {PDFDocument}=PDFLib;
+const doc=await PDFDocument.load(await chosen.arrayBuffer());totalPages=doc.getPageCount();
+$('order').value=Array.from({length:totalPages},(_,i)=>i+1).join(',');
+$('status').textContent='Ready: '+chosen.name+' — '+totalPages+' pages. Edit the order, then download.';
+}catch(e){$('status').textContent='Could not open this PDF (it may be password-protected).';chosen=null;}}
+else $('status').textContent='No PDF selected.';
+$('go').style.display=chosen?'':'none';});
+$('reverse').addEventListener('click',()=>{if(!totalPages)return;
+$('order').value=Array.from({length:totalPages},(_,i)=>totalPages-i).join(',');});
+$('go').addEventListener('click',async()=>{try{const {PDFDocument}=PDFLib;
+const src=await PDFDocument.load(await chosen.arrayBuffer());
+const total=src.getPageCount();
+const nums=$('order').value.split(',').map(s=>parseInt(s.trim())).filter(n=>n>=1&&n<=total);
+if(!nums.length){$('status').textContent='Enter page numbers between 1 and '+total+', separated by commas.';return;}
+const out=await PDFDocument.create();
+const pages=await out.copyPages(src,nums.map(n=>n-1));pages.forEach(p=>out.addPage(p));
+download(new Blob([await out.save()],{type:'application/pdf'}),'reordered.pdf');
+$('status').textContent='Done — new document has '+nums.length+' page(s)'+(nums.length<total?' (pages not listed were left out).':'.');
+}catch(e){$('status').textContent='Failed: '+e.message;}});</script>
+</body>
+</html>

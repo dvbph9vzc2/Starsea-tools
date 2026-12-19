@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delete PDF Pages — Remove Pages Free, No Upload</title>
+<meta name="description" content="Remove selected pages from a PDF in your browser. Free, private, no watermark.">
+<link rel="canonical" href="https://tools.starseateam.com/pdf/delete-pdf-pages.html">
+<meta property="og:title" content="Delete PDF Pages — Remove Pages Free, No Upload">
+<meta property="og:description" content="Remove selected pages from a PDF in your browser. Free, private, no watermark.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/pdf/delete-pdf-pages.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is deleted page content really gone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The pages are removed from the file, not hidden. Keep your original if you might need them."}}, {"@type": "Question", "name": "Can I delete a range?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 write it like 5-7, and combine with single pages: 2,5-7,10."}}]}</script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › PDF & Images › Delete PDF Pages</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Delete PDF Pages</h1>
+<p class="body">Remove the pages you list — for example 2, 5-7 — and download the shorter PDF.</p>
+<section class="card">
+<div class="drop" id="drop">Drop a PDF here or click to choose<br><small>Processed in your browser — nothing is uploaded.</small></div>
+<input id="files" type="file" accept="application/pdf"  style="display:none">
+
+<div class="grid" style="margin-top:16px">
+<div><label>Pages to delete (e.g. 2,5-7)</label><input id="pages" type="text" placeholder="2,5-7"></div>
+</div>
+<p class="body" id="status"></p>
+<button class="cta" id="go" style="display:none">Delete pages & download</button>
+</section>
+<div class='note'>Privacy: your files never leave your device. All processing happens locally in this browser tab — no upload, no watermark, no page limit.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Pages are removed from the document structure, so the deleted content is genuinely gone from the file — unlike covering text with a white box. The remaining pages keep their original quality and selectable text. Page numbers refer to the original document, counted from 1.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Is deleted page content really gone?</h3><p class='body'>Yes. The pages are removed from the file, not hidden. Keep your original if you might need them.</p><h3>Can I delete a range?</h3><p class='body'>Yes — write it like 5-7, and combine with single pages: 2,5-7,10.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/pdf/jpg-to-pdf.html'><span class='tag'>PDF & Images</span><br><b>JPG to PDF Converter</b><p>Convert JPG and PNG images to a PDF in your browser. Free, unlimited, files never leave your device.</p></a><a class='tool' href='/pdf/merge-pdf.html'><span class='tag'>PDF & Images</span><br><b>Merge PDF Files</b><p>Merge multiple PDF files into one in your browser. Free, private, no signup or watermark.</p></a><a class='tool' href='/pdf/split-pdf.html'><span class='tag'>PDF & Images</span><br><b>Split PDF</b><p>Split a PDF into individual pages or extract a page range, entirely in your browser.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>
+function setupDrop(id,inputId,onFiles){const d=$(id),inp=$(inputId);
+d.addEventListener('click',()=>inp.click());
+inp.addEventListener('change',()=>onFiles([...inp.files]));
+['dragover','dragleave','drop'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();
+d.classList.toggle('over',ev==='dragover');
+if(ev==='drop')onFiles([...e.dataTransfer.files]);}));}
+
+function parseSpec(spec,total){const out=[];if(!spec||!spec.trim())return null;
+spec.split(',').forEach(part=>{const m=part.trim().match(/^(\d+)(?:-(\d+))?$/);if(!m)return;
+const a=+m[1],b=m[2]?+m[2]:a;for(let i=Math.min(a,b);i<=Math.max(a,b);i++)if(i>=1&&i<=total&&!out.includes(i-1))out.push(i-1);});
+return out;}
+function hexRgb(hex){const n=parseInt(hex.slice(1),16);return PDFLib.rgb(((n>>16)&255)/255,((n>>8)&255)/255,(n&255)/255);}
+
+let chosen=null,totalPages=0;
+setupDrop('drop','files',async fs=>{chosen=fs.find(f=>f.type==='application/pdf')||null;
+if(chosen){try{const {PDFDocument}=PDFLib;
+const doc=await PDFDocument.load(await chosen.arrayBuffer());totalPages=doc.getPageCount();
+$('status').textContent='Ready: '+chosen.name+' — '+totalPages+' pages. List the pages to delete.';
+}catch(e){$('status').textContent='Could not open this PDF (it may be password-protected).';chosen=null;}}
+else $('status').textContent='No PDF selected.';
+$('go').style.display=chosen?'':'none';});
+$('go').addEventListener('click',async()=>{try{const {PDFDocument}=PDFLib;
+const doc=await PDFDocument.load(await chosen.arrayBuffer());
+const total=doc.getPageCount();const idx=parseSpec($('pages').value,total);
+if(!idx||!idx.length){$('status').textContent='Enter valid page numbers between 1 and '+total+'.';return;}
+if(idx.length>=total){$('status').textContent='That would delete every page — keep at least one.';return;}
+idx.sort((a,b)=>b-a).forEach(i=>doc.removePage(i));
+download(new Blob([await doc.save()],{type:'application/pdf'}),'trimmed.pdf');
+$('status').textContent='Done — deleted '+idx.length+' page(s), '+(total-idx.length)+' remain.';
+}catch(e){$('status').textContent='Failed: '+e.message;}});</script>
+</body>
+</html>

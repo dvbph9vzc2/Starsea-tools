@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF Metadata Editor — View, Edit or Clear, Free, No Upload</title>
+<meta name="description" content="View and edit a PDF&#x27;s title, author and other metadata, or clear it, in your browser. Free and private.">
+<link rel="canonical" href="https://tools.starseateam.com/pdf/pdf-metadata.html">
+<meta property="og:title" content="PDF Metadata Editor — View, Edit or Clear, Free, No Upload">
+<meta property="og:description" content="View and edit a PDF&#x27;s title, author and other metadata, or clear it, in your browser. Free and private.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/pdf/pdf-metadata.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does clearing metadata anonymize a PDF?", "acceptedAnswer": {"@type": "Answer", "text": "It removes the standard document-info fields. An XMP packet, embedded files, or identifying content on the pages can still carry information \u2014 check those separately for sensitive documents."}}, {"@type": "Question", "name": "Why is the modified date today?", "acceptedAnswer": {"@type": "Answer", "text": "Saving a changed file updates its modification date; that is normal PDF behavior."}}]}</script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › PDF & Images › PDF Metadata Editor</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">PDF Metadata Editor</h1>
+<p class="body">See what your PDF says about itself — title, author, dates, page size — then edit or clear it before sharing.</p>
+<section class="card">
+<div class="drop" id="drop">Drop a PDF here or click to choose<br><small>Processed in your browser — nothing is uploaded.</small></div>
+<input id="files" type="file" accept="application/pdf"  style="display:none">
+
+<div id="meta" style="margin-top:16px"></div>
+<div class="grid" style="margin-top:16px">
+<div><label>Title</label><input id="mtitle" type="text"></div>
+<div><label>Author</label><input id="mauthor" type="text"></div>
+<div><label>Subject</label><input id="msubject" type="text"></div>
+<div><label>Keywords (comma separated)</label><input id="mkeywords" type="text"></div>
+</div>
+<button class="cta" id="clearMeta" type="button" style="background:#b91c1c;margin-top:12px;display:none">Clear all metadata fields</button>
+<p class="body" id="status"></p>
+<button class="cta" id="go" style="display:none">Save with this metadata</button>
+</section>
+<div class='note'>Privacy: your files never leave your device. All processing happens locally in this browser tab — no upload, no watermark, no page limit.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>PDF metadata (title, author, subject, keywords, creator software, dates) travels with the file and is visible to anyone who opens document properties — worth checking before sharing, since author names and software versions often leak by default. Editing here rewrites those fields; the modification date is set to now on save. Note that metadata can also exist in an XMP packet inside some PDFs, which this tool does not rewrite, and clearing fields does not remove information printed on the pages themselves.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Does clearing metadata anonymize a PDF?</h3><p class='body'>It removes the standard document-info fields. An XMP packet, embedded files, or identifying content on the pages can still carry information — check those separately for sensitive documents.</p><h3>Why is the modified date today?</h3><p class='body'>Saving a changed file updates its modification date; that is normal PDF behavior.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/pdf/jpg-to-pdf.html'><span class='tag'>PDF & Images</span><br><b>JPG to PDF Converter</b><p>Convert JPG and PNG images to a PDF in your browser. Free, unlimited, files never leave your device.</p></a><a class='tool' href='/pdf/merge-pdf.html'><span class='tag'>PDF & Images</span><br><b>Merge PDF Files</b><p>Merge multiple PDF files into one in your browser. Free, private, no signup or watermark.</p></a><a class='tool' href='/pdf/split-pdf.html'><span class='tag'>PDF & Images</span><br><b>Split PDF</b><p>Split a PDF into individual pages or extract a page range, entirely in your browser.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>
+function setupDrop(id,inputId,onFiles){const d=$(id),inp=$(inputId);
+d.addEventListener('click',()=>inp.click());
+inp.addEventListener('change',()=>onFiles([...inp.files]));
+['dragover','dragleave','drop'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();
+d.classList.toggle('over',ev==='dragover');
+if(ev==='drop')onFiles([...e.dataTransfer.files]);}));}
+
+function parseSpec(spec,total){const out=[];if(!spec||!spec.trim())return null;
+spec.split(',').forEach(part=>{const m=part.trim().match(/^(\d+)(?:-(\d+))?$/);if(!m)return;
+const a=+m[1],b=m[2]?+m[2]:a;for(let i=Math.min(a,b);i<=Math.max(a,b);i++)if(i>=1&&i<=total&&!out.includes(i-1))out.push(i-1);});
+return out;}
+function hexRgb(hex){const n=parseInt(hex.slice(1),16);return PDFLib.rgb(((n>>16)&255)/255,((n>>8)&255)/255,(n&255)/255);}
+
+let chosen=null;
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+setupDrop('drop','files',async fs=>{chosen=fs.find(f=>f.type==='application/pdf')||null;
+if(!chosen){$('status').textContent='No PDF selected.';$('go').style.display='none';return;}
+try{const {PDFDocument}=PDFLib;
+const doc=await PDFDocument.load(await chosen.arrayBuffer());
+const p1=doc.getPages()[0];const W=Math.round(p1.getWidth()),H=Math.round(p1.getHeight());
+const rows=[['File',chosen.name],['Pages',doc.getPageCount()],
+['First page size',W+' × '+H+' pt ('+(W/72).toFixed(2)+' × '+(H/72).toFixed(2)+' in)'],
+['Title',doc.getTitle()||'—'],['Author',doc.getAuthor()||'—'],
+['Subject',doc.getSubject()||'—'],['Keywords',(doc.getKeywords()||'—')],
+['Creator',doc.getCreator()||'—'],['Producer',doc.getProducer()||'—'],
+['Created',doc.getCreationDate()?doc.getCreationDate().toLocaleString():'—'],
+['Modified',doc.getModificationDate()?doc.getModificationDate().toLocaleString():'—']];
+$('meta').innerHTML='<table>'+rows.map(r=>'<tr><th>'+r[0]+'</th><td>'+esc(r[1])+'</td></tr>').join('')+'</table>';
+$('mtitle').value=doc.getTitle()||'';$('mauthor').value=doc.getAuthor()||'';
+$('msubject').value=doc.getSubject()||'';$('mkeywords').value=doc.getKeywords()||'';
+$('status').textContent='Edit the fields below, or clear them, then save.';
+$('go').style.display='';$('clearMeta').style.display='';
+}catch(e){$('status').textContent='Could not open this PDF (it may be password-protected).';$('go').style.display='none';}});
+$('clearMeta').addEventListener('click',()=>{['mtitle','mauthor','msubject','mkeywords']
+.forEach(id=>$(id).value='');$('status').textContent='Fields cleared — click Save to write the cleaned file.';});
+$('go').addEventListener('click',async()=>{try{const {PDFDocument}=PDFLib;
+const doc=await PDFDocument.load(await chosen.arrayBuffer());
+doc.setTitle($('mtitle').value);doc.setAuthor($('mauthor').value);
+doc.setSubject($('msubject').value);
+doc.setKeywords($('mkeywords').value.split(',').map(s=>s.trim()).filter(Boolean));
+doc.setModificationDate(new Date());
+download(new Blob([await doc.save()],{type:'application/pdf'}),'metadata-updated.pdf');
+$('status').textContent='Done — PDF with updated metadata downloaded.';
+}catch(e){$('status').textContent='Failed: '+e.message;}});</script>
+</body>
+</html>

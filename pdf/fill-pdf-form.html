@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fill PDF Form Online — Complete Form Fields, Free, No Upload</title>
+<meta name="description" content="Fill in PDF form fields in your browser and download the completed form. Free, private, nothing uploaded.">
+<link rel="canonical" href="https://tools.starseateam.com/pdf/fill-pdf-form.html">
+<meta property="og:title" content="Fill PDF Form Online — Complete Form Fields, Free, No Upload">
+<meta property="og:description" content="Fill in PDF form fields in your browser and download the completed form. Free, private, nothing uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/pdf/fill-pdf-form.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does it say no form fields?", "acceptedAnswer": {"@type": "Answer", "text": "Many PDFs only look like forms \u2014 they are flat pages with lines drawn on them. Fillable fields are a separate structure; without them, add your answers as text with Edit PDF."}}, {"@type": "Question", "name": "Is my form data uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs in your browser; closing the tab discards it."}}]}</script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › PDF & Images › Fill PDF Form</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Fill PDF Form</h1>
+<p class="body">Open a fillable PDF, type into its fields here, and download the completed form. Your data never leaves your device.</p>
+<section class="card">
+<div class="drop" id="drop">Drop a PDF here or click to choose<br><small>Processed in your browser — nothing is uploaded.</small></div>
+<input id="files" type="file" accept="application/pdf"  style="display:none">
+
+<div id="fields" style="margin-top:16px"></div>
+<label style="margin-top:10px"><input id="flatten" type="checkbox" style="width:auto"> Flatten after filling (fields become fixed text, no longer editable)</label>
+<p class="body" id="status"></p>
+<button class="cta" id="go" style="display:none">Save filled form</button>
+</section>
+<div class='note'>Privacy: your files never leave your device. All processing happens locally in this browser tab — no upload, no watermark, no page limit.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>The tool reads the form fields embedded in the PDF (text boxes, checkboxes, dropdowns, radio groups) and writes your answers back into them. Flattening converts the answers to fixed page content so they cannot be changed afterwards — some recipients require flattened forms, others need fields left editable, so the choice is yours. If the PDF has no fields (a flat scan or printout), there is nothing to fill; the Edit PDF tool can add text on top instead.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Why does it say no form fields?</h3><p class='body'>Many PDFs only look like forms — they are flat pages with lines drawn on them. Fillable fields are a separate structure; without them, add your answers as text with Edit PDF.</p><h3>Is my form data uploaded?</h3><p class='body'>No. Everything runs in your browser; closing the tab discards it.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/pdf/jpg-to-pdf.html'><span class='tag'>PDF & Images</span><br><b>JPG to PDF Converter</b><p>Convert JPG and PNG images to a PDF in your browser. Free, unlimited, files never leave your device.</p></a><a class='tool' href='/pdf/merge-pdf.html'><span class='tag'>PDF & Images</span><br><b>Merge PDF Files</b><p>Merge multiple PDF files into one in your browser. Free, private, no signup or watermark.</p></a><a class='tool' href='/pdf/split-pdf.html'><span class='tag'>PDF & Images</span><br><b>Split PDF</b><p>Split a PDF into individual pages or extract a page range, entirely in your browser.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>
+function setupDrop(id,inputId,onFiles){const d=$(id),inp=$(inputId);
+d.addEventListener('click',()=>inp.click());
+inp.addEventListener('change',()=>onFiles([...inp.files]));
+['dragover','dragleave','drop'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();
+d.classList.toggle('over',ev==='dragover');
+if(ev==='drop')onFiles([...e.dataTransfer.files]);}));}
+
+function parseSpec(spec,total){const out=[];if(!spec||!spec.trim())return null;
+spec.split(',').forEach(part=>{const m=part.trim().match(/^(\d+)(?:-(\d+))?$/);if(!m)return;
+const a=+m[1],b=m[2]?+m[2]:a;for(let i=Math.min(a,b);i<=Math.max(a,b);i++)if(i>=1&&i<=total&&!out.includes(i-1))out.push(i-1);});
+return out;}
+function hexRgb(hex){const n=parseInt(hex.slice(1),16);return PDFLib.rgb(((n>>16)&255)/255,((n>>8)&255)/255,(n&255)/255);}
+
+let chosen=null,fieldDefs=[];
+setupDrop('drop','files',async fs=>{chosen=fs.find(f=>f.type==='application/pdf')||null;
+$('fields').innerHTML='';fieldDefs=[];
+if(!chosen){$('status').textContent='No PDF selected.';$('go').style.display='none';return;}
+try{const {PDFDocument,PDFTextField,PDFCheckBox,PDFDropdown,PDFOptionList,PDFRadioGroup}=PDFLib;
+const doc=await PDFDocument.load(await chosen.arrayBuffer());
+const fields=doc.getForm().getFields();
+if(!fields.length){$('status').textContent='This PDF has no fillable form fields. To add text anywhere, use the Edit PDF tool.';
+$('go').style.display='none';return;}
+fields.forEach((f,i)=>{const name=f.getName();const wrap=document.createElement('div');
+wrap.style.marginBottom='10px';
+if(f instanceof PDFCheckBox){fieldDefs.push({name:name,kind:'check',id:'fld'+i});
+wrap.innerHTML='<label><input id="fld'+i+'" type="checkbox" style="width:auto" '+(f.isChecked()?'checked':'')+'> '+name+'</label>';}
+else if(f instanceof PDFDropdown||f instanceof PDFOptionList){fieldDefs.push({name:name,kind:'select',id:'fld'+i});
+const opts=f.getOptions().map(o=>'<option>'+o.replace(/</g,'&lt;')+'</option>').join('');
+wrap.innerHTML='<label>'+name+'</label><select id="fld'+i+'">'+opts+'</select>';}
+else if(f instanceof PDFRadioGroup){fieldDefs.push({name:name,kind:'radio',id:'fld'+i});
+const opts=f.getOptions().map(o=>'<option>'+o.replace(/</g,'&lt;')+'</option>').join('');
+wrap.innerHTML='<label>'+name+'</label><select id="fld'+i+'">'+opts+'</select>';}
+else if(f instanceof PDFTextField){fieldDefs.push({name:name,kind:'text',id:'fld'+i});
+const v=(f.getText()||'').replace(/"/g,'&quot;');
+wrap.innerHTML='<label>'+name+'</label><input id="fld'+i+'" type="text" value="'+v+'">';}
+else{wrap.innerHTML='<p class="body"><small>'+name+' (unsupported field type — left unchanged)</small></p>';}
+$('fields').appendChild(wrap);});
+$('status').textContent='Found '+fields.length+' field(s) in '+chosen.name+'. Fill them in, then save.';
+$('go').style.display='';
+}catch(e){$('status').textContent='Could not open this PDF (it may be password-protected).';$('go').style.display='none';}});
+$('go').addEventListener('click',async()=>{try{const {PDFDocument}=PDFLib;
+const doc=await PDFDocument.load(await chosen.arrayBuffer());
+const form=doc.getForm();
+for(const d of fieldDefs){const el=$(d.id);if(!el)continue;
+try{if(d.kind==='text')form.getTextField(d.name).setText(el.value);
+else if(d.kind==='check'){const cb=form.getCheckBox(d.name);el.checked?cb.check():cb.uncheck();}
+else if(d.kind==='select'){try{form.getDropdown(d.name).select(el.value);}
+catch(e){form.getOptionList(d.name).select(el.value);}}
+else if(d.kind==='radio')form.getRadioGroup(d.name).select(el.value);}catch(e){}}
+if($('flatten').checked)form.flatten();
+download(new Blob([await doc.save()],{type:'application/pdf'}),'filled-form.pdf');
+$('status').textContent='Done — filled form downloaded.';
+}catch(e){$('status').textContent='Failed: '+e.message;}});</script>
+</body>
+</html>

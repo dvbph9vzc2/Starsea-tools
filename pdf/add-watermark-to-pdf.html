@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Watermark to PDF — Text or Image, Free, No Upload</title>
+<meta name="description" content="Add a text or image watermark to every page of a PDF in your browser. Control opacity, angle and size. Free and private.">
+<link rel="canonical" href="https://tools.starseateam.com/pdf/add-watermark-to-pdf.html">
+<meta property="og:title" content="Add Watermark to PDF — Text or Image, Free, No Upload">
+<meta property="og:description" content="Add a text or image watermark to every page of a PDF in your browser. Control opacity, angle and size. Free and private.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/pdf/add-watermark-to-pdf.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can the watermark be removed?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, by anyone with PDF editing software, since it is ordinary page content. Watermarks communicate status or ownership; they do not prevent copying."}}, {"@type": "Question", "name": "Which pages get the watermark?", "acceptedAnswer": {"@type": "Answer", "text": "All pages by default, or only the pages you list, for example 1-3,5."}}]}</script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › PDF & Images › Add Watermark to PDF</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Add Watermark to PDF</h1>
+<p class="body">Stamp a text or image watermark across your PDF pages, with opacity, angle and size under your control.</p>
+<section class="card">
+<div class="drop" id="drop">Drop a PDF here or click to choose<br><small>Processed in your browser — nothing is uploaded.</small></div>
+<input id="files" type="file" accept="application/pdf"  style="display:none">
+
+<div class="grid" style="margin-top:16px">
+<div><label>Watermark text</label><input id="wmtext" type="text" value="CONFIDENTIAL"></div>
+<div><label>…or watermark image (optional, overrides text)</label><input id="wmimg" type="file" accept="image/png,image/jpeg"></div>
+<div><label>Opacity (%)</label><input id="op" type="number" value="25" min="2" max="100"></div>
+<div><label>Angle (degrees)</label><input id="ang" type="number" value="45" min="-90" max="90"></div>
+<div><label>Text size (pt)</label><input id="sz" type="number" value="54" min="8" max="200"></div>
+<div><label>Pages (blank = all, e.g. 1-3,5)</label><input id="pages" type="text" placeholder="All pages"></div>
+</div>
+<p class="body" id="status"></p>
+<button class="cta" id="go" style="display:none">Add watermark & download</button>
+</section>
+<div class='note'>Privacy: your files never leave your device. All processing happens locally in this browser tab — no upload, no watermark, no page limit.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>The watermark is drawn centered on each selected page, rotated by the angle you set, at the opacity you set. It is part of the page content, so it prints and shows in every reader — but like any overlay it can be removed by someone editing the PDF, so treat it as a label (DRAFT, CONFIDENTIAL, a logo), not as copy protection.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Can the watermark be removed?</h3><p class='body'>Yes, by anyone with PDF editing software, since it is ordinary page content. Watermarks communicate status or ownership; they do not prevent copying.</p><h3>Which pages get the watermark?</h3><p class='body'>All pages by default, or only the pages you list, for example 1-3,5.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/pdf/jpg-to-pdf.html'><span class='tag'>PDF & Images</span><br><b>JPG to PDF Converter</b><p>Convert JPG and PNG images to a PDF in your browser. Free, unlimited, files never leave your device.</p></a><a class='tool' href='/pdf/merge-pdf.html'><span class='tag'>PDF & Images</span><br><b>Merge PDF Files</b><p>Merge multiple PDF files into one in your browser. Free, private, no signup or watermark.</p></a><a class='tool' href='/pdf/split-pdf.html'><span class='tag'>PDF & Images</span><br><b>Split PDF</b><p>Split a PDF into individual pages or extract a page range, entirely in your browser.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>
+function setupDrop(id,inputId,onFiles){const d=$(id),inp=$(inputId);
+d.addEventListener('click',()=>inp.click());
+inp.addEventListener('change',()=>onFiles([...inp.files]));
+['dragover','dragleave','drop'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();
+d.classList.toggle('over',ev==='dragover');
+if(ev==='drop')onFiles([...e.dataTransfer.files]);}));}
+
+function parseSpec(spec,total){const out=[];if(!spec||!spec.trim())return null;
+spec.split(',').forEach(part=>{const m=part.trim().match(/^(\d+)(?:-(\d+))?$/);if(!m)return;
+const a=+m[1],b=m[2]?+m[2]:a;for(let i=Math.min(a,b);i<=Math.max(a,b);i++)if(i>=1&&i<=total&&!out.includes(i-1))out.push(i-1);});
+return out;}
+function hexRgb(hex){const n=parseInt(hex.slice(1),16);return PDFLib.rgb(((n>>16)&255)/255,((n>>8)&255)/255,(n&255)/255);}
+
+let chosen=null;
+setupDrop('drop','files',fs=>{chosen=fs.find(f=>f.type==='application/pdf')||null;
+$('status').textContent=chosen?'Ready: '+chosen.name:'No PDF selected.';
+$('go').style.display=chosen?'':'none';});
+$('go').addEventListener('click',async()=>{try{const {PDFDocument,StandardFonts,degrees}=PDFLib;
+const doc=await PDFDocument.load(await chosen.arrayBuffer());
+const total=doc.getPageCount();
+const idx=parseSpec($('pages').value,total)||doc.getPageIndices();
+const op=Math.min(1,Math.max(0.02,(parseFloat($('op').value)||25)/100));
+const ang=parseFloat($('ang').value)||0;const rad=ang*Math.PI/180;
+const imgFile=$('wmimg').files[0];
+let img=null,font=null;const text=$('wmtext').value||'';
+if(imgFile){const buf=await imgFile.arrayBuffer();
+img=imgFile.type==='image/png'?await doc.embedPng(buf):await doc.embedJpg(buf);}
+else{font=await doc.embedFont(StandardFonts.HelveticaBold);}
+for(const i of idx){const page=doc.getPages()[i];const W=page.getWidth(),H=page.getHeight();
+if(img){const w=W*0.6,h=w*img.height/img.width;
+page.drawImage(img,{x:W/2-(w/2)*Math.cos(rad)+(h/2)*Math.sin(rad),
+y:H/2-(w/2)*Math.sin(rad)-(h/2)*Math.cos(rad),width:w,height:h,opacity:op,rotate:degrees(ang)});}
+else{const size=parseFloat($('sz').value)||54;const tw=font.widthOfTextAtSize(text,size);
+page.drawText(text,{x:W/2-(tw/2)*Math.cos(rad)+(size/2)*Math.sin(rad),
+y:H/2-(tw/2)*Math.sin(rad)-(size/2)*Math.cos(rad),size:size,font:font,
+color:PDFLib.rgb(0.45,0.45,0.45),opacity:op,rotate:degrees(ang)});}}
+download(new Blob([await doc.save()],{type:'application/pdf'}),'watermarked.pdf');
+$('status').textContent='Done — watermarked '+idx.length+' page(s).';
+}catch(e){$('status').textContent='Failed: '+e.message;}});</script>
+</body>
+</html>

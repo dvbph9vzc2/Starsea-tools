@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Page Numbers to PDF — Free, No Upload</title>
+<meta name="description" content="Add page numbers to a PDF in your browser: position, starting number and format under your control. Free and private.">
+<link rel="canonical" href="https://tools.starseateam.com/pdf/add-page-numbers-to-pdf.html">
+<meta property="og:title" content="Add Page Numbers to PDF — Free, No Upload">
+<meta property="og:description" content="Add page numbers to a PDF in your browser: position, starting number and format under your control. Free and private.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/pdf/add-page-numbers-to-pdf.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I start numbering from a page in the middle?", "acceptedAnswer": {"@type": "Answer", "text": "Use \u201cskip first page\u201d for a cover, or split the file first and number only the part you need, with the starting number set to continue the sequence."}}, {"@type": "Question", "name": "Are existing page numbers removed?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 this adds new numbers on top. If the PDF already has numbers, cover them first with the Edit PDF white-out tool."}}]}</script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › PDF & Images › Add Page Numbers to PDF</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Add Page Numbers to PDF</h1>
+<p class="body">Number every page of a PDF — choose the corner, the starting number and the format.</p>
+<section class="card">
+<div class="drop" id="drop">Drop a PDF here or click to choose<br><small>Processed in your browser — nothing is uploaded.</small></div>
+<input id="files" type="file" accept="application/pdf"  style="display:none">
+
+<div class="grid" style="margin-top:16px">
+<div><label>Position</label><select id="pos">
+<option value="bc" selected>Bottom center</option><option value="br">Bottom right</option>
+<option value="bl">Bottom left</option><option value="tc">Top center</option>
+<option value="tr">Top right</option><option value="tl">Top left</option></select></div>
+<div><label>Format</label><select id="fmt">
+<option value="n" selected>1</option><option value="page">Page 1</option>
+<option value="of">1 / N</option><option value="dash">- 1 -</option></select></div>
+<div><label>Start numbering at</label><input id="start" type="number" value="1" min="0"></div>
+<div><label>Font size (pt)</label><input id="sz" type="number" value="11" min="6" max="48"></div>
+<div><label>Margin from edge (pt)</label><input id="mg" type="number" value="36" min="6" max="144"></div>
+<div><label><input id="skip1" type="checkbox" style="width:auto"> Skip first page (cover)</label></div>
+</div>
+<p class="body" id="status"></p>
+<button class="cta" id="go" style="display:none">Add page numbers & download</button>
+</section>
+<div class='note'>Privacy: your files never leave your device. All processing happens locally in this browser tab — no upload, no watermark, no page limit.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Numbers are drawn as real text at the position and margin you set (72 pt = 1 inch, so the default 36 pt margin is half an inch). With “skip first page”, the cover gets no number but still counts, so page two shows the second number — the usual convention for reports and theses. The “1 / N” format uses your starting number for the total, so starting at 5 on a 10-page file ends at “14 / 14”.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Can I start numbering from a page in the middle?</h3><p class='body'>Use “skip first page” for a cover, or split the file first and number only the part you need, with the starting number set to continue the sequence.</p><h3>Are existing page numbers removed?</h3><p class='body'>No — this adds new numbers on top. If the PDF already has numbers, cover them first with the Edit PDF white-out tool.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/pdf/jpg-to-pdf.html'><span class='tag'>PDF & Images</span><br><b>JPG to PDF Converter</b><p>Convert JPG and PNG images to a PDF in your browser. Free, unlimited, files never leave your device.</p></a><a class='tool' href='/pdf/merge-pdf.html'><span class='tag'>PDF & Images</span><br><b>Merge PDF Files</b><p>Merge multiple PDF files into one in your browser. Free, private, no signup or watermark.</p></a><a class='tool' href='/pdf/split-pdf.html'><span class='tag'>PDF & Images</span><br><b>Split PDF</b><p>Split a PDF into individual pages or extract a page range, entirely in your browser.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>
+function setupDrop(id,inputId,onFiles){const d=$(id),inp=$(inputId);
+d.addEventListener('click',()=>inp.click());
+inp.addEventListener('change',()=>onFiles([...inp.files]));
+['dragover','dragleave','drop'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();
+d.classList.toggle('over',ev==='dragover');
+if(ev==='drop')onFiles([...e.dataTransfer.files]);}));}
+
+function parseSpec(spec,total){const out=[];if(!spec||!spec.trim())return null;
+spec.split(',').forEach(part=>{const m=part.trim().match(/^(\d+)(?:-(\d+))?$/);if(!m)return;
+const a=+m[1],b=m[2]?+m[2]:a;for(let i=Math.min(a,b);i<=Math.max(a,b);i++)if(i>=1&&i<=total&&!out.includes(i-1))out.push(i-1);});
+return out;}
+function hexRgb(hex){const n=parseInt(hex.slice(1),16);return PDFLib.rgb(((n>>16)&255)/255,((n>>8)&255)/255,(n&255)/255);}
+
+let chosen=null;
+setupDrop('drop','files',fs=>{chosen=fs.find(f=>f.type==='application/pdf')||null;
+$('status').textContent=chosen?'Ready: '+chosen.name:'No PDF selected.';
+$('go').style.display=chosen?'':'none';});
+$('go').addEventListener('click',async()=>{try{const {PDFDocument,StandardFonts}=PDFLib;
+const doc=await PDFDocument.load(await chosen.arrayBuffer());
+const font=await doc.embedFont(StandardFonts.Helvetica);
+const pages=doc.getPages();const total=pages.length;
+const start=parseInt($('start').value)||1;const size=parseFloat($('sz').value)||11;
+const mg=parseFloat($('mg').value)||36;const pos=$('pos').value,fmt=$('fmt').value;
+pages.forEach((page,i)=>{if(i===0&&$('skip1').checked)return;
+const n=start+i;let label=String(n);
+if(fmt==='page')label='Page '+n;else if(fmt==='of')label=n+' / '+(start+total-1);
+else if(fmt==='dash')label='- '+n+' -';
+const W=page.getWidth(),H=page.getHeight();const tw=font.widthOfTextAtSize(label,size);
+let x=mg;if(pos[1]==='c')x=(W-tw)/2;else if(pos[1]==='r')x=W-mg-tw;
+const y=pos[0]==='b'?mg:H-mg-size;
+page.drawText(label,{x:x,y:y,size:size,font:font,color:PDFLib.rgb(0.2,0.2,0.2)});});
+download(new Blob([await doc.save()],{type:'application/pdf'}),'numbered.pdf');
+$('status').textContent='Done — numbered '+total+' page(s).';
+}catch(e){$('status').textContent='Failed: '+e.message;}});</script>
+</body>
+</html>

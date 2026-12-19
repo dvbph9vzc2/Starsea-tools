@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit PDF Online — Add Text &amp; Cover Old Text, Free, No Upload</title>
+<meta name="description" content="Add text anywhere on a PDF and cover old text with a white-out box, entirely in your browser. Free, no upload, no watermark.">
+<link rel="canonical" href="https://tools.starseateam.com/pdf/edit-pdf.html">
+<meta property="og:title" content="Edit PDF Online — Add Text &amp; Cover Old Text, Free, No Upload">
+<meta property="og:description" content="Add text anywhere on a PDF and cover old text with a white-out box, entirely in your browser. Free, no upload, no watermark.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/pdf/edit-pdf.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I change the original text in a PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Not in the word-processor sense: a PDF stores positioned glyphs, not flowing paragraphs. This tool covers old text with a white box and writes new text on top \u2014 visually edited, but the original text remains in the file and can be extracted. It is not suitable for hiding sensitive information."}}, {"@type": "Question", "name": "Is my PDF uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Rendering and saving happen in your browser with pdf.js and pdf-lib; the file never leaves your device."}}, {"@type": "Question", "name": "Why does my added text look slightly different from the document font?", "acceptedAnswer": {"@type": "Answer", "text": "Added text uses Helvetica (or Helvetica Bold). Matching an unknown embedded font exactly is not possible without that font file; choose a size and weight close to the surrounding text."}}]}</script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script><script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › PDF & Images › Edit PDF — Add Text</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Edit PDF — Add Text</h1>
+<p class="body">Click anywhere on the page to add text, drag it into place, or white-out old text and type over it. Everything runs locally — your file never leaves your device.</p>
+<section class="card">
+<div class="drop" id="drop">Drop a PDF here or click to choose<br><small>Processed in your browser — nothing is uploaded.</small></div>
+<input id="files" type="file" accept="application/pdf"  style="display:none">
+
+<div id="editor" style="display:none;margin-top:16px">
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+<button class="cta" id="modeText" type="button">Add text (click page)</button>
+<button class="cta" id="modeWhite" type="button" style="background:#475569">White-out (drag box)</button>
+<label style="margin:0">Size <input id="fsize" type="number" value="14" min="6" max="96" style="width:70px;padding:6px"></label>
+<label style="margin:0">Color <input id="fcolor" type="color" value="#000000" style="width:52px;padding:2px"></label>
+<label style="margin:0"><input id="fbold" type="checkbox" style="width:auto"> Bold</label>
+<button class="cta" id="delSel" type="button" style="background:#b91c1c">Delete selected</button>
+</div>
+<div style="display:flex;gap:8px;align-items:center;margin-bottom:10px">
+<button class="cta" id="prev" type="button" style="background:#475569">‹ Prev</button>
+<span id="pageInfo" class="body" style="margin:0"></span>
+<button class="cta" id="next" type="button" style="background:#475569">Next ›</button>
+</div>
+<div id="wrap" style="position:relative;max-width:820px;margin:0 auto;border:1px solid #cbd5e1;background:#fff;touch-action:none">
+<canvas id="cv" style="width:100%;display:block"></canvas>
+<div id="overlay" style="position:absolute;inset:0"></div>
+</div>
+<p class="body"><small>Click the page to place text, then type. Drag any item to move it. In white-out mode, drag a box over old text to cover it, then switch back to Add text and type on top.</small></p>
+</div>
+<p class="body" id="status"></p>
+<button class="cta" id="go" style="display:none">Save edited PDF</button>
+</section>
+<div class='note'>Privacy: your files never leave your device. All processing happens locally in this browser tab — no upload, no watermark, no page limit.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>This is <b>overlay editing</b>: new text and white boxes are drawn on top of the existing page, the same approach most online PDF editors use. The original text underneath is <b>not removed</b> — it is still in the file and can be extracted with text-extraction tools, and the layout does not reflow like a word processor. Do not use white-out to hide sensitive information (account numbers, IDs, signatures you want gone); for that, the underlying content must be removed with redaction software, or the document recreated without it.</p><p class='body'>Coordinates are converted from the on-screen preview to PDF points (1/72 inch) with the vertical axis flipped, since PDF measures from the bottom-left. Added text uses the standard Helvetica family, so characters outside Latin-1 may not render — check the downloaded file.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Can I change the original text in a PDF?</h3><p class='body'>Not in the word-processor sense: a PDF stores positioned glyphs, not flowing paragraphs. This tool covers old text with a white box and writes new text on top — visually edited, but the original text remains in the file and can be extracted. It is not suitable for hiding sensitive information.</p><h3>Is my PDF uploaded?</h3><p class='body'>No. Rendering and saving happen in your browser with pdf.js and pdf-lib; the file never leaves your device.</p><h3>Why does my added text look slightly different from the document font?</h3><p class='body'>Added text uses Helvetica (or Helvetica Bold). Matching an unknown embedded font exactly is not possible without that font file; choose a size and weight close to the surrounding text.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/pdf/jpg-to-pdf.html'><span class='tag'>PDF & Images</span><br><b>JPG to PDF Converter</b><p>Convert JPG and PNG images to a PDF in your browser. Free, unlimited, files never leave your device.</p></a><a class='tool' href='/pdf/merge-pdf.html'><span class='tag'>PDF & Images</span><br><b>Merge PDF Files</b><p>Merge multiple PDF files into one in your browser. Free, private, no signup or watermark.</p></a><a class='tool' href='/pdf/split-pdf.html'><span class='tag'>PDF & Images</span><br><b>Split PDF</b><p>Split a PDF into individual pages or extract a page range, entirely in your browser.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>
+function setupDrop(id,inputId,onFiles){const d=$(id),inp=$(inputId);
+d.addEventListener('click',()=>inp.click());
+inp.addEventListener('change',()=>onFiles([...inp.files]));
+['dragover','dragleave','drop'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();
+d.classList.toggle('over',ev==='dragover');
+if(ev==='drop')onFiles([...e.dataTransfer.files]);}));}
+
+function parseSpec(spec,total){const out=[];if(!spec||!spec.trim())return null;
+spec.split(',').forEach(part=>{const m=part.trim().match(/^(\d+)(?:-(\d+))?$/);if(!m)return;
+const a=+m[1],b=m[2]?+m[2]:a;for(let i=Math.min(a,b);i<=Math.max(a,b);i++)if(i>=1&&i<=total&&!out.includes(i-1))out.push(i-1);});
+return out;}
+function hexRgb(hex){const n=parseInt(hex.slice(1),16);return PDFLib.rgb(((n>>16)&255)/255,((n>>8)&255)/255,(n&255)/255);}
+
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+let bytes=null,pdfJs=null,pageNo=1,pageW=612,pageH=792,mode='text',items=[],selected=null;
+setupDrop('drop','files',async fs=>{const f=fs.find(x=>x.type==='application/pdf');if(!f)return;
+try{bytes=await f.arrayBuffer();
+pdfJs=await pdfjsLib.getDocument({data:bytes.slice(0)}).promise;
+items=[];pageNo=1;$('editor').style.display='';$('go').style.display='';
+$('status').textContent='Loaded '+f.name+' ('+pdfJs.numPages+' pages).';
+await renderPage();}catch(e){$('status').textContent='Could not open this PDF (it may be password-protected).';}});
+async function renderPage(){const page=await pdfJs.getPage(pageNo);
+const vp1=page.getViewport({scale:1});pageW=vp1.width;pageH=vp1.height;
+const scale=Math.min(2,1100/pageW);const vp=page.getViewport({scale:scale});
+const cv=$('cv');cv.width=vp.width;cv.height=vp.height;
+const ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);
+await page.render({canvasContext:ctx,viewport:vp}).promise;
+$('pageInfo').textContent='Page '+pageNo+' of '+pdfJs.numPages;
+drawItems();}
+function cssScale(){return $('wrap').clientWidth/pageW;}
+function drawItems(){const ov=$('overlay');ov.innerHTML='';const s=cssScale();
+items.filter(it=>it.page===pageNo).forEach(it=>{const el=document.createElement('div');
+el.style.cssText='position:absolute;cursor:move;box-sizing:border-box;'+(it===selected?'outline:2px dashed #0b6bcb;':'');
+if(it.kind==='white'){el.style.left=(it.x*s)+'px';el.style.top=(it.y*s)+'px';
+el.style.width=(it.w*s)+'px';el.style.height=(it.h*s)+'px';el.style.background='#fff';}
+else{el.textContent=it.text||'Text';el.style.left=(it.x*s)+'px';el.style.top=(it.y*s)+'px';
+el.style.fontSize=(it.size*s)+'px';el.style.color=it.color;el.style.fontWeight=it.bold?'700':'400';
+el.style.fontFamily='Helvetica,Arial,sans-serif';el.style.lineHeight='1.15';el.style.whiteSpace='pre';el.style.padding='0 2px';}
+el.addEventListener('pointerdown',e=>{e.stopPropagation();selected=it;drawItems();
+const sx=e.clientX,sy=e.clientY,ox=it.x,oy=it.y;
+const mv=ev=>{it.x=ox+(ev.clientX-sx)/cssScale();it.y=oy+(ev.clientY-sy)/cssScale();drawItems();};
+const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);};
+addEventListener('pointermove',mv);addEventListener('pointerup',up);});
+el.addEventListener('dblclick',e=>{e.stopPropagation();if(it.kind!=='text')return;
+const t=prompt('Text:',it.text);if(t!==null){it.text=t;drawItems();}});
+ov.appendChild(el);});}
+function wrapPos(e){const r=$('wrap').getBoundingClientRect();const s=cssScale();
+return{x:(e.clientX-r.left)/s,y:(e.clientY-r.top)/s};}
+$('overlay').addEventListener('pointerdown',e=>{if(!pdfJs)return;const p=wrapPos(e);
+if(mode==='text'){const it={kind:'text',page:pageNo,x:p.x,y:p.y,text:'Text',
+size:parseFloat($('fsize').value)||14,color:$('fcolor').value,bold:$('fbold').checked};
+items.push(it);selected=it;drawItems();
+const t=prompt('Type your text:','');if(t){it.text=t;}else{items=items.filter(i=>i!==it);selected=null;}
+drawItems();}
+else{const it={kind:'white',page:pageNo,x:p.x,y:p.y,w:1,h:1};items.push(it);selected=it;
+const mv=ev=>{const q=wrapPos(ev);it.w=Math.max(1,q.x-it.x);it.h=Math.max(1,q.y-it.y);drawItems();};
+const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);};
+addEventListener('pointermove',mv);addEventListener('pointerup',up);}});
+$('modeText').addEventListener('click',()=>{mode='text';$('status').textContent='Add-text mode: click the page to place text.';});
+$('modeWhite').addEventListener('click',()=>{mode='white';$('status').textContent='White-out mode: drag a box over text you want to cover.';});
+$('delSel').addEventListener('click',()=>{if(selected){items=items.filter(i=>i!==selected);selected=null;drawItems();}});
+$('prev').addEventListener('click',async()=>{if(pageNo>1){pageNo--;await renderPage();}});
+$('next').addEventListener('click',async()=>{if(pdfJs&&pageNo<pdfJs.numPages){pageNo++;await renderPage();}});
+addEventListener('resize',()=>{if(pdfJs)drawItems();});
+$('go').addEventListener('click',async()=>{try{const {PDFDocument,StandardFonts}=PDFLib;
+const doc=await PDFDocument.load(bytes.slice(0));
+const font=await doc.embedFont(StandardFonts.Helvetica);
+const fontB=await doc.embedFont(StandardFonts.HelveticaBold);
+const pages=doc.getPages();
+for(const it of items){const page=pages[it.page-1];if(!page)continue;const H=page.getHeight();
+if(it.kind==='white'){page.drawRectangle({x:it.x,y:H-it.y-it.h,width:it.w,height:it.h,color:PDFLib.rgb(1,1,1)});}
+else{page.drawText(it.text,{x:it.x,y:H-it.y-it.size,size:it.size,
+font:it.bold?fontB:font,color:hexRgb(it.color)});}}
+download(new Blob([await doc.save()],{type:'application/pdf'}),'edited.pdf');
+$('status').textContent='Done — edited PDF downloaded ('+items.length+' item(s) added).';
+}catch(e){$('status').textContent='Save failed: '+e.message;}});</script>
+</body>
+</html>
