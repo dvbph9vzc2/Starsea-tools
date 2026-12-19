@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Absenteeism Rate Calculator — Absent Days Over Scheduled Days</title>
+<meta name="description" content="Calculate absenteeism rate from absent days, employees and scheduled workdays in the period.">
+<link rel="canonical" href="https://tools.starseateam.com/career/absenteeism-rate-calculator.html">
+<meta property="og:title" content="Absenteeism Rate Calculator — Absent Days Over Scheduled Days">
+<meta property="og:description" content="Calculate absenteeism rate from absent days, employees and scheduled workdays in the period.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/career/absenteeism-rate-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should planned vacation count as absence?", "acceptedAnswer": {"@type": "Answer", "text": "Most definitions count only unscheduled absence (sick days, no-shows) in the numerator while scheduled days exclude planned leave. Either way, consistency between periods matters more than the choice."}}, {"@type": "Question", "name": "How do part-time employees fit in?", "acceptedAnswer": {"@type": "Answer", "text": "Use average scheduled days per employee weighted by FTE, so a half-time employee contributes half the scheduled days."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a><a href="/#weather">Weather</a><a href="/#electrical">Electrical</a><a href="/#pool">Pool &amp; Outdoor</a><a href="/#jewelry">Jewelry &amp; Fashion</a><a href="/#ecommerce">E-commerce</a><a href="/#career">HR &amp; Career</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › HR & Career › Absenteeism Rate Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Absenteeism Rate Calculator</h1>
+<p class="body">Enter total absent days, employee count and scheduled workdays per employee to get the absenteeism rate.</p>
+<section class="card"><div class="grid">
+<div><label>Total absent days in period</label><input id="absent" type="number" value="180" min="0" step="1"></div>
+<div><label>Employees</label><input id="emp" type="number" value="50" min="1" step="1"></div>
+<div><label>Scheduled workdays per employee</label><input id="days" type="number" value="60" min="1" step="1"></div>
+</div><div class="stats">
+<div class="stat"><b id="rate">—</b><span>absenteeism rate (%)</span></div>
+<div class="stat"><b id="per">—</b><span>absent days per employee</span></div>
+<div class="stat"><b id="sched">—</b><span>total scheduled days</span></div>
+</div></section>
+<div class='note'>Standard HR formulas with the method and assumptions shown on the page. Definitions vary between organizations, so use the same inputs consistently when comparing periods. General information only — not legal, tax or employment advice.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: absenteeism rate = absent days ÷ (employees × scheduled workdays per employee) × 100, the standard Bradford-style denominator used in HR reporting. Worked check: 180 absent days across 50 employees scheduled 60 days each (3,000 scheduled days) is a 6.00% rate, or 3.6 days per employee. What counts as absence — unscheduled only, or also approved leave and holidays — changes the figure more than the arithmetic does; state the definition alongside the rate. Part-time staff are handled by entering scheduled days as an FTE-weighted average.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Should planned vacation count as absence?</h3><p class='body'>Most definitions count only unscheduled absence (sick days, no-shows) in the numerator while scheduled days exclude planned leave. Either way, consistency between periods matters more than the choice.</p><h3>How do part-time employees fit in?</h3><p class='body'>Use average scheduled days per employee weighted by FTE, so a half-time employee contributes half the scheduled days.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/career/employee-turnover-rate-calculator.html'><span class='tag'>HR & Career</span><br><b>Employee Turnover Rate Calculator</b><p>Calculate employee turnover rate from separations and average headcount, with monthly and annualized figures.</p></a><a class='tool' href='/career/cost-per-hire-calculator.html'><span class='tag'>HR & Career</span><br><b>Cost Per Hire Calculator</b><p>Calculate cost per hire from internal recruiting costs, external costs and number of hires in the period.</p></a><a class='tool' href='/career/fte-calculator.html'><span class='tag'>HR & Career</span><br><b>FTE Calculator</b><p>Convert total hours worked to full-time equivalents (FTE) using your full-time hours definition.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const sched=num('emp')*num('days');
+$('rate').textContent=sched>0?fmtN(num('absent')/sched*100,2):'—';
+$('per').textContent=num('emp')>0?fmtN(num('absent')/num('emp'),1):'—';
+$('sched').textContent=fmtN(sched);}
+onInput(calc);</script>
+</body>
+</html>

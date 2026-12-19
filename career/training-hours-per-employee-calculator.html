@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Training Hours Per Employee Calculator — Total Hours Divided by Headcount</title>
+<meta name="description" content="Calculate training hours per employee and training cost per employee from total hours, headcount and cost.">
+<link rel="canonical" href="https://tools.starseateam.com/career/training-hours-per-employee-calculator.html">
+<meta property="og:title" content="Training Hours Per Employee Calculator — Total Hours Divided by Headcount">
+<meta property="og:description" content="Calculate training hours per employee and training cost per employee from total hours, headcount and cost.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/career/training-hours-per-employee-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does onboarding count as training hours?", "acceptedAnswer": {"@type": "Answer", "text": "Organizations differ. If new-hire onboarding is included, hours per employee rises sharply in high-hiring periods; many reports show onboarding separately."}}, {"@type": "Question", "name": "Is employee pay during training part of training cost?", "acceptedAnswer": {"@type": "Answer", "text": "It can be reported either way. This page shows it as its own line so you can include or exclude it consistently."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a><a href="/#weather">Weather</a><a href="/#electrical">Electrical</a><a href="/#pool">Pool &amp; Outdoor</a><a href="/#jewelry">Jewelry &amp; Fashion</a><a href="/#ecommerce">E-commerce</a><a href="/#career">HR &amp; Career</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › HR & Career › Training Hours Per Employee Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Training Hours Per Employee Calculator</h1>
+<p class="body">Enter total training hours, employees trained and total training cost to get per-employee figures.</p>
+<section class="card"><div class="grid">
+<div><label>Total training hours delivered</label><input id="hours" type="number" value="2400" min="0" step="10"></div>
+<div><label>Employees</label><input id="emp" type="number" value="200" min="1" step="1"></div>
+<div><label>Total training cost ($)</label><input id="cost" type="number" value="96000" min="0" step="1000"></div>
+<div><label>Average hourly pay during training ($)</label><input id="pay" type="number" value="30" min="0" step="1"></div>
+</div><div class="stats">
+<div class="stat"><b id="per">—</b><span>training hours per employee</span></div>
+<div class="stat"><b id="cpe">—</b><span>training cost per employee ($)</span></div>
+<div class="stat"><b id="cph">—</b><span>cost per training hour ($)</span></div>
+<div class="stat"><b id="wage">—</b><span>pay during training hours ($)</span></div>
+</div></section>
+<div class='note'>Standard HR formulas with the method and assumptions shown on the page. Definitions vary between organizations, so use the same inputs consistently when comparing periods. General information only — not legal, tax or employment advice.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: hours per employee = total training hours ÷ employees; cost per employee and per training hour divide total cost the same way; pay during training = hours × average hourly pay, shown separately because wage cost during training is often counted apart from program cost. Worked check: 2,400 hours over 200 employees is 12.0 hours each; $96,000 total is $480 per employee and $40 per training hour; at $30 average pay the wage line is $72,000. Whether e-learning seat time, onboarding and compliance training are included changes comparability — state the scope with the number.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Does onboarding count as training hours?</h3><p class='body'>Organizations differ. If new-hire onboarding is included, hours per employee rises sharply in high-hiring periods; many reports show onboarding separately.</p><h3>Is employee pay during training part of training cost?</h3><p class='body'>It can be reported either way. This page shows it as its own line so you can include or exclude it consistently.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/career/employee-turnover-rate-calculator.html'><span class='tag'>HR & Career</span><br><b>Employee Turnover Rate Calculator</b><p>Calculate employee turnover rate from separations and average headcount, with monthly and annualized figures.</p></a><a class='tool' href='/career/cost-per-hire-calculator.html'><span class='tag'>HR & Career</span><br><b>Cost Per Hire Calculator</b><p>Calculate cost per hire from internal recruiting costs, external costs and number of hires in the period.</p></a><a class='tool' href='/career/fte-calculator.html'><span class='tag'>HR & Career</span><br><b>FTE Calculator</b><p>Convert total hours worked to full-time equivalents (FTE) using your full-time hours definition.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const e=Math.max(1,num('emp')),h=num('hours');
+$('per').textContent=fmtN(h/e,1);$('cpe').textContent=fmtN(num('cost')/e);
+$('cph').textContent=h>0?fmtN(num('cost')/h,2):'—';
+$('wage').textContent=fmtN(h*num('pay'));}
+onInput(calc);</script>
+</body>
+</html>

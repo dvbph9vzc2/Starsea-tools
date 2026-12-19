@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Total Compensation Calculator — Salary Plus Benefits Value</title>
+<meta name="description" content="Add base salary, bonus, employer benefit contributions and other pay into a total compensation figure.">
+<link rel="canonical" href="https://tools.starseateam.com/career/total-compensation-calculator.html">
+<meta property="og:title" content="Total Compensation Calculator — Salary Plus Benefits Value">
+<meta property="og:description" content="Add base salary, bonus, employer benefit contributions and other pay into a total compensation figure.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/career/total-compensation-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is PTO not added to the total?", "acceptedAnswer": {"@type": "Answer", "text": "Salary is paid for the full year including leave days, so the PTO line values a slice of salary rather than adding new money. It is shown for scale only."}}, {"@type": "Question", "name": "What belongs in other benefits?", "acceptedAnswer": {"@type": "Answer", "text": "Employer-paid life and disability insurance, tuition support, stipends and similar lines, at the employer's cost. Use cost figures, not retail prices, for a consistent total."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a><a href="/#weather">Weather</a><a href="/#electrical">Electrical</a><a href="/#pool">Pool &amp; Outdoor</a><a href="/#jewelry">Jewelry &amp; Fashion</a><a href="/#ecommerce">E-commerce</a><a href="/#career">HR &amp; Career</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › HR & Career › Total Compensation Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Total Compensation Calculator</h1>
+<p class="body">Enter salary and the employer-paid benefit lines to see total compensation and the benefits share.</p>
+<section class="card"><div class="grid">
+<div><label>Base salary ($/year)</label><input id="salary" type="number" value="90000" min="0" step="1000"></div>
+<div><label>Bonus / commission ($/year)</label><input id="bonus" type="number" value="8000" min="0" step="500"></div>
+<div><label>Employer health contributions ($/year)</label><input id="health" type="number" value="9000" min="0" step="500"></div>
+<div><label>Employer retirement contributions ($/year)</label><input id="retire" type="number" value="4500" min="0" step="500"></div>
+<div><label>Other benefits &amp; perks ($/year)</label><input id="other" type="number" value="2500" min="0" step="500"></div>
+<div><label>Paid time off (days/year)</label><input id="pto" type="number" value="20" min="0" step="1"></div>
+</div><div class="stats">
+<div class="stat"><b id="total">—</b><span>total compensation ($)</span></div>
+<div class="stat"><b id="benefits">—</b><span>benefits total ($)</span></div>
+<div class="stat"><b id="share">—</b><span>benefits share of total (%)</span></div>
+<div class="stat"><b id="ptoval">—</b><span>PTO value at salary rate ($)</span></div>
+</div></section>
+<div class='note'>Standard HR formulas with the method and assumptions shown on the page. Definitions vary between organizations, so use the same inputs consistently when comparing periods. General information only — not legal, tax or employment advice.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: total compensation = base salary + bonus/commission + employer health contributions + employer retirement contributions + other benefits. Worked check: $90,000 salary + $8,000 bonus + $9,000 health + $4,500 retirement + $2,500 other = $114,000, with benefits at 14.0% of the total. PTO value is shown separately (salary ÷ 260 weekdays × PTO days = $6,923 for 20 days) because paid leave is already inside the salary figure — adding it to the total would double-count. Equity, overtime and employer payroll taxes are excluded unless you enter them under other benefits.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Why is PTO not added to the total?</h3><p class='body'>Salary is paid for the full year including leave days, so the PTO line values a slice of salary rather than adding new money. It is shown for scale only.</p><h3>What belongs in other benefits?</h3><p class='body'>Employer-paid life and disability insurance, tuition support, stipends and similar lines, at the employer&#x27;s cost. Use cost figures, not retail prices, for a consistent total.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/career/employee-turnover-rate-calculator.html'><span class='tag'>HR & Career</span><br><b>Employee Turnover Rate Calculator</b><p>Calculate employee turnover rate from separations and average headcount, with monthly and annualized figures.</p></a><a class='tool' href='/career/cost-per-hire-calculator.html'><span class='tag'>HR & Career</span><br><b>Cost Per Hire Calculator</b><p>Calculate cost per hire from internal recruiting costs, external costs and number of hires in the period.</p></a><a class='tool' href='/career/fte-calculator.html'><span class='tag'>HR & Career</span><br><b>FTE Calculator</b><p>Convert total hours worked to full-time equivalents (FTE) using your full-time hours definition.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const ben=num('health')+num('retire')+num('other');
+const total=num('salary')+num('bonus')+ben;
+$('total').textContent=fmtN(total);$('benefits').textContent=fmtN(ben);
+$('share').textContent=total>0?fmtN(ben/total*100,1):'—';
+$('ptoval').textContent=fmtN(num('salary')/260*num('pto'));}
+onInput(calc);</script>
+</body>
+</html>

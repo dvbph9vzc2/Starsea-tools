@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Annual Hours Worked Calculator — Hours Per Year From Weekly Schedule</title>
+<meta name="description" content="Calculate annual working hours from hours per week, vacation, holidays and sick days.">
+<link rel="canonical" href="https://tools.starseateam.com/career/annual-hours-worked-calculator.html">
+<meta property="og:title" content="Annual Hours Worked Calculator — Hours Per Year From Weekly Schedule">
+<meta property="og:description" content="Calculate annual working hours from hours per week, vacation, holidays and sick days.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/career/annual-hours-worked-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is 2,080 the right annual hours figure?", "acceptedAnswer": {"@type": "Answer", "text": "It is scheduled hours for a 40-hour week before any time off. For effective hourly rate or capacity planning, the after-leave figure (1,840 in the example) is usually the relevant denominator."}}, {"@type": "Question", "name": "How are part-time schedules handled?", "acceptedAnswer": {"@type": "Answer", "text": "Enter the actual weekly hours and workdays; days off are valued at that schedule's hours per day."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a><a href="/#weather">Weather</a><a href="/#electrical">Electrical</a><a href="/#pool">Pool &amp; Outdoor</a><a href="/#jewelry">Jewelry &amp; Fashion</a><a href="/#ecommerce">E-commerce</a><a href="/#career">HR &amp; Career</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › HR & Career › Annual Hours Worked Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Annual Hours Worked Calculator</h1>
+<p class="body">Enter your weekly hours and time off to get scheduled and actually-worked hours per year.</p>
+<section class="card"><div class="grid">
+<div><label>Hours per week</label><input id="weekly" type="number" value="40" min="0" step="0.5"></div>
+<div><label>Workdays per week</label><input id="days" type="number" value="5" min="1" step="1"></div>
+<div><label>Vacation / PTO days per year</label><input id="pto" type="number" value="15" min="0" step="1"></div>
+<div><label>Public holidays per year</label><input id="hol" type="number" value="10" min="0" step="1"></div>
+<div><label>Sick / other days off per year</label><input id="sick" type="number" value="5" min="0" step="1"></div>
+</div><div class="stats">
+<div class="stat"><b id="sched">—</b><span>scheduled hours / year</span></div>
+<div class="stat"><b id="worked">—</b><span>hours actually worked / year</span></div>
+<div class="stat"><b id="wdays">—</b><span>working days / year</span></div>
+</div></section>
+<div class='note'>Standard HR formulas with the method and assumptions shown on the page. Definitions vary between organizations, so use the same inputs consistently when comparing periods. General information only — not legal, tax or employment advice.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: scheduled hours = weekly hours × 52; hours actually worked subtract days off converted at hours-per-day (weekly hours ÷ workdays per week). Worked check: 40 hours a week schedules 2,080 hours a year; 15 PTO + 10 holidays + 5 sick days at 8 hours each removes 240, leaving 1,840 hours worked over 230 working days. The 2,080 figure is the common full-time convention before leave; the actually-worked figure is the one that matches timesheet totals.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Is 2,080 the right annual hours figure?</h3><p class='body'>It is scheduled hours for a 40-hour week before any time off. For effective hourly rate or capacity planning, the after-leave figure (1,840 in the example) is usually the relevant denominator.</p><h3>How are part-time schedules handled?</h3><p class='body'>Enter the actual weekly hours and workdays; days off are valued at that schedule&#x27;s hours per day.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/career/employee-turnover-rate-calculator.html'><span class='tag'>HR & Career</span><br><b>Employee Turnover Rate Calculator</b><p>Calculate employee turnover rate from separations and average headcount, with monthly and annualized figures.</p></a><a class='tool' href='/career/cost-per-hire-calculator.html'><span class='tag'>HR & Career</span><br><b>Cost Per Hire Calculator</b><p>Calculate cost per hire from internal recruiting costs, external costs and number of hires in the period.</p></a><a class='tool' href='/career/fte-calculator.html'><span class='tag'>HR & Career</span><br><b>FTE Calculator</b><p>Convert total hours worked to full-time equivalents (FTE) using your full-time hours definition.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const sched=num('weekly')*52,perday=num('weekly')/Math.max(1,num('days'));
+const off=(num('pto')+num('hol')+num('sick'))*perday;
+$('sched').textContent=fmtN(sched);$('worked').textContent=fmtN(sched-off);
+$('wdays').textContent=fmtN(52*num('days')-num('pto')-num('hol')-num('sick'));}
+onInput(calc);</script>
+</body>
+</html>

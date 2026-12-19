@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Probation End Date Calculator — Start Date Plus Probation Length</title>
+<meta name="description" content="Find the end date of a probation period from a start date and a length in days, weeks or months.">
+<link rel="canonical" href="https://tools.starseateam.com/career/probation-end-date-calculator.html">
+<meta property="og:title" content="Probation End Date Calculator — Start Date Plus Probation Length">
+<meta property="og:description" content="Find the end date of a probation period from a start date and a length in days, weeks or months.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/career/probation-end-date-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does the end date count as a probation day?", "acceptedAnswer": {"@type": "Answer", "text": "Conventions differ: some contracts end probation at the close of the end date, others at its start. The calculator shows the calendar date; the contract decides which side of it applies."}}, {"@type": "Question", "name": "Do weekends and holidays extend probation?", "acceptedAnswer": {"@type": "Answer", "text": "Usually probation runs in calendar time unless the contract says working days. If yours specifies working days, use the Working Days calculator to count them."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a><a href="/#weather">Weather</a><a href="/#electrical">Electrical</a><a href="/#pool">Pool &amp; Outdoor</a><a href="/#jewelry">Jewelry &amp; Fashion</a><a href="/#ecommerce">E-commerce</a><a href="/#career">HR &amp; Career</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › HR & Career › Probation End Date Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Probation End Date Calculator</h1>
+<p class="body">Enter the start date and probation length to get the calendar end date and days remaining from today.</p>
+<section class="card"><div class="grid">
+<div><label>Start date</label><input id="start" type="date" value="2026-01-05"></div>
+<div><label>Probation length</label><input id="len" type="number" value="3" min="0" step="1"></div>
+<div><label>Unit</label><select id="unit"><option value="months" selected>months</option><option value="weeks">weeks</option><option value="days">days</option></select></div>
+</div><div class="stats">
+<div class="stat"><b id="end">—</b><span>probation end date</span></div>
+<div class="stat"><b id="total">—</b><span>total calendar days</span></div>
+<div class="stat"><b id="left">—</b><span>days from today</span></div>
+</div></section>
+<div class='note'>Calendar arithmetic only. Probation and notice rules, required lengths and counting conventions vary by jurisdiction, contract and employer policy — check the governing documents. General information, not legal advice.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: the end date is the start date plus the length you enter, using calendar months, weeks or days. Worked check: starting January 5, 2026, a 3-month probation ends April 5, 2026 — 90 calendar days. Month arithmetic follows the calendar, so a start on the 31st rolls to the last day of a shorter month in some conventions; contracts differ on whether the end date itself is the last probation day or the first day after, and on extensions for leave. Read the governing contract or policy for the counting rule that applies.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Does the end date count as a probation day?</h3><p class='body'>Conventions differ: some contracts end probation at the close of the end date, others at its start. The calculator shows the calendar date; the contract decides which side of it applies.</p><h3>Do weekends and holidays extend probation?</h3><p class='body'>Usually probation runs in calendar time unless the contract says working days. If yours specifies working days, use the Working Days calculator to count them.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/career/employee-turnover-rate-calculator.html'><span class='tag'>HR & Career</span><br><b>Employee Turnover Rate Calculator</b><p>Calculate employee turnover rate from separations and average headcount, with monthly and annualized figures.</p></a><a class='tool' href='/career/cost-per-hire-calculator.html'><span class='tag'>HR & Career</span><br><b>Cost Per Hire Calculator</b><p>Calculate cost per hire from internal recruiting costs, external costs and number of hires in the period.</p></a><a class='tool' href='/career/fte-calculator.html'><span class='tag'>HR & Career</span><br><b>FTE Calculator</b><p>Convert total hours worked to full-time equivalents (FTE) using your full-time hours definition.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const v=$('start').value;if(!v)return;
+const p=v.split('-').map(Number),d=new Date(p[0],p[1]-1,p[2]),n=num('len'),u=$('unit').value;
+if(u==='months')d.setMonth(d.getMonth()+n);else if(u==='weeks')d.setDate(d.getDate()+n*7);else d.setDate(d.getDate()+n);
+const s=new Date(p[0],p[1]-1,p[2]),today=new Date();today.setHours(0,0,0,0);
+$('end').textContent=d.toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'});
+$('total').textContent=Math.round((d-s)/864e5);
+$('left').textContent=Math.round((d-today)/864e5);}
+onInput(calc);</script>
+</body>
+</html>

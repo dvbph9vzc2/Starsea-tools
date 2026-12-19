@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cost Per Hire Calculator — Internal and External Recruiting Costs</title>
+<meta name="description" content="Calculate cost per hire from internal recruiting costs, external costs and number of hires in the period.">
+<link rel="canonical" href="https://tools.starseateam.com/career/cost-per-hire-calculator.html">
+<meta property="og:title" content="Cost Per Hire Calculator — Internal and External Recruiting Costs">
+<meta property="og:description" content="Calculate cost per hire from internal recruiting costs, external costs and number of hires in the period.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/career/cost-per-hire-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is included in internal costs?", "acceptedAnswer": {"@type": "Answer", "text": "Recruiting staff salaries and time, hiring-manager interview time if you track it, and applicant-tracking or assessment systems. The key is consistency between periods."}}, {"@type": "Question", "name": "Why do published cost-per-hire benchmarks differ so much?", "acceptedAnswer": {"@type": "Answer", "text": "Role seniority, industry, agency use and what each organization counts as internal cost all move the figure. A single benchmark number without its definition is not comparable to yours."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a><a href="/#weather">Weather</a><a href="/#electrical">Electrical</a><a href="/#pool">Pool &amp; Outdoor</a><a href="/#jewelry">Jewelry &amp; Fashion</a><a href="/#ecommerce">E-commerce</a><a href="/#career">HR &amp; Career</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › HR & Career › Cost Per Hire Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Cost Per Hire Calculator</h1>
+<p class="body">Add internal and external recruiting costs for a period and divide by the hires made in that period.</p>
+<section class="card"><div class="grid">
+<div><label>Internal costs — recruiter time, systems ($)</label><input id="internal" type="number" value="60000" min="0" step="1000"></div>
+<div><label>External costs — ads, agencies, tools ($)</label><input id="external" type="number" value="45000" min="0" step="1000"></div>
+<div><label>Hires in period</label><input id="hires" type="number" value="25" min="1" step="1"></div>
+</div><div class="stats">
+<div class="stat"><b id="total">—</b><span>total recruiting cost ($)</span></div>
+<div class="stat"><b id="cph">—</b><span>cost per hire ($)</span></div>
+<div class="stat"><b id="share">—</b><span>external share of cost (%)</span></div>
+</div></section>
+<div class='note'>Standard HR formulas with the method and assumptions shown on the page. Definitions vary between organizations, so use the same inputs consistently when comparing periods. General information only — not legal, tax or employment advice.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method follows the SHRM/ANSI cost-per-hire definition: (internal costs + external costs) ÷ total hires in the period. Worked check: $60,000 internal + $45,000 external = $105,000 over 25 hires is $4,200 per hire, with external costs at 42.9% of the total. Internal costs typically include recruiter and hiring-manager time and recruiting systems; external costs include job ads, agency fees, background checks and travel. Relocation, sign-on bonuses and onboarding are excluded from the standard definition — add them only if you state that your figure includes them.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What is included in internal costs?</h3><p class='body'>Recruiting staff salaries and time, hiring-manager interview time if you track it, and applicant-tracking or assessment systems. The key is consistency between periods.</p><h3>Why do published cost-per-hire benchmarks differ so much?</h3><p class='body'>Role seniority, industry, agency use and what each organization counts as internal cost all move the figure. A single benchmark number without its definition is not comparable to yours.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/career/employee-turnover-rate-calculator.html'><span class='tag'>HR & Career</span><br><b>Employee Turnover Rate Calculator</b><p>Calculate employee turnover rate from separations and average headcount, with monthly and annualized figures.</p></a><a class='tool' href='/career/fte-calculator.html'><span class='tag'>HR & Career</span><br><b>FTE Calculator</b><p>Convert total hours worked to full-time equivalents (FTE) using your full-time hours definition.</p></a><a class='tool' href='/career/overtime-cost-calculator.html'><span class='tag'>HR & Career</span><br><b>Overtime Cost Calculator</b><p>Estimate the employer cost of overtime hours including the premium portion and payroll burden.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const total=num('internal')+num('external'),h=Math.max(1,num('hires'));
+$('total').textContent=fmtN(total);$('cph').textContent=fmtN(total/h);
+$('share').textContent=total>0?fmtN(num('external')/total*100,1):'—';}
+onInput(calc);</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Turnover Rate Calculator — Separations Over Average Headcount</title>
+<meta name="description" content="Calculate employee turnover rate from separations and average headcount, with monthly and annualized figures.">
+<link rel="canonical" href="https://tools.starseateam.com/career/employee-turnover-rate-calculator.html">
+<meta property="og:title" content="Employee Turnover Rate Calculator — Separations Over Average Headcount">
+<meta property="og:description" content="Calculate employee turnover rate from separations and average headcount, with monthly and annualized figures.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/career/employee-turnover-rate-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What counts as a separation?", "acceptedAnswer": {"@type": "Answer", "text": "Commonly anyone who leaves the payroll in the period \u2014 resignations, dismissals, retirements and end of fixed-term contracts. Some organizations report voluntary and involuntary turnover separately; run the calculator once per group with the same average headcount."}}, {"@type": "Question", "name": "Why average headcount instead of end headcount?", "acceptedAnswer": {"@type": "Answer", "text": "Dividing by a single snapshot distorts the rate when the workforce is growing or shrinking. Averaging start and end is the standard simple convention; monthly averages are a refinement for fast-changing headcounts."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a><a href="/#weather">Weather</a><a href="/#electrical">Electrical</a><a href="/#pool">Pool &amp; Outdoor</a><a href="/#jewelry">Jewelry &amp; Fashion</a><a href="/#ecommerce">E-commerce</a><a href="/#career">HR &amp; Career</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › HR & Career › Employee Turnover Rate Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Employee Turnover Rate Calculator</h1>
+<p class="body">Enter separations and headcount at the start and end of the period to get the turnover rate for that period.</p>
+<section class="card"><div class="grid">
+<div><label>Separations in period</label><input id="sep" type="number" value="12" min="0" step="1"></div>
+<div><label>Headcount at start</label><input id="start" type="number" value="95" min="0" step="1"></div>
+<div><label>Headcount at end</label><input id="end" type="number" value="105" min="0" step="1"></div>
+<div><label>Period length (months)</label><input id="months" type="number" value="12" min="1" step="1"></div>
+</div><div class="stats">
+<div class="stat"><b id="avg">—</b><span>average headcount</span></div>
+<div class="stat"><b id="rate">—</b><span>turnover rate for period (%)</span></div>
+<div class="stat"><b id="annual">—</b><span>annualized rate (%)</span></div>
+<div class="stat"><b id="ret">—</b><span>retention rate (%)</span></div>
+</div></section>
+<div class='note'>Standard HR formulas with the method and assumptions shown on the page. Definitions vary between organizations, so use the same inputs consistently when comparing periods. General information only — not legal, tax or employment advice.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: average headcount = (start + end) ÷ 2; turnover rate = separations ÷ average headcount × 100. Worked check: 12 separations with headcount moving 95 → 105 (average 100) is a 12% rate over 12 months, so the annualized rate is also 12%. For a shorter period the annualized figure scales the rate by 12 ÷ months — a simple pro-rata convention, not a forecast. Organizations differ on whether internal transfers, retirements, seasonal staff and involuntary separations are counted; the arithmetic is the same, the definition is yours to state.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What counts as a separation?</h3><p class='body'>Commonly anyone who leaves the payroll in the period — resignations, dismissals, retirements and end of fixed-term contracts. Some organizations report voluntary and involuntary turnover separately; run the calculator once per group with the same average headcount.</p><h3>Why average headcount instead of end headcount?</h3><p class='body'>Dividing by a single snapshot distorts the rate when the workforce is growing or shrinking. Averaging start and end is the standard simple convention; monthly averages are a refinement for fast-changing headcounts.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/career/cost-per-hire-calculator.html'><span class='tag'>HR & Career</span><br><b>Cost Per Hire Calculator</b><p>Calculate cost per hire from internal recruiting costs, external costs and number of hires in the period.</p></a><a class='tool' href='/career/fte-calculator.html'><span class='tag'>HR & Career</span><br><b>FTE Calculator</b><p>Convert total hours worked to full-time equivalents (FTE) using your full-time hours definition.</p></a><a class='tool' href='/career/overtime-cost-calculator.html'><span class='tag'>HR & Career</span><br><b>Overtime Cost Calculator</b><p>Estimate the employer cost of overtime hours including the premium portion and payroll burden.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const avg=(num('start')+num('end'))/2,m=Math.max(1,num('months'));
+const rate=avg>0?num('sep')/avg*100:0;
+$('avg').textContent=fmtN(avg,1);$('rate').textContent=fmtN(rate,1);
+$('annual').textContent=fmtN(rate*12/m,1);$('ret').textContent=fmtN(100-rate,1);}
+onInput(calc);</script>
+</body>
+</html>

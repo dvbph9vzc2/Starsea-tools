@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FTE Calculator — Full-Time Equivalent From Hours Worked</title>
+<meta name="description" content="Convert total hours worked to full-time equivalents (FTE) using your full-time hours definition.">
+<link rel="canonical" href="https://tools.starseateam.com/career/fte-calculator.html">
+<meta property="og:title" content="FTE Calculator — Full-Time Equivalent From Hours Worked">
+<meta property="og:description" content="Convert total hours worked to full-time equivalents (FTE) using your full-time hours definition.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/career/fte-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is 2,080 hours always one FTE?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is 40 hours \u00d7 52 weeks before holidays and leave. Many employers and programs define a full-time year between about 1,880 and 2,080 hours; the input is editable for that reason."}}, {"@type": "Question", "name": "How is FTE different from headcount?", "acceptedAnswer": {"@type": "Answer", "text": "Headcount counts people; FTE counts workload. Two half-time employees are a headcount of 2 and 1.0 FTE."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a><a href="/#weather">Weather</a><a href="/#electrical">Electrical</a><a href="/#pool">Pool &amp; Outdoor</a><a href="/#jewelry">Jewelry &amp; Fashion</a><a href="/#ecommerce">E-commerce</a><a href="/#career">HR &amp; Career</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › HR & Career › FTE Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">FTE Calculator</h1>
+<p class="body">Enter total hours worked in a period and the hours that count as one full-time employee in the same period.</p>
+<section class="card"><div class="grid">
+<div><label>Total hours worked in period</label><input id="hours" type="number" value="3120" min="0" step="10"></div>
+<div><label>Hours per 1.0 FTE in period</label><input id="full" type="number" value="2080" min="1" step="10"></div>
+<div><label>Headcount (people)</label><input id="people" type="number" value="3" min="0" step="1"></div>
+</div><div class="stats">
+<div class="stat"><b id="fte">—</b><span>full-time equivalents</span></div>
+<div class="stat"><b id="per">—</b><span>average FTE per person</span></div>
+</div></section>
+<div class='note'>Standard HR formulas with the method and assumptions shown on the page. Definitions vary between organizations, so use the same inputs consistently when comparing periods. General information only — not legal, tax or employment advice.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: FTE = total hours worked ÷ hours defining one full-time employee over the same period. Worked check: 3,120 hours against a 2,080-hour full-time year (40 h × 52 weeks) is 1.50 FTE; spread over 3 people that averages 0.50 FTE each. The 2,080 default is one common convention — some definitions use 1,880 hours (excluding holidays and leave) or a 37.5-hour week (1,950). Benefits eligibility, ACA applicable-large-employer counts and grant reporting each define FTE differently, so match the denominator to the rule you are reporting under.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Is 2,080 hours always one FTE?</h3><p class='body'>No. It is 40 hours × 52 weeks before holidays and leave. Many employers and programs define a full-time year between about 1,880 and 2,080 hours; the input is editable for that reason.</p><h3>How is FTE different from headcount?</h3><p class='body'>Headcount counts people; FTE counts workload. Two half-time employees are a headcount of 2 and 1.0 FTE.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/career/employee-turnover-rate-calculator.html'><span class='tag'>HR & Career</span><br><b>Employee Turnover Rate Calculator</b><p>Calculate employee turnover rate from separations and average headcount, with monthly and annualized figures.</p></a><a class='tool' href='/career/cost-per-hire-calculator.html'><span class='tag'>HR & Career</span><br><b>Cost Per Hire Calculator</b><p>Calculate cost per hire from internal recruiting costs, external costs and number of hires in the period.</p></a><a class='tool' href='/career/overtime-cost-calculator.html'><span class='tag'>HR & Career</span><br><b>Overtime Cost Calculator</b><p>Estimate the employer cost of overtime hours including the premium portion and payroll burden.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const fte=num('hours')/Math.max(1,num('full'));
+$('fte').textContent=fmtN(fte,2);
+$('per').textContent=num('people')>0?fmtN(fte/num('people'),2):'—';}
+onInput(calc);</script>
+</body>
+</html>
