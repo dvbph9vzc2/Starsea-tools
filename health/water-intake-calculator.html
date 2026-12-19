@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Water Intake Calculator — How Much Water Should You Drink?</title>
+<meta name="description" content="Estimate daily water needs from body weight and exercise. Simple, free, no signup.">
+<link rel="canonical" href="https://tools.starseateam.com/health/water-intake-calculator.html">
+<meta property="og:title" content="Water Intake Calculator — How Much Water Should You Drink?">
+<meta property="og:description" content="Estimate daily water needs from body weight and exercise. Simple, free, no signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/health/water-intake-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is 8 glasses a day correct?", "acceptedAnswer": {"@type": "Answer", "text": "It is a memorable rule of thumb, not a scientific requirement. Needs vary with size, climate, activity and diet."}}, {"@type": "Question", "name": "Can you drink too much water?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, though it is uncommon in healthy adults. Drinking far beyond thirst, especially during endurance exercise, can dilute blood sodium."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Health › Water Intake Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Water Intake Calculator</h1>
+<p class="body">A simple starting estimate for daily water intake based on body weight and exercise.</p>
+<section class="card"><div class="grid">
+<div><label>Weight (lb)</label><input id="weight" type="number" value="170" min="0"></div>
+<div><label>Exercise (minutes / day)</label><input id="exercise" type="number" value="30" min="0"></div>
+</div><div class="stats">
+<div class="stat"><b id="oz">0 oz</b><span>per day</span></div>
+<div class="stat"><b id="liters">0 L</b><span>per day</span></div>
+<div class="stat"><b id="cups">0</b><span>8-oz glasses</span></div>
+</div></section>
+<div class='note'>This tool shows general information from standard formulas. It is not medical advice and does not diagnose or treat anything. For personal health decisions, talk to a qualified professional.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>This uses a common rule of thumb: about half your body weight in pounds, in ounces of water, plus roughly 12 oz for every 30 minutes of exercise. Food also provides water — roughly 20% of daily intake for most people — and needs rise in heat and at altitude.</p><p class='body'>Thirst and pale-yellow urine are practical everyday guides for most healthy adults.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Is 8 glasses a day correct?</h3><p class='body'>It is a memorable rule of thumb, not a scientific requirement. Needs vary with size, climate, activity and diet.</p><h3>Can you drink too much water?</h3><p class='body'>Yes, though it is uncommon in healthy adults. Drinking far beyond thirst, especially during endurance exercise, can dilute blood sodium.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/health/bmi-calculator.html'><span class='tag'>Health</span><br><b>BMI Calculator</b><p>Calculate your BMI from height and weight and see the standard WHO category ranges. Free and private — nothing is uploaded.</p></a><a class='tool' href='/health/calorie-calculator.html'><span class='tag'>Health</span><br><b>Calorie Calculator (TDEE)</b><p>Estimate daily calorie needs (TDEE) from age, sex, height, weight and activity level using the Mifflin-St Jeor equation.</p></a><a class='tool' href='/health/ideal-weight-calculator.html'><span class='tag'>Health</span><br><b>Ideal Weight Calculator</b><p>See the healthy weight range for your height from BMI 18.5–24.9, plus common formula estimates.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const oz=num('weight')*0.5+num('exercise')/30*12;
+$('oz').textContent=fmtN(oz)+' oz';$('liters').textContent=fmtN(oz*0.0295735,2)+' L';
+$('cups').textContent=fmtN(oz/8,1);}
+onInput(calc);</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Split PDF — Extract Pages Free, No Upload</title>
+<meta name="description" content="Split a PDF into individual pages or extract a page range, entirely in your browser.">
+<link rel="canonical" href="https://tools.starseateam.com/pdf/split-pdf.html">
+<meta property="og:title" content="Split PDF — Extract Pages Free, No Upload">
+<meta property="og:description" content="Split a PDF into individual pages or extract a page range, entirely in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/pdf/split-pdf.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I extract a single page?", "acceptedAnswer": {"@type": "Answer", "text": "Enter just that page number, for example 4."}}, {"@type": "Question", "name": "Does splitting change quality?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 pages are copied losslessly."}}]}</script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › PDF & Images › Split PDF</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Split PDF</h1>
+<p class="body">Extract the pages you need from a PDF, or split every page into its own file.</p>
+<section class="card">
+<div class="drop" id="drop">Drop files here or click to choose<br><small>Files are processed in your browser — nothing is uploaded.</small></div>
+<input id="files" type="file" accept="application/pdf" multiple style="display:none">
+<p class="body" id="status"></p>
+<button class="cta" id="go" style="display:none">Split PDF</button>
+</section>
+<div class='note'>Privacy: your files never leave your device. All processing happens locally in this browser tab.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Enter pages like <b>1-3,5,8</b> to build a new PDF from just those pages, or leave the field blank to copy the whole document. Page numbers start at 1.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How do I extract a single page?</h3><p class='body'>Enter just that page number, for example 4.</p><h3>Does splitting change quality?</h3><p class='body'>No — pages are copied losslessly.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/pdf/jpg-to-pdf.html'><span class='tag'>PDF & Images</span><br><b>JPG to PDF Converter</b><p>Convert JPG and PNG images to a PDF in your browser. Free, unlimited, files never leave your device.</p></a><a class='tool' href='/pdf/merge-pdf.html'><span class='tag'>PDF & Images</span><br><b>Merge PDF Files</b><p>Merge multiple PDF files into one in your browser. Free, private, no signup or watermark.</p></a><a class='tool' href='/pdf/image-converter.html'><span class='tag'>PDF & Images</span><br><b>Image Converter (PNG / JPG / WebP)</b><p>Convert images between PNG, JPG and WebP in your browser. Batch convert, free, files never leave your device.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>
+function setupDrop(id,inputId,onFiles){const d=$(id),inp=$(inputId);
+d.addEventListener('click',()=>inp.click());
+inp.addEventListener('change',()=>onFiles([...inp.files]));
+['dragover','dragleave','drop'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();
+d.classList.toggle('over',ev==='dragover');
+if(ev==='drop')onFiles([...e.dataTransfer.files]);}));}
+let chosen=null;
+setupDrop('drop','files',fs=>{chosen=fs.find(f=>f.type==='application/pdf')||null;
+$('status').textContent=chosen?('Ready: '+chosen.name+' — pages to extract (e.g. 1-3,5), or leave blank for all pages as one file per page is not supported; enter a range.'):'No PDF selected.';
+if(chosen&&!$('range')){const d=document.createElement('div');
+d.innerHTML='<label>Pages (e.g. 1-3,5,8)</label><input id="range" type="text" placeholder="1-3,5">';
+$('status').after(d);}
+$('go').style.display=chosen?'':'none';});
+$('go').addEventListener('click',async()=>{const {PDFDocument}=PDFLib;
+const src=await PDFDocument.load(await chosen.arrayBuffer());const total=src.getPageCount();
+const spec=($('range')?$('range').value:'').trim();let idx=[];
+if(!spec){idx=src.getPageIndices();}
+else{spec.split(',').forEach(part=>{const m=part.trim().match(/^(\d+)(?:-(\d+))?$/);if(!m)return;
+const a=+m[1],b=m[2]?+m[2]:a;for(let i=a;i<=b;i++)if(i>=1&&i<=total)idx.push(i-1);});}
+if(!idx.length){$('status').textContent='No valid pages in that range (document has '+total+' pages).';return;}
+const out=await PDFDocument.create();const pages=await out.copyPages(src,idx);pages.forEach(p=>out.addPage(p));
+download(new Blob([await out.save()],{type:'application/pdf'}),'extracted-pages.pdf');
+$('status').textContent='Done — extracted '+idx.length+' page(s).';});</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Converter — PNG, JPG &amp; WebP, Free, No Upload</title>
+<meta name="description" content="Convert images between PNG, JPG and WebP in your browser. Batch convert, free, files never leave your device.">
+<link rel="canonical" href="https://tools.starseateam.com/pdf/image-converter.html">
+<meta property="og:title" content="Image Converter — PNG, JPG &amp; WebP, Free, No Upload">
+<meta property="og:description" content="Convert images between PNG, JPG and WebP in your browser. Batch convert, free, files never leave your device.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/pdf/image-converter.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which format should I choose?", "acceptedAnswer": {"@type": "Answer", "text": "Photos: JPG or WebP. Logos, screenshots and anything with transparency: PNG or WebP."}}, {"@type": "Question", "name": "Are files uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 conversion uses your browser's built-in image engine, locally."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › PDF & Images › Image Converter (PNG / JPG / WebP)</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Image Converter (PNG / JPG / WebP)</h1>
+<p class="body">Convert images between PNG, JPG and WebP — batch supported, processed locally.</p>
+<section class="card">
+<div class="drop" id="drop">Drop images here or click to choose<br><small>Processed in your browser — nothing is uploaded.</small></div>
+<input id="files" type="file" accept="image/*" multiple style="display:none">
+<div class="grid" style="margin-top:16px">
+<div><label>Convert to</label><select id="format"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div>
+<div><label>Quality (JPG/WebP)</label><input id="quality" type="number" value="90" min="10" max="100"></div>
+</div><p class="body" id="status"></p>
+<button class="cta" id="go" style="display:none">Convert &amp; download</button>
+</section>
+<div class='note'>Privacy: your files never leave your device.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>JPG is smallest for photos, PNG keeps transparency and crisp edges for graphics, WebP usually beats both on size with good quality. Converting PNG with transparency to JPG fills the background with white.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Which format should I choose?</h3><p class='body'>Photos: JPG or WebP. Logos, screenshots and anything with transparency: PNG or WebP.</p><h3>Are files uploaded to a server?</h3><p class='body'>No — conversion uses your browser&#x27;s built-in image engine, locally.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/pdf/jpg-to-pdf.html'><span class='tag'>PDF & Images</span><br><b>JPG to PDF Converter</b><p>Convert JPG and PNG images to a PDF in your browser. Free, unlimited, files never leave your device.</p></a><a class='tool' href='/pdf/merge-pdf.html'><span class='tag'>PDF & Images</span><br><b>Merge PDF Files</b><p>Merge multiple PDF files into one in your browser. Free, private, no signup or watermark.</p></a><a class='tool' href='/pdf/split-pdf.html'><span class='tag'>PDF & Images</span><br><b>Split PDF</b><p>Split a PDF into individual pages or extract a page range, entirely in your browser.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>
+function setupDrop(id,inputId,onFiles){const d=$(id),inp=$(inputId);
+d.addEventListener('click',()=>inp.click());
+inp.addEventListener('change',()=>onFiles([...inp.files]));
+['dragover','dragleave','drop'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();
+d.classList.toggle('over',ev==='dragover');
+if(ev==='drop')onFiles([...e.dataTransfer.files]);}));}
+let chosen=[];
+setupDrop('drop','files',fs=>{chosen=fs.filter(f=>f.type.startsWith('image/'));
+$('status').textContent=chosen.length?chosen.length+' image(s) ready.':'No images selected.';
+$('go').style.display=chosen.length?'':'none';});
+$('go').addEventListener('click',async()=>{const fmt=$('format').value;
+const ext=fmt.split('/')[1].replace('jpeg','jpg');const q=num('quality')/100;
+for(const f of chosen){const bmp=await createImageBitmap(f);
+const c=document.createElement('canvas');c.width=bmp.width;c.height=bmp.height;
+const ctx=c.getContext('2d');if(fmt==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);}
+ctx.drawImage(bmp,0,0);
+const blob=await new Promise(r=>c.toBlob(r,fmt,q));
+download(blob,f.name.replace(/\.[^.]+$/,'')+'.'+ext);}
+$('status').textContent='Done — converted '+chosen.length+' image(s).';});</script>
+</body>
+</html>

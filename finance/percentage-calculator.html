@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Percentage Calculator — Percent Of, Percent Change &amp; More</title>
+<meta name="description" content="Work out percentages instantly: what percent of a number, percent increase or decrease, and percent difference.">
+<link rel="canonical" href="https://tools.starseateam.com/finance/percentage-calculator.html">
+<meta property="og:title" content="Percentage Calculator — Percent Of, Percent Change &amp; More">
+<meta property="og:description" content="Work out percentages instantly: what percent of a number, percent increase or decrease, and percent difference.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/finance/percentage-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate a percentage increase?", "acceptedAnswer": {"@type": "Answer", "text": "Subtract the old value from the new value, divide by the old value, multiply by 100."}}, {"@type": "Question", "name": "What is 15% of 80?", "acceptedAnswer": {"@type": "Answer", "text": "12. Multiply 80 by 0.15."}}, {"@type": "Question", "name": "Percentage points vs percent?", "acceptedAnswer": {"@type": "Answer", "text": "A rate rising from 10% to 12% rose 2 percentage points, which is a 20% relative increase. News reports often confuse the two."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Money › Percentage Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Percentage Calculator</h1>
+<p class="body">The three percentage questions everyone asks, answered instantly.</p>
+<section class="card">
+<h3>What is X% of Y?</h3><div class="grid">
+<div><label>Percent (%)</label><input id="p1" type="number" value="15"></div>
+<div><label>Of number</label><input id="n1" type="number" value="80"></div></div>
+<div class="stats"><div class="stat"><b id="r1">0</b><span>answer</span></div></div>
+<h3 style="margin-top:22px">X is what percent of Y?</h3><div class="grid">
+<div><label>Number X</label><input id="x2" type="number" value="12"></div>
+<div><label>Of number Y</label><input id="y2" type="number" value="80"></div></div>
+<div class="stats"><div class="stat"><b id="r2">0%</b><span>answer</span></div></div>
+<h3 style="margin-top:22px">Percent change from X to Y</h3><div class="grid">
+<div><label>From</label><input id="x3" type="number" value="80"></div>
+<div><label>To</label><input id="y3" type="number" value="92"></div></div>
+<div class="stats"><div class="stat"><b id="r3">0%</b><span>change</span></div></div>
+</section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Percent means “per hundred”: 15% of 80 is 0.15 × 80 = 12. Percent change compares the difference with the starting value: going from 80 to 92 is +12 on a base of 80, a 15% increase. Note the asymmetry — dropping back from 92 to 80 is only a 13% decrease.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How do I calculate a percentage increase?</h3><p class='body'>Subtract the old value from the new value, divide by the old value, multiply by 100.</p><h3>What is 15% of 80?</h3><p class='body'>12. Multiply 80 by 0.15.</p><h3>Percentage points vs percent?</h3><p class='body'>A rate rising from 10% to 12% rose 2 percentage points, which is a 20% relative increase. News reports often confuse the two.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/finance/hourly-to-salary-calculator.html'><span class='tag'>Money</span><br><b>Hourly to Salary Calculator</b><p>Convert any hourly wage to yearly, monthly, biweekly and weekly pay. Free, instant, no signup.</p></a><a class='tool' href='/finance/salary-to-hourly-calculator.html'><span class='tag'>Money</span><br><b>Salary to Hourly Calculator</b><p>Convert a yearly salary to an hourly wage, monthly and biweekly pay. Free and instant.</p></a><a class='tool' href='/finance/mortgage-calculator.html'><span class='tag'>Money</span><br><b>Mortgage Calculator</b><p>Estimate your monthly mortgage payment with principal, interest, property tax, insurance, PMI and HOA. See total interest and amortization.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){$('r1').textContent=fmtN(num('p1')/100*num('n1'),2);
+$('r2').textContent=num('y2')?fmtN(num('x2')/num('y2')*100,2)+'%':'—';
+$('r3').textContent=num('x3')?fmtN((num('y3')-num('x3'))/Math.abs(num('x3'))*100,2)+'%':'—';}
+onInput(calc);</script>
+</body>
+</html>

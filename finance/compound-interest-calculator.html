@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compound Interest Calculator — See Your Money Grow</title>
+<meta name="description" content="Project investment growth with compound interest and monthly contributions. Free calculator with year-by-year table.">
+<link rel="canonical" href="https://tools.starseateam.com/finance/compound-interest-calculator.html">
+<meta property="og:title" content="Compound Interest Calculator — See Your Money Grow">
+<meta property="og:description" content="Project investment growth with compound interest and monthly contributions. Free calculator with year-by-year table.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/finance/compound-interest-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is compound interest?", "acceptedAnswer": {"@type": "Answer", "text": "Interest calculated on both the original amount and previously earned interest, so growth accelerates over time."}}, {"@type": "Question", "name": "How often should interest compound?", "acceptedAnswer": {"@type": "Answer", "text": "More frequent compounding (monthly vs yearly) grows slightly faster at the same stated rate. This calculator compounds monthly."}}, {"@type": "Question", "name": "Is 7% a realistic return?", "acceptedAnswer": {"@type": "Answer", "text": "US stocks have historically averaged around 10% nominal, about 7% after inflation, over long periods \u2014 with big swings. It is an illustration, not a promise."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Money › Compound Interest Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Compound Interest Calculator</h1>
+<p class="body">See how savings grow when interest earns interest — and what monthly contributions add.</p>
+<section class="card"><div class="grid">
+<div><label>Starting amount ($)</label><input id="start" type="number" value="10000" min="0" step="500"></div>
+<div><label>Monthly contribution ($)</label><input id="monthly" type="number" value="300" min="0" step="50"></div>
+<div><label>Annual return (%)</label><input id="rate" type="number" value="7" min="0" step="0.5"></div>
+<div><label>Years</label><input id="years" type="number" value="20" min="1" max="60"></div>
+</div><div class="stats">
+<div class="stat"><b id="final">$0</b><span>final balance</span></div>
+<div class="stat"><b id="contrib">$0</b><span>you contributed</span></div>
+<div class="stat"><b id="earned">$0</b><span>interest earned</span></div>
+</div><div id="table"></div></section>
+<div class='note'>Hypothetical illustration only, not investment advice. Past performance does not guarantee future results.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Compounding means each period's interest is added to the balance, so the next period earns interest on a bigger base. Time is the strongest ingredient: at 7%, money roughly doubles every 10 years (the Rule of 72: 72 ÷ rate ≈ years to double).</p><p class='body'>Returns here are hypothetical and smooth; real markets swing year to year, and inflation and taxes reduce purchasing power.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What is compound interest?</h3><p class='body'>Interest calculated on both the original amount and previously earned interest, so growth accelerates over time.</p><h3>How often should interest compound?</h3><p class='body'>More frequent compounding (monthly vs yearly) grows slightly faster at the same stated rate. This calculator compounds monthly.</p><h3>Is 7% a realistic return?</h3><p class='body'>US stocks have historically averaged around 10% nominal, about 7% after inflation, over long periods — with big swings. It is an illustration, not a promise.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/finance/hourly-to-salary-calculator.html'><span class='tag'>Money</span><br><b>Hourly to Salary Calculator</b><p>Convert any hourly wage to yearly, monthly, biweekly and weekly pay. Free, instant, no signup.</p></a><a class='tool' href='/finance/salary-to-hourly-calculator.html'><span class='tag'>Money</span><br><b>Salary to Hourly Calculator</b><p>Convert a yearly salary to an hourly wage, monthly and biweekly pay. Free and instant.</p></a><a class='tool' href='/finance/mortgage-calculator.html'><span class='tag'>Money</span><br><b>Mortgage Calculator</b><p>Estimate your monthly mortgage payment with principal, interest, property tax, insurance, PMI and HOA. See total interest and amortization.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){let bal=num('start');const m=num('monthly'),r=num('rate')/100/12,y=num('years');
+let rows='';for(let yr=1;yr<=y;yr++){for(let k=0;k<12;k++){bal=bal*(1+r)+m;}
+if(yr%5===0||yr===y)rows+='<tr><td>Year '+yr+'</td><td>'+fmt$(bal)+'</td></tr>';}
+const contrib=num('start')+m*12*y;
+$('final').textContent=fmt$(bal);$('contrib').textContent=fmt$(contrib);$('earned').textContent=fmt$(bal-contrib);
+$('table').innerHTML='<table><tr><th>When</th><th>Balance</th></tr>'+rows+'</table>';}
+onInput(calc);</script>
+</body>
+</html>

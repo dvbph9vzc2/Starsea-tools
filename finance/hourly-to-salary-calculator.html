@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hourly to Salary Calculator — Convert Hourly Wage to Yearly Salary</title>
+<meta name="description" content="Convert any hourly wage to yearly, monthly, biweekly and weekly pay. Free, instant, no signup.">
+<link rel="canonical" href="https://tools.starseateam.com/finance/hourly-to-salary-calculator.html">
+<meta property="og:title" content="Hourly to Salary Calculator — Convert Hourly Wage to Yearly Salary">
+<meta property="og:description" content="Convert any hourly wage to yearly, monthly, biweekly and weekly pay. Free, instant, no signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/finance/hourly-to-salary-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much is $20 an hour yearly?", "acceptedAnswer": {"@type": "Answer", "text": "At 40 hours a week for 52 weeks, $20 an hour is $41,600 a year before taxes, about $3,467 a month or $1,600 per biweekly paycheck."}}, {"@type": "Question", "name": "How many work hours are in a year?", "acceptedAnswer": {"@type": "Answer", "text": "Full-time work is typically 2,080 hours a year: 40 hours a week \u00d7 52 weeks. With two weeks of unpaid time off it is 2,000 hours."}}, {"@type": "Question", "name": "Does this include overtime?", "acceptedAnswer": {"@type": "Answer", "text": "No. This calculator assumes straight-time pay. Use the overtime pay calculator for time-and-a-half earnings."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Money › Hourly to Salary Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Hourly to Salary Calculator</h1>
+<p class="body">Type an hourly wage and see what it pays per year, month, biweekly paycheck and week — before taxes.</p>
+<section class="card"><div class="grid">
+<div><label>Hourly wage ($)</label><input id="wage" type="number" value="20" min="0" step="0.25"></div>
+<div><label>Hours per week</label><input id="hours" type="number" value="40" min="0" max="168"></div>
+<div><label>Weeks per year</label><input id="weeks" type="number" value="52" min="0" max="52"></div>
+</div><div class="stats">
+<div class="stat"><b id="yearly">$0</b><span>per year</span></div>
+<div class="stat"><b id="monthly">$0</b><span>per month</span></div>
+<div class="stat"><b id="biweekly">$0</b><span>biweekly paycheck</span></div>
+<div class="stat"><b id="weekly">$0</b><span>per week</span></div>
+<div class="stat"><b id="daily">$0</b><span>per day (8h)</span></div>
+</div><div id="table"></div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Yearly pay = hourly wage × hours per week × weeks per year. A full-time year is usually 2,080 hours (40 hours × 52 weeks), so a quick estimate is wage × 2,080 — or simply double the wage and add three zeros: $20/hour ≈ $40,000 a year (exactly $41,600).</p><p class='body'>These are gross figures before taxes, insurance and retirement contributions. Your take-home pay will be lower depending on your state and deductions.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How much is $20 an hour yearly?</h3><p class='body'>At 40 hours a week for 52 weeks, $20 an hour is $41,600 a year before taxes, about $3,467 a month or $1,600 per biweekly paycheck.</p><h3>How many work hours are in a year?</h3><p class='body'>Full-time work is typically 2,080 hours a year: 40 hours a week × 52 weeks. With two weeks of unpaid time off it is 2,000 hours.</p><h3>Does this include overtime?</h3><p class='body'>No. This calculator assumes straight-time pay. Use the overtime pay calculator for time-and-a-half earnings.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/finance/salary-to-hourly-calculator.html'><span class='tag'>Money</span><br><b>Salary to Hourly Calculator</b><p>Convert a yearly salary to an hourly wage, monthly and biweekly pay. Free and instant.</p></a><a class='tool' href='/finance/mortgage-calculator.html'><span class='tag'>Money</span><br><b>Mortgage Calculator</b><p>Estimate your monthly mortgage payment with principal, interest, property tax, insurance, PMI and HOA. See total interest and amortization.</p></a><a class='tool' href='/finance/loan-calculator.html'><span class='tag'>Money</span><br><b>Loan Calculator</b><p>Calculate monthly payments and total interest for auto, personal and student loans. Free and instant.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const w=num('wage'),h=num('hours'),wk=num('weeks');
+const yr=w*h*wk;$('yearly').textContent=fmt$(yr);$('monthly').textContent=fmt$(yr/12);
+$('biweekly').textContent=fmt$(yr/26);$('weekly').textContent=fmt$(w*h);$('daily').textContent=fmt$(w*8);
+let rows=[10,12,15,16,17,18,19,20,22,25,30,35,40,50].map(x=>'<tr><td>$'+x+'/hour</td><td>'+fmt$(x*h*wk)+'</td><td>'+fmt$(x*h*wk/12)+'</td></tr>').join('');
+$('table').innerHTML='<table><tr><th>Hourly wage</th><th>Yearly ('+h+'h/wk)</th><th>Monthly</th></tr>'+rows+'</table>';}
+onInput(calc);</script>
+</body>
+</html>

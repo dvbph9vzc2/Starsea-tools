@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Body Fat Calculator — US Navy Method Estimate</title>
+<meta name="description" content="Estimate body fat percentage from waist, neck and height measurements using the US Navy circumference method.">
+<link rel="canonical" href="https://tools.starseateam.com/health/body-fat-calculator.html">
+<meta property="og:title" content="Body Fat Calculator — US Navy Method Estimate">
+<meta property="og:description" content="Estimate body fat percentage from waist, neck and height measurements using the US Navy circumference method.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/health/body-fat-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How accurate is the Navy method?", "acceptedAnswer": {"@type": "Answer", "text": "Within about 3\u20134 percentage points for most people when measurements are taken carefully. Consistency matters more than precision for tracking change."}}, {"@type": "Question", "name": "Where exactly do I measure my waist?", "acceptedAnswer": {"@type": "Answer", "text": "At the level of the navel, standing relaxed, after breathing out normally \u2014 not at the narrowest point and not sucked in."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Health › Body Fat Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Body Fat Calculator</h1>
+<p class="body">Estimate body fat percentage with a tape measure — the US Navy circumference method, no calipers needed.</p>
+<section class="card"><div class="grid">
+<div><label>Sex</label><select id="sex"><option value="m">Male</option><option value="f">Female</option></select></div>
+<div><label>Height (inches)</label><input id="height" type="number" value="70" min="0"></div>
+<div><label>Waist (inches) <small>at navel, relaxed</small></label><input id="waist" type="number" value="36" min="0"></div>
+<div><label>Neck (inches)</label><input id="neck" type="number" value="16" min="0"></div>
+<div id="hipwrap" style="display:none"><label>Hip (inches) <small>widest point</small></label><input id="hip" type="number" value="40" min="0"></div>
+<div><label>Weight (lb, optional)</label><input id="weight" type="number" value="190" min="0"></div>
+</div><div class="stats">
+<div class="stat"><b id="bf">—</b><span>estimated body fat</span></div>
+<div class="stat"><b id="fatmass">—</b><span>fat mass</span></div>
+<div class="stat"><b id="lean">—</b><span>lean mass</span></div>
+</div></section>
+<div class='note'>This tool shows general information from standard formulas. It is not medical advice and does not diagnose or treat anything. For personal health decisions, talk to a qualified professional.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>The Navy method estimates body fat from circumferences. Measure in the morning, tape snug but not compressing the skin, waist at the navel after a normal exhale. Typical error is ±3–4 percentage points versus DEXA scans — good for tracking trends, not for exact values.</p><p class='body'>General reference ranges often cited: men 10–20% and women 18–28% are typical fitness ranges; essential fat is roughly 2–5% for men and 10–13% for women.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How accurate is the Navy method?</h3><p class='body'>Within about 3–4 percentage points for most people when measurements are taken carefully. Consistency matters more than precision for tracking change.</p><h3>Where exactly do I measure my waist?</h3><p class='body'>At the level of the navel, standing relaxed, after breathing out normally — not at the narrowest point and not sucked in.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/health/bmi-calculator.html'><span class='tag'>Health</span><br><b>BMI Calculator</b><p>Calculate your BMI from height and weight and see the standard WHO category ranges. Free and private — nothing is uploaded.</p></a><a class='tool' href='/health/calorie-calculator.html'><span class='tag'>Health</span><br><b>Calorie Calculator (TDEE)</b><p>Estimate daily calorie needs (TDEE) from age, sex, height, weight and activity level using the Mifflin-St Jeor equation.</p></a><a class='tool' href='/health/ideal-weight-calculator.html'><span class='tag'>Health</span><br><b>Ideal Weight Calculator</b><p>See the healthy weight range for your height from BMI 18.5–24.9, plus common formula estimates.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const male=$('sex').value==='m';
+$('hipwrap').style.display=male?'none':'';
+const h=num('height'),w=num('waist'),n=num('neck'),hip=num('hip');
+let bf;if(male){bf=86.010*Math.log10(w-n)-70.041*Math.log10(h)+36.76;}
+else{bf=163.205*Math.log10(w+hip-n)-97.684*Math.log10(h)-78.387;}
+if(!isFinite(bf)||bf<0){$('bf').textContent='—';return;}
+$('bf').textContent=fmtN(bf,1)+'%';
+const wt=num('weight');
+$('fatmass').textContent=wt?fmtN(wt*bf/100,1)+' lb':'—';
+$('lean').textContent=wt?fmtN(wt*(1-bf/100),1)+' lb':'—';}
+onInput(calc);</script>
+</body>
+</html>
