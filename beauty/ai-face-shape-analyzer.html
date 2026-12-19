@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Face Shape Analyzer — Find Your Face Shape from a Photo</title>
+<meta name="description" content="Upload a selfie for a full Scan Face report: face shape, proportions, symmetry and undertone, downloadable as PNG. AI runs on your device — photo never uploaded.">
+<link rel="canonical" href="https://tools.starseateam.com/beauty/ai-face-shape-analyzer.html">
+<meta property="og:title" content="AI Face Shape Analyzer — Find Your Face Shape from a Photo">
+<meta property="og:description" content="Upload a selfie for a full Scan Face report: face shape, proportions, symmetry and undertone, downloadable as PNG. AI runs on your device — photo never uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/beauty/ai-face-shape-analyzer.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my photo uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The AI model runs in your browser and the photo is processed on your device. Only the model files are downloaded."}}, {"@type": "Question", "name": "Why might my result differ between photos?", "acceptedAnswer": {"@type": "Answer", "text": "Lens distance, head tilt, expression and hair covering the forehead or jaw all move the measured ratios. Categories are conventions; the ratios are the underlying measurement."}}]}</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="preconnect" href="https://storage.googleapis.com">
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Beauty › AI Face Shape Analyzer</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">AI Face Shape Analyzer</h1>
+<p class="body">Face shape from 478 facial landmarks, with the actual ratios shown — measured locally in your browser. Your photo never leaves your device.</p>
+<section class='card'><label>Your photo (front-facing selfie works best)</label><input id='photo' type='file' accept='image/*'><p class='body' style='margin:8px 0'>Your photo never leaves your device — the AI model runs in your browser, nothing is uploaded or stored.</p><canvas id='cv' style='max-width:100%;height:auto;border-radius:12px;display:block;margin-top:12px'></canvas><p id='status' class='body'></p><div id='out' class='body'></div></section>
+<div class='note'>Neutral measurements and general information only — no beauty scoring, ranking or personal recommendation. Results depend on photo angle, lens and lighting.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Google MediaPipe Face Landmarker (478 landmarks, powered by on-device model) runs entirely in your browser; the model and runtime (about 13 MB) download once from a CDN, your photo is processed on your device and never uploaded. Face length is measured hairline-to-chin, widths at forehead, cheekbones and jaw, and the shape label follows the published ratio conventions shown in the result. Camera distance and head tilt change the ratios — a straight-on photo at arm's length gives the most repeatable numbers.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Is my photo uploaded?</h3><p class='body'>No. The AI model runs in your browser and the photo is processed on your device. Only the model files are downloaded.</p><h3>Why might my result differ between photos?</h3><p class='body'>Lens distance, head tilt, expression and hair covering the forehead or jaw all move the measured ratios. Categories are conventions; the ratios are the underlying measurement.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/beauty/skincare-routine-builder.html'><span class='tag'>Beauty</span><br><b>Skincare Routine Builder</b><p>Build a morning and evening skincare routine by skin type and main concern, in the right order.</p></a><a class='tool' href='/beauty/sunscreen-amount-calculator.html'><span class='tag'>Beauty</span><br><b>Sunscreen Amount Calculator</b><p>Calculate how much sunscreen to apply to face and body, and when to reapply.</p></a><a class='tool' href='/beauty/makeup-expiry-calculator.html'><span class='tag'>Beauty</span><br><b>Makeup Expiry Calculator</b><p>Check makeup and skincare expiry from product type and opening date (PAO).</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>
+let _landmarker=null;
+async function getLandmarker(){
+if(_landmarker)return _landmarker;
+const vision=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');
+const fileset=await vision.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
+const opts=d=>({baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',delegate:d},
+runningMode:'IMAGE',numFaces:2,minFaceDetectionConfidence:0.5,minFacePresenceConfidence:0.5});
+try{_landmarker=await vision.FaceLandmarker.createFromOptions(fileset,opts('GPU'));}
+catch(e){_landmarker=await vision.FaceLandmarker.createFromOptions(fileset,opts('CPU'));}
+return _landmarker;}
+function loadPhoto(file,canvas,cb){const img=new Image();
+img.onload=()=>{const maxW=720,sc=Math.min(1,maxW/img.width);
+canvas.width=Math.round(img.width*sc);canvas.height=Math.round(img.height*sc);
+const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,canvas.width,canvas.height);
+URL.revokeObjectURL(img.src);cb(img,ctx);};
+img.onerror=()=>cb(null,null);
+img.src=URL.createObjectURL(file);}
+async function scanFace(canvas,statusEl,cb){
+statusEl.textContent='Analyzing on your device… (first run downloads the on-device model, about 13 MB total; your photo is never uploaded)';
+try{const lm=await getLandmarker();
+const res=lm.detect(canvas);
+const faces=res.faceLandmarks||[];
+if(!faces.length){statusEl.textContent='No face detected. Use a front-facing photo, face filling most of the frame, even lighting, no sunglasses or heavy shadows.';return;}
+if(faces.length>1)statusEl.textContent='More than one face detected — measurements below use the first face. For cleaner numbers, use a solo photo.';
+else statusEl.textContent='Done — analyzed locally on your device (powered by on-device model). Your photo was not uploaded.';
+cb(faces[0],canvas);}
+catch(e){statusEl.textContent='The on-device model failed to load — check your connection and reload. Your photo was not uploaded.';}}
+function dist(lm,a,b,W,H){const dx=(lm[a].x-lm[b].x)*W,dy=(lm[a].y-lm[b].y)*H;return Math.hypot(dx,dy);}
+
+$('photo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;
+loadPhoto(f,$('cv'),(img,ctx)=>{if(!img){$('status').textContent='Could not read that image.';return;}
+scanFace($('cv'),$('status'),(lm,cv)=>{const W=cv.width,H=cv.height;
+const faceLen=dist(lm,10,152,W,H),cheek=dist(lm,234,454,W,H),
+fore=dist(lm,127,356,W,H),jaw=dist(lm,172,397,W,H);
+const lw=faceLen/cheek,fw=fore/cheek,jw=jaw/cheek;
+let shape,why;
+if(lw>=1.45){shape='Oblong';why='face length is notably greater than cheekbone width';}
+else if(jw>=0.88&&lw<1.25){shape='Square';why='jaw width is close to cheekbone width with a shorter length ratio';}
+else if(fw>=0.92&&jw<0.78){shape='Heart';why='forehead is the widest area and the jaw is clearly narrower';}
+else if(fw<0.85&&jw<0.80&&cheek>fore&&cheek>jaw*1.2){shape='Diamond';why='cheekbones are the widest point, forehead and jaw both narrower';}
+else if(lw<1.18){shape='Round';why='length and width are close, with a narrower jaw than cheekbones';}
+else{shape='Oval';why='length moderately exceeds width and the jaw is narrower than the cheekbones';}
+const yHair=lm[10].y*H,yBrow=((lm[105].y+lm[334].y)/2)*H,yNose=lm[2].y*H,yChin=lm[152].y*H;
+const thirds=[yBrow-yHair,yNose-yBrow,yChin-yNose],tt=thirds[0]+thirds[1]+thirds[2];
+const ew=(dist(lm,33,133,W,H)+dist(lm,362,263,W,H))/2,ie=dist(lm,133,362,W,H);
+const cx=((lm[1].x+lm[152].x)/2)*W;
+const pairs=[[33,263],[133,362],[105,334],[234,454],[129,358],[61,291],[172,397]];
+let sym=0;for(const [a,b] of pairs){const dl=Math.abs(lm[a].x*W-cx),dr=Math.abs(lm[b].x*W-cx);
+sym+=Math.abs(dl-dr)/((dl+dr)/2)*100;}sym/=pairs.length;
+const ctx=cv.getContext('2d');let R=0,G=0,B=0;const r=Math.max(4,Math.round(W*0.02));
+for(const p of [lm[50],lm[280],lm[151]]){
+const d=ctx.getImageData(Math.max(0,Math.round(p.x*W)-r),Math.max(0,Math.round(p.y*H)-r),r*2,r*2).data;
+let r0=0,g0=0,b0=0,n=0;for(let i=0;i<d.length;i+=4){r0+=d[i];g0+=d[i+1];b0+=d[i+2];n++;}
+R+=r0/n/3;G+=g0/n/3;B+=b0/n/3;}
+const warmth=(R-B)/Math.max(1,R);
+const tone=warmth>0.42?'Warm tendency':warmth<0.30?'Cool tendency':'Neutral tendency';
+const hex='#'+[R,G,B].map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+const date=new Date().toISOString().slice(0,10);
+const rows=[['Face shape',shape+' — '+why],
+['Length ÷ cheekbone width',lw.toFixed(2)],
+['Forehead ÷ cheekbone width',fw.toFixed(2)],
+['Jaw ÷ cheekbone width',jw.toFixed(2)],
+['Facial thirds (hairline-brow / brow-nose / nose-chin)',thirds.map(v=>(v/tt*100).toFixed(1)+'%').join(' / ')],
+['Inter-eye distance ÷ eye width',(ie/ew).toFixed(2)],
+['Average left-right symmetry difference',sym.toFixed(1)+'%'],
+['Skin undertone estimate',tone+' · sampled '+hex+' (R '+Math.round(R)+' G '+Math.round(G)+' B '+Math.round(B)+')'],
+['Measured',date]];
+$('out').innerHTML='<div style="border:2px solid #e5e0d8;border-radius:16px;padding:18px;margin-top:14px">'
++'<h3 style="margin-top:0">Scan Face Report</h3>'
++'<table>'+rows.map(r=>'<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td></tr>').join('')+'</table>'
++'<p>Method: Google MediaPipe Face Landmarker, 478 landmarks, powered by on-device model — your photo was analyzed on this device and never uploaded. '
++'Lighting, camera angle, lens distance and expression affect the numbers; undertone is estimated from sampled pixels in this photo. '
++'This report is neutral measurement only: not medical advice, not a beauty score or ranking.</p>'
++'<button id="dlreport">Download report (PNG)</button></div>';
+$('dlreport').addEventListener('click',()=>{
+const c=document.createElement('canvas');c.width=900;c.height=1180;const x=c.getContext('2d');
+x.fillStyle='#fffaf3';x.fillRect(0,0,900,1180);
+x.fillStyle='#2b2118';x.font='bold 44px sans-serif';x.fillText('Scan Face Report',56,84);
+x.font='24px sans-serif';x.fillStyle='#8a7a68';x.fillText(date+' · on-device AI measurement',56,124);
+const tw=300,th=Math.round(tw*cv.height/cv.width);
+x.drawImage(cv,56,156,tw,th);
+x.fillStyle='#2b2118';x.font='bold 40px sans-serif';x.fillText(shape,392,220);
+x.font='23px sans-serif';x.fillStyle='#5b4c3c';
+const wrap=(t,px,py,mw,lh)=>{const words=t.split(' ');let line='',yy=py;
+for(const w of words){if(x.measureText(line+w).width>mw&&line){x.fillText(line,px,yy);yy+=lh;line='';}line+=w+' ';}
+x.fillText(line,px,yy);return yy+lh;};
+let yy=wrap(why+'.',392,264,452,32);
+yy+=14;x.font='25px sans-serif';x.fillStyle='#2b2118';
+const lines=['Length / cheekbones: '+lw.toFixed(2),
+'Forehead / cheekbones: '+fw.toFixed(2),
+'Jaw / cheekbones: '+jw.toFixed(2),
+'Thirds: '+thirds.map(v=>(v/tt*100).toFixed(1)+'%').join(' / '),
+'Eye spacing / eye width: '+(ie/ew).toFixed(2),
+'Symmetry difference (avg): '+sym.toFixed(1)+'%'];
+for(const L of lines){x.fillText(L,392,yy);yy+=42;}
+x.fillStyle=hex;x.fillRect(392,yy-26,34,34);x.strokeStyle='#ccc';x.strokeRect(392,yy-26,34,34);
+x.fillStyle='#2b2118';x.fillText(tone+' · '+hex,440,yy);yy+=64;
+x.font='21px sans-serif';x.fillStyle='#8a7a68';
+yy=wrap('Method: MediaPipe Face Landmarker (478 points), powered by on-device model. Photo analyzed on device, never uploaded. Lighting and angle affect results. Neutral measurement only — not medical advice, not a beauty score.',56,Math.max(yy,156+th+56),788,30);
+x.font='bold 26px sans-serif';x.fillStyle='#b08968';
+x.fillText('tools.starseateam.com',56,1124);
+c.toBlob(b=>download(b,'scan-face-report.png'),'image/png');});});});});
+</script>
+</body>
+</html>

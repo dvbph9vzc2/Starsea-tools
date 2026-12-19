@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eyebrow Shape Guide by Face Shape — Common Brow Styles</title>
+<meta name="description" content="Common eyebrow shapes paired with each face shape, with diagrams and the standard three-point brow mapping method. General information.">
+<link rel="canonical" href="https://tools.starseateam.com/beauty/eyebrow-shape-guide.html">
+<meta property="og:title" content="Eyebrow Shape Guide by Face Shape — Common Brow Styles">
+<meta property="og:description" content="Common eyebrow shapes paired with each face shape, with diagrams and the standard three-point brow mapping method. General information.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/beauty/eyebrow-shape-guide.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I find my face shape?", "acceptedAnswer": {"@type": "Answer", "text": "Use the AI Face Shape Analyzer tool on this site \u2014 it measures forehead, cheekbone and jaw ratios from a photo, on your device."}}, {"@type": "Question", "name": "Do I have to follow these pairings?", "acceptedAnswer": {"@type": "Answer", "text": "No. They are common conventions; brow shape is a personal style choice."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Beauty › Eyebrow Shape Guide</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Eyebrow Shape Guide</h1>
+<p class="body">The brow shapes commonly paired with each face shape in makeup references — general information, pick what you like.</p>
+<section class="card"><div class="grid">
+<div><label>Face shape</label><select id="shape">
+<option value="oval">Oval</option><option value="round">Round</option>
+<option value="square">Square</option><option value="heart">Heart</option>
+<option value="diamond">Diamond</option><option value="oblong">Oblong</option></select></div>
+</div>
+<svg id="brow" viewBox="0 0 300 90" style="width:100%;max-width:420px;display:block;margin:14px auto"></svg>
+<div id="out" class="body"></div></section>
+<div class='note'>General cosmetic information only — no product or style recommendation.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Pairings follow the conventions used in makeup textbooks and brow-bar references: angled arches add vertical emphasis, flat brows add horizontal emphasis, curves soften angular features. The three-point mapping method locates start, arch and tail from nose and eye landmarks. If you do not know your face shape, the AI Face Shape Analyzer on this site measures it from a photo.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How do I find my face shape?</h3><p class='body'>Use the AI Face Shape Analyzer tool on this site — it measures forehead, cheekbone and jaw ratios from a photo, on your device.</p><h3>Do I have to follow these pairings?</h3><p class='body'>No. They are common conventions; brow shape is a personal style choice.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/beauty/skincare-routine-builder.html'><span class='tag'>Beauty</span><br><b>Skincare Routine Builder</b><p>Build a morning and evening skincare routine by skin type and main concern, in the right order.</p></a><a class='tool' href='/beauty/sunscreen-amount-calculator.html'><span class='tag'>Beauty</span><br><b>Sunscreen Amount Calculator</b><p>Calculate how much sunscreen to apply to face and body, and when to reapply.</p></a><a class='tool' href='/beauty/makeup-expiry-calculator.html'><span class='tag'>Beauty</span><br><b>Makeup Expiry Calculator</b><p>Check makeup and skincare expiry from product type and opening date (PAO).</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>
+const DATA={
+oval:{name:'Soft angled brow',path:'M20,62 Q80,18 150,34 Q225,48 282,30',w:13,
+text:'A gentle arch with a defined tail is the pairing most references list for oval faces; the face is already balanced, so most brow shapes sit comfortably.'},
+round:{name:'High angled arch',path:'M20,66 Q85,10 155,26 Q228,42 282,24',w:12,
+text:'References commonly pair round faces with a higher, more angled arch, which adds vertical lines against curved contours.'},
+square:{name:'Soft curved brow',path:'M20,58 Q95,26 160,36 Q230,46 282,36',w:14,
+text:'A softly curved, slightly thicker brow is the common pairing for square faces, contrasting with a strong jaw line.'},
+heart:{name:'Low rounded arch',path:'M20,60 Q90,30 158,38 Q228,46 282,40',w:12,
+text:'A low, rounded arch is commonly listed for heart faces, keeping visual weight balanced with a narrower chin.'},
+diamond:{name:'Curved brow, soft arch',path:'M20,62 Q88,24 156,34 Q226,44 282,32',w:13,
+text:'Curved brows with a soft arch are the common pairing for diamond faces, echoing the cheekbone width without sharp angles.'},
+oblong:{name:'Flatter, straighter brow',path:'M20,52 Q95,38 165,42 Q232,46 282,42',w:13,
+text:'Flatter, more horizontal brows are commonly paired with oblong faces, adding horizontal lines against a longer face.'}};
+function calc(){const d=DATA[$('shape').value];
+$('brow').innerHTML='<path d="'+d.path+'" fill="none" stroke="#5b4232" stroke-width="'+d.w+'" stroke-linecap="round"/>';
+$('out').innerHTML='<h3>'+d.name+'</h3><p>'+d.text+'</p>'
++'<h3>Three-point mapping (standard method)</h3><ol>'
++'<li><b>Start:</b> vertical line from the side of the nose past the inner eye corner.</li>'
++'<li><b>Arch:</b> line from the side of the nose through the outer edge of the iris (looking straight ahead).</li>'
++'<li><b>Tail:</b> line from the side of the nose past the outer eye corner.</li></ol>'
++'<p>These are conventions from makeup references, not rules — brow shape is a style choice.</p>';}
+onInput(calc);
+</script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virtual Lipstick Try-On — Test Lip Colors on Your Photo</title>
+<meta name="description" content="Try lipstick shades on your own photo with adjustable color and opacity, then download the result. Runs on your device — photo never uploaded.">
+<link rel="canonical" href="https://tools.starseateam.com/beauty/virtual-lipstick-try-on.html">
+<meta property="og:title" content="Virtual Lipstick Try-On — Test Lip Colors on Your Photo">
+<meta property="og:description" content="Try lipstick shades on your own photo with adjustable color and opacity, then download the result. Runs on your device — photo never uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/beauty/virtual-lipstick-try-on.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my photo uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 landmark detection and coloring happen in your browser."}}, {"@type": "Question", "name": "Why does the color look flat?", "acceptedAnswer": {"@type": "Answer", "text": "A single translucent fill has no gloss or texture. Lower opacity (40\u201360%) usually reads closer to a worn lipstick on screen."}}]}</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="preconnect" href="https://storage.googleapis.com">
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Beauty › Virtual Lipstick Try-On</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Virtual Lipstick Try-On</h1>
+<p class="body">Lip color mapped to your lip landmarks, shade and opacity adjustable. Your photo never leaves your device.</p>
+<section class="card"><label>Your photo</label><input id="photo" type="file" accept="image/*">
+<p class="body" style="margin:8px 0">Your photo never leaves your device — try-on runs in your browser.</p>
+<div class="grid">
+<div><label>Shade</label><input id="shade" type="color" value="#b03050"></div>
+<div><label>Opacity <span id="opv">55%</span></label><input id="op" type="range" min="10" max="90" value="55"></div>
+</div>
+<div id="swatches" style="margin:10px 0"></div>
+<canvas id="cv" style="max-width:100%;height:auto;border-radius:12px;display:block;margin-top:12px"></canvas>
+<p id="status" class="body"></p>
+<button id="dl" style="display:none">Download image</button></section>
+<div class='note'>Neutral measurements and general information only — no beauty scoring, ranking or personal recommendation. Results depend on photo angle, lens and lighting.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Face Landmarker lip landmarks (20 outer-lip points) define the lip outline; the chosen shade is filled over that region at your chosen opacity, all on your device. Screen color differs from pigment on skin — treat shades as approximations and check physical swatches for exact color.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Is my photo uploaded?</h3><p class='body'>No — landmark detection and coloring happen in your browser.</p><h3>Why does the color look flat?</h3><p class='body'>A single translucent fill has no gloss or texture. Lower opacity (40–60%) usually reads closer to a worn lipstick on screen.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/beauty/skincare-routine-builder.html'><span class='tag'>Beauty</span><br><b>Skincare Routine Builder</b><p>Build a morning and evening skincare routine by skin type and main concern, in the right order.</p></a><a class='tool' href='/beauty/sunscreen-amount-calculator.html'><span class='tag'>Beauty</span><br><b>Sunscreen Amount Calculator</b><p>Calculate how much sunscreen to apply to face and body, and when to reapply.</p></a><a class='tool' href='/beauty/makeup-expiry-calculator.html'><span class='tag'>Beauty</span><br><b>Makeup Expiry Calculator</b><p>Check makeup and skincare expiry from product type and opening date (PAO).</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>
+let _landmarker=null;
+async function getLandmarker(){
+if(_landmarker)return _landmarker;
+const vision=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');
+const fileset=await vision.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
+const opts=d=>({baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',delegate:d},
+runningMode:'IMAGE',numFaces:2,minFaceDetectionConfidence:0.5,minFacePresenceConfidence:0.5});
+try{_landmarker=await vision.FaceLandmarker.createFromOptions(fileset,opts('GPU'));}
+catch(e){_landmarker=await vision.FaceLandmarker.createFromOptions(fileset,opts('CPU'));}
+return _landmarker;}
+function loadPhoto(file,canvas,cb){const img=new Image();
+img.onload=()=>{const maxW=720,sc=Math.min(1,maxW/img.width);
+canvas.width=Math.round(img.width*sc);canvas.height=Math.round(img.height*sc);
+const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,canvas.width,canvas.height);
+URL.revokeObjectURL(img.src);cb(img,ctx);};
+img.onerror=()=>cb(null,null);
+img.src=URL.createObjectURL(file);}
+async function scanFace(canvas,statusEl,cb){
+statusEl.textContent='Analyzing on your device… (first run downloads the on-device model, about 13 MB total; your photo is never uploaded)';
+try{const lm=await getLandmarker();
+const res=lm.detect(canvas);
+const faces=res.faceLandmarks||[];
+if(!faces.length){statusEl.textContent='No face detected. Use a front-facing photo, face filling most of the frame, even lighting, no sunglasses or heavy shadows.';return;}
+if(faces.length>1)statusEl.textContent='More than one face detected — measurements below use the first face. For cleaner numbers, use a solo photo.';
+else statusEl.textContent='Done — analyzed locally on your device (powered by on-device model). Your photo was not uploaded.';
+cb(faces[0],canvas);}
+catch(e){statusEl.textContent='The on-device model failed to load — check your connection and reload. Your photo was not uploaded.';}}
+function dist(lm,a,b,W,H){const dx=(lm[a].x-lm[b].x)*W,dy=(lm[a].y-lm[b].y)*H;return Math.hypot(dx,dy);}
+
+const LIPS=[61,185,40,39,37,0,267,269,270,409,291,375,321,405,314,17,84,181,91,146];
+const SHADES=['#c0392b','#b03050','#8e2a3c','#d46a6a','#e5989b','#a44a3f','#7b2d43','#d6336c','#e07a5f','#9d4edd'];
+let baseImg=null,lmSaved=null;
+$('swatches').innerHTML=SHADES.map(c=>'<button data-c="'+c+'" title="'+c+'" style="width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #ccc;background:'+c+';margin-right:6px;cursor:pointer"></button>').join('');
+document.querySelectorAll('#swatches button').forEach(b=>b.addEventListener('click',()=>{$('shade').value=b.dataset.c;paint();}));
+function paint(){if(!baseImg||!lmSaved)return;const cv=$('cv'),ctx=cv.getContext('2d');
+ctx.drawImage(baseImg,0,0,cv.width,cv.height);
+ctx.save();ctx.globalAlpha=num('op')/100;ctx.fillStyle=$('shade').value;
+ctx.beginPath();LIPS.forEach((i,k)=>{const x=lmSaved[i].x*cv.width,y=lmSaved[i].y*cv.height;
+k?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.closePath();ctx.fill();ctx.restore();
+$('opv').textContent=$('op').value+'%';}
+$('shade').addEventListener('input',paint);$('op').addEventListener('input',paint);
+$('photo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;
+loadPhoto(f,$('cv'),(img,ctx)=>{if(!img){$('status').textContent='Could not read that image.';return;}
+baseImg=new Image();baseImg.onload=()=>{
+scanFace($('cv'),$('status'),(lm,cv)=>{lmSaved=lm;paint();$('dl').style.display='';});};
+baseImg.src=URL.createObjectURL(f);});});
+$('dl').addEventListener('click',()=>$('cv').toBlob(b=>download(b,'lipstick-try-on.png'),'image/png'));
+</script>
+</body>
+</html>

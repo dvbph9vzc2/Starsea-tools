@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Active Ingredient Calculator — How Much Retinol or Vitamin C per Use</title>
+<meta name="description" content="Estimate milligrams of active ingredient per application from product concentration and amount used. Labeled estimate with stated assumptions.">
+<link rel="canonical" href="https://tools.starseateam.com/beauty/active-concentration-calculator.html">
+<meta property="og:title" content="Active Ingredient Calculator — How Much Retinol or Vitamin C per Use">
+<meta property="og:description" content="Estimate milligrams of active ingredient per application from product concentration and amount used. Labeled estimate with stated assumptions.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/beauty/active-concentration-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much serum is one application?", "acceptedAnswer": {"@type": "Answer", "text": "Commonly 0.25\u20130.5 ml (a pea to a blueberry size) for the face; droppers vary, which is why this calculator takes the amount as an input."}}, {"@type": "Question", "name": "Is more active per use better?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily \u2014 irritation rises with dose for many actives. This tool reports amounts; it does not recommend a dose."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Beauty › Active Concentration Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Active Concentration Calculator</h1>
+<p class="body">Concentration × amount = active per use. An estimate with the assumptions stated — labels rarely give exact figures.</p>
+<section class="card"><div class="grid">
+<div><label>Active concentration (%)</label><input id="conc" type="number" value="0.3" min="0" step="0.01"></div>
+<div><label>Amount per use (ml)</label><input id="amt" type="number" value="0.5" min="0" step="0.1"></div>
+<div><label>Uses per week</label><input id="freq" type="number" value="3" min="0" step="1"></div>
+<div><label>Bottle size (ml)</label><input id="bottle" type="number" value="30" min="0" step="1"></div>
+</div><div class="stats">
+<div class="stat"><b id="per">—</b><span>mg active per use</span></div>
+<div class="stat"><b id="week">—</b><span>mg per week</span></div>
+<div class="stat"><b id="lasts">—</b><span>bottle lasts</span></div>
+</div><div id="out" class="body"></div></section>
+<div class='note'>General cosmetic information, not medical advice or a diagnosis. Patch test new products; persistent skin conditions belong with a dermatologist.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Milligrams of active = concentration (%) ÷ 100 × amount (ml) × 1,000, assuming density near water. The same arithmetic estimates how long a bottle lasts at a given frequency. It is an exposure estimate, not an effectiveness measure — formulation and skin tolerance matter as much as milligrams.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How much serum is one application?</h3><p class='body'>Commonly 0.25–0.5 ml (a pea to a blueberry size) for the face; droppers vary, which is why this calculator takes the amount as an input.</p><h3>Is more active per use better?</h3><p class='body'>Not necessarily — irritation rises with dose for many actives. This tool reports amounts; it does not recommend a dose.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/beauty/skincare-routine-builder.html'><span class='tag'>Beauty</span><br><b>Skincare Routine Builder</b><p>Build a morning and evening skincare routine by skin type and main concern, in the right order.</p></a><a class='tool' href='/beauty/sunscreen-amount-calculator.html'><span class='tag'>Beauty</span><br><b>Sunscreen Amount Calculator</b><p>Calculate how much sunscreen to apply to face and body, and when to reapply.</p></a><a class='tool' href='/beauty/makeup-expiry-calculator.html'><span class='tag'>Beauty</span><br><b>Makeup Expiry Calculator</b><p>Check makeup and skincare expiry from product type and opening date (PAO).</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>
+function calc(){const c=num('conc'),a=num('amt'),f=num('freq'),b=num('bottle');
+const per=c/100*a*1000;
+$('per').textContent=fmtN(per,2)+' mg';
+$('week').textContent=fmtN(per*f,2)+' mg';
+$('lasts').textContent=(a>0&&f>0)?fmtN(b/a/f,1)+' weeks':'—';
+$('out').innerHTML='<p>Estimate basis: product density ≈ 1 g/ml (water-like), so '+a+' ml ≈ '+fmtN(a*1000)+' mg of product; at '+c+'% that is '+fmtN(per,2)+' mg of active per application. '
++'Reference points: a pea-sized amount is about 0.25 ml; two finger lengths of sunscreen is about 1.25 ml. '
++'Actual delivered amount varies with pump/dropper and how much stays on hands. Concentration comparisons across different actives (e.g. retinol vs retinal) are not interchangeable — potency differs by ingredient.</p>';}
+onInput(calc);
+</script>
+</body>
+</html>

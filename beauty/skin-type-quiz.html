@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skin Type Quiz — Dry, Oily, Combination or Sensitive Tendency</title>
+<meta name="description" content="Six-question quiz estimating dry, oily, combination or sensitive skin tendency. General information, not a diagnosis.">
+<link rel="canonical" href="https://tools.starseateam.com/beauty/skin-type-quiz.html">
+<meta property="og:title" content="Skin Type Quiz — Dry, Oily, Combination or Sensitive Tendency">
+<meta property="og:description" content="Six-question quiz estimating dry, oily, combination or sensitive skin tendency. General information, not a diagnosis.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/beauty/skin-type-quiz.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can skin type change?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 season, climate, age, hormones and products all shift oil production and reactivity, so re-taking the quiz in a different season can give a different result."}}, {"@type": "Question", "name": "Is this a medical assessment?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a general-information tendency estimate, not a diagnosis."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Beauty › Skin Type Quiz</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Skin Type Quiz</h1>
+<p class="body">Six everyday observations, scored into a tendency. Skin changes with season, age and products — this is a snapshot, not a diagnosis.</p>
+<section class="card"><div id="quiz" class="body"></div>
+<button id="go">See result</button><div id="out" class="body"></div></section>
+<div class='note'>General cosmetic information, not medical advice or a diagnosis. Patch test new products; persistent skin conditions belong with a dermatologist.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Questions follow the observations used in standard skin-type references (post-cleansing feel, midday shine distribution, pore visibility, product reactivity, seasonal behavior, breakout pattern), each answer voting for one tendency. Sensitivity is scored independently because it can coexist with any oil level.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Can skin type change?</h3><p class='body'>Yes — season, climate, age, hormones and products all shift oil production and reactivity, so re-taking the quiz in a different season can give a different result.</p><h3>Is this a medical assessment?</h3><p class='body'>No. It is a general-information tendency estimate, not a diagnosis.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/beauty/skincare-routine-builder.html'><span class='tag'>Beauty</span><br><b>Skincare Routine Builder</b><p>Build a morning and evening skincare routine by skin type and main concern, in the right order.</p></a><a class='tool' href='/beauty/sunscreen-amount-calculator.html'><span class='tag'>Beauty</span><br><b>Sunscreen Amount Calculator</b><p>Calculate how much sunscreen to apply to face and body, and when to reapply.</p></a><a class='tool' href='/beauty/makeup-expiry-calculator.html'><span class='tag'>Beauty</span><br><b>Makeup Expiry Calculator</b><p>Check makeup and skincare expiry from product type and opening date (PAO).</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>
+const Q=[['Two hours after washing with a gentle cleanser, your skin feels…',
+[['Tight and dry','dry'],['Comfortable','normal'],['Shiny all over','oily'],['Shiny on forehead/nose, dry on cheeks','combination']]],
+['By midday, your T-zone (forehead, nose, chin) is…',
+[['Still dry or flaky','dry'],['Slightly shiny','combination'],['Very shiny','oily'],['Red or irritated','sensitive']]],
+['Your pores look…',
+[['Barely visible','dry'],['Visible on the nose only','combination'],['Visible across the face','oily'],['Variable, skin reacts easily','sensitive']]],
+['New products tend to…',
+[['Feel fine, skin drinks them up','dry'],['Occasionally sting or redden','sensitive'],['Sit on top, feel greasy','oily'],['Work on cheeks, break out the T-zone','combination']]],
+['In winter your skin is…',
+[['Flaky and tight','dry'],['Mostly fine','normal'],['Still oily','oily'],['Red, itchy or reactive','sensitive']]],
+['Breakouts happen…',
+[['Rarely','dry'],['Mainly in the T-zone','combination'],['Across the face','oily'],['When skin is irritated by products','sensitive']]]];
+$('quiz').innerHTML=Q.map((q,i)=>'<p><b>'+(i+1)+'. '+q[0]+'</b></p>'+q[1].map(o=>
+'<label style="display:block;margin:3px 0"><input type="radio" name="q'+i+'" value="'+o[1]+'"> '+o[0]+'</label>').join('')).join('');
+$('go').addEventListener('click',()=>{const score={dry:0,oily:0,combination:0,sensitive:0,normal:0};
+let answered=0;
+Q.forEach((q,i)=>{const sel=document.querySelector('input[name="q'+i+'"]:checked');
+if(sel){score[sel.value]++;answered++;}});
+if(answered<Q.length){$('out').innerHTML='<p>Please answer all '+Q.length+' questions ('+answered+' answered).</p>';return;}
+const ranked=Object.entries(score).sort((a,b)=>b[1]-a[1]);
+const top=ranked[0],second=ranked[1];
+const label={dry:'Dry tendency',oily:'Oily tendency',combination:'Combination tendency',sensitive:'Sensitive tendency',normal:'Balanced / normal tendency'};
+$('out').innerHTML='<h3>'+label[top[0]]+'</h3><p>Scores: '+ranked.map(r=>label[r[0]].replace(' tendency','')+' '+r[1]).join(' · ')+'.</p>'
++(second[1]>=2?'<p>Secondary tendency: '+label[second[0]]+' — mixed results are common, and sensitivity in particular can overlap any oil level.</p>':'')
++'<p>General information only: skin type is a tendency that shifts with climate, hormones, age and routine. Persistent redness, itching or breakouts belong with a dermatologist.</p>';});
+</script>
+</body>
+</html>

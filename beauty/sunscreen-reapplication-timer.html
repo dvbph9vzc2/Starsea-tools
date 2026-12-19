@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunscreen Reapplication Timer — When to Reapply SPF</title>
+<meta name="description" content="Reapplication interval by activity and sweating/swimming, with a countdown timer. General information based on standard guidance.">
+<link rel="canonical" href="https://tools.starseateam.com/beauty/sunscreen-reapplication-timer.html">
+<meta property="og:title" content="Sunscreen Reapplication Timer — When to Reapply SPF">
+<meta property="og:description" content="Reapplication interval by activity and sweating/swimming, with a countdown timer. General information based on standard guidance.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/beauty/sunscreen-reapplication-timer.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need to reapply indoors?", "acceptedAnswer": {"@type": "Answer", "text": "Standard guidance focuses on outdoor exposure. Near windows, UVA passes through glass, which is why daily-use guidance exists; the interval convention remains two hours of exposure."}}, {"@type": "Question", "name": "Does makeup with SPF count?", "acceptedAnswer": {"@type": "Answer", "text": "Makeup is usually applied thinner than the 2 mg/cm\u00b2 test amount, so labeled SPF is rarely reached from makeup alone \u2014 a measurement fact, stated without product recommendation."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Beauty › Sunscreen Reapplication Timer</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Sunscreen Reapplication Timer</h1>
+<p class="body">Standard guidance is reapply every two hours outdoors — sooner with swimming or heavy sweating. Set the timer and go.</p>
+<section class="card"><div class="grid">
+<div><label>Activity</label><select id="act">
+<option value="120">Mostly indoors / shade</option>
+<option value="120" selected>Outdoors, light activity</option>
+<option value="90">Swimming or heavy sweating</option>
+<option value="80">Water-resistant product, swimming (label claim)</option>
+</select></div>
+</div><div class="stats">
+<div class="stat"><b id="interval">—</b><span>reapply every</span></div>
+<div class="stat"><b id="remain">—</b><span>time remaining</span></div>
+</div>
+<button id="start">Start timer</button> <button id="reset">Reset</button>
+<div id="out" class="body"></div></section>
+<div class='note'>General cosmetic information, not medical advice or a diagnosis. Patch test new products; persistent skin conditions belong with a dermatologist.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Intervals follow the commonly published guidance: two hours outdoors, sooner after swimming or heavy sweating; the 80-minute option mirrors water-resistance label testing. The timer runs in this tab — keep it open, or note the end time. This is general information; follow your product label.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Do I need to reapply indoors?</h3><p class='body'>Standard guidance focuses on outdoor exposure. Near windows, UVA passes through glass, which is why daily-use guidance exists; the interval convention remains two hours of exposure.</p><h3>Does makeup with SPF count?</h3><p class='body'>Makeup is usually applied thinner than the 2 mg/cm² test amount, so labeled SPF is rarely reached from makeup alone — a measurement fact, stated without product recommendation.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/beauty/skincare-routine-builder.html'><span class='tag'>Beauty</span><br><b>Skincare Routine Builder</b><p>Build a morning and evening skincare routine by skin type and main concern, in the right order.</p></a><a class='tool' href='/beauty/sunscreen-amount-calculator.html'><span class='tag'>Beauty</span><br><b>Sunscreen Amount Calculator</b><p>Calculate how much sunscreen to apply to face and body, and when to reapply.</p></a><a class='tool' href='/beauty/makeup-expiry-calculator.html'><span class='tag'>Beauty</span><br><b>Makeup Expiry Calculator</b><p>Check makeup and skincare expiry from product type and opening date (PAO).</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>
+let endAt=null,tick=null;
+function fmtT(s){const m=Math.floor(s/60),ss=Math.floor(s%60);return m+':'+String(ss).padStart(2,'0');}
+function calc(){$('interval').textContent=num('act')+' min';
+$('out').innerHTML='<p>General guidance from dermatology bodies: reapply sunscreen every two hours outdoors, and immediately after swimming, toweling or heavy sweating. Water-resistant claims on labels refer to retained protection after 40 or 80 minutes of water immersion in testing — reapplication after swimming is still the standard advice. Amount matters as much as timing: about 1.25 ml (two finger lengths) for face and neck.</p>';}
+onInput(calc);
+$('start').addEventListener('click',()=>{endAt=Date.now()+num('act')*60000;
+clearInterval(tick);
+tick=setInterval(()=>{const left=Math.max(0,(endAt-Date.now())/1000);
+$('remain').textContent=fmtT(left);
+if(left<=0){clearInterval(tick);$('remain').textContent='Reapply now';
+document.title='⏰ Reapply sunscreen — Starsea Tools';}},500);});
+$('reset').addEventListener('click',()=>{clearInterval(tick);endAt=null;$('remain').textContent='—';
+document.title='Sunscreen Reapplication Timer — When to Reapply SPF';});
+</script>
+</body>
+</html>
