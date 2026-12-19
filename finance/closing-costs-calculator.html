@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Closing Costs Calculator — Buyer Fees at Closing</title>
+<meta name="description" content="Estimate mortgage closing costs: origination, appraisal, title, escrow and prepaid items.">
+<link rel="canonical" href="https://tools.starseateam.com/finance/closing-costs-calculator.html">
+<meta property="og:title" content="Closing Costs Calculator — Buyer Fees at Closing">
+<meta property="og:description" content="Estimate mortgage closing costs: origination, appraisal, title, escrow and prepaid items.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/finance/closing-costs-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can closing costs be rolled into the loan?", "acceptedAnswer": {"@type": "Answer", "text": "Sometimes via lender credits in exchange for a higher rate; compare total cost over your expected stay."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Money › Closing Costs Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Closing Costs Calculator</h1>
+<p class="body">The cash you need beyond the down payment — itemized.</p>
+<section class="card"><div class="grid">
+<div><label>Home price ($)</label><input id="price" type="number" value="450000" min="0" step="5000"></div>
+<div><label>Down payment (%)</label><input id="downpct" type="number" value="20" min="0" max="90"></div>
+</div><div class="stats">
+<div class="stat"><b id="closing">$0</b><span>estimated closing costs</span></div>
+<div class="stat"><b id="cash">$0</b><span>cash to close (with down)</span></div>
+</div><div id="table"></div></section>
+<div class='note'>Estimate for general information.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Buyer closing costs typically run 2–5% of the price. Some items are negotiable (origination, lender credits), some are pass-through (appraisal, recording), and prepaids are your own future bills collected early. Compare Loan Estimates from multiple lenders — fees vary by thousands for the same rate.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Can closing costs be rolled into the loan?</h3><p class='body'>Sometimes via lender credits in exchange for a higher rate; compare total cost over your expected stay.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/finance/hourly-to-salary-calculator.html'><span class='tag'>Money</span><br><b>Hourly to Salary Calculator</b><p>Convert any hourly wage to yearly, monthly, biweekly and weekly pay. Free, instant, no signup.</p></a><a class='tool' href='/finance/salary-to-hourly-calculator.html'><span class='tag'>Money</span><br><b>Salary to Hourly Calculator</b><p>Convert a yearly salary to an hourly wage, monthly and biweekly pay. Free and instant.</p></a><a class='tool' href='/finance/mortgage-calculator.html'><span class='tag'>Money</span><br><b>Mortgage Calculator</b><p>Estimate your monthly mortgage payment with principal, interest, property tax, insurance, PMI and HOA. See total interest and amortization.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const price=num('price');
+const loan=price*(1-num('downpct')/100);
+const items=[['Loan origination (0.5% of loan)',loan*0.005],
+['Appraisal',500],['Credit report & processing',300],
+['Title search & lender policy (0.5%)',price*0.005],
+['Escrow / settlement fee',1200],['Recording & transfer',600],
+['Prepaid interest (15 days)',loan*0.065/365*15],
+['Homeowners insurance (1 year prepaid)',1800],
+['Property tax escrow (3 months)',price*0.011/4]];
+const total=items.reduce((a,i)=>a+i[1],0);
+$('closing').textContent=fmt$(total);
+$('cash').textContent=fmt$(total+price*num('downpct')/100);
+$('table').innerHTML='<table><tr><th>Item</th><th>Estimate</th></tr>'
++items.map(i=>'<tr><td>'+i[0]+'</td><td>'+fmt$(i[1])+'</td></tr>').join('')+'</table>';}
+onInput(calc);</script>
+</body>
+</html>

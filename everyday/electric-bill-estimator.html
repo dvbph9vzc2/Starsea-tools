@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electric Bill Estimator — Monthly kWh &amp; Cost</title>
+<meta name="description" content="Estimate your monthly electric bill from home size, AC use and rate per kWh.">
+<link rel="canonical" href="https://tools.starseateam.com/everyday/electric-bill-estimator.html">
+<meta property="og:title" content="Electric Bill Estimator — Monthly kWh &amp; Cost">
+<meta property="og:description" content="Estimate your monthly electric bill from home size, AC use and rate per kWh.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/everyday/electric-bill-estimator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the average electric bill?", "acceptedAnswer": {"@type": "Answer", "text": "Around $140\u2013160/month nationally, varying widely with climate and rates."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Everyday › Electric Bill Estimator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Electric Bill Estimator</h1>
+<p class="body">Why the bill is what it is — and which lever actually moves it.</p>
+<section class="card"><div class="grid">
+<div><label>Home size (sq ft)</label><input id="sqft" type="number" value="1800" min="0" step="100"></div>
+<div><label>AC / heating hours per day</label><input id="hvac" type="number" value="8" min="0" max="24"></div>
+<div><label>Rate ($ / kWh)</label><input id="rate" type="number" value="0.17" min="0" step="0.01"></div>
+<div><label>People in home</label><input id="people" type="number" value="3" min="1"></div>
+</div><div class="stats">
+<div class="stat"><b id="kwh">0</b><span>kWh / month</span></div>
+<div class="stat"><b id="bill">$0</b><span>estimated bill</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>The average US home uses about 900 kWh/month. HVAC dominates in extreme climates; water heating, laundry and an old second fridge are the usual silent loads. Each degree of thermostat adjustment changes HVAC energy roughly 3%.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What is the average electric bill?</h3><p class='body'>Around $140–160/month nationally, varying widely with climate and rates.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/everyday/unit-converter.html'><span class='tag'>Everyday</span><br><b>Unit Converter</b><p>Convert metric and imperial units instantly: miles/km, pounds/kg, Fahrenheit/Celsius, gallons/liters and more.</p></a><a class='tool' href='/everyday/days-between-dates.html'><span class='tag'>Everyday</span><br><b>Days Between Dates Calculator</b><p>Count days, weeks and business days between any two dates, or add days to a date.</p></a><a class='tool' href='/everyday/fuel-cost-calculator.html'><span class='tag'>Everyday</span><br><b>Fuel Cost Calculator</b><p>Calculate trip fuel cost from distance, MPG and gas price, plus cost per mile and monthly fuel spend.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const base=250+num('people')*60;
+const hvac=num('sqft')*0.0016*num('hvac')*30.4;
+const kwh=base+hvac;
+$('kwh').textContent=fmtN(kwh);
+$('bill').textContent=fmt$(kwh*num('rate'));}
+onInput(calc);</script>
+</body>
+</html>
