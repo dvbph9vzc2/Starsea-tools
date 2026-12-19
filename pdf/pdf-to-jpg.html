@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF to JPG Converter — Pages as Images, Free, No Upload</title>
+<meta name="description" content="Convert PDF pages to JPG images in your browser at high resolution. Free, private, no watermark.">
+<link rel="canonical" href="https://tools.starseateam.com/pdf/pdf-to-jpg.html">
+<meta property="og:title" content="PDF to JPG Converter — Pages as Images, Free, No Upload">
+<meta property="og:description" content="Convert PDF pages to JPG images in your browser at high resolution. Free, private, no watermark.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/pdf/pdf-to-jpg.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many pages can I convert?", "acceptedAnswer": {"@type": "Answer", "text": "As many as your device can handle; each page downloads as its own JPG. Allow multiple downloads if your browser asks."}}]}</script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › PDF & Images › PDF to JPG Converter</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">PDF to JPG Converter</h1>
+<p class="body">Each PDF page becomes a JPG image, rendered locally at 2× resolution.</p>
+<section class="card">
+<div class="drop" id="drop">Drop a PDF here or click to choose<br><small>Processed in your browser — nothing is uploaded.</small></div>
+<input id="files" type="file" accept="application/pdf" style="display:none">
+<p class="body" id="status"></p>
+<button class="cta" id="go" style="display:none">Convert pages to JPG</button>
+</section>
+<div class='note'>Privacy: your file never leaves your device.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Pages render at twice their nominal size (about 144 DPI), sharp enough for slides, listings and sharing. Text becomes part of the image, so it is no longer selectable — keep the original PDF if you need the text.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How many pages can I convert?</h3><p class='body'>As many as your device can handle; each page downloads as its own JPG. Allow multiple downloads if your browser asks.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/pdf/jpg-to-pdf.html'><span class='tag'>PDF & Images</span><br><b>JPG to PDF Converter</b><p>Convert JPG and PNG images to a PDF in your browser. Free, unlimited, files never leave your device.</p></a><a class='tool' href='/pdf/merge-pdf.html'><span class='tag'>PDF & Images</span><br><b>Merge PDF Files</b><p>Merge multiple PDF files into one in your browser. Free, private, no signup or watermark.</p></a><a class='tool' href='/pdf/split-pdf.html'><span class='tag'>PDF & Images</span><br><b>Split PDF</b><p>Split a PDF into individual pages or extract a page range, entirely in your browser.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>
+function setupDrop(id,inputId,onFiles){const d=$(id),inp=$(inputId);
+d.addEventListener('click',()=>inp.click());
+inp.addEventListener('change',()=>onFiles([...inp.files]));
+['dragover','dragleave','drop'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();
+d.classList.toggle('over',ev==='dragover');
+if(ev==='drop')onFiles([...e.dataTransfer.files]);}));}
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+let chosen=null;
+setupDrop('drop','files',fs=>{chosen=fs.find(f=>f.type==='application/pdf')||null;
+$('status').textContent=chosen?'Ready: '+chosen.name:'No PDF selected.';
+$('go').style.display=chosen?'':'none';});
+$('go').addEventListener('click',async()=>{
+const pdf=await pdfjsLib.getDocument({data:await chosen.arrayBuffer()}).promise;
+for(let i=1;i<=pdf.numPages;i++){const page=await pdf.getPage(i);
+const vp=page.getViewport({scale:2});
+const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;
+const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
+await page.render({canvasContext:ctx,viewport:vp}).promise;
+const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',0.92));
+download(blob,'page-'+i+'.jpg');
+$('status').textContent='Converted page '+i+' of '+pdf.numPages+'...';}
+$('status').textContent='Done — '+pdf.numPages+' page(s) converted.';});</script>
+</body>
+</html>

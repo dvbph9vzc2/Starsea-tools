@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Random Number Generator — Pick Numbers in Any Range</title>
+<meta name="description" content="Generate random integers in any range, with or without duplicates, using a secure random source.">
+<link rel="canonical" href="https://tools.starseateam.com/everyday/random-number-generator.html">
+<meta property="og:title" content="Random Number Generator — Pick Numbers in Any Range">
+<meta property="og:description" content="Generate random integers in any range, with or without duplicates, using a secure random source.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/everyday/random-number-generator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this really random?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 it uses your device's cryptographic random source, the same one used for password generation."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Everyday › Random Number Generator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Random Number Generator</h1>
+<p class="body">Truly random integers for drawings, games and decisions — generated on your device.</p>
+<section class="card"><div class="grid">
+<div><label>Minimum</label><input id="min" type="number" value="1"></div>
+<div><label>Maximum</label><input id="max" type="number" value="100"></div>
+<div><label>How many</label><input id="count" type="number" value="5" min="1" max="1000"></div>
+<div><label>Duplicates</label><select id="dup"><option value="1">Allow</option><option value="0">No duplicates</option></select></div>
+</div>
+<p style="font-size:26px;font-weight:700;text-align:center;margin:22px 0;word-break:break-all" id="out"></p>
+<button class="cta" id="gen">Generate</button>
+</section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Numbers come from crypto.getRandomValues with rejection sampling, so every value in the range is equally likely — no modulo bias. Suitable for raffles, classroom picks and games.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Is this really random?</h3><p class='body'>Yes — it uses your device&#x27;s cryptographic random source, the same one used for password generation.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/everyday/unit-converter.html'><span class='tag'>Everyday</span><br><b>Unit Converter</b><p>Convert metric and imperial units instantly: miles/km, pounds/kg, Fahrenheit/Celsius, gallons/liters and more.</p></a><a class='tool' href='/everyday/days-between-dates.html'><span class='tag'>Everyday</span><br><b>Days Between Dates Calculator</b><p>Count days, weeks and business days between any two dates, or add days to a date.</p></a><a class='tool' href='/everyday/fuel-cost-calculator.html'><span class='tag'>Everyday</span><br><b>Fuel Cost Calculator</b><p>Calculate trip fuel cost from distance, MPG and gas price, plus cost per mile and monthly fuel spend.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function randInt(min,max){const range=max-min+1;
+const buf=new Uint32Array(1);const limit=Math.floor(4294967296/range)*range;
+do{crypto.getRandomValues(buf);}while(buf[0]>=limit);
+return min+buf[0]%range;}
+function gen(){const min=Math.ceil(num('min')),max=Math.floor(num('max'));
+const count=Math.min(Math.max(num('count'),1),1000);
+if(max<min){$('out').textContent='Max must be ≥ min';return;}
+let out=[];
+if($('dup').value==='0'){const pool=[];for(let i=min;i<=max;i++)pool.push(i);
+for(let i=0;i<Math.min(count,pool.length);i++){const j=randInt(i,pool.length-1);
+[pool[i],pool[j]]=[pool[j],pool[i]];out.push(pool[i]);}}
+else for(let i=0;i<count;i++)out.push(randInt(min,max));
+$('out').textContent=out.join(', ');}
+$('gen').addEventListener('click',gen);onInput(gen);</script>
+</body>
+</html>

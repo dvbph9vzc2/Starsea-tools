@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fraction Calculator — Add, Subtract, Multiply &amp; Divide</title>
+<meta name="description" content="Calculate with fractions and see simplified results with decimal equivalents and step explanations.">
+<link rel="canonical" href="https://tools.starseateam.com/education/fraction-calculator.html">
+<meta property="og:title" content="Fraction Calculator — Add, Subtract, Multiply &amp; Divide">
+<meta property="og:description" content="Calculate with fractions and see simplified results with decimal equivalents and step explanations.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/education/fraction-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I simplify a fraction?", "acceptedAnswer": {"@type": "Answer", "text": "Divide top and bottom by the largest number that divides both \u2014 for 12/18 that is 6, giving 2/3."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Education › Fraction Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Fraction Calculator</h1>
+<p class="body">Fraction arithmetic with automatic simplification.</p>
+<section class="card"><div class="grid">
+<div><label>First fraction</label><div style="display:flex;gap:8px"><input id="n1" type="number" value="3"><input id="d1" type="number" value="4"></div></div>
+<div><label>Operation</label><select id="op"><option value="+">+</option><option value="-">−</option><option value="*">×</option><option value="/">÷</option></select></div>
+<div><label>Second fraction</label><div style="display:flex;gap:8px"><input id="n2" type="number" value="5"><input id="d2" type="number" value="6"></div></div>
+</div><div class="stats">
+<div class="stat"><b id="result">—</b><span>simplified result</span></div>
+<div class="stat"><b id="decimal">0</b><span>decimal</span></div>
+<div class="stat"><b id="mixed">—</b><span>mixed number</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Addition and subtraction need a common denominator; multiplication is straight across; division flips the second fraction and multiplies. Results are simplified by dividing numerator and denominator by their greatest common divisor.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How do I simplify a fraction?</h3><p class='body'>Divide top and bottom by the largest number that divides both — for 12/18 that is 6, giving 2/3.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/education/gpa-calculator.html'><span class='tag'>Education</span><br><b>GPA Calculator</b><p>Calculate semester GPA from course grades and credits, and combine it with your cumulative GPA.</p></a><a class='tool' href='/education/grade-calculator.html'><span class='tag'>Education</span><br><b>Grade Calculator</b><p>Calculate your weighted course grade from assignments, quizzes and exams with different weights.</p></a><a class='tool' href='/education/final-grade-calculator.html'><span class='tag'>Education</span><br><b>Final Grade Calculator</b><p>Work out the final exam score you need to reach your target course grade.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function gcd(a,b){return b?gcd(b,a%b):Math.abs(a);}
+function calc(){let n,d;const a=num('n1'),b=num('d1'),c=num('n2'),e=num('d2'),op=$('op').value;
+if(!b||!e){$('result').textContent='—';return;}
+if(op==='+'){n=a*e+c*b;d=b*e;}else if(op==='-'){n=a*e-c*b;d=b*e;}
+else if(op==='*'){n=a*c;d=b*e;}else{n=a*e;d=b*c;}
+if(d<0){n=-n;d=-d;}
+const g=gcd(n,d)||1;n/=g;d/=g;
+$('result').textContent=d===1?String(n):n+'/'+d;
+$('decimal').textContent=fmtN(n/d,4);
+const whole=Math.trunc(n/d),rem=Math.abs(n%d);
+$('mixed').textContent=whole&&rem?whole+' '+rem+'/'+d:$('result').textContent;}
+onInput(calc);</script>
+</body>
+</html>

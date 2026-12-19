@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Rep Max Calculator — Estimate Your 1RM (Epley)</title>
+<meta name="description" content="Estimate one-rep max from weight and reps, with training percentages for programming.">
+<link rel="canonical" href="https://tools.starseateam.com/health/one-rep-max-calculator.html">
+<meta property="og:title" content="One Rep Max Calculator — Estimate Your 1RM (Epley)">
+<meta property="og:description" content="Estimate one-rep max from weight and reps, with training percentages for programming.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/health/one-rep-max-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How accurate is an estimated 1RM?", "acceptedAnswer": {"@type": "Answer", "text": "Usually within about 5% for experienced lifters using low-rep sets. High-rep sets (15+) overestimate for most people."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Health › One Rep Max Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">One Rep Max Calculator</h1>
+<p class="body">Estimate your max from a submaximal set — safer than testing a true single.</p>
+<section class="card"><div class="grid">
+<div><label>Weight lifted (lb)</label><input id="weight" type="number" value="185" min="0" step="5"></div>
+<div><label>Reps completed</label><input id="reps" type="number" value="5" min="1" max="20"></div>
+</div><div class="stats">
+<div class="stat"><b id="orm">0 lb</b><span>estimated 1RM</span></div>
+</div><div id="table"></div></section>
+<div class='note'>This tool shows general information from standard formulas. It is not medical advice and does not diagnose or treat anything. For personal health decisions, talk to a qualified professional.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>This uses the Epley formula: 1RM = weight × (1 + reps/30). It is most accurate for sets of 2–10 reps with good form. Estimates vary by lift and lifter — treat the number as a programming guide, not a target to attempt cold.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How accurate is an estimated 1RM?</h3><p class='body'>Usually within about 5% for experienced lifters using low-rep sets. High-rep sets (15+) overestimate for most people.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/health/bmi-calculator.html'><span class='tag'>Health</span><br><b>BMI Calculator</b><p>Calculate your BMI from height and weight and see the standard WHO category ranges. Free and private — nothing is uploaded.</p></a><a class='tool' href='/health/calorie-calculator.html'><span class='tag'>Health</span><br><b>Calorie Calculator (TDEE)</b><p>Estimate daily calorie needs (TDEE) from age, sex, height, weight and activity level using the Mifflin-St Jeor equation.</p></a><a class='tool' href='/health/ideal-weight-calculator.html'><span class='tag'>Health</span><br><b>Ideal Weight Calculator</b><p>See the healthy weight range for your height from BMI 18.5–24.9, plus common formula estimates.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const w=num('weight'),r=num('reps');
+const orm=w*(1+r/30);
+$('orm').textContent=fmtN(orm)+' lb';
+const pcts=[95,90,85,80,75,70,65,60];
+$('table').innerHTML='<table><tr><th>% of 1RM</th><th>Weight</th><th>Typical reps</th></tr>'
++pcts.map(p=>'<tr><td>'+p+'%</td><td>'+fmtN(orm*p/100)+' lb</td><td>'+Math.max(Math.round(30*(100/p-1)),1)+'</td></tr>').join('')+'</table>';}
+onInput(calc);</script>
+</body>
+</html>

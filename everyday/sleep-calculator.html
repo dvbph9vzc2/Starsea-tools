@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sleep Calculator — Best Bedtimes &amp; Wake-Up Times</title>
+<meta name="description" content="Plan bedtime or wake-up time around 90-minute sleep cycles to wake up refreshed.">
+<link rel="canonical" href="https://tools.starseateam.com/everyday/sleep-calculator.html">
+<meta property="og:title" content="Sleep Calculator — Best Bedtimes &amp; Wake-Up Times">
+<meta property="og:description" content="Plan bedtime or wake-up time around 90-minute sleep cycles to wake up refreshed.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/everyday/sleep-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much sleep do adults need?", "acceptedAnswer": {"@type": "Answer", "text": "Most guidelines suggest 7\u20139 hours for adults. Individual needs vary; how you function is the real test."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Everyday › Sleep Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Sleep Calculator</h1>
+<p class="body">Wake at the end of a sleep cycle, not in the middle of one. Pick a wake time, get bedtimes.</p>
+<section class="card"><div class="grid">
+<div><label>I want to wake up at</label><input id="wake" type="time" value="07:00"></div>
+<div><label>Minutes to fall asleep</label><input id="latency" type="number" value="15" min="0" max="60"></div>
+</div><div id="table"></div></section>
+<div class='note'>This tool shows general information from standard formulas. It is not medical advice and does not diagnose or treat anything. For personal health decisions, talk to a qualified professional.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Sleep runs in roughly 90-minute cycles through light, deep and REM stages. Waking mid-deep-sleep causes grogginess; timing wake-up near a cycle boundary often feels easier. Most adults do best with 5–6 cycles (7.5–9 hours), and consistency of schedule matters as much as duration.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How much sleep do adults need?</h3><p class='body'>Most guidelines suggest 7–9 hours for adults. Individual needs vary; how you function is the real test.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/everyday/unit-converter.html'><span class='tag'>Everyday</span><br><b>Unit Converter</b><p>Convert metric and imperial units instantly: miles/km, pounds/kg, Fahrenheit/Celsius, gallons/liters and more.</p></a><a class='tool' href='/everyday/days-between-dates.html'><span class='tag'>Everyday</span><br><b>Days Between Dates Calculator</b><p>Count days, weeks and business days between any two dates, or add days to a date.</p></a><a class='tool' href='/everyday/fuel-cost-calculator.html'><span class='tag'>Everyday</span><br><b>Fuel Cost Calculator</b><p>Calculate trip fuel cost from distance, MPG and gas price, plus cost per mile and monthly fuel spend.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function fmtTime(mins){mins=((mins%1440)+1440)%1440;
+let h=Math.floor(mins/60),m=mins%60;const ap=h>=12?'PM':'AM';h=h%12||12;
+return h+':'+String(m).padStart(2,'0')+' '+ap;}
+function calc(){const[wakeH,wakeM]=$('wake').value.split(':').map(Number);
+const wake=wakeH*60+wakeM,lat=num('latency');
+const rows=[6,5,4,3].map(c=>'<tr><td>'+c+' cycles ('+(c*1.5)+'h)</td><td><b>'+fmtTime(wake-c*90-lat)+'</b></td></tr>').join('');
+$('table').innerHTML='<table><tr><th>Sleep</th><th>Be in bed by</th></tr>'+rows+'</table>';}
+onInput(calc);</script>
+</body>
+</html>

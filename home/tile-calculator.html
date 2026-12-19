@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tile Calculator — Tiles &amp; Boxes Needed for Floors and Walls</title>
+<meta name="description" content="Calculate tiles needed by room and tile size, including waste allowance and box counts.">
+<link rel="canonical" href="https://tools.starseateam.com/home/tile-calculator.html">
+<meta property="og:title" content="Tile Calculator — Tiles &amp; Boxes Needed for Floors and Walls">
+<meta property="og:description" content="Calculate tiles needed by room and tile size, including waste allowance and box counts.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/home/tile-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much extra tile should I buy?", "acceptedAnswer": {"@type": "Answer", "text": "10% over measured area for simple layouts, 15% for patterns or many cuts."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Home & DIY › Tile Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Tile Calculator</h1>
+<p class="body">How many tiles for that floor or backsplash — with the waste allowance that saves a second trip.</p>
+<section class="card"><div class="grid">
+<div><label>Area length (ft)</label><input id="len" type="number" value="10" min="0"></div>
+<div><label>Area width (ft)</label><input id="wid" type="number" value="8" min="0"></div>
+<div><label>Tile size</label><select id="tile">
+<option value="1">12×12 in</option><option value="2">12×24 in</option>
+<option value="0.25">6×6 in</option><option value="0.5">6×12 in</option>
+<option value="4">24×24 in</option><option value="0.111">4×4 in</option></select></div>
+<div><label>Waste (%)</label><input id="waste" type="number" value="10" min="0"></div>
+<div><label>Tiles per box</label><input id="box" type="number" value="10" min="1"></div>
+</div><div class="stats">
+<div class="stat"><b id="area">0</b><span>square feet</span></div>
+<div class="stat"><b id="tiles">0</b><span>tiles needed</span></div>
+<div class="stat"><b id="boxes">0</b><span>boxes</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Add 10% waste for straight layouts, 15% for diagonal or herringbone, and keep a few spare tiles from the same lot for future repairs. Grout joints slightly reduce coverage needs; large-format tiles need flatter floors and more thinset.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How much extra tile should I buy?</h3><p class='body'>10% over measured area for simple layouts, 15% for patterns or many cuts.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/home/paint-calculator.html'><span class='tag'>Home & DIY</span><br><b>Paint Calculator</b><p>Calculate gallons of paint for any room, including doors, windows, coats and primer.</p></a><a class='tool' href='/home/concrete-calculator.html'><span class='tag'>Home & DIY</span><br><b>Concrete Calculator</b><p>Calculate cubic yards of concrete and number of 60lb/80lb bags for slabs, patios and footings.</p></a><a class='tool' href='/home/square-footage-calculator.html'><span class='tag'>Home & DIY</span><br><b>Square Footage Calculator</b><p>Calculate square footage for rooms and flooring, including waste allowance and box counts.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const area=num('len')*num('wid');
+const tiles=Math.ceil(area*(1+num('waste')/100)/parseFloat($('tile').value));
+$('area').textContent=fmtN(area);$('tiles').textContent=fmtN(tiles);
+$('boxes').textContent=Math.ceil(tiles/num('box'));}
+onInput(calc);</script>
+</body>
+</html>
