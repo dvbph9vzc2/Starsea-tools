@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LTV / CAC Calculator — Customer Lifetime Value Ratio</title>
+<meta name="description" content="Calculate customer lifetime value, acquisition cost ratio and payback period.">
+<link rel="canonical" href="https://tools.starseateam.com/business/ltv-cac-calculator.html">
+<meta property="og:title" content="LTV / CAC Calculator — Customer Lifetime Value Ratio">
+<meta property="og:description" content="Calculate customer lifetime value, acquisition cost ratio and payback period.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/business/ltv-cac-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a good LTV to CAC ratio?", "acceptedAnswer": {"@type": "Answer", "text": "3:1 or higher is the common benchmark; below 1:1 loses money on every customer."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Business › LTV / CAC Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">LTV / CAC Calculator</h1>
+<p class="body">The two numbers that decide whether growth is profitable.</p>
+<section class="card"><div class="grid">
+<div><label>Monthly revenue per customer ($)</label><input id="arpu" type="number" value="49" min="0" step="1"></div>
+<div><label>Gross margin (%)</label><input id="margin" type="number" value="75" min="1" max="100"></div>
+<div><label>Monthly churn (%)</label><input id="churn" type="number" value="4" min="0.1" step="0.5"></div>
+<div><label>Acquisition cost per customer ($)</label><input id="cac" type="number" value="220" min="0" step="10"></div>
+</div><div class="stats">
+<div class="stat"><b id="ltv">$0</b><span>lifetime value</span></div>
+<div class="stat"><b id="ratio">0</b><span>LTV / CAC</span></div>
+<div class="stat"><b id="payback">—</b><span>CAC payback</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>LTV = monthly gross profit ÷ churn rate. Healthy SaaS targets LTV/CAC above 3 and payback under 12 months. Halving churn doubles LTV — retention work usually beats acquisition spend dollar for dollar.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What is a good LTV to CAC ratio?</h3><p class='body'>3:1 or higher is the common benchmark; below 1:1 loses money on every customer.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/business/profit-margin-calculator.html'><span class='tag'>Business</span><br><b>Profit Margin Calculator</b><p>Calculate profit margin, markup and the selling price needed for any target margin.</p></a><a class='tool' href='/business/break-even-calculator.html'><span class='tag'>Business</span><br><b>Break-Even Calculator</b><p>Calculate break-even units and revenue from fixed costs, price and variable cost per unit.</p></a><a class='tool' href='/business/youtube-money-calculator.html'><span class='tag'>Business</span><br><b>YouTube Money Calculator</b><p>Estimate YouTube ad revenue from monthly views and RPM by niche, plus sponsorship value.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const monthly=num('arpu')*num('margin')/100;
+const ltv=monthly/(num('churn')/100);
+$('ltv').textContent=fmt$(ltv);
+$('ratio').textContent=fmtN(ltv/num('cac'),1)+' : 1';
+$('payback').textContent=fmtN(num('cac')/monthly,1)+' months';}
+onInput(calc);</script>
+</body>
+</html>
