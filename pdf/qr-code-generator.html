@@ -12,13 +12,13 @@
 <meta property="og:url" content="https://tools.starseateam.com/pdf/qr-code-generator.html">
 <link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do these QR codes expire?", "acceptedAnswer": {"@type": "Answer", "text": "No. Static codes work forever because the content is in the code itself."}}, {"@type": "Question", "name": "What size do I need for print?", "acceptedAnswer": {"@type": "Answer", "text": "512px suits most print up to a few inches; choose 1024px for posters. Keep the white margin around the code."}}]}</script>
-<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
-<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a><a href="/#weather">Weather</a><a href="/#electrical">Electrical</a><a href="/#pool">Pool &amp; Outdoor</a><a href="/#jewelry">Jewelry &amp; Fashion</a><a href="/#ecommerce">E-commerce</a><a href="/#career">HR &amp; Career</a><a href="/#tax">Tax</a></nav></header>
+<nav><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a></nav></header>
 <main>
-<p class="crumb"><a href="/">Home</a> › PDF & Images › QR Code Generator</p>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/pdf.html">PDF & Images</a> › QR Code Generator</p>
 <h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">QR Code Generator</h1>
 <p class="body">Make a QR code that points straight to your link — no expiry, no redirect tracking, no account.</p>
 <section class="card">
@@ -43,7 +43,16 @@
 <br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
 <script src="/assets/app.js"></script>
 <script>function calc(){const t=$('text').value||' ';
-QRCode.toCanvas($('qr'),t,{width:parseInt($('size').value),margin:2,errorCorrectionLevel:$('ecc').value},()=>{});}
+if(!window.qrcode){$('dl').textContent='QR library could not load — reload the page';return;}
+try{const qr=qrcode(0,$('ecc').value);qr.addData(t);qr.make();
+const n=qr.getModuleCount(),size=parseInt($('size').value),margin=2;
+const cell=size/(n+margin*2),cv=$('qr');cv.width=size;cv.height=size;
+const ctx=cv.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,size,size);
+ctx.fillStyle='#000000';
+for(let r=0;r<n;r++)for(let c=0;c<n;c++)
+if(qr.isDark(r,c))ctx.fillRect((c+margin)*cell,(r+margin)*cell,Math.ceil(cell),Math.ceil(cell));
+$('dl').textContent='Download PNG';}
+catch(e){$('dl').textContent='Text too long for one QR code';}}
 onInput(calc);
 $('dl').addEventListener('click',()=>$('qr').toBlob(b=>download(b,'qr-code.png')));</script>
 </body>

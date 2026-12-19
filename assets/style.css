@@ -6,8 +6,19 @@ a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 header.top{background:#101826;color:#fff;padding:14px 20px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
 header.top .brand{font-weight:800;font-size:20px;color:#fff}
 header.top .brand span{color:#38bdf8}
-header.top nav{display:flex;gap:18px;font-size:15px}
-header.top nav a{color:#cbd5e1}
+header.top nav{display:flex;gap:8px 16px;font-size:15px;flex-wrap:wrap;min-width:0}
+header.top nav a{color:#cbd5e1;white-space:nowrap}
+@media(max-width:640px){header.top{gap:10px;padding:12px 16px}header.top nav{font-size:14px;gap:6px 12px}}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:16px 0}
+.catcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:block;color:var(--ink)}
+.catcard:hover{border-color:var(--acc);text-decoration:none}
+.catcard b{font-size:18px}.catcard p{color:var(--mut);font-size:14px;margin-top:4px}
+.catcard .count{font-size:12px;font-weight:700;color:var(--acc2);text-transform:uppercase;letter-spacing:.04em}
+.searchbox{max-width:640px;margin:22px auto 0}
+.searchbox input{width:100%;padding:14px 18px;border-radius:999px;border:0;font-size:17px}
+#searchResults{text-align:left;margin-top:14px}
+#searchResults a{display:block;background:#fff;color:var(--ink);border-radius:10px;padding:10px 16px;margin:6px 0}
+#searchResults a small{color:var(--mut)}
 .hero{background:linear-gradient(135deg,#101826,#1e3a5f);color:#fff;padding:52px 20px 44px;text-align:center}
 .hero h1{font-size:clamp(28px,5vw,44px);line-height:1.15}
 .hero p{color:#cbd5e1;margin:14px auto 0;max-width:640px;font-size:17px}
