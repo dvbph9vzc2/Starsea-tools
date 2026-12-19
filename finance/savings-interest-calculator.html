@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Savings Interest Calculator — APY Growth Over Time</title>
+<meta name="description" content="Calculate savings growth with APY, monthly deposits and compounding.">
+<link rel="canonical" href="https://tools.starseateam.com/finance/savings-interest-calculator.html">
+<meta property="og:title" content="Savings Interest Calculator — APY Growth Over Time">
+<meta property="og:description" content="Calculate savings growth with APY, monthly deposits and compounding.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/finance/savings-interest-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a good savings APY?", "acceptedAnswer": {"@type": "Answer", "text": "Top high-yield accounts track the federal funds rate minus roughly 1%; when the Fed cuts, APYs follow."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Money › Savings Interest Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Savings Interest Calculator</h1>
+<p class="body">High-yield savings math: deposits plus compounding, year by year.</p>
+<section class="card"><div class="grid">
+<div><label>Starting balance ($)</label><input id="start" type="number" value="10000" min="0" step="1000"></div>
+<div><label>Monthly deposit ($)</label><input id="monthly" type="number" value="500" min="0" step="50"></div>
+<div><label>APY (%)</label><input id="apy" type="number" value="4.25" min="0" step="0.25"></div>
+<div><label>Years</label><input id="years" type="number" value="5" min="1" max="40"></div>
+</div><div class="stats">
+<div class="stat"><b id="final">$0</b><span>final balance</span></div>
+<div class="stat"><b id="deposited">$0</b><span>you deposited</span></div>
+<div class="stat"><b id="interest">$0</b><span>interest earned</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>APY already includes compounding, so comparing APYs is apples-to-apples. The gap between a 0.01% big-bank account and a 4%+ high-yield account on $20,000 is about $800 a year for identical safety (both FDIC-insured to $250k).</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What is a good savings APY?</h3><p class='body'>Top high-yield accounts track the federal funds rate minus roughly 1%; when the Fed cuts, APYs follow.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/finance/hourly-to-salary-calculator.html'><span class='tag'>Money</span><br><b>Hourly to Salary Calculator</b><p>Convert any hourly wage to yearly, monthly, biweekly and weekly pay. Free, instant, no signup.</p></a><a class='tool' href='/finance/salary-to-hourly-calculator.html'><span class='tag'>Money</span><br><b>Salary to Hourly Calculator</b><p>Convert a yearly salary to an hourly wage, monthly and biweekly pay. Free and instant.</p></a><a class='tool' href='/finance/mortgage-calculator.html'><span class='tag'>Money</span><br><b>Mortgage Calculator</b><p>Estimate your monthly mortgage payment with principal, interest, property tax, insurance, PMI and HOA. See total interest and amortization.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){let bal=num('start');
+const r=num('apy')/100/12;
+for(let m=0;m<num('years')*12;m++)bal=bal*(1+r)+num('monthly');
+const deposited=num('start')+num('monthly')*num('years')*12;
+$('final').textContent=fmt$(bal);
+$('deposited').textContent=fmt$(deposited);
+$('interest').textContent=fmt$(bal-deposited);}
+onInput(calc);</script>
+</body>
+</html>

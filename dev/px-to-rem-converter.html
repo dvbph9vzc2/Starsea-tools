@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PX to REM Converter — CSS Unit Conversion</title>
+<meta name="description" content="Convert pixels to rem and em for responsive CSS, with a reference table.">
+<link rel="canonical" href="https://tools.starseateam.com/dev/px-to-rem-converter.html">
+<meta property="og:title" content="PX to REM Converter — CSS Unit Conversion">
+<meta property="og:description" content="Convert pixels to rem and em for responsive CSS, with a reference table.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/dev/px-to-rem-converter.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many rem is 16px?", "acceptedAnswer": {"@type": "Answer", "text": "Exactly 1rem at the default 16px root size."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Dev Tools › PX to REM Converter</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">PX to REM Converter</h1>
+<p class="body">Pixels to rem at any root font size, for accessible responsive design.</p>
+<section class="card"><div class="grid">
+<div><label>Pixels (px)</label><input id="px" type="number" value="24" min="0" step="1"></div>
+<div><label>Root font size (px)</label><input id="root" type="number" value="16" min="1"></div>
+</div><div class="stats">
+<div class="stat"><b id="rem">0</b><span>rem</span></div>
+<div class="stat"><b id="em">0</b><span>em (same base)</span></div>
+</div><div id="table"></div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Rem units scale with the user's root font-size setting, respecting accessibility preferences that px overrides. Browsers default to 16px root; the 62.5% trick (10px root) makes mental math easy but can surprise users who changed defaults.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How many rem is 16px?</h3><p class='body'>Exactly 1rem at the default 16px root size.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/dev/json-formatter.html'><span class='tag'>Dev Tools</span><br><b>JSON Formatter &amp; Validator</b><p>Format, validate and minify JSON in your browser. Nothing is sent to a server.</p></a><a class='tool' href='/dev/base64-encode-decode.html'><span class='tag'>Dev Tools</span><br><b>Base64 Encode / Decode</b><p>Encode text to Base64 or decode Base64 back to text, with full Unicode support, in your browser.</p></a><a class='tool' href='/dev/uuid-generator.html'><span class='tag'>Dev Tools</span><br><b>UUID Generator</b><p>Generate random version 4 UUIDs in bulk using a cryptographically secure source, in your browser.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const root=num('root');
+$('rem').textContent=fmtN(num('px')/root,3)+'rem';
+$('em').textContent=fmtN(num('px')/root,3)+'em';
+const rows=[8,10,12,14,16,18,20,24,32,48,64].map(px=>
+'<tr><td>'+px+'px</td><td>'+fmtN(px/root,3)+'rem</td></tr>').join('');
+$('table').innerHTML='<table><tr><th>px</th><th>rem</th></tr>'+rows+'</table>';}
+onInput(calc);</script>
+</body>
+</html>

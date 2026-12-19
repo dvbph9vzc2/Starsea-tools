@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Budget Calculator — Daily Cost by Destination Style</title>
+<meta name="description" content="Estimate trip budget from days, lodging, food, transport and activities.">
+<link rel="canonical" href="https://tools.starseateam.com/travel/travel-budget-calculator.html">
+<meta property="og:title" content="Travel Budget Calculator — Daily Cost by Destination Style">
+<meta property="og:description" content="Estimate trip budget from days, lodging, food, transport and activities.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/travel/travel-budget-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much should I budget per day traveling?", "acceptedAnswer": {"@type": "Answer", "text": "US/Europe mid-range runs $150\u2013300/day all-in; Southeast Asia $50\u2013100; luxury has no ceiling."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Travel › Travel Budget Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Travel Budget Calculator</h1>
+<p class="body">The full trip cost, day by day, before you book anything.</p>
+<section class="card"><div class="grid">
+<div><label>Trip days</label><input id="days" type="number" value="7" min="1"></div>
+<div><label>Lodging ($ / night)</label><input id="lodging" type="number" value="140" min="0" step="10"></div>
+<div><label>Food ($ / day)</label><input id="food" type="number" value="70" min="0" step="5"></div>
+<div><label>Local transport ($ / day)</label><input id="transport" type="number" value="25" min="0" step="5"></div>
+<div><label>Activities ($ / day)</label><input id="activities" type="number" value="40" min="0" step="5"></div>
+<div><label>Flights & fixed costs ($)</label><input id="flights" type="number" value="650" min="0" step="50"></div>
+</div><div class="stats">
+<div class="stat"><b id="total">$0</b><span>total trip cost</span></div>
+<div class="stat"><b id="perday">$0</b><span>per day (all-in)</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Add a 10% contingency for the taxi, ticket and dinner you did not plan. Lodging and flights are the swing items — shifting dates by two days or flying midweek routinely saves more than skimping on food for a week.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How much should I budget per day traveling?</h3><p class='body'>US/Europe mid-range runs $150–300/day all-in; Southeast Asia $50–100; luxury has no ceiling.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/travel/time-zone-converter.html'><span class='tag'>Travel</span><br><b>Time Zone Converter</b><p>Convert a time between major world cities to schedule calls and meetings without mistakes.</p></a><a class='tool' href='/travel/currency-converter.html'><span class='tag'>Travel</span><br><b>Currency Converter</b><p>Convert between currencies with an editable exchange rate, plus a quick reference table.</p></a><a class='tool' href='/travel/trip-budget-calculator.html'><span class='tag'>Travel</span><br><b>Trip Budget Calculator</b><p>Budget a trip by flights, lodging, food, transport and activities, with per-day and per-person totals.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const daily=num('lodging')+num('food')+num('transport')+num('activities');
+const total=daily*num('days')+num('flights');
+$('total').textContent=fmt$(total);
+$('perday').textContent=fmt$(total/num('days'));}
+onInput(calc);</script>
+</body>
+</html>

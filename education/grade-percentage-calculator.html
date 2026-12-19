@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade Calculator — Points to Percentage &amp; Letter Grade</title>
+<meta name="description" content="Convert test points to percentage and letter grade instantly.">
+<link rel="canonical" href="https://tools.starseateam.com/education/grade-percentage-calculator.html">
+<meta property="og:title" content="Grade Calculator — Points to Percentage &amp; Letter Grade">
+<meta property="og:description" content="Convert test points to percentage and letter grade instantly.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/education/grade-percentage-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What percent is a B?", "acceptedAnswer": {"@type": "Answer", "text": "83\u201386% on the plus/minus scale; 80\u201389% on a straight 10-point scale."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Education › Grade Percentage Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Grade Percentage Calculator</h1>
+<p class="body">Points scored to percentage and letter — the report-card translation.</p>
+<section class="card"><div class="grid">
+<div><label>Points scored</label><input id="score" type="number" value="43" min="0"></div>
+<div><label>Total points</label><input id="total" type="number" value="50" min="1"></div>
+</div><div class="stats">
+<div class="stat"><b id="pct">0%</b><span>percentage</span></div>
+<div class="stat"><b id="letter">—</b><span>letter grade</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Standard US scale: A 93–100, B 83–86, C 73–76, D 63–66, F below 60, with plus/minus bands between. Some schools use 90/80/70/60 cutoffs — check your syllabus before celebrating or panicking.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What percent is a B?</h3><p class='body'>83–86% on the plus/minus scale; 80–89% on a straight 10-point scale.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/education/gpa-calculator.html'><span class='tag'>Education</span><br><b>GPA Calculator</b><p>Calculate semester GPA from course grades and credits, and combine it with your cumulative GPA.</p></a><a class='tool' href='/education/grade-calculator.html'><span class='tag'>Education</span><br><b>Grade Calculator</b><p>Calculate your weighted course grade from assignments, quizzes and exams with different weights.</p></a><a class='tool' href='/education/final-grade-calculator.html'><span class='tag'>Education</span><br><b>Final Grade Calculator</b><p>Work out the final exam score you need to reach your target course grade.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const pct=num('score')/num('total')*100;
+$('pct').textContent=fmtN(pct,1)+'%';
+$('letter').textContent=pct>=93?'A':pct>=90?'A-':pct>=87?'B+':pct>=83?'B':pct>=80?'B-'
+:pct>=77?'C+':pct>=73?'C':pct>=70?'C-':pct>=67?'D+':pct>=63?'D':pct>=60?'D-':'F';}
+onInput(calc);</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pregnancy Due Date Calculator — From Last Period</title>
+<meta name="description" content="Estimate due date and current week of pregnancy from last menstrual period.">
+<link rel="canonical" href="https://tools.starseateam.com/health/due-date-calculator.html">
+<meta property="og:title" content="Pregnancy Due Date Calculator — From Last Period">
+<meta property="og:description" content="Estimate due date and current week of pregnancy from last menstrual period.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/health/due-date-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How accurate is a due date?", "acceptedAnswer": {"@type": "Answer", "text": "It is an estimate with a \u00b12 week normal range; ultrasound before 14 weeks refines it."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Health › Due Date Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Due Date Calculator</h1>
+<p class="body">Estimated due date, current week, and trimester milestones.</p>
+<section class="card"><div class="grid">
+<div><label>First day of last period</label><input id="lmp" type="date"></div>
+<div><label>Cycle length (days)</label><input id="cycle" type="number" value="28" min="20" max="45"></div>
+</div><div class="stats">
+<div class="stat"><b id="due">—</b><span>estimated due date</span></div>
+<div class="stat"><b id="week">—</b><span>current week</span></div>
+<div class="stat"><b id="trimester">—</b><span>trimester</span></div>
+</div></section>
+<div class='note'>General information only — follow your clinician's guidance.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Naegele's rule adds 280 days to the last period, adjusted for cycle length. Only about 5% of babies arrive on the exact date; the normal window spans 37–42 weeks. First-trimester ultrasound dating is more accurate than calendar math.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How accurate is a due date?</h3><p class='body'>It is an estimate with a ±2 week normal range; ultrasound before 14 weeks refines it.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/health/bmi-calculator.html'><span class='tag'>Health</span><br><b>BMI Calculator</b><p>Calculate your BMI from height and weight and see the standard WHO category ranges. Free and private — nothing is uploaded.</p></a><a class='tool' href='/health/calorie-calculator.html'><span class='tag'>Health</span><br><b>Calorie Calculator (TDEE)</b><p>Estimate daily calorie needs (TDEE) from age, sex, height, weight and activity level using the Mifflin-St Jeor equation.</p></a><a class='tool' href='/health/ideal-weight-calculator.html'><span class='tag'>Health</span><br><b>Ideal Weight Calculator</b><p>See the healthy weight range for your height from BMI 18.5–24.9, plus common formula estimates.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>const d=new Date();d.setDate(d.getDate()-70);
+$('lmp').value=d.toISOString().slice(0,10);
+function calc(){if(!$('lmp').value)return;
+const lmp=new Date($('lmp').value+'T12:00:00');
+const due=new Date(lmp.getTime()+(280+num('cycle')-28)*86400000);
+const days=Math.floor((new Date()-lmp)/86400000);
+const week=Math.floor(days/7);
+$('due').textContent=due.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+$('week').textContent='Week '+week;
+$('trimester').textContent=week<14?'First':week<28?'Second':'Third';}
+onInput(calc);</script>
+</body>
+</html>
