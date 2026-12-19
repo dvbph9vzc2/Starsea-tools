@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tip Chart — 15%, 18%, 20%, 25% Tips by Bill Amount</title>
+<meta name="description" content="Quick tip chart for common bill amounts at 15, 18, 20 and 25 percent, plus split calculator.">
+<link rel="canonical" href="https://tools.starseateam.com/everyday/tip-chart.html">
+<meta property="og:title" content="Tip Chart — 15%, 18%, 20%, 25% Tips by Bill Amount">
+<meta property="og:description" content="Quick tip chart for common bill amounts at 15, 18, 20 and 25 percent, plus split calculator.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/everyday/tip-chart.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do you tip on tax?", "acceptedAnswer": {"@type": "Answer", "text": "Traditionally no \u2014 tip on the pre-tax subtotal, though many people tip on the total for simplicity."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Everyday › Tip Chart</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Tip Chart</h1>
+<p class="body">Every common bill, every standard percentage — no mental math at the table.</p>
+<section class="card"><div class="grid">
+<div><label>Bill amount ($)</label><input id="bill" type="number" value="64" min="0" step="1"></div>
+<div><label>Split between (people)</label><input id="people" type="number" value="2" min="1"></div>
+</div><div id="table"></div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>US restaurant norms: 18–20% for table service, 15% for minimal service, 25%+ for exceptional. Tip on the pre-tax subtotal or post-tax total — both are accepted; pre-tax is the traditional standard. For takeout, 10% is generous; delivery drivers, $4–6 or 15–20%.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Do you tip on tax?</h3><p class='body'>Traditionally no — tip on the pre-tax subtotal, though many people tip on the total for simplicity.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/everyday/unit-converter.html'><span class='tag'>Everyday</span><br><b>Unit Converter</b><p>Convert metric and imperial units instantly: miles/km, pounds/kg, Fahrenheit/Celsius, gallons/liters and more.</p></a><a class='tool' href='/everyday/days-between-dates.html'><span class='tag'>Everyday</span><br><b>Days Between Dates Calculator</b><p>Count days, weeks and business days between any two dates, or add days to a date.</p></a><a class='tool' href='/everyday/fuel-cost-calculator.html'><span class='tag'>Everyday</span><br><b>Fuel Cost Calculator</b><p>Calculate trip fuel cost from distance, MPG and gas price, plus cost per mile and monthly fuel spend.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const bill=num('bill'),people=num('people');
+const rows=[15,18,20,22,25].map(p=>{const tip=bill*p/100;
+return '<tr><td>'+p+'%</td><td>'+fmt$2(tip)+'</td><td>'+fmt$2(bill+tip)+'</td><td>'+fmt$2((bill+tip)/people)+'</td></tr>';}).join('');
+$('table').innerHTML='<table><tr><th>Tip</th><th>Tip amount</th><th>Total</th><th>Per person</th></tr>'+rows+'</table>';}
+onInput(calc);</script>
+</body>
+</html>

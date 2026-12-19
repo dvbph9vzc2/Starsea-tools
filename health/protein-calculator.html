@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protein Calculator — Daily Protein by Goal &amp; Weight</title>
+<meta name="description" content="Calculate daily protein needs for maintenance, muscle gain or fat loss.">
+<link rel="canonical" href="https://tools.starseateam.com/health/protein-calculator.html">
+<meta property="og:title" content="Protein Calculator — Daily Protein by Goal &amp; Weight">
+<meta property="og:description" content="Calculate daily protein needs for maintenance, muscle gain or fat loss.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/health/protein-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is too much protein harmful?", "acceptedAnswer": {"@type": "Answer", "text": "For healthy kidneys, intakes in these ranges are well studied; people with kidney disease should ask their doctor."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Health › Protein Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Protein Calculator</h1>
+<p class="body">Grams per day for your goal — and what that looks like in food.</p>
+<section class="card"><div class="grid">
+<div><label>Body weight (lb)</label><input id="weight" type="number" value="170" min="50"></div>
+<div><label>Goal</label><select id="goal">
+<option value="0.36">Sedentary maintenance (0.36 g/lb)</option>
+<option value="0.7">Active / endurance (0.7 g/lb)</option>
+<option value="0.9" selected>Muscle gain (0.9 g/lb)</option>
+<option value="1.1">Fat loss, keep muscle (1.1 g/lb)</option></select></div>
+</div><div class="stats">
+<div class="stat"><b id="grams">0 g</b><span>protein / day</span></div>
+<div class="stat"><b id="permeal">0 g</b><span>per meal (3 meals)</span></div>
+</div></section>
+<div class='note'>This tool shows general information from standard formulas. It is not medical advice and does not diagnose or treat anything. For personal health decisions, talk to a qualified professional.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Research converges near 0.7–1.0 g per pound for building or keeping muscle; more adds little. A palm-sized portion of meat, fish or tofu is roughly 25–35 g; Greek yogurt, eggs and whey fill gaps. Spread across meals beats one giant protein dump.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Is too much protein harmful?</h3><p class='body'>For healthy kidneys, intakes in these ranges are well studied; people with kidney disease should ask their doctor.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/health/bmi-calculator.html'><span class='tag'>Health</span><br><b>BMI Calculator</b><p>Calculate your BMI from height and weight and see the standard WHO category ranges. Free and private — nothing is uploaded.</p></a><a class='tool' href='/health/calorie-calculator.html'><span class='tag'>Health</span><br><b>Calorie Calculator (TDEE)</b><p>Estimate daily calorie needs (TDEE) from age, sex, height, weight and activity level using the Mifflin-St Jeor equation.</p></a><a class='tool' href='/health/ideal-weight-calculator.html'><span class='tag'>Health</span><br><b>Ideal Weight Calculator</b><p>See the healthy weight range for your height from BMI 18.5–24.9, plus common formula estimates.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const g=num('weight')*parseFloat($('goal').value);
+$('grams').textContent=fmtN(g)+' g';
+$('permeal').textContent=fmtN(g/3)+' g';}
+onInput(calc);</script>
+</body>
+</html>

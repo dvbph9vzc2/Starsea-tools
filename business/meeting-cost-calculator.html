@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meeting Cost Calculator — What This Meeting Really Costs</title>
+<meta name="description" content="Calculate the salary cost of a meeting from attendees, duration and average pay.">
+<link rel="canonical" href="https://tools.starseateam.com/business/meeting-cost-calculator.html">
+<meta property="og:title" content="Meeting Cost Calculator — What This Meeting Really Costs">
+<meta property="og:description" content="Calculate the salary cost of a meeting from attendees, duration and average pay.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/business/meeting-cost-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much time do employees spend in meetings?", "acceptedAnswer": {"@type": "Answer", "text": "Knowledge workers average 11\u201315 hours weekly; managers far more."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Business › Meeting Cost Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Meeting Cost Calculator</h1>
+<p class="body">Eight people, one hour, no agenda — the invoice nobody sees.</p>
+<section class="card"><div class="grid">
+<div><label>Attendees</label><input id="people" type="number" value="8" min="1"></div>
+<div><label>Duration (minutes)</label><input id="mins" type="number" value="60" min="5" step="5"></div>
+<div><label>Average salary ($ / year)</label><input id="salary" type="number" value="95000" min="0" step="5000"></div>
+<div><label>Meetings like this per week</label><input id="perweek" type="number" value="3" min="0"></div>
+</div><div class="stats">
+<div class="stat"><b id="cost">$0</b><span>cost of this meeting</span></div>
+<div class="stat"><b id="yearly">$0</b><span>per year at this cadence</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Loaded cost adds ~30% to salary for benefits and overhead. The fix is rarely 'no meetings' — it is fewer attendees, 25/50-minute defaults, agendas in the invite, and async updates for status. If a meeting has no decision to make, it is an email wearing a calendar costume.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How much time do employees spend in meetings?</h3><p class='body'>Knowledge workers average 11–15 hours weekly; managers far more.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/business/profit-margin-calculator.html'><span class='tag'>Business</span><br><b>Profit Margin Calculator</b><p>Calculate profit margin, markup and the selling price needed for any target margin.</p></a><a class='tool' href='/business/break-even-calculator.html'><span class='tag'>Business</span><br><b>Break-Even Calculator</b><p>Calculate break-even units and revenue from fixed costs, price and variable cost per unit.</p></a><a class='tool' href='/business/youtube-money-calculator.html'><span class='tag'>Business</span><br><b>YouTube Money Calculator</b><p>Estimate YouTube ad revenue from monthly views and RPM by niche, plus sponsorship value.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const hourly=num('salary')/2080*1.3;
+const cost=hourly*num('people')*num('mins')/60;
+$('cost').textContent=fmt$(cost);
+$('yearly').textContent=fmt$(cost*num('perweek')*52);}
+onInput(calc);</script>
+</body>
+</html>

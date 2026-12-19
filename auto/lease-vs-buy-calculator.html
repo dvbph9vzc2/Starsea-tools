@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lease vs Buy Calculator — True Cost Comparison</title>
+<meta name="description" content="Compare total cost of leasing versus buying a car over the same period.">
+<link rel="canonical" href="https://tools.starseateam.com/auto/lease-vs-buy-calculator.html">
+<meta property="og:title" content="Lease vs Buy Calculator — True Cost Comparison">
+<meta property="og:description" content="Compare total cost of leasing versus buying a car over the same period.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/auto/lease-vs-buy-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is leasing ever cheaper than buying?", "acceptedAnswer": {"@type": "Answer", "text": "Occasionally with manufacturer-subsidized leases on slow-selling models \u2014 run the numbers each time."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Auto › Lease vs Buy Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Lease vs Buy Calculator</h1>
+<p class="body">Same car, same years — which path costs less?</p>
+<section class="card"><div class="grid">
+<div><label>Car price ($)</label><input id="price" type="number" value="42000" min="0" step="1000"></div>
+<div><label>Lease payment ($ / month)</label><input id="leasepay" type="number" value="480" min="0" step="10"></div>
+<div><label>Lease due at signing ($)</label><input id="leasedown" type="number" value="3000" min="0" step="500"></div>
+<div><label>Loan rate (%)</label><input id="rate" type="number" value="7" min="0" step="0.5"></div>
+<div><label>Years compared</label><input id="years" type="number" value="6" min="1" max="12"></div>
+</div><div class="stats">
+<div class="stat"><b id="leasecost">$0</b><span>total lease cost</span></div>
+<div class="stat"><b id="buycost">$0</b><span>net buy cost</span></div>
+<div class="stat"><b id="verdict">—</b><span>cheaper option</span></div>
+</div></section>
+<div class='note'>Simplified estimate; excludes insurance, maintenance and taxes.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Leasing rents the steepest depreciation years repeatedly; buying and holding 8–10 years almost always wins on total cost. Leasing suits people who value a new car every three years, drive predictable miles, and can write off payments through a business. Watch mileage caps and wear charges.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Is leasing ever cheaper than buying?</h3><p class='body'>Occasionally with manufacturer-subsidized leases on slow-selling models — run the numbers each time.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/auto/car-loan-calculator.html'><span class='tag'>Auto</span><br><b>Car Loan Calculator</b><p>Calculate car loan payments including down payment, trade-in, sales tax and fees. See total interest before you visit the dealer.</p></a><a class='tool' href='/auto/mpg-calculator.html'><span class='tag'>Auto</span><br><b>MPG Calculator</b><p>Calculate your car&#x27;s real MPG from trip miles and gallons used, plus cost per mile.</p></a><a class='tool' href='/auto/ev-charging-cost-calculator.html'><span class='tag'>Auto</span><br><b>EV Charging Cost Calculator</b><p>Calculate EV charging cost per charge, per mile and per year, compared with gasoline.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const months=num('years')*12;
+const leases=Math.ceil(months/36);
+const leaseTotal=leases*num('leasedown')+num('leasepay')*months;
+const r=num('rate')/100/12,n=60;
+const pmt=num('price')*r/(1-Math.pow(1+r,-n));
+const paid=pmt*Math.min(months,n);
+let bal=num('price');
+for(let i=0;i<Math.min(months,n);i++)bal=bal*(1+r)-pmt;
+const value=num('price')*Math.pow(0.85,num('years'))*0.8;
+const buyNet=paid+Math.max(bal,0)-value;
+$('leasecost').textContent=fmt$(leaseTotal);
+$('buycost').textContent=fmt$(buyNet);
+$('verdict').textContent=leaseTotal<buyNet?'Lease':'Buy';}
+onInput(calc);</script>
+</body>
+</html>
