@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Percentage Change Calculator — Increase &amp; Decrease</title>
+<meta name="description" content="Calculate percentage increase or decrease between two values, with the difference.">
+<link rel="canonical" href="https://tools.starseateam.com/everyday/percentage-change-calculator.html">
+<meta property="og:title" content="Percentage Change Calculator — Increase &amp; Decrease">
+<meta property="og:description" content="Calculate percentage increase or decrease between two values, with the difference.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/everyday/percentage-change-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate percentage increase?", "acceptedAnswer": {"@type": "Answer", "text": "(New \u2212 old) \u00f7 old \u00d7 100."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Everyday › Percentage Change Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Percentage Change Calculator</h1>
+<p class="body">From old value to new value: percent change, done right.</p>
+<section class="card"><div class="grid">
+<div><label>Original value</label><input id="old" type="number" value="80" step="any"></div>
+<div><label>New value</label><input id="new" type="number" value="100" step="any"></div>
+</div><div class="stats">
+<div class="stat"><b id="change">0%</b><span>percentage change</span></div>
+<div class="stat"><b id="diff">0</b><span>difference</span></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Percentage change divides by the original value — that is why a 50% loss needs a 100% gain to recover. News reports routinely confuse percent change with percentage points: interest moving from 4% to 5% is +1 point but +25%.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How do I calculate percentage increase?</h3><p class='body'>(New − old) ÷ old × 100.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/everyday/unit-converter.html'><span class='tag'>Everyday</span><br><b>Unit Converter</b><p>Convert metric and imperial units instantly: miles/km, pounds/kg, Fahrenheit/Celsius, gallons/liters and more.</p></a><a class='tool' href='/everyday/days-between-dates.html'><span class='tag'>Everyday</span><br><b>Days Between Dates Calculator</b><p>Count days, weeks and business days between any two dates, or add days to a date.</p></a><a class='tool' href='/everyday/fuel-cost-calculator.html'><span class='tag'>Everyday</span><br><b>Fuel Cost Calculator</b><p>Calculate trip fuel cost from distance, MPG and gas price, plus cost per mile and monthly fuel spend.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const o=num('old'),n=num('new');
+$('change').textContent=o?fmtN((n-o)/Math.abs(o)*100,2)+'%':'—';
+$('diff').textContent=fmtN(n-o,2);}
+onInput(calc);</script>
+</body>
+</html>

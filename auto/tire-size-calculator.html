@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tire Size Calculator — Diameter, Circumference &amp; Speedometer</title>
+<meta name="description" content="Decode tire sizes and compare diameter and speedometer error between two sizes.">
+<link rel="canonical" href="https://tools.starseateam.com/auto/tire-size-calculator.html">
+<meta property="og:title" content="Tire Size Calculator — Diameter, Circumference &amp; Speedometer">
+<meta property="og:description" content="Decode tire sizes and compare diameter and speedometer error between two sizes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/auto/tire-size-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I put bigger tires on my car?", "acceptedAnswer": {"@type": "Answer", "text": "Within ~3% diameter usually works; beyond that, check clearance, gearing and speedometer recalibration."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Auto › Tire Size Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Tire Size Calculator</h1>
+<p class="body">What 225/65R17 means, and what changes when you swap sizes.</p>
+<section class="card"><div class="grid">
+<div><label>Current tire (e.g. 225/65R17)</label><input id="t1" type="text" value="225/65R17"></div>
+<div><label>New tire</label><input id="t2" type="text" value="235/60R18"></div>
+</div><div id="table"></div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>225 is tread width in mm, 65 is sidewall height as a percent of width, R17 is rim diameter in inches. Overall diameter drives speedometer and odometer accuracy, gearing and ABS behavior — stay within about 3% of stock.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Can I put bigger tires on my car?</h3><p class='body'>Within ~3% diameter usually works; beyond that, check clearance, gearing and speedometer recalibration.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/auto/car-loan-calculator.html'><span class='tag'>Auto</span><br><b>Car Loan Calculator</b><p>Calculate car loan payments including down payment, trade-in, sales tax and fees. See total interest before you visit the dealer.</p></a><a class='tool' href='/auto/mpg-calculator.html'><span class='tag'>Auto</span><br><b>MPG Calculator</b><p>Calculate your car&#x27;s real MPG from trip miles and gallons used, plus cost per mile.</p></a><a class='tool' href='/auto/ev-charging-cost-calculator.html'><span class='tag'>Auto</span><br><b>EV Charging Cost Calculator</b><p>Calculate EV charging cost per charge, per mile and per year, compared with gasoline.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function parse(s){const m=s.trim().match(/(\d+)\/(\d+)R(\d+)/i);
+if(!m)return null;const w=+m[1],ar=+m[2],rim=+m[3];
+const sidewall=w*ar/100/25.4;const diameter=rim+2*sidewall;
+return{w,ar,rim,diameter,circ:diameter*Math.PI};}
+function calc(){const a=parse($('t1').value),b=parse($('t2').value);
+if(!a||!b){$('table').innerHTML='<p class="body">Use format 225/65R17.</p>';return;}
+const diff=(b.diameter-a.diameter)/a.diameter*100;
+$('table').innerHTML='<table><tr><th></th><th>Current</th><th>New</th></tr>'
++'<tr><td>Diameter</td><td>'+fmtN(a.diameter,1)+' in</td><td>'+fmtN(b.diameter,1)+' in</td></tr>'
++'<tr><td>Circumference</td><td>'+fmtN(a.circ,1)+' in</td><td>'+fmtN(b.circ,1)+' in</td></tr>'
++'<tr><td>Speedometer at 60 mph</td><td>60.0</td><td>'+fmtN(60*(1+diff/100),1)+' actual</td></tr></table>'
++'<p class="body">Diameter change: <b>'+fmtN(diff,1)+'%</b> (keep within ±3%).</p>';}
+onInput(calc);</script>
+</body>
+</html>

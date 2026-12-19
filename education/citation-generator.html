@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Citation Generator — APA &amp; MLA Format</title>
+<meta name="description" content="Generate APA 7th and MLA 9th citations for books and websites from basic details.">
+<link rel="canonical" href="https://tools.starseateam.com/education/citation-generator.html">
+<meta property="og:title" content="Citation Generator — APA &amp; MLA Format">
+<meta property="og:description" content="Generate APA 7th and MLA 9th citations for books and websites from basic details.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/education/citation-generator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "APA or MLA \u2014 which do I use?", "acceptedAnswer": {"@type": "Answer", "text": "APA for social sciences and STEM; MLA for literature and humanities; Chicago for history."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Education › Citation Generator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Citation Generator</h1>
+<p class="body">APA and MLA citations without the style-guide archaeology.</p>
+<section class="card"><div class="grid">
+<div><label>Author last name</label><input id="last" type="text" value="Smith"></div>
+<div><label>Author first name</label><input id="first" type="text" value="Jane"></div>
+<div><label>Year</label><input id="year" type="number" value="2024"></div>
+<div><label>Title</label><input id="title" type="text" value="The Art of Research"></div>
+<div><label>Publisher / Website</label><input id="pub" type="text" value="Academic Press"></div>
+<div><label>URL (optional)</label><input id="url" type="text" value=""></div>
+</div>
+<p class="body"><b>APA 7th:</b> <span id="apa"></span></p>
+<p class="body"><b>MLA 9th:</b> <span id="mla"></span></p>
+</section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>APA puts the year early for scanning research recency; MLA foregrounds author and title for humanities. Titles are italicized in final documents — apply italics to the book or journal title when you paste. Always verify against your institution's style requirements.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>APA or MLA — which do I use?</h3><p class='body'>APA for social sciences and STEM; MLA for literature and humanities; Chicago for history.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/education/gpa-calculator.html'><span class='tag'>Education</span><br><b>GPA Calculator</b><p>Calculate semester GPA from course grades and credits, and combine it with your cumulative GPA.</p></a><a class='tool' href='/education/grade-calculator.html'><span class='tag'>Education</span><br><b>Grade Calculator</b><p>Calculate your weighted course grade from assignments, quizzes and exams with different weights.</p></a><a class='tool' href='/education/final-grade-calculator.html'><span class='tag'>Education</span><br><b>Final Grade Calculator</b><p>Work out the final exam score you need to reach your target course grade.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const last=$('last').value,first=$('first').value;
+const initial=first?first[0].toUpperCase()+'.':'';
+const title=$('title').value,year=$('year').value,pub=$('pub').value,url=$('url').value;
+$('apa').textContent=last+', '+initial+' ('+year+'). '+title+'. '+pub+'.'+(url?' '+url:'');
+$('mla').textContent=last+', '+first+'. '+title+'. '+pub+', '+year+'.'+(url?' '+url+'.':'');}
+onInput(calc);</script>
+</body>
+</html>

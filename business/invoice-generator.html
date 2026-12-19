@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invoice Generator — Free Printable Invoice</title>
+<meta name="description" content="Create a clean invoice with line items, tax and totals, then print or save as PDF.">
+<link rel="canonical" href="https://tools.starseateam.com/business/invoice-generator.html">
+<meta property="og:title" content="Invoice Generator — Free Printable Invoice">
+<meta property="og:description" content="Create a clean invoice with line items, tax and totals, then print or save as PDF.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/business/invoice-generator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What payment terms should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Net 15 or Net 30 is standard; offering a small early-payment discount can pull cash forward."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Business › Invoice Generator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Invoice Generator</h1>
+<p class="body">Fill it in, print to PDF, send it. Nothing leaves your browser.</p>
+<section class="card"><div class="grid">
+<div><label>Your business</label><input id="from" type="text" value="Your Business LLC"></div>
+<div><label>Bill to</label><input id="to" type="text" value="Client Name"></div>
+<div><label>Invoice #</label><input id="num" type="text" value="1001"></div>
+<div><label>Tax rate (%)</label><input id="tax" type="number" value="0" min="0" step="0.25"></div>
+</div>
+<label style="margin-top:14px">Line items (description, quantity, price — one per line)</label>
+<textarea id="items" rows="5" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fffdf5;font-size:15px">Web design, 10, 75
+Hosting setup, 1, 120
+Logo revisions, 3, 50</textarea>
+<div id="preview" class="body" style="margin-top:18px"></div>
+<button class="cta" onclick="window.print()">Print / Save PDF</button>
+</section>
+<div class='note'>Runs locally — your client data never leaves your device.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>A professional invoice states who, what, how much, invoice number, date and payment terms (Net 15/30). Number invoices sequentially — gaps look sloppy at tax time. For freelancers, sending the invoice the day work completes measurably speeds payment.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What payment terms should I use?</h3><p class='body'>Net 15 or Net 30 is standard; offering a small early-payment discount can pull cash forward.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/business/profit-margin-calculator.html'><span class='tag'>Business</span><br><b>Profit Margin Calculator</b><p>Calculate profit margin, markup and the selling price needed for any target margin.</p></a><a class='tool' href='/business/break-even-calculator.html'><span class='tag'>Business</span><br><b>Break-Even Calculator</b><p>Calculate break-even units and revenue from fixed costs, price and variable cost per unit.</p></a><a class='tool' href='/business/youtube-money-calculator.html'><span class='tag'>Business</span><br><b>YouTube Money Calculator</b><p>Estimate YouTube ad revenue from monthly views and RPM by niche, plus sponsorship value.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const rows=$('items').value.trim().split('\n').filter(Boolean).map(l=>{
+const parts=l.split(',').map(s=>s.trim());
+const qty=parseFloat(parts[parts.length-2])||1;
+const price=parseFloat(parts[parts.length-1])||0;
+const desc=parts.slice(0,-2).join(', ')||parts[0];
+return{desc,qty,price,total:qty*price};});
+const sub=rows.reduce((a,r)=>a+r.total,0);
+const tax=sub*num('tax')/100;
+$('preview').innerHTML='<h2 style="margin:0">Invoice #'+$('num').value+'</h2>'
++'<p>From: <b>'+$('from').value+'</b><br>Bill to: <b>'+$('to').value+'</b><br>Date: '+new Date().toLocaleDateString()+'</p>'
++'<table><tr><th>Description</th><th>Qty</th><th>Price</th><th>Total</th></tr>'
++rows.map(r=>'<tr><td>'+r.desc+'</td><td>'+r.qty+'</td><td>'+fmt$2(r.price)+'</td><td>'+fmt$2(r.total)+'</td></tr>').join('')
++'<tr><td colspan="3">Subtotal</td><td>'+fmt$2(sub)+'</td></tr>'
++'<tr><td colspan="3">Tax</td><td>'+fmt$2(tax)+'</td></tr>'
++'<tr><td colspan="3"><b>Total due</b></td><td><b>'+fmt$2(sub+tax)+'</b></td></tr></table>';}
+onInput(calc);</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sleep Debt Calculator — Weekly Deficit &amp; Recovery</title>
+<meta name="description" content="Calculate weekly sleep debt against your needed hours and how to repay it.">
+<link rel="canonical" href="https://tools.starseateam.com/health/sleep-debt-calculator.html">
+<meta property="og:title" content="Sleep Debt Calculator — Weekly Deficit &amp; Recovery">
+<meta property="og:description" content="Calculate weekly sleep debt against your needed hours and how to repay it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/health/sleep-debt-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can you catch up on sleep?", "acceptedAnswer": {"@type": "Answer", "text": "Partially. Extra weekend sleep helps alertness but does not fully reverse metabolic effects of a short week."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Health › Sleep Debt Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Sleep Debt Calculator</h1>
+<p class="body">The gap between sleep you need and sleep you got, added up.</p>
+<section class="card"><div class="grid">
+<div><label>Sleep needed (hours / night)</label><input id="need" type="number" value="8" min="5" max="12" step="0.5"></div>
+<div><label>Weeknight sleep (hours)</label><input id="weeknight" type="number" value="6.5" min="0" max="14" step="0.5"></div>
+<div><label>Weekend sleep (hours)</label><input id="weekend" type="number" value="9" min="0" max="14" step="0.5"></div>
+</div><div class="stats">
+<div class="stat"><b id="debt">0 h</b><span>weekly sleep debt</span></div>
+<div class="stat"><b id="avg">0 h</b><span>average / night</span></div>
+<div class="stat"><b id="verdict">—</b><span>assessment</span></div>
+</div></section>
+<div class='note'>This tool shows general information from standard formulas. It is not medical advice and does not diagnose or treat anything. For personal health decisions, talk to a qualified professional.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Weekend catch-up sleep repays only part of the debt and shifts your circadian rhythm (social jet lag). Research links chronic short sleep to impaired glucose tolerance, appetite hormones and reaction time comparable to alcohol. The fix is boring: earlier lights-out on weeknights.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Can you catch up on sleep?</h3><p class='body'>Partially. Extra weekend sleep helps alertness but does not fully reverse metabolic effects of a short week.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/health/bmi-calculator.html'><span class='tag'>Health</span><br><b>BMI Calculator</b><p>Calculate your BMI from height and weight and see the standard WHO category ranges. Free and private — nothing is uploaded.</p></a><a class='tool' href='/health/calorie-calculator.html'><span class='tag'>Health</span><br><b>Calorie Calculator (TDEE)</b><p>Estimate daily calorie needs (TDEE) from age, sex, height, weight and activity level using the Mifflin-St Jeor equation.</p></a><a class='tool' href='/health/ideal-weight-calculator.html'><span class='tag'>Health</span><br><b>Ideal Weight Calculator</b><p>See the healthy weight range for your height from BMI 18.5–24.9, plus common formula estimates.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const total=num('weeknight')*5+num('weekend')*2;
+const debt=num('need')*7-total;
+$('debt').textContent=fmtN(Math.max(debt,0),1)+' h';
+$('avg').textContent=fmtN(total/7,1)+' h';
+$('verdict').textContent=debt<=0?'Fully rested':debt<3?'Mild debt':debt<7?'Significant debt':'Severe debt';}
+onInput(calc);</script>
+</body>
+</html>

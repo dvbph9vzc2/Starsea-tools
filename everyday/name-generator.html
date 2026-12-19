@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Random Name Generator — Names for Characters &amp; Babies</title>
+<meta name="description" content="Generate random first and last name combinations for characters, stories and brainstorming.">
+<link rel="canonical" href="https://tools.starseateam.com/everyday/name-generator.html">
+<meta property="og:title" content="Random Name Generator — Names for Characters &amp; Babies">
+<meta property="og:description" content="Generate random first and last name combinations for characters, stories and brainstorming.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/everyday/name-generator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I pick a character name?", "acceptedAnswer": {"@type": "Answer", "text": "Match era and culture, vary name lengths across the cast, and avoid near-identical names that confuse readers."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Everyday › Random Name Generator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Random Name Generator</h1>
+<p class="body">Names for characters, usernames, pets and daydreams.</p>
+<section class="card"><div class="grid">
+<div><label>How many</label><input id="count" type="number" value="10" min="1" max="100"></div>
+<div><label>Style</label><select id="style">
+<option value="classic">Classic</option><option value="modern">Modern</option><option value="fantasy">Fantasy</option></select></div>
+</div>
+<button class="cta" id="gen" style="margin:16px 0">Generate names</button>
+<div id="out" class="body"></div>
+</section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Writers use name generators to break the blank-page freeze; the right name often arrives with a personality attached. For babies, say candidates aloud with the surname, check initials, and search the full name before committing.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How do I pick a character name?</h3><p class='body'>Match era and culture, vary name lengths across the cast, and avoid near-identical names that confuse readers.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/everyday/unit-converter.html'><span class='tag'>Everyday</span><br><b>Unit Converter</b><p>Convert metric and imperial units instantly: miles/km, pounds/kg, Fahrenheit/Celsius, gallons/liters and more.</p></a><a class='tool' href='/everyday/days-between-dates.html'><span class='tag'>Everyday</span><br><b>Days Between Dates Calculator</b><p>Count days, weeks and business days between any two dates, or add days to a date.</p></a><a class='tool' href='/everyday/fuel-cost-calculator.html'><span class='tag'>Everyday</span><br><b>Fuel Cost Calculator</b><p>Calculate trip fuel cost from distance, MPG and gas price, plus cost per mile and monthly fuel spend.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>const SETS={
+classic:{f:['James','Mary','John','Patricia','Robert','Jennifer','Michael','Linda','William','Elizabeth','David','Barbara','Richard','Susan','Joseph','Jessica','Thomas','Sarah','Charles','Karen'],
+l:['Smith','Johnson','Williams','Brown','Jones','Garcia','Miller','Davis','Rodriguez','Martinez','Hernandez','Lopez','Gonzalez','Wilson','Anderson','Taylor','Moore','Jackson','Martin','Lee']},
+modern:{f:['Liam','Emma','Noah','Olivia','Oliver','Ava','Elijah','Sophia','Mateo','Isabella','Lucas','Mia','Levi','Harper','Ezra','Luna','Asher','Ella','James','Grace'],
+l:['Carter','Bennett','Hayes','Brooks','Reed','Coleman','Barnes','Ross','Kelly','Price','Long','Patterson','Hughes','Flores','Washington','Butler','Simmons','Foster','Gonzales','Bryant']},
+fantasy:{f:['Aeliana','Thorne','Seraphina','Kael','Lyra','Dorian','Elowen','Ronan','Isolde','Caspian','Freya','Orion','Selene','Alaric','Rowan','Thalia','Emrys','Vesper','Lucian','Aurora'],
+l:['Stormwind','Nightshade','Ravencrest','Emberfall','Thornwood','Silverleaf','Duskbane','Starweaver','Ironhold','Mistral','Ashworth','Winterbourne','Goldmane','Shadowmere','Brightblade','Frostwhisper','Stonehelm','Wildhart','Moonbrook','Firebrand']}};
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function gen(){const set=SETS[$('style').value];let html='';
+for(let i=0;i<num('count');i++)html+='<p>'+pick(set.f)+' '+pick(set.l)+'</p>';
+$('out').innerHTML=html;}
+$('gen').addEventListener('click',gen);onInput(gen);</script>
+</body>
+</html>
