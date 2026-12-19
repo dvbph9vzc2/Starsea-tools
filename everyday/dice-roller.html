@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dice Roller — Roll Any Dice, D6 to D100</title>
+<meta name="description" content="Roll virtual dice: any count, any sides, with totals for tabletop games.">
+<link rel="canonical" href="https://tools.starseateam.com/everyday/dice-roller.html">
+<meta property="og:title" content="Dice Roller — Roll Any Dice, D6 to D100">
+<meta property="og:description" content="Roll virtual dice: any count, any sides, with totals for tabletop games.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/everyday/dice-roller.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are the odds of rolling a 7 with two dice?", "acceptedAnswer": {"@type": "Answer", "text": "6 of 36 combinations, about 16.7% \u2014 the most likely total."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Everyday › Dice Roller</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Dice Roller</h1>
+<p class="body">D6, D20, D100 — tabletop dice without hunting under the couch.</p>
+<section class="card"><div class="grid">
+<div><label>Number of dice</label><input id="count" type="number" value="2" min="1" max="100"></div>
+<div><label>Sides per die</label><select id="sides">
+<option>4</option><option selected>6</option><option>8</option><option>10</option>
+<option>12</option><option>20</option><option>100</option></select></div>
+<div><label>Modifier (+/-)</label><input id="mod" type="number" value="0"></div>
+</div>
+<p style="font-size:30px;font-weight:700;text-align:center;margin:20px 0" id="out">🎲</p>
+<button class="cta" id="roll" style="width:100%">Roll</button>
+</section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Dice notation like 2d6+3 means roll two six-sided dice and add 3. Sums of multiple dice cluster around the average (7 for 2d6) — that bell curve is why tabletop systems use them for skill checks.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What are the odds of rolling a 7 with two dice?</h3><p class='body'>6 of 36 combinations, about 16.7% — the most likely total.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/everyday/unit-converter.html'><span class='tag'>Everyday</span><br><b>Unit Converter</b><p>Convert metric and imperial units instantly: miles/km, pounds/kg, Fahrenheit/Celsius, gallons/liters and more.</p></a><a class='tool' href='/everyday/days-between-dates.html'><span class='tag'>Everyday</span><br><b>Days Between Dates Calculator</b><p>Count days, weeks and business days between any two dates, or add days to a date.</p></a><a class='tool' href='/everyday/fuel-cost-calculator.html'><span class='tag'>Everyday</span><br><b>Fuel Cost Calculator</b><p>Calculate trip fuel cost from distance, MPG and gas price, plus cost per mile and monthly fuel spend.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function rollOne(sides){const buf=new Uint32Array(1);
+const limit=Math.floor(4294967296/sides)*sides;
+do{crypto.getRandomValues(buf);}while(buf[0]>=limit);
+return buf[0]%sides+1;}
+$('roll').addEventListener('click',()=>{
+const sides=parseInt($('sides').value),count=num('count');
+const rolls=Array.from({length:count},()=>rollOne(sides));
+const total=rolls.reduce((a,b)=>a+b,0)+num('mod');
+$('out').textContent=rolls.join(' + ')+(num('mod')?' '+(num('mod')>0?'+':'')+num('mod'):'')+' = '+total;});</script>
+</body>
+</html>

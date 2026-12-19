@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roman Numeral Converter — Numbers to Roman &amp; Back</title>
+<meta name="description" content="Convert numbers to Roman numerals and Roman numerals back to numbers, up to 3999.">
+<link rel="canonical" href="https://tools.starseateam.com/dev/roman-numeral-converter.html">
+<meta property="og:title" content="Roman Numeral Converter — Numbers to Roman &amp; Back">
+<meta property="og:description" content="Convert numbers to Roman numerals and Roman numerals back to numbers, up to 3999.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/dev/roman-numeral-converter.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is 4 written IV not IIII?", "acceptedAnswer": {"@type": "Answer", "text": "Subtractive notation became standard to shorten numbers \u2014 though clock faces traditionally still use IIII."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Dev Tools › Roman Numeral Converter</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Roman Numeral Converter</h1>
+<p class="body">Both directions, with the subtractive rules (IV, IX, XL) handled correctly.</p>
+<section class="card"><div class="grid">
+<div><label>Number (1–3999)</label><input id="num" type="number" value="2026" min="1" max="3999"></div>
+<div><label>Roman numeral</label><input id="roman" type="text" value="MMXXVI"></div>
+</div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Roman numerals add symbols left to right, except when a smaller symbol precedes a larger one (IV = 4, IX = 9, XL = 40, CM = 900). There is no zero, and standard form stops at 3999 (MMMCMXCIX). Super Bowl numbering and copyright years keep the system alive.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Why is 4 written IV not IIII?</h3><p class='body'>Subtractive notation became standard to shorten numbers — though clock faces traditionally still use IIII.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/dev/json-formatter.html'><span class='tag'>Dev Tools</span><br><b>JSON Formatter &amp; Validator</b><p>Format, validate and minify JSON in your browser. Nothing is sent to a server.</p></a><a class='tool' href='/dev/base64-encode-decode.html'><span class='tag'>Dev Tools</span><br><b>Base64 Encode / Decode</b><p>Encode text to Base64 or decode Base64 back to text, with full Unicode support, in your browser.</p></a><a class='tool' href='/dev/uuid-generator.html'><span class='tag'>Dev Tools</span><br><b>UUID Generator</b><p>Generate random version 4 UUIDs in bulk using a cryptographically secure source, in your browser.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>const TABLE=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
+function toRoman(n){let out='';for(const[v,s]of TABLE){while(n>=v){out+=s;n-=v;}}return out;}
+function fromRoman(s){const vals={I:1,V:5,X:10,L:50,C:100,D:500,M:1000};let total=0;
+for(let i=0;i<s.length;i++){const cur=vals[s[i]],next=vals[s[i+1]]||0;
+total+=cur<next?-cur:cur;}return total;}
+$('num').addEventListener('input',()=>{const n=Math.round(num('num'));
+if(n>=1&&n<=3999)$('roman').value=toRoman(n);});
+$('roman').addEventListener('input',()=>{const s=$('roman').value.toUpperCase().replace(/[^IVXLCDM]/g,'');
+if(s)$('num').value=fromRoman(s);});</script>
+</body>
+</html>

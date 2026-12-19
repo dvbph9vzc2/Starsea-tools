@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Remove Duplicate Lines — Dedupe Lists Instantly</title>
+<meta name="description" content="Remove duplicate lines from any list, keeping first occurrences, with sort options.">
+<link rel="canonical" href="https://tools.starseateam.com/dev/remove-duplicate-lines.html">
+<meta property="og:title" content="Remove Duplicate Lines — Dedupe Lists Instantly">
+<meta property="og:description" content="Remove duplicate lines from any list, keeping first occurrences, with sort options.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/dev/remove-duplicate-lines.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my list uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 everything runs in your browser."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Dev Tools › Remove Duplicate Lines</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Remove Duplicate Lines</h1>
+<p class="body">Clean a list: duplicates out, order preserved.</p>
+<section class="card">
+<label>Your list (one item per line)</label>
+<textarea id="input" rows="8" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fffdf5;font-size:15px">apple
+banana
+apple
+cherry
+banana
+date</textarea>
+<div class="grid" style="margin-top:12px"><div><label>Sort result</label>
+<select id="sort"><option value="0">Keep original order</option><option value="1">Alphabetical</option></select></div></div>
+<label style="margin-top:14px">Deduped list</label>
+<textarea id="output" rows="8" readonly style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#f8fafc;font-size:15px"></textarea>
+<p class="body" id="stats"></p>
+</section>
+<div class='note'>Runs locally in your browser.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Comparison is exact after trimming whitespace — 'Apple' and 'apple' count as different. For email lists, lowercase everything first with a case converter, then dedupe.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Is my list uploaded?</h3><p class='body'>No — everything runs in your browser.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/dev/json-formatter.html'><span class='tag'>Dev Tools</span><br><b>JSON Formatter &amp; Validator</b><p>Format, validate and minify JSON in your browser. Nothing is sent to a server.</p></a><a class='tool' href='/dev/base64-encode-decode.html'><span class='tag'>Dev Tools</span><br><b>Base64 Encode / Decode</b><p>Encode text to Base64 or decode Base64 back to text, with full Unicode support, in your browser.</p></a><a class='tool' href='/dev/uuid-generator.html'><span class='tag'>Dev Tools</span><br><b>UUID Generator</b><p>Generate random version 4 UUIDs in bulk using a cryptographically secure source, in your browser.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const lines=$('input').value.split('\n').map(s=>s.trim()).filter(Boolean);
+let uniq=[...new Set(lines)];
+if($('sort').value==='1')uniq.sort();
+$('output').value=uniq.join('\n');
+$('stats').textContent=lines.length+' lines in, '+uniq.length+' unique, '+(lines.length-uniq.length)+' duplicates removed.';}
+onInput(calc);</script>
+</body>
+</html>

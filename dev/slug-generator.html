@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slug Generator — URL-Friendly Slugs From Any Title</title>
+<meta name="description" content="Turn titles into clean URL slugs: lowercase, hyphens, no special characters.">
+<link rel="canonical" href="https://tools.starseateam.com/dev/slug-generator.html">
+<meta property="og:title" content="Slug Generator — URL-Friendly Slugs From Any Title">
+<meta property="og:description" content="Turn titles into clean URL slugs: lowercase, hyphens, no special characters.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/dev/slug-generator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should slugs include stop words like 'the'?", "acceptedAnswer": {"@type": "Answer", "text": "Removing them shortens URLs with no SEO downside; keep them only if readability suffers."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Dev Tools › Slug Generator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Slug Generator</h1>
+<p class="body">Paste a title, get the URL slug your CMS wishes you had typed.</p>
+<section class="card">
+<label>Title</label>
+<input id="title" type="text" value="10 Best Tips for SEO in 2026!" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fffdf5;font-size:16px">
+<div class="stats"><div class="stat"><b id="slug" style="word-break:break-all">—</b><span>slug</span></div></div>
+</section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Good slugs are short, keyword-bearing and stable — changing a slug after publishing breaks links unless you redirect. Accented characters are transliterated (é becomes e) so URLs stay clean ASCII.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Should slugs include stop words like &#x27;the&#x27;?</h3><p class='body'>Removing them shortens URLs with no SEO downside; keep them only if readability suffers.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/dev/json-formatter.html'><span class='tag'>Dev Tools</span><br><b>JSON Formatter &amp; Validator</b><p>Format, validate and minify JSON in your browser. Nothing is sent to a server.</p></a><a class='tool' href='/dev/base64-encode-decode.html'><span class='tag'>Dev Tools</span><br><b>Base64 Encode / Decode</b><p>Encode text to Base64 or decode Base64 back to text, with full Unicode support, in your browser.</p></a><a class='tool' href='/dev/uuid-generator.html'><span class='tag'>Dev Tools</span><br><b>UUID Generator</b><p>Generate random version 4 UUIDs in bulk using a cryptographically secure source, in your browser.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const s=$('title').value.toLowerCase()
+.normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+.replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+$('slug').textContent=s||'—';}
+onInput(calc);</script>
+</body>
+</html>

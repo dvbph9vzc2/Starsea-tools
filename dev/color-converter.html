@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Color Converter — HEX, RGB &amp; HSL With Preview</title>
+<meta name="description" content="Convert colors between HEX, RGB and HSL with a live preview swatch.">
+<link rel="canonical" href="https://tools.starseateam.com/dev/color-converter.html">
+<meta property="og:title" content="Color Converter — HEX, RGB &amp; HSL With Preview">
+<meta property="og:description" content="Convert colors between HEX, RGB and HSL with a live preview swatch.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/dev/color-converter.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between RGB and HSL?", "acceptedAnswer": {"@type": "Answer", "text": "RGB mixes light channels; HSL describes color as hue angle, saturation and lightness \u2014 easier for humans to adjust."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Dev Tools › Color Converter</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Color Converter</h1>
+<p class="body">HEX, RGB and HSL side by side, with a live swatch.</p>
+<section class="card"><div class="grid">
+<div><label>Color</label><input id="picker" type="color" value="#2563eb" style="height:48px;width:100%"></div>
+<div><label>HEX</label><input id="hex" type="text" value="#2563eb"></div>
+</div><div class="stats">
+<div class="stat"><b id="rgb">—</b><span>RGB</span></div>
+<div class="stat"><b id="hsl">—</b><span>HSL</span></div>
+</div><div id="swatch" style="height:90px;border-radius:12px;margin-top:16px"></div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>HEX and RGB describe the same sRGB color; HSL separates hue from lightness, which makes generating tints and shades intuitive — keep hue and saturation, vary lightness. For accessible text, check contrast ratio against the background (4.5:1 minimum for body text).</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What is the difference between RGB and HSL?</h3><p class='body'>RGB mixes light channels; HSL describes color as hue angle, saturation and lightness — easier for humans to adjust.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/dev/json-formatter.html'><span class='tag'>Dev Tools</span><br><b>JSON Formatter &amp; Validator</b><p>Format, validate and minify JSON in your browser. Nothing is sent to a server.</p></a><a class='tool' href='/dev/base64-encode-decode.html'><span class='tag'>Dev Tools</span><br><b>Base64 Encode / Decode</b><p>Encode text to Base64 or decode Base64 back to text, with full Unicode support, in your browser.</p></a><a class='tool' href='/dev/uuid-generator.html'><span class='tag'>Dev Tools</span><br><b>UUID Generator</b><p>Generate random version 4 UUIDs in bulk using a cryptographically secure source, in your browser.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function render(hex){const m=hex.match(/^#?([0-9a-f]{6})$/i);if(!m)return;
+const n=parseInt(m[1],16),r=n>>16&255,g=n>>8&255,b=n&255;
+$('rgb').textContent='rgb('+r+', '+g+', '+b+')';
+const mx=Math.max(r,g,b)/255,mn=Math.min(r,g,b)/255;let h=0;
+const l=(mx+mn)/2,d=mx-mn;
+if(d){const s=l>0.5?d/(2-mx-mn):d/(mx+mn);
+if(mx===r/255)h=((g-b)/255/d+(g<b?6:0));else if(mx===g/255)h=(b-r)/255/d+2;else h=(r-g)/255/d+4;
+h*=60;$('hsl').textContent='hsl('+Math.round(h)+', '+Math.round(s*100)+'%, '+Math.round(l*100)+'%)';}
+else $('hsl').textContent='hsl(0, 0%, '+Math.round(l*100)+'%)';
+$('swatch').style.background='#'+m[1];}
+$('picker').addEventListener('input',()=>{$('hex').value=$('picker').value;render($('picker').value);});
+$('hex').addEventListener('input',()=>{render($('hex').value);
+if(/^#[0-9a-f]{6}$/i.test($('hex').value))$('picker').value=$('hex').value;});
+render('#2563eb');</script>
+</body>
+</html>

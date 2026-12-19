@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Typing Speed Test — Words Per Minute (WPM)</title>
+<meta name="description" content="Test your typing speed and accuracy in 60 seconds with a standard passage.">
+<link rel="canonical" href="https://tools.starseateam.com/education/typing-speed-test.html">
+<meta property="og:title" content="Typing Speed Test — Words Per Minute (WPM)">
+<meta property="og:description" content="Test your typing speed and accuracy in 60 seconds with a standard passage.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/education/typing-speed-test.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a good typing speed?", "acceptedAnswer": {"@type": "Answer", "text": "60 WPM is solid professional speed; 80+ is fast."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Education › Typing Speed Test</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Typing Speed Test</h1>
+<p class="body">Type the passage. Sixty seconds, honest WPM and accuracy.</p>
+<section class="card">
+<p class="body" id="passage" style="font-size:19px;line-height:1.7"></p>
+<textarea id="input" rows="4" placeholder="Start typing here..." style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fffdf5;font-size:17px"></textarea>
+<div class="stats">
+<div class="stat"><b id="wpm">—</b><span>WPM</span></div>
+<div class="stat"><b id="acc">—</b><span>accuracy</span></div>
+<div class="stat"><b id="time">60</b><span>seconds left</span></div>
+</div>
+<button class="cta" id="reset" style="background:#e2e8f0;color:#334155">New passage</button>
+</section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Average typing speed is about 40 WPM; office professionals reach 60–80; competitive typists exceed 120. Accuracy counts double: errors cost correction time, so 60 WPM at 98% beats 75 WPM at 90% in real work.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What is a good typing speed?</h3><p class='body'>60 WPM is solid professional speed; 80+ is fast.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/education/gpa-calculator.html'><span class='tag'>Education</span><br><b>GPA Calculator</b><p>Calculate semester GPA from course grades and credits, and combine it with your cumulative GPA.</p></a><a class='tool' href='/education/grade-calculator.html'><span class='tag'>Education</span><br><b>Grade Calculator</b><p>Calculate your weighted course grade from assignments, quizzes and exams with different weights.</p></a><a class='tool' href='/education/final-grade-calculator.html'><span class='tag'>Education</span><br><b>Final Grade Calculator</b><p>Work out the final exam score you need to reach your target course grade.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Estimates only — not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>const TEXTS=[
+'The quick brown fox jumps over the lazy dog while the sun rises over the quiet harbor and fishing boats drift slowly toward the open sea.',
+'Practice makes progress. Every day you sit down and type with focus, your fingers learn the keyboard a little better than they did yesterday.',
+'Good tools disappear into the work. When the interface is fast and honest, people finish what they came to do and leave with a smile.'];
+let target='',start=null,timer=null;
+function reset(){target=TEXTS[Math.floor(Math.random()*TEXTS.length)];
+$('passage').textContent=target;$('input').value='';
+$('wpm').textContent='—';$('acc').textContent='—';$('time').textContent='60';
+start=null;clearInterval(timer);}
+$('input').addEventListener('input',()=>{
+if(!start){start=Date.now();
+timer=setInterval(()=>{const left=60-Math.floor((Date.now()-start)/1000);
+$('time').textContent=Math.max(left,0);
+if(left<=0){clearInterval(timer);$('input').disabled=true;}},250);}
+const typed=$('input').value;
+let correct=0;for(let i=0;i<typed.length;i++)if(typed[i]===target[i])correct++;
+const mins=(Date.now()-start)/60000;
+if(mins>0.05){$('wpm').textContent=fmtN(correct/5/mins);
+$('acc').textContent=typed.length?fmtN(correct/typed.length*100)+' %':'—';}
+if(typed.length>=target.length){clearInterval(timer);}});
+$('reset').addEventListener('click',()=>{$('input').disabled=false;reset();});
+reset();</script>
+</body>
+</html>
