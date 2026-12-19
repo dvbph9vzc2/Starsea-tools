@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wet Bulb Temperature Calculator — Heat Stress Estimate</title>
+<meta name="description" content="Estimate wet-bulb temperature from air temperature and humidity using the Stull approximation, with context for heat-stress thresholds.">
+<link rel="canonical" href="https://tools.starseateam.com/weather/wet-bulb-temperature-calculator.html">
+<meta property="og:title" content="Wet Bulb Temperature Calculator — Heat Stress Estimate">
+<meta property="og:description" content="Estimate wet-bulb temperature from air temperature and humidity using the Stull approximation, with context for heat-stress thresholds.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/weather/wet-bulb-temperature-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the wet bulb at 30\u00b0C and 50% humidity?", "acceptedAnswer": {"@type": "Answer", "text": "About 22.3\u00b0C by the Stull approximation."}}, {"@type": "Question", "name": "How is wet bulb different from heat index?", "acceptedAnswer": {"@type": "Answer", "text": "Heat index estimates how hot it feels; wet bulb is a physical temperature measured with a wetted thermometer, used in heat-stress science."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a><a href="/#weather">Weather</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Weather & Science › Wet Bulb Temperature Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Wet Bulb Temperature Calculator</h1>
+<p class="body">Wet-bulb temperature combines heat and humidity into the lowest temperature a sweating body can cool to. It is the number behind heat-stress research headlines.</p>
+<section class="card"><div class="grid">
+<div><label>Air temperature (°C)</label><input id="t" type="number" value="30" step="0.5"></div>
+<div><label>Relative humidity (%)</label><input id="rh" type="number" value="50" min="0" max="100" step="1"></div>
+</div><div class="stats">
+<div class="stat"><b id="wb">—</b><span>wet bulb (°C, estimate)</span></div>
+<div class="stat"><b id="wbf">—</b><span>wet bulb (°F)</span></div>
+<div class="stat"><b id="dp">—</b><span>dew point (°C)</span></div>
+</div></section>
+<div class='note'>Estimate from the stated formula and assumptions — actual conditions vary with sun, wind, terrain and measurement. General information only, not a safety or medical judgment.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: the Stull (2011) empirical approximation, accurate to roughly ±1°C for typical conditions; it assumes standard sea-level pressure. Research context: a wet-bulb temperature near 35°C is the theoretical limit for human heat dissipation at rest in shade, and recent studies put practical danger lower for many people. This page reports the number only — it is not a personal safety assessment, which also depends on sun, wind, exertion and acclimatization.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What is the wet bulb at 30°C and 50% humidity?</h3><p class='body'>About 22.3°C by the Stull approximation.</p><h3>How is wet bulb different from heat index?</h3><p class='body'>Heat index estimates how hot it feels; wet bulb is a physical temperature measured with a wetted thermometer, used in heat-stress science.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/weather/heat-index-calculator.html'><span class='tag'>Weather & Science</span><br><b>Heat Index Calculator</b><p>Calculate the NOAA heat index (feels-like temperature) from air temperature and relative humidity using the Rothfusz regression.</p></a><a class='tool' href='/weather/dew-point-calculator.html'><span class='tag'>Weather & Science</span><br><b>Dew Point Calculator</b><p>Calculate dew point from air temperature and relative humidity with the Magnus formula, in Celsius and Fahrenheit.</p></a><a class='tool' href='/weather/lightning-distance-calculator.html'><span class='tag'>Weather & Science</span><br><b>Lightning Distance Calculator</b><p>Estimate how far away lightning struck from the seconds between the flash and thunder, using the speed of sound.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const T=num('t'),R=Math.min(100,Math.max(0,num('rh')));
+const wb=T*Math.atan(0.151977*Math.sqrt(R+8.313659))+Math.atan(T+R)-Math.atan(R-1.676331)+0.00391838*Math.pow(R,1.5)*Math.atan(0.023101*R)-4.686035;
+const a=17.625,b=243.04,g=Math.log(Math.max(R,1)/100)+a*T/(b+T);
+$('wb').textContent=fmtN(wb,1);$('wbf').textContent=fmtN(wb*9/5+32,1);$('dp').textContent=fmtN(b*g/(a-g),1);}
+onInput(calc);</script>
+</body>
+</html>

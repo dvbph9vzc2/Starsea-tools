@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Air Pressure Converter — hPa, inHg, mmHg, psi, atm</title>
+<meta name="description" content="Convert barometric pressure between hectopascals, inches of mercury, millimeters of mercury, psi and atmospheres.">
+<link rel="canonical" href="https://tools.starseateam.com/weather/air-pressure-converter.html">
+<meta property="og:title" content="Air Pressure Converter — hPa, inHg, mmHg, psi, atm">
+<meta property="og:description" content="Convert barometric pressure between hectopascals, inches of mercury, millimeters of mercury, psi and atmospheres.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/weather/air-pressure-converter.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is 29.92 inHg in hPa?", "acceptedAnswer": {"@type": "Answer", "text": "1,013.25 hPa \u2014 standard sea-level pressure, one atmosphere."}}, {"@type": "Question", "name": "Why do US reports use inHg while Europe uses hPa?", "acceptedAnswer": {"@type": "Answer", "text": "Convention: US aviation and weather kept inches of mercury from barometer tradition; most of the world reports hectopascals (identical to millibars)."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a><a href="/#weather">Weather</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Weather & Science › Air Pressure Converter</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Air Pressure Converter</h1>
+<p class="body">Weather reports, altimeters and tire gauges each use different pressure units. Convert between the common ones here.</p>
+<section class="card"><div class="grid">
+<div><label>Pressure</label><input id="v" type="number" value="1013.25" step="0.1"></div>
+<div><label>Unit</label><select id="unit"><option value="hpa">hPa (millibar)</option><option value="inhg">inHg</option><option value="mmhg">mmHg (torr)</option><option value="psi">psi</option><option value="atm">atm</option><option value="kpa">kPa</option></select></div>
+</div><div class="stats">
+<div class="stat"><b id="hpa">—</b><span>hPa</span></div>
+<div class="stat"><b id="inhg">—</b><span>inHg</span></div>
+<div class="stat"><b id="mmhg">—</b><span>mmHg</span></div>
+<div class="stat"><b id="psi">—</b><span>psi</span></div>
+<div class="stat"><b id="atm">—</b><span>atm</span></div>
+</div></section>
+<div class='note'>Estimate from the stated formula and assumptions — actual conditions vary with sun, wind, terrain and measurement. General information only, not a safety or medical judgment.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: everything converts through hectopascals with the standard factors — 1 inHg = 33.8639 hPa, 1 mmHg = 1.33322 hPa, 1 psi = 68.9476 hPa, 1 atm = 1,013.25 hPa exactly. Standard sea-level pressure is 1,013.25 hPa (29.92 inHg); typical weather systems range roughly 980–1,040 hPa at sea level. Station pressure falls about 1 hPa per 8–9 meters of altitude near the ground.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What is 29.92 inHg in hPa?</h3><p class='body'>1,013.25 hPa — standard sea-level pressure, one atmosphere.</p><h3>Why do US reports use inHg while Europe uses hPa?</h3><p class='body'>Convention: US aviation and weather kept inches of mercury from barometer tradition; most of the world reports hectopascals (identical to millibars).</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/weather/heat-index-calculator.html'><span class='tag'>Weather & Science</span><br><b>Heat Index Calculator</b><p>Calculate the NOAA heat index (feels-like temperature) from air temperature and relative humidity using the Rothfusz regression.</p></a><a class='tool' href='/weather/dew-point-calculator.html'><span class='tag'>Weather & Science</span><br><b>Dew Point Calculator</b><p>Calculate dew point from air temperature and relative humidity with the Magnus formula, in Celsius and Fahrenheit.</p></a><a class='tool' href='/weather/wet-bulb-temperature-calculator.html'><span class='tag'>Weather & Science</span><br><b>Wet Bulb Temperature Calculator</b><p>Estimate wet-bulb temperature from air temperature and humidity using the Stull approximation, with context for heat-stress thresholds.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>const F={hpa:1,inhg:33.8639,mmhg:1.33322,psi:68.9476,atm:1013.25,kpa:10};
+function calc(){const hpa=num('v')*F[$('unit').value];
+$('hpa').textContent=fmtN(hpa,1);$('inhg').textContent=fmtN(hpa/33.8639,2);
+$('mmhg').textContent=fmtN(hpa/1.33322,1);$('psi').textContent=fmtN(hpa/68.9476,2);
+$('atm').textContent=fmtN(hpa/1013.25,3);}
+onInput(calc);</script>
+</body>
+</html>

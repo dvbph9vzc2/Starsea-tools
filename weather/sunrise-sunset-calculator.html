@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunrise Sunset Calculator — By Date and Location</title>
+<meta name="description" content="Calculate sunrise, sunset and day length for any date and latitude/longitude using the standard solar position algorithm.">
+<link rel="canonical" href="https://tools.starseateam.com/weather/sunrise-sunset-calculator.html">
+<meta property="og:title" content="Sunrise Sunset Calculator — By Date and Location">
+<meta property="og:description" content="Calculate sunrise, sunset and day length for any date and latitude/longitude using the standard solar position algorithm.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/weather/sunrise-sunset-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why are the times in UTC?", "acceptedAnswer": {"@type": "Answer", "text": "Time-zone and daylight-saving rules vary by place and year; UTC plus your known offset is unambiguous. Solar noon UTC minus longitude-based offset also shows how far clock time sits from sun time."}}, {"@type": "Question", "name": "How accurate is this?", "acceptedAnswer": {"@type": "Answer", "text": "Within a few minutes for most locations \u2014 good for planning, not a substitute for an official almanac where exact times matter."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a><a href="/#weather">Weather</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Weather & Science › Sunrise Sunset Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Sunrise Sunset Calculator</h1>
+<p class="body">Enter a date and coordinates for sunrise, sunset and day length. Times are shown in UTC — add your local offset, including daylight saving where it applies.</p>
+<section class="card"><div class="grid">
+<div><label>Date</label><input id="date" type="date" value="2026-06-21"></div>
+<div><label>Latitude (°)</label><input id="lat" type="number" value="40.71" step="0.01"></div>
+<div><label>Longitude (° east positive)</label><input id="lon" type="number" value="-74.01" step="0.01"></div>
+</div><div class="stats">
+<div class="stat"><b id="rise">—</b><span>sunrise (UTC)</span></div>
+<div class="stat"><b id="set">—</b><span>sunset (UTC)</span></div>
+<div class="stat"><b id="len">—</b><span>day length</span></div>
+<div class="stat"><b id="noon">—</b><span>solar noon (UTC)</span></div>
+</div></section>
+<div class='note'>Estimate from the stated formula and assumptions — actual conditions vary with sun, wind, terrain and measurement. General information only, not a safety or medical judgment.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: the standard NOAA/Almanac solar algorithm — mean anomaly, ecliptic longitude, right ascension and declination, then the hour angle for a solar zenith of 90.833° (which accounts for refraction and the sun disc radius). Accuracy is typically within a few minutes at mid-latitudes; elevation, terrain and local horizon shift observed times. Results are UTC: New York in June is UTC−4, so a 09:25 UTC sunrise reads 05:25 local. Inside the polar circles the sun may not rise or set on a given date, and the tool says so instead of inventing a time.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Why are the times in UTC?</h3><p class='body'>Time-zone and daylight-saving rules vary by place and year; UTC plus your known offset is unambiguous. Solar noon UTC minus longitude-based offset also shows how far clock time sits from sun time.</p><h3>How accurate is this?</h3><p class='body'>Within a few minutes for most locations — good for planning, not a substitute for an official almanac where exact times matter.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/weather/heat-index-calculator.html'><span class='tag'>Weather & Science</span><br><b>Heat Index Calculator</b><p>Calculate the NOAA heat index (feels-like temperature) from air temperature and relative humidity using the Rothfusz regression.</p></a><a class='tool' href='/weather/dew-point-calculator.html'><span class='tag'>Weather & Science</span><br><b>Dew Point Calculator</b><p>Calculate dew point from air temperature and relative humidity with the Magnus formula, in Celsius and Fahrenheit.</p></a><a class='tool' href='/weather/wet-bulb-temperature-calculator.html'><span class='tag'>Weather & Science</span><br><b>Wet Bulb Temperature Calculator</b><p>Estimate wet-bulb temperature from air temperature and humidity using the Stull approximation, with context for heat-stress thresholds.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function fmtT(h){h=((h%24)+24)%24;const H=Math.floor(h),M=Math.round((h-H)*60);
+return String(H).padStart(2,'0')+':'+String(M%60).padStart(2,'0');}
+function calc(){const d=new Date($('date').value+'T12:00:00Z');if(isNaN(d))return;
+const lat=num('lat'),lon=num('lon'),rad=Math.PI/180;
+const start=Date.UTC(d.getUTCFullYear(),0,0),N=Math.floor((d-start)/864e5);
+const lngHour=lon/15;
+function ev(rise){const t=N+(((rise?6:18)-lngHour)/24);
+const M=(0.9856*t)-3.289;
+let L=M+(1.916*Math.sin(M*rad))+(0.020*Math.sin(2*M*rad))+282.634;L=((L%360)+360)%360;
+let RA=Math.atan(0.91764*Math.tan(L*rad))/rad;RA=((RA%360)+360)%360;
+RA+=(Math.floor(L/90)*90-Math.floor(RA/90)*90);RA/=15;
+const sinDec=0.39782*Math.sin(L*rad),cosDec=Math.cos(Math.asin(sinDec));
+const cosH=(Math.cos(90.833*rad)-sinDec*Math.sin(lat*rad))/(cosDec*Math.cos(lat*rad));
+if(cosH>1||cosH<-1)return null;
+let H=rise?360-Math.acos(cosH)/rad:Math.acos(cosH)/rad;H/=15;
+const T=H+RA-(0.06571*t)-6.622;return ((T-lngHour)%24+24)%24;}
+const r=ev(true),s=ev(false);
+if(r===null||s===null){$('rise').textContent='—';$('set').textContent='—';
+$('len').textContent='Polar day/night';$('noon').textContent='—';return;}
+let len=s-r;if(len<0)len+=24;
+$('rise').textContent=fmtT(r);$('set').textContent=fmtT(s);
+$('len').textContent=Math.floor(len)+'h '+Math.round((len%1)*60)+'m';
+$('noon').textContent=fmtT(r+len/2);}
+onInput(calc);</script>
+</body>
+</html>

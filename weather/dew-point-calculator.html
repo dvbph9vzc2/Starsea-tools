@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dew Point Calculator — From Temperature and Humidity</title>
+<meta name="description" content="Calculate dew point from air temperature and relative humidity with the Magnus formula, in Celsius and Fahrenheit.">
+<link rel="canonical" href="https://tools.starseateam.com/weather/dew-point-calculator.html">
+<meta property="og:title" content="Dew Point Calculator — From Temperature and Humidity">
+<meta property="og:description" content="Calculate dew point from air temperature and relative humidity with the Magnus formula, in Celsius and Fahrenheit.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/weather/dew-point-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the dew point at 30\u00b0C and 50% humidity?", "acceptedAnswer": {"@type": "Answer", "text": "About 18.4\u00b0C (65\u00b0F) \u2014 humid-feeling air."}}, {"@type": "Question", "name": "Is dew point better than humidity for comfort?", "acceptedAnswer": {"@type": "Answer", "text": "Many meteorologists prefer it: relative humidity changes as temperature changes through the day, while dew point tracks the actual moisture in the air."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a><a href="/#weather">Weather</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Weather & Science › Dew Point Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Dew Point Calculator</h1>
+<p class="body">The dew point is the temperature air must cool to for water vapor to condense. Higher dew points feel muggier, whatever the air temperature.</p>
+<section class="card"><div class="grid">
+<div><label>Air temperature (°C)</label><input id="t" type="number" value="30" step="0.5"></div>
+<div><label>Relative humidity (%)</label><input id="rh" type="number" value="50" min="1" max="100" step="1"></div>
+</div><div class="stats">
+<div class="stat"><b id="dp">—</b><span>dew point (°C)</span></div>
+<div class="stat"><b id="dpf">—</b><span>dew point (°F)</span></div>
+<div class="stat"><b id="feel">—</b><span>typical comfort description</span></div>
+</div></section>
+<div class='note'>Estimate from the stated formula and assumptions — actual conditions vary with sun, wind, terrain and measurement. General information only, not a safety or medical judgment.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: the Magnus approximation with coefficients a = 17.625 and b = 243.04°C (Alduchov &amp; Eskridge), accurate to about ±0.4°C over typical weather ranges. Comfort descriptions follow the commonly published dew-point bands: under 10°C dry, 13–16°C slightly humid, 18–21°C very humid, above 21°C oppressive for most people. At 100% humidity the dew point equals the air temperature by definition.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What is the dew point at 30°C and 50% humidity?</h3><p class='body'>About 18.4°C (65°F) — humid-feeling air.</p><h3>Is dew point better than humidity for comfort?</h3><p class='body'>Many meteorologists prefer it: relative humidity changes as temperature changes through the day, while dew point tracks the actual moisture in the air.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/weather/heat-index-calculator.html'><span class='tag'>Weather & Science</span><br><b>Heat Index Calculator</b><p>Calculate the NOAA heat index (feels-like temperature) from air temperature and relative humidity using the Rothfusz regression.</p></a><a class='tool' href='/weather/wet-bulb-temperature-calculator.html'><span class='tag'>Weather & Science</span><br><b>Wet Bulb Temperature Calculator</b><p>Estimate wet-bulb temperature from air temperature and humidity using the Stull approximation, with context for heat-stress thresholds.</p></a><a class='tool' href='/weather/lightning-distance-calculator.html'><span class='tag'>Weather & Science</span><br><b>Lightning Distance Calculator</b><p>Estimate how far away lightning struck from the seconds between the flash and thunder, using the speed of sound.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const T=num('t'),R=Math.min(100,Math.max(1,num('rh'))),a=17.625,b=243.04;
+const g=Math.log(R/100)+a*T/(b+T),dp=b*g/(a-g);
+$('dp').textContent=fmtN(dp,1);$('dpf').textContent=fmtN(dp*9/5+32,1);
+$('feel').textContent=dp<10?'Dry':dp<13?'Comfortable':dp<16?'Slightly humid':dp<18?'Humid':dp<21?'Very humid':'Oppressive';}
+onInput(calc);</script>
+</body>
+</html>

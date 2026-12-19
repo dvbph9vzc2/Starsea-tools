@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relative Humidity Calculator — From Dew Point or Wet Bulb</title>
+<meta name="description" content="Calculate relative humidity from air temperature and dew point using the Magnus saturation vapor pressure formula.">
+<link rel="canonical" href="https://tools.starseateam.com/weather/relative-humidity-calculator.html">
+<meta property="og:title" content="Relative Humidity Calculator — From Dew Point or Wet Bulb">
+<meta property="og:description" content="Calculate relative humidity from air temperature and dew point using the Magnus saturation vapor pressure formula.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/weather/relative-humidity-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Air is 25\u00b0C with a 15\u00b0C dew point. What is the humidity?", "acceptedAnswer": {"@type": "Answer", "text": "About 54%."}}, {"@type": "Question", "name": "Why does humidity drop when a room is heated?", "acceptedAnswer": {"@type": "Answer", "text": "Warm air can hold more vapor, so the same moisture becomes a smaller percentage of capacity \u2014 relative humidity falls even though no water left."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a><a href="/#weather">Weather</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Weather & Science › Relative Humidity Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Relative Humidity Calculator</h1>
+<p class="body">Relative humidity compares the moisture in air with the maximum it can hold at that temperature. Give temperature and dew point to get it.</p>
+<section class="card"><div class="grid">
+<div><label>Air temperature (°C)</label><input id="t" type="number" value="25" step="0.5"></div>
+<div><label>Dew point (°C)</label><input id="dp" type="number" value="15" step="0.5"></div>
+</div><div class="stats">
+<div class="stat"><b id="rh">—</b><span>relative humidity (%)</span></div>
+<div class="stat"><b id="spread">—</b><span>temperature–dew point spread (°C)</span></div>
+<div class="stat"><b id="abs">—</b><span>absolute humidity (g/m³, approx)</span></div>
+</div></section>
+<div class='note'>Estimate from the stated formula and assumptions — actual conditions vary with sun, wind, terrain and measurement. General information only, not a safety or medical judgment.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: relative humidity = 100 × saturation vapor pressure at the dew point ÷ saturation vapor pressure at air temperature, with the Magnus formula (a = 17.625, b = 243.04°C). Absolute humidity uses the standard ideal-gas conversion from vapor pressure. Indoor guidance commonly published by health and building agencies puts comfortable indoor relative humidity around 30–50%; this page reports the arithmetic, not a recommendation for your space.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Air is 25°C with a 15°C dew point. What is the humidity?</h3><p class='body'>About 54%.</p><h3>Why does humidity drop when a room is heated?</h3><p class='body'>Warm air can hold more vapor, so the same moisture becomes a smaller percentage of capacity — relative humidity falls even though no water left.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/weather/heat-index-calculator.html'><span class='tag'>Weather & Science</span><br><b>Heat Index Calculator</b><p>Calculate the NOAA heat index (feels-like temperature) from air temperature and relative humidity using the Rothfusz regression.</p></a><a class='tool' href='/weather/dew-point-calculator.html'><span class='tag'>Weather & Science</span><br><b>Dew Point Calculator</b><p>Calculate dew point from air temperature and relative humidity with the Magnus formula, in Celsius and Fahrenheit.</p></a><a class='tool' href='/weather/wet-bulb-temperature-calculator.html'><span class='tag'>Weather & Science</span><br><b>Wet Bulb Temperature Calculator</b><p>Estimate wet-bulb temperature from air temperature and humidity using the Stull approximation, with context for heat-stress thresholds.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function es(t){return 6.112*Math.exp(17.625*t/(243.04+t));}
+function calc(){const T=num('t'),D=num('dp'),rh=100*es(D)/es(T);
+$('rh').textContent=fmtN(Math.min(rh,100));$('spread').textContent=fmtN(T-D,1);
+$('abs').textContent=fmtN(216.7*(es(D)/(T+273.15)),1);}
+onInput(calc);</script>
+</body>
+</html>

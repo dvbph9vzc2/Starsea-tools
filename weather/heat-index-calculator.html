@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heat Index Calculator — Feels-Like Temperature from Humidity</title>
+<meta name="description" content="Calculate the NOAA heat index (feels-like temperature) from air temperature and relative humidity using the Rothfusz regression.">
+<link rel="canonical" href="https://tools.starseateam.com/weather/heat-index-calculator.html">
+<meta property="og:title" content="Heat Index Calculator — Feels-Like Temperature from Humidity">
+<meta property="og:description" content="Calculate the NOAA heat index (feels-like temperature) from air temperature and relative humidity using the Rothfusz regression.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/weather/heat-index-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the heat index at 90\u00b0F and 70% humidity?", "acceptedAnswer": {"@type": "Answer", "text": "About 106\u00b0F \u2014 in the NWS danger category."}}, {"@type": "Question", "name": "Does the heat index include sunshine?", "acceptedAnswer": {"@type": "Answer", "text": "No. It assumes shade and light wind; full sun can make it feel up to roughly 15\u00b0F hotter."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a><a href="/#weather">Weather</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Weather & Science › Heat Index Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Heat Index Calculator</h1>
+<p class="body">Humid air slows sweat evaporation, so hot days feel hotter than the thermometer reads. Enter temperature and humidity for the NOAA heat index.</p>
+<section class="card"><div class="grid">
+<div><label>Air temperature (°F)</label><input id="t" type="number" value="90" step="1"></div>
+<div><label>Relative humidity (%)</label><input id="rh" type="number" value="70" min="0" max="100" step="1"></div>
+</div><div class="stats">
+<div class="stat"><b id="hi">—</b><span>heat index (°F)</span></div>
+<div class="stat"><b id="hic">—</b><span>heat index (°C)</span></div>
+<div class="stat"><b id="band">—</b><span>NWS category</span></div>
+</div></section>
+<div class='note'>Estimate from the stated formula and assumptions — actual conditions vary with sun, wind, terrain and measurement. General information only, not a safety or medical judgment.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: the Rothfusz regression used by NOAA/NWS, with its low- and high-humidity adjustments; below about 80°F a simpler Steadman average is used, matching NWS practice. The regression was fitted for shaded, light-wind conditions — direct sun can add up to about 15°F to how hot it feels, and the formula loses meaning at extreme temperature–humidity combinations outside its fitted range. NWS categories: 80–90°F caution, 90–103°F extreme caution, 103–124°F danger, 125°F and above extreme danger.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What is the heat index at 90°F and 70% humidity?</h3><p class='body'>About 106°F — in the NWS danger category.</p><h3>Does the heat index include sunshine?</h3><p class='body'>No. It assumes shade and light wind; full sun can make it feel up to roughly 15°F hotter.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/weather/dew-point-calculator.html'><span class='tag'>Weather & Science</span><br><b>Dew Point Calculator</b><p>Calculate dew point from air temperature and relative humidity with the Magnus formula, in Celsius and Fahrenheit.</p></a><a class='tool' href='/weather/wet-bulb-temperature-calculator.html'><span class='tag'>Weather & Science</span><br><b>Wet Bulb Temperature Calculator</b><p>Estimate wet-bulb temperature from air temperature and humidity using the Stull approximation, with context for heat-stress thresholds.</p></a><a class='tool' href='/weather/lightning-distance-calculator.html'><span class='tag'>Weather & Science</span><br><b>Lightning Distance Calculator</b><p>Estimate how far away lightning struck from the seconds between the flash and thunder, using the speed of sound.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const T=num('t'),R=Math.min(100,Math.max(0,num('rh')));
+let hi=0.5*(T+61+((T-68)*1.2)+(R*0.094));
+if(hi>=80){hi=-42.379+2.04901523*T+10.14333127*R-0.22475541*T*R-0.00683783*T*T-0.05481717*R*R+0.00122874*T*T*R+0.00085282*T*R*R-0.00000199*T*T*R*R;
+if(R<13&&T>=80&&T<=112)hi-=((13-R)/4)*Math.sqrt((17-Math.abs(T-95))/17);
+if(R>85&&T>=80&&T<=87)hi+=((R-85)/10)*((87-T)/5);}
+$('hi').textContent=fmtN(hi);$('hic').textContent=fmtN((hi-32)*5/9);
+$('band').textContent=hi<80?'Below caution range':hi<90?'Caution':hi<103?'Extreme caution':hi<125?'Danger':'Extreme danger';}
+onInput(calc);</script>
+</body>
+</html>

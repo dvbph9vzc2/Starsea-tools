@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rainfall Volume Calculator — Gallons from Inches of Rain</title>
+<meta name="description" content="Calculate how many gallons or liters of rain fall on a roof, yard or acre from rainfall depth and area.">
+<link rel="canonical" href="https://tools.starseateam.com/weather/rainfall-volume-calculator.html">
+<meta property="og:title" content="Rainfall Volume Calculator — Gallons from Inches of Rain">
+<meta property="og:description" content="Calculate how many gallons or liters of rain fall on a roof, yard or acre from rainfall depth and area.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/weather/rainfall-volume-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many gallons is 1 inch of rain on a 1,500 sq ft roof?", "acceptedAnswer": {"@type": "Answer", "text": "About 935 gallons gross, before collection losses."}}, {"@type": "Question", "name": "How much rain fills a 55-gallon barrel?", "acceptedAnswer": {"@type": "Answer", "text": "From a 1,000 sq ft roof section, roughly 0.09 inches of rain at full collection \u2014 under a tenth of an inch."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a><a href="/#weather">Weather</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Weather & Science › Rainfall Volume Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Rainfall Volume Calculator</h1>
+<p class="body">An inch of rain sounds small until you multiply it by a roof. Enter rainfall depth and area to get the volume that lands on it.</p>
+<section class="card"><div class="grid">
+<div><label>Rainfall depth (inches)</label><input id="d" type="number" value="1" min="0" step="0.1"></div>
+<div><label>Area (sq ft)</label><input id="a" type="number" value="1000" min="0" step="10"></div>
+</div><div class="stats">
+<div class="stat"><b id="gal">—</b><span>gallons</span></div>
+<div class="stat"><b id="lit">—</b><span>liters</span></div>
+<div class="stat"><b id="lb">—</b><span>pounds of water</span></div>
+</div></section>
+<div class='note'>Estimate from the stated formula and assumptions — actual conditions vary with sun, wind, terrain and measurement. General information only, not a safety or medical judgment.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: volume = depth × area. One inch over 1,000 sq ft is about 623 gallons; over one acre it is about 27,154 gallons. Roof runoff reaching a barrel is less than the gross figure — commonly published planning factors assume roughly 75–90% collection after splash, leaks and first-flush diversion. Weight uses 8.34 lb per gallon.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How many gallons is 1 inch of rain on a 1,500 sq ft roof?</h3><p class='body'>About 935 gallons gross, before collection losses.</p><h3>How much rain fills a 55-gallon barrel?</h3><p class='body'>From a 1,000 sq ft roof section, roughly 0.09 inches of rain at full collection — under a tenth of an inch.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/weather/heat-index-calculator.html'><span class='tag'>Weather & Science</span><br><b>Heat Index Calculator</b><p>Calculate the NOAA heat index (feels-like temperature) from air temperature and relative humidity using the Rothfusz regression.</p></a><a class='tool' href='/weather/dew-point-calculator.html'><span class='tag'>Weather & Science</span><br><b>Dew Point Calculator</b><p>Calculate dew point from air temperature and relative humidity with the Magnus formula, in Celsius and Fahrenheit.</p></a><a class='tool' href='/weather/wet-bulb-temperature-calculator.html'><span class='tag'>Weather & Science</span><br><b>Wet Bulb Temperature Calculator</b><p>Estimate wet-bulb temperature from air temperature and humidity using the Stull approximation, with context for heat-stress thresholds.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const ft3=num('d')/12*num('a'),gal=ft3*7.48052;
+$('gal').textContent=fmtN(gal);$('lit').textContent=fmtN(gal*3.78541);$('lb').textContent=fmtN(gal*8.34);}
+onInput(calc);</script>
+</body>
+</html>
