@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lease vs Buy Calculator — True Cost Comparison</title>
+<title>Lease and Buy Cost Calculator — Total Cost of Each Scenario</title>
 <meta name="description" content="Compare total cost of leasing versus buying a car over the same period.">
 <link rel="canonical" href="https://tools.starseateam.com/auto/lease-vs-buy-calculator.html">
-<meta property="og:title" content="Lease vs Buy Calculator — True Cost Comparison">
+<meta property="og:title" content="Lease and Buy Cost Calculator — Total Cost of Each Scenario">
 <meta property="og:description" content="Compare total cost of leasing versus buying a car over the same period.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tools.starseateam.com/auto/lease-vs-buy-calculator.html">
@@ -18,8 +18,8 @@
 <header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
 <nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a></nav></header>
 <main>
-<p class="crumb"><a href="/">Home</a> › Auto › Lease vs Buy Calculator</p>
-<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Lease vs Buy Calculator</h1>
+<p class="crumb"><a href="/">Home</a> › Auto › Lease and Buy Cost Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Lease and Buy Cost Calculator</h1>
 <p class="body">Same car, same years — which path costs less?</p>
 <section class="card"><div class="grid">
 <div><label>Car price ($)</label><input id="price" type="number" value="42000" min="0" step="1000"></div>
@@ -30,7 +30,7 @@
 </div><div class="stats">
 <div class="stat"><b id="leasecost">$0</b><span>total lease cost</span></div>
 <div class="stat"><b id="buycost">$0</b><span>net buy cost</span></div>
-<div class="stat"><b id="verdict">—</b><span>cheaper option</span></div>
+<div class="stat"><b id="verdict">—</b><span>difference between scenarios</span></div>
 </div></section>
 <div class='note'>Simplified estimate; excludes insurance, maintenance and taxes.</div>
 <h2 class="sec">How it works</h2>
@@ -41,7 +41,7 @@
 </main>
 <footer>Free tools that run in your browser — no signup, no uploads.
 <br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
-<br>Calculations and general information only — we do not recommend products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
 <script src="/assets/app.js"></script>
 <script>function calc(){const months=num('years')*12;
 const leases=Math.ceil(months/36);
@@ -55,7 +55,7 @@ const value=num('price')*Math.pow(0.85,num('years'))*0.8;
 const buyNet=paid+Math.max(bal,0)-value;
 $('leasecost').textContent=fmt$(leaseTotal);
 $('buycost').textContent=fmt$(buyNet);
-$('verdict').textContent=leaseTotal<buyNet?'Lease':'Buy';}
+$('verdict').textContent=fmt$(Math.abs(leaseTotal-buyNet));}
 onInput(calc);</script>
 </body>
 </html>
