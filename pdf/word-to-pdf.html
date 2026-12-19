@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word to PDF Converter — DOCX to PDF, Free, No Upload</title>
+<meta name="description" content="Convert a Word .docx document to PDF in your browser with a live preview. Free, no upload, no watermark.">
+<link rel="canonical" href="https://tools.starseateam.com/pdf/word-to-pdf.html">
+<meta property="og:title" content="Word to PDF Converter — DOCX to PDF, Free, No Upload">
+<meta property="og:description" content="Convert a Word .docx document to PDF in your browser with a live preview. Free, no upload, no watermark.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/pdf/word-to-pdf.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does it open a print dialog?", "acceptedAnswer": {"@type": "Answer", "text": "The PDF is produced by your browser's built-in print engine, which gives clean, selectable text. Pick \u201cSave as PDF\u201d as the destination \u2014 no file is uploaded anywhere."}}, {"@type": "Question", "name": "Will layout match Word exactly?", "acceptedAnswer": {"@type": "Answer", "text": "Approximately. Standard documents convert well; complex tables, floating images, text boxes and headers/footers may move or drop. Check the preview before saving."}}, {"@type": "Question", "name": "Can I convert a .doc file?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 only .docx. Open the .doc in Word or LibreOffice and save it as .docx first."}}]}</script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › PDF & Images › Word to PDF Converter</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Word to PDF Converter</h1>
+<p class="body">Open a .docx file, check the preview, then save it as PDF through your browser's print dialog. The document never leaves your device.</p>
+<section class="card">
+<div class="drop" id="drop">Drop a .docx file here or click to choose<br><small>Processed in your browser — nothing is uploaded.</small></div>
+<input id="files" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="display:none">
+<p class="body" id="status"></p>
+<button class="cta" id="go" style="display:none">Save as PDF (print dialog)</button>
+<div id="preview" style="display:none;margin-top:18px;border:1px solid #e2e8f0;border-radius:10px;padding:28px;background:#fff;color:#111;font-family:Calibri,Arial,sans-serif;line-height:1.5;overflow-x:auto"></div>
+</section>
+<div class='note'>Privacy: your files never leave your device. All processing happens locally in this browser tab — no upload, no watermark, no page limit.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Your .docx is converted to HTML locally (mammoth.js), shown as a preview, and rendered to PDF by your browser's own print engine — choose <b>Save as PDF</b> in the print dialog. <b>Layout is approximate</b>: headings, paragraphs, lists, basic tables and inline images carry over, while complex tables, floating images, text boxes, headers/footers and exact page breaks may shift. Only the modern <b>.docx</b> format is supported; legacy .doc files must be re-saved as .docx first. Going the other way, see <a href='/pdf/pdf-to-word.html'>PDF to Word</a>; for scans, <a href='/pdf/ocr-image-to-text.html'>OCR</a> extracts the text.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Why does it open a print dialog?</h3><p class='body'>The PDF is produced by your browser&#x27;s built-in print engine, which gives clean, selectable text. Pick “Save as PDF” as the destination — no file is uploaded anywhere.</p><h3>Will layout match Word exactly?</h3><p class='body'>Approximately. Standard documents convert well; complex tables, floating images, text boxes and headers/footers may move or drop. Check the preview before saving.</p><h3>Can I convert a .doc file?</h3><p class='body'>No — only .docx. Open the .doc in Word or LibreOffice and save it as .docx first.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/pdf/jpg-to-pdf.html'><span class='tag'>PDF & Images</span><br><b>JPG to PDF Converter</b><p>Convert JPG and PNG images to a PDF in your browser. Free, unlimited, files never leave your device.</p></a><a class='tool' href='/pdf/merge-pdf.html'><span class='tag'>PDF & Images</span><br><b>Merge PDF Files</b><p>Merge multiple PDF files into one in your browser. Free, private, no signup or watermark.</p></a><a class='tool' href='/pdf/split-pdf.html'><span class='tag'>PDF & Images</span><br><b>Split PDF</b><p>Split a PDF into individual pages or extract a page range, entirely in your browser.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>
+function setupDrop(id,inputId,onFiles){const d=$(id),inp=$(inputId);
+d.addEventListener('click',()=>inp.click());
+inp.addEventListener('change',()=>onFiles([...inp.files]));
+['dragover','dragleave','drop'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();
+d.classList.toggle('over',ev==='dragover');
+if(ev==='drop')onFiles([...e.dataTransfer.files]);}));}
+
+let docName='document',docHtml='';
+setupDrop('drop','files',async fs=>{const f=fs[0];if(!f)return;
+if(!/\.docx$/i.test(f.name)){$('status').textContent='Only .docx files are supported — the old .doc format cannot be read in the browser. Save the file as .docx in Word first.';return;}
+try{$('status').textContent='Reading '+f.name+'…';
+const buf=await f.arrayBuffer();
+const res=await mammoth.convertToHtml({arrayBuffer:buf});
+docHtml=res.value;docName=f.name.replace(/\.docx$/i,'');
+const pv=$('preview');pv.innerHTML=docHtml;pv.style.display='';
+pv.querySelectorAll('table').forEach(t=>{t.style.borderCollapse='collapse';t.style.margin='12px 0';});
+pv.querySelectorAll('td,th').forEach(c=>{c.style.border='1px solid #cbd5e1';c.style.padding='6px 10px';});
+pv.querySelectorAll('img').forEach(im=>{im.style.maxWidth='100%';});
+$('go').style.display='';
+$('status').textContent='Preview ready for '+f.name+'. Check it, then save as PDF.';
+}catch(e){$('status').textContent='Could not read this file: '+e.message;}});
+$('go').addEventListener('click',()=>{
+const fr=document.createElement('iframe');
+fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+document.body.appendChild(fr);
+const d=fr.contentDocument;
+d.open();
+d.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+docName.replace(/</g,'&lt;')+'</title>'
++'<style>@page{margin:2cm}body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.5;color:#111}'
++'table{border-collapse:collapse;margin:12px 0}td,th{border:1px solid #999;padding:6px 10px}'
++'img{max-width:100%}h1{font-size:20pt}h2{font-size:16pt}h3{font-size:13pt}</style></head><body>'
++docHtml+'</body></html>');
+d.close();
+setTimeout(()=>{fr.contentWindow.focus();fr.contentWindow.print();
+setTimeout(()=>fr.remove(),2000);},350);
+$('status').textContent='In the print dialog, choose “Save as PDF” as the destination.';});</script>
+</body>
+</html>
