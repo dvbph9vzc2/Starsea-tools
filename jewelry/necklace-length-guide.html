@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Necklace Length Guide — Inches to Choker, Princess, Matinee and Opera</title>
+<meta name="description" content="Convert necklace length in inches or cm to standard length names and where each length typically falls.">
+<link rel="canonical" href="https://tools.starseateam.com/jewelry/necklace-length-guide.html">
+<meta property="og:title" content="Necklace Length Guide — Inches to Choker, Princess, Matinee and Opera">
+<meta property="og:description" content="Convert necklace length in inches or cm to standard length names and where each length typically falls.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/jewelry/necklace-length-guide.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an 18-inch necklace called?", "acceptedAnswer": {"@type": "Answer", "text": "Princess length, typically resting on the collarbone."}}, {"@type": "Question", "name": "What length is a choker?", "acceptedAnswer": {"@type": "Answer", "text": "Commonly 14\u201316 inches, sitting at the base of the neck."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a><a href="/#weather">Weather</a><a href="/#electrical">Electrical</a><a href="/#pool">Pool &amp; Outdoor</a><a href="/#jewelry">Jewelry &amp; Fashion</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Jewelry & Fashion › Necklace Length Guide</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Necklace Length Guide</h1>
+<p class="body">Enter a necklace length for its standard name and typical drop position.</p>
+<section class="card"><div class="grid">
+<div><label>Length (inches)</label><input id="inch" type="number" value="18" min="10" step="1"></div>
+</div><div class="stats">
+<div class="stat"><b id="name">—</b><span>standard name</span></div>
+<div class="stat"><b id="cm">—</b><span>length (cm)</span></div>
+<div class="stat"><b id="drop">—</b><span>typical position</span></div>
+</div>
+<table><tr><th>Length</th><th>Name</th><th>Typical position</th></tr>
+<tr><td>14–16 in</td><td>choker</td><td>base of neck</td></tr>
+<tr><td>17–19 in</td><td>princess</td><td>on the collarbone</td></tr>
+<tr><td>20–24 in</td><td>matinee</td><td>above the bust</td></tr>
+<tr><td>28–36 in</td><td>opera</td><td>mid-bust to waist</td></tr>
+<tr><td>37+ in</td><td>rope</td><td>waist or below</td></tr></table></section>
+<div class='note'>Size conventions vary by brand and country — treat results as a starting point and check the maker's own chart. General information only; we do not recommend or rank products.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: standard retail length names by total chain length. Where a length falls depends on neck size and torso proportions, so the same 18-inch chain sits higher on a larger neck. Pendant drop adds to the chain length at the front. Men's chain lengths are commonly listed 20–24 inches for the collarbone-to-chest range. Names are conventions; the inch figure is the comparable number across sellers.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What is an 18-inch necklace called?</h3><p class='body'>Princess length, typically resting on the collarbone.</p><h3>What length is a choker?</h3><p class='body'>Commonly 14–16 inches, sitting at the base of the neck.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/jewelry/gold-weight-value-calculator.html'><span class='tag'>Jewelry & Fashion</span><br><b>Gold Weight Value Calculator</b><p>Calculate the melt value of gold jewelry from weight, karat purity and a gold price per troy ounce that you enter.</p></a><a class='tool' href='/jewelry/gold-karat-converter.html'><span class='tag'>Jewelry & Fashion</span><br><b>Gold Karat Converter</b><p>Convert gold karat to purity percentage and European fineness stamps (750, 585, 417), with a full karat table.</p></a><a class='tool' href='/jewelry/pearl-size-guide.html'><span class='tag'>Jewelry & Fashion</span><br><b>Pearl Size Guide</b><p>Convert pearl diameter in millimeters to common size categories and estimate how many pearls fit a necklace strand length.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const i=Math.max(1,num('inch'));
+const n=i<=16?['choker','base of neck']:i<=19?['princess','on the collarbone']:
+i<=24?['matinee','above the bust']:i<=36?['opera','mid-bust to waist']:['rope','waist or below'];
+$('name').textContent=n[0];$('drop').textContent=n[1];$('cm').textContent=fmtN(i*2.54);}
+onInput(calc);</script>
+</body>
+</html>

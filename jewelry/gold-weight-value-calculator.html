@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gold Weight Value Calculator — Melt Value by Grams and Karat</title>
+<meta name="description" content="Calculate the melt value of gold jewelry from weight, karat purity and a gold price per troy ounce that you enter.">
+<link rel="canonical" href="https://tools.starseateam.com/jewelry/gold-weight-value-calculator.html">
+<meta property="og:title" content="Gold Weight Value Calculator — Melt Value by Grams and Karat">
+<meta property="og:description" content="Calculate the melt value of gold jewelry from weight, karat purity and a gold price per troy ounce that you enter.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/jewelry/gold-weight-value-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is 10 grams of 18k gold worth as metal?", "acceptedAnswer": {"@type": "Answer", "text": "It contains 7.5 g of pure gold. At an entered price of $2,600 per troy ounce that is about $627 melt value, before any dealer margin."}}, {"@type": "Question", "name": "Why is a buy-back offer lower than melt value?", "acceptedAnswer": {"@type": "Answer", "text": "Buyers deduct refining, testing and margin, and non-gold parts (stones, springs, solder) add weight without adding gold. The gap varies by buyer; this page only computes the metal content."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a><a href="/#weather">Weather</a><a href="/#electrical">Electrical</a><a href="/#pool">Pool &amp; Outdoor</a><a href="/#jewelry">Jewelry &amp; Fashion</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Jewelry & Fashion › Gold Weight Value Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Gold Weight Value Calculator</h1>
+<p class="body">Enter the piece's weight and karat, plus the current gold price you want to use, for its melt (metal-only) value.</p>
+<section class="card"><div class="grid">
+<div><label>Weight (grams)</label><input id="g" type="number" value="10" min="0" step="0.1"></div>
+<div><label>Karat</label><select id="k">
+<option value="1">24k (99.9%+)</option><option value="0.9167">22k (91.7%)</option>
+<option value="0.75" selected>18k (75.0%)</option><option value="0.5833">14k (58.3%)</option>
+<option value="0.4167">10k (41.7%)</option><option value="0.375">9k (37.5%)</option>
+</select></div>
+<div><label>Gold price ($ per troy ounce) — enter current price</label><input id="price" type="number" value="2600" min="0" step="10"></div>
+</div><div class="stats">
+<div class="stat"><b id="melt">—</b><span>melt value ($)</span></div>
+<div class="stat"><b id="pure">—</b><span>pure gold content (g)</span></div>
+<div class="stat"><b id="perg">—</b><span>value per gram of piece ($)</span></div>
+</div></section>
+<div class='note'>Melt value arithmetic only, using the gold price you enter — this page does not quote a live market price. Actual buy/sell prices include dealer margins, refining and craftsmanship, which are not included.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: pure gold (g) = weight × karat fraction (karat ÷ 24); melt value = pure grams × price per troy ounce ÷ 31.1035 g per troy ounce. Worked check: 10 g of 18k at an entered price of $2,600/ozt contains 7.5 g pure gold, worth about $627 as metal. The $2,600 default is an example figure only — replace it with a current quote. Stones, settings and craftsmanship add or subtract value separately, and dealers buy below melt to cover refining and margin, so a buy-back offer below this number is normal arithmetic, not necessarily a bad deal.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What is 10 grams of 18k gold worth as metal?</h3><p class='body'>It contains 7.5 g of pure gold. At an entered price of $2,600 per troy ounce that is about $627 melt value, before any dealer margin.</p><h3>Why is a buy-back offer lower than melt value?</h3><p class='body'>Buyers deduct refining, testing and margin, and non-gold parts (stones, springs, solder) add weight without adding gold. The gap varies by buyer; this page only computes the metal content.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/jewelry/gold-karat-converter.html'><span class='tag'>Jewelry & Fashion</span><br><b>Gold Karat Converter</b><p>Convert gold karat to purity percentage and European fineness stamps (750, 585, 417), with a full karat table.</p></a><a class='tool' href='/jewelry/pearl-size-guide.html'><span class='tag'>Jewelry & Fashion</span><br><b>Pearl Size Guide</b><p>Convert pearl diameter in millimeters to common size categories and estimate how many pearls fit a necklace strand length.</p></a><a class='tool' href='/jewelry/hat-size-converter.html'><span class='tag'>Jewelry & Fashion</span><br><b>Hat Size Converter</b><p>Convert head circumference in cm or inches to US, UK and EU hat sizes with a full conversion table.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const g=Math.max(0,num('g')),p=parseFloat(document.getElementById('k').value),price=Math.max(0,num('price'));
+const pure=g*p,melt=pure*price/31.1035;
+$('melt').textContent=fmtN(melt,2);$('pure').textContent=fmtN(pure,2);
+$('perg').textContent=g>0?fmtN(melt/g,2):'—';}
+onInput(calc);</script>
+</body>
+</html>

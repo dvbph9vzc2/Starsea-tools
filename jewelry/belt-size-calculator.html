@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Belt Size Calculator — Waist Size to Belt Length and Letter Size</title>
+<meta name="description" content="Convert waist measurement to belt size in inches and cm, with S/M/L letter ranges and hole placement notes.">
+<link rel="canonical" href="https://tools.starseateam.com/jewelry/belt-size-calculator.html">
+<meta property="og:title" content="Belt Size Calculator — Waist Size to Belt Length and Letter Size">
+<meta property="og:description" content="Convert waist measurement to belt size in inches and cm, with S/M/L letter ranges and hole placement notes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/jewelry/belt-size-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What belt size for a 34-inch waist?", "acceptedAnswer": {"@type": "Answer", "text": "36 inches by the standard +2 convention, usually labeled M."}}, {"@type": "Question", "name": "How is belt size measured?", "acceptedAnswer": {"@type": "Answer", "text": "From where the strap folds at the buckle to the middle hole \u2014 not the full strap length."}}]}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/#finance">Money</a><a href="/#pdf">PDF &amp; Images</a><a href="/#health">Health</a><a href="/#home">Home &amp; DIY</a><a href="/#education">Education</a><a href="/#everyday">Everyday</a><a href="/#dev">Dev Tools</a><a href="/#business">Business</a><a href="/#auto">Auto</a><a href="/#real-estate">Real Estate</a><a href="/#travel">Travel</a><a href="/#pets">Pets</a><a href="/#beauty">Beauty</a><a href="/#food">Food</a><a href="/#sports">Sports</a><a href="/#wedding">Wedding</a><a href="/#parenting">Parenting</a><a href="/#weather">Weather</a><a href="/#electrical">Electrical</a><a href="/#pool">Pool &amp; Outdoor</a><a href="/#jewelry">Jewelry &amp; Fashion</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Jewelry & Fashion › Belt Size Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Belt Size Calculator</h1>
+<p class="body">Belt size is measured from buckle to the middle hole. Enter your waist size for the belt size that centers the holes.</p>
+<section class="card"><div class="grid">
+<div><label>Waist / pants size (inches)</label><input id="waist" type="number" value="34" min="20" step="1"></div>
+</div><div class="stats">
+<div class="stat"><b id="belt">—</b><span>belt size (inches)</span></div>
+<div class="stat"><b id="cm">—</b><span>belt size (cm)</span></div>
+<div class="stat"><b id="letter">—</b><span>letter size (common)</span></div>
+</div>
+<table><tr><th>Belt size</th><th>Letter (common)</th></tr>
+<tr><td>30–32 in</td><td>S</td></tr>
+<tr><td>34–36 in</td><td>M</td></tr>
+<tr><td>38–40 in</td><td>L</td></tr>
+<tr><td>42–44 in</td><td>XL</td></tr></table></section>
+<div class='note'>Size conventions vary by brand and country — treat results as a starting point and check the maker's own chart. General information only; we do not recommend or rank products.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: the common retail convention is belt size = pants waist size + 2 inches, which puts the buckle pin near the middle hole. Example: 34-inch waist, 36-inch belt. The convention assumes belts worn at the pants waistband; low-rise or high-rise fits shift the needed length. Measuring an existing belt from buckle fold to the hole you use is the most direct method and avoids the convention entirely.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What belt size for a 34-inch waist?</h3><p class='body'>36 inches by the standard +2 convention, usually labeled M.</p><h3>How is belt size measured?</h3><p class='body'>From where the strap folds at the buckle to the middle hole — not the full strap length.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/jewelry/gold-weight-value-calculator.html'><span class='tag'>Jewelry & Fashion</span><br><b>Gold Weight Value Calculator</b><p>Calculate the melt value of gold jewelry from weight, karat purity and a gold price per troy ounce that you enter.</p></a><a class='tool' href='/jewelry/gold-karat-converter.html'><span class='tag'>Jewelry & Fashion</span><br><b>Gold Karat Converter</b><p>Convert gold karat to purity percentage and European fineness stamps (750, 585, 417), with a full karat table.</p></a><a class='tool' href='/jewelry/pearl-size-guide.html'><span class='tag'>Jewelry & Fashion</span><br><b>Pearl Size Guide</b><p>Convert pearl diameter in millimeters to common size categories and estimate how many pearls fit a necklace strand length.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const w=Math.max(1,num('waist')),b=w+2;
+$('belt').textContent=fmtN(b);$('cm').textContent=fmtN(b*2.54);
+$('letter').textContent=b<=32?'S':b<=36?'M':b<=40?'L':b<=44?'XL':'XXL';}
+onInput(calc);</script>
+</body>
+</html>
