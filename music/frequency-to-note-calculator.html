@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frequency to Note Calculator — Nearest Note &amp; Cents</title>
+<meta name="description" content="Convert a frequency in Hz to the nearest equal-temperament note, with deviation in cents and the exact note frequency.">
+<link rel="canonical" href="https://tools.starseateam.com/music/frequency-to-note-calculator.html">
+<meta property="og:title" content="Frequency to Note Calculator — Nearest Note &amp; Cents">
+<meta property="og:description" content="Convert a frequency in Hz to the nearest equal-temperament note, with deviation in cents and the exact note frequency.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/music/frequency-to-note-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a cent?", "acceptedAnswer": {"@type": "Answer", "text": "One hundredth of an equal-temperament semitone. A deviation of \u00b150 cents is exactly halfway between two notes; small deviations of a few cents are typical of real instruments and voices."}}, {"@type": "Question", "name": "Is 432 Hz a note?", "acceptedAnswer": {"@type": "Answer", "text": "Against A4 = 440 Hz, 432 Hz is about \u221231.8 cents from A4. Setting the reference input to 432 makes A4 exactly 432 Hz and shifts every other note by the same ratio."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Frequency to Note Calculator", "url": "https://tools.starseateam.com/music/frequency-to-note-calculator.html", "description": "Convert a frequency in Hz to the nearest equal-temperament note, with deviation in cents and the exact note frequency.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a><a href="/category/printables.html">Printables</a><a href="/category/moving.html">Moving</a><a href="/category/vision.html">Vision</a><a href="/category/music.html">Music</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/music.html">Music Production</a> › Frequency to Note Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Frequency to Note Calculator</h1>
+
+<p class="body">Enter a frequency to find the nearest note and how many cents sharp or flat it sits.</p>
+<section class="card"><div class="grid">
+<div><label>Frequency (Hz)</label><input id="hz" type="number" value="445" min="1" step="0.1"></div>
+<div><label>Reference A4 (Hz)</label><input id="ref" type="number" value="440" min="1" step="0.1"></div>
+</div><div class="stats">
+<div class="stat"><b id="name">—</b><span>nearest note</span></div>
+<div class="stat"><b id="cents">—</b><span>deviation (cents)</span></div>
+<div class="stat"><b id="exact">—</b><span>exact note frequency (Hz)</span></div>
+<div class="stat"><b id="midi">—</b><span>MIDI note number</span></div>
+</div></section>
+<div class='note'>Equal-temperament and standard audio arithmetic with the method shown on the page. Reference pitch, room contents and equipment behavior vary, so treat results as calculations from your inputs, not measurements.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: the exact MIDI position is 69 + 12 × log<sub>2</sub>(frequency ÷ reference); rounding gives the nearest note, and the fractional part × 100 gives the deviation in cents (100 cents = 1 semitone). Worked check: 445 Hz against A4 = 440 Hz is 1200 × log<sub>2</sub>(445/440) ≈ +19.6 cents — about a fifth of a semitone sharp of A4. Note names use sharps; enharmonic spellings (C# vs Db) are the same pitch in equal temperament, and the correct spelling depends on musical context, which a frequency alone does not determine. Octave numbering follows the convention C4 = middle C (MIDI 60). See also the <a href='note-frequency-calculator.html'>Note Frequency Calculator</a> for the reverse conversion.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What is a cent?</h3><p class='body'>One hundredth of an equal-temperament semitone. A deviation of ±50 cents is exactly halfway between two notes; small deviations of a few cents are typical of real instruments and voices.</p><h3>Is 432 Hz a note?</h3><p class='body'>Against A4 = 440 Hz, 432 Hz is about −31.8 cents from A4. Setting the reference input to 432 makes A4 exactly 432 Hz and shifts every other note by the same ratio.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/music/metronome.html'><span class='tag'>Music Production</span><br><b>Online Metronome</b><p>Free online metronome: set BPM and beats per bar, hear an accented click generated locally in your browser. No signup, nothing uploaded.</p></a><a class='tool' href='/music/note-frequency-calculator.html'><span class='tag'>Music Production</span><br><b>Note Frequency Calculator</b><p>Calculate the frequency of any musical note in equal temperament from a reference pitch, with MIDI note number, period and wavelength.</p></a><a class='tool' href='/music/transpose-calculator.html'><span class='tag'>Music Production</span><br><b>Transpose Calculator</b><p>Transpose any note up or down by a number of semitones, with the new note name, frequency ratio and resulting frequency.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>const NAMES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+function calc(){const f=num('hz'),ref=num('ref')||440;
+if(f<=0){$('name').textContent='—';$('cents').textContent='—';$('exact').textContent='—';$('midi').textContent='—';return;}
+const mf=69+12*Math.log2(f/ref),m=Math.round(mf);
+$('name').textContent=NAMES[((m%12)+12)%12]+(Math.floor(m/12)-1);
+const c=(mf-m)*100;$('cents').textContent=(c>0?'+':'')+fmtN(c,1);
+$('exact').textContent=fmtN(ref*Math.pow(2,(m-69)/12),2);$('midi').textContent=m;}
+onInput(calc);</script>
+</body>
+</html>

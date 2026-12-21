@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Backsplash Tile Calculator — Tiles and Boxes for a Kitchen Wall</title>
+<meta name="description" content="Calculate backsplash area, tile count and boxes from wall length, height, tile size and waste allowance.">
+<link rel="canonical" href="https://tools.starseateam.com/moving/backsplash-tile-calculator.html">
+<meta property="og:title" content="Backsplash Tile Calculator — Tiles and Boxes for a Kitchen Wall">
+<meta property="og:description" content="Calculate backsplash area, tile count and boxes from wall length, height, tile size and waste allowance.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/moving/backsplash-tile-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much waste should I allow?", "acceptedAnswer": {"@type": "Answer", "text": "The allowance covers cuts at edges and outlets plus breakage. Straight subway layouts often plan around 10%; diagonal or patterned layouts produce more offcuts and are commonly planned higher \u2014 the input is editable either way."}}, {"@type": "Question", "name": "Does tile size include the grout joint?", "acceptedAnswer": {"@type": "Answer", "text": "Nominal tile sizes (such as 3\u00d76) are the tile itself; installed coverage per tile is slightly larger once joints are included. Ignoring joints overstates the tile count slightly, in the same direction as the waste allowance."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Backsplash Tile Calculator", "url": "https://tools.starseateam.com/moving/backsplash-tile-calculator.html", "description": "Calculate backsplash area, tile count and boxes from wall length, height, tile size and waste allowance.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a><a href="/category/printables.html">Printables</a><a href="/category/moving.html">Moving</a><a href="/category/vision.html">Vision</a><a href="/category/music.html">Music</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/moving.html">Moving & Renovation</a> › Backsplash Tile Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Backsplash Tile Calculator</h1>
+
+<p class="body">Enter the backsplash wall dimensions and tile size to get the area, tile count and boxes needed.</p>
+<section class="card"><div class="grid">
+<div><label>Wall length (ft)</label><input id="len" type="number" value="12" min="0" step="0.5"></div>
+<div><label>Backsplash height (inches)</label><input id="h" type="number" value="18" min="0" step="1"></div>
+<div><label>Tile width (inches)</label><input id="tw" type="number" value="6" min="0" step="0.25"></div>
+<div><label>Tile height (inches)</label><input id="th" type="number" value="3" min="0" step="0.25"></div>
+<div><label>Waste allowance (%)</label><input id="w" type="number" value="10" min="0" step="1"></div>
+<div><label>Tiles per box</label><input id="per" type="number" value="60" min="1" step="1"></div>
+</div><div class="stats">
+<div class="stat"><b id="area">—</b><span>backsplash area (sq ft)</span></div>
+<div class="stat"><b id="tiles">—</b><span>tiles needed (with waste)</span></div>
+<div class="stat"><b id="boxes">—</b><span>boxes</span></div>
+</div></section>
+<div class='note'>Estimate using the planning factors and assumptions shown on the page — every factor is an editable input, so replace defaults with your own counts, measurements and quoted rates. Actual quantities vary with contents, layout and product dimensions.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: area = length (ft) × height (in) ÷ 12; tiles = area × (1 + waste) ÷ tile area in sq ft, rounded up; boxes = tiles ÷ tiles per box, rounded up. Worked check: a 12 ft wall with an 18-inch backsplash is 18.0 sq ft; 3×6-inch tiles cover 0.125 sq ft each, so 18 × 1.10 ÷ 0.125 = 158.4 → 159 tiles, which is 3 boxes of 60. The standard counter-to-cabinet gap is about 18 inches. Grout joints add a small amount of coverage not modeled here, which the waste allowance more than covers at typical joint widths. Areas behind ranges that run to the hood or ceiling are added by increasing the height or adding a second calculation.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How much waste should I allow?</h3><p class='body'>The allowance covers cuts at edges and outlets plus breakage. Straight subway layouts often plan around 10%; diagonal or patterned layouts produce more offcuts and are commonly planned higher — the input is editable either way.</p><h3>Does tile size include the grout joint?</h3><p class='body'>Nominal tile sizes (such as 3×6) are the tile itself; installed coverage per tile is slightly larger once joints are included. Ignoring joints overstates the tile count slightly, in the same direction as the waste allowance.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/moving/moving-boxes-calculator.html'><span class='tag'>Moving & Renovation</span><br><b>Moving Boxes Calculator</b><p>Estimate how many moving boxes a home needs from bedroom, bathroom, kitchen and living-room counts, split by box size.</p></a><a class='tool' href='/moving/moving-truck-size-calculator.html'><span class='tag'>Moving & Renovation</span><br><b>Moving Truck Size Calculator</b><p>Match an estimated load volume in cubic feet to typical rental truck sizes and see how full each size would be.</p></a><a class='tool' href='/moving/countertop-area-calculator.html'><span class='tag'>Moving & Renovation</span><br><b>Countertop Area Calculator</b><p>Calculate countertop square footage from up to three counter runs with depth and waste allowance.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const a=num('len')*num('h')/12;
+const tile=num('tw')*num('th')/144;
+const tiles=tile>0?Math.ceil(a*(1+num('w')/100)/tile):0;
+$('area').textContent=fmtN(a,1);$('tiles').textContent=fmtN(tiles);
+$('boxes').textContent=num('per')>0?fmtN(Math.ceil(tiles/num('per'))):'—';}
+onInput(calc);</script>
+</body>
+</html>

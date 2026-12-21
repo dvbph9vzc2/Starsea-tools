@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audio Latency Calculator — Buffer Size &amp; Sample Rate to ms</title>
+<meta name="description" content="Convert audio buffer size and sample rate into latency in milliseconds, one-way and round-trip, with the equivalent sound-travel distance.">
+<link rel="canonical" href="https://tools.starseateam.com/music/audio-latency-calculator.html">
+<meta property="og:title" content="Audio Latency Calculator — Buffer Size &amp; Sample Rate to ms">
+<meta property="og:description" content="Convert audio buffer size and sample rate into latency in milliseconds, one-way and round-trip, with the equivalent sound-travel distance.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/music/audio-latency-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What latency is a 128-sample buffer at 44.1 kHz?", "acceptedAnswer": {"@type": "Answer", "text": "128 \u00f7 44,100 = 2.90 ms per buffer, about 5.80 ms for input plus output buffers, before converter and driver overhead."}}, {"@type": "Question", "name": "Does a higher sample rate reduce latency?", "acceptedAnswer": {"@type": "Answer", "text": "At the same buffer size in samples, yes: buffer time is samples divided by rate, so 96 kHz halves the milliseconds of 48 kHz. The trade-off is more data per second."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Audio Latency Calculator", "url": "https://tools.starseateam.com/music/audio-latency-calculator.html", "description": "Convert audio buffer size and sample rate into latency in milliseconds, one-way and round-trip, with the equivalent sound-travel distance.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a><a href="/category/printables.html">Printables</a><a href="/category/moving.html">Moving</a><a href="/category/vision.html">Vision</a><a href="/category/music.html">Music</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/music.html">Music Production</a> › Audio Latency Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Audio Latency Calculator</h1>
+
+<p class="body">Enter buffer size and sample rate to get the buffer latency in milliseconds.</p>
+<section class="card"><div class="grid">
+<div><label>Buffer size (samples)</label><select id="buf"><option>32</option><option>64</option><option>128</option><option selected>256</option><option>512</option><option>1024</option><option>2048</option></select></div>
+<div><label>Sample rate (Hz)</label><select id="rate"><option>44100</option><option selected>48000</option><option>88200</option><option>96000</option><option>192000</option></select></div>
+</div><div class="stats">
+<div class="stat"><b id="one">—</b><span>one buffer (ms)</span></div>
+<div class="stat"><b id="round">—</b><span>input + output buffers (ms)</span></div>
+<div class="stat"><b id="dist">—</b><span>sound travel in round trip (m)</span></div>
+<div class="stat"><b id="per">—</b><span>buffers per second</span></div>
+</div></section>
+<div class='note'>Equal-temperament and standard audio arithmetic with the method shown on the page. Reference pitch, room contents and equipment behavior vary, so treat results as calculations from your inputs, not measurements.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: one buffer lasts buffer size ÷ sample rate seconds. Worked check: 256 samples at 48 kHz is 5.33 ms; an input buffer plus an output buffer is 10.67 ms, during which sound in air (about 343 m/s at 20 °C) travels about 3.66 m. This counts buffer time only: converter delay, driver safety buffers and plug-in processing add further latency that depends on the specific hardware and software, so a measured round trip is typically larger than the figure here. Doubling the sample rate at the same buffer size halves the buffer time, and halving the buffer does the same; the arithmetic is shown without ranking settings, since stability limits vary by system. See also the <a href='audio-file-size-calculator.html'>Audio File Size Calculator</a> for the storage side of sample rate.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What latency is a 128-sample buffer at 44.1 kHz?</h3><p class='body'>128 ÷ 44,100 = 2.90 ms per buffer, about 5.80 ms for input plus output buffers, before converter and driver overhead.</p><h3>Does a higher sample rate reduce latency?</h3><p class='body'>At the same buffer size in samples, yes: buffer time is samples divided by rate, so 96 kHz halves the milliseconds of 48 kHz. The trade-off is more data per second.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/music/metronome.html'><span class='tag'>Music Production</span><br><b>Online Metronome</b><p>Free online metronome: set BPM and beats per bar, hear an accented click generated locally in your browser. No signup, nothing uploaded.</p></a><a class='tool' href='/music/note-frequency-calculator.html'><span class='tag'>Music Production</span><br><b>Note Frequency Calculator</b><p>Calculate the frequency of any musical note in equal temperament from a reference pitch, with MIDI note number, period and wavelength.</p></a><a class='tool' href='/music/frequency-to-note-calculator.html'><span class='tag'>Music Production</span><br><b>Frequency to Note Calculator</b><p>Convert a frequency in Hz to the nearest equal-temperament note, with deviation in cents and the exact note frequency.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const buf=parseInt($('buf').value),rate=parseInt($('rate').value);
+const one=buf/rate*1000;
+$('one').textContent=fmtN(one,2);$('round').textContent=fmtN(one*2,2);
+$('dist').textContent=fmtN(one*2/1000*343,2);$('per').textContent=fmtN(rate/buf,1);}
+onInput(calc);</script>
+</body>
+</html>

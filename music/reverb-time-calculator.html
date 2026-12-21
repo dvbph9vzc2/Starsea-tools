@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reverb Time (RT60) Calculator — Sabine &amp; Eyring Formulas</title>
+<meta name="description" content="Estimate room reverberation time RT60 from room dimensions and average absorption coefficient, using both the Sabine and Eyring formulas side by side.">
+<link rel="canonical" href="https://tools.starseateam.com/music/reverb-time-calculator.html">
+<meta property="og:title" content="Reverb Time (RT60) Calculator — Sabine &amp; Eyring Formulas">
+<meta property="og:description" content="Estimate room reverberation time RT60 from room dimensions and average absorption coefficient, using both the Sabine and Eyring formulas side by side.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/music/reverb-time-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What absorption coefficient should I enter?", "acceptedAnswer": {"@type": "Answer", "text": "It is the surface-averaged fraction of sound energy absorbed per reflection, between 0 and 1. Published tables give per-material, per-frequency values; a furnished living room often averages roughly 0.15\u20130.3, a bare hard room lower. The result scales directly with the value you enter."}}, {"@type": "Question", "name": "Why do Sabine and Eyring disagree?", "acceptedAnswer": {"@type": "Answer", "text": "Sabine treats absorption as continuous and overestimates RT60 in highly absorptive rooms; Eyring models discrete reflections. At low \u03b1 the two nearly coincide."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Reverb Time (RT60) Calculator", "url": "https://tools.starseateam.com/music/reverb-time-calculator.html", "description": "Estimate room reverberation time RT60 from room dimensions and average absorption coefficient, using both the Sabine and Eyring formulas side by side.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a><a href="/category/printables.html">Printables</a><a href="/category/moving.html">Moving</a><a href="/category/vision.html">Vision</a><a href="/category/music.html">Music</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/music.html">Music Production</a> › Reverb Time (RT60) Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Reverb Time (RT60) Calculator</h1>
+
+<p class="body">Enter room dimensions and an average absorption coefficient to estimate RT60 by two standard formulas.</p>
+<section class="card"><div class="grid">
+<div><label>Length (m)</label><input id="len" type="number" value="5" min="0" step="0.1"></div>
+<div><label>Width (m)</label><input id="wid" type="number" value="4" min="0" step="0.1"></div>
+<div><label>Height (m)</label><input id="hei" type="number" value="2.7" min="0" step="0.1"></div>
+<div><label>Average absorption coefficient (0–1)</label><input id="alpha" type="number" value="0.2" min="0" max="0.99" step="0.01"></div>
+</div><div class="stats">
+<div class="stat"><b id="vol">—</b><span>room volume (m³)</span></div>
+<div class="stat"><b id="sab">—</b><span>RT60, Sabine (s)</span></div>
+<div class="stat"><b id="eyr">—</b><span>RT60, Eyring (s)</span></div>
+<div class="stat"><b id="abs">—</b><span>total absorption (sabins, m²)</span></div>
+</div></section>
+<div class='note'>Equal-temperament and standard audio arithmetic with the method shown on the page. Reference pitch, room contents and equipment behavior vary, so treat results as calculations from your inputs, not measurements.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: RT60 is the time for sound to decay by 60 dB. The Sabine formula, RT60 = 0.161 × V ÷ A (V = volume in m³, A = total absorption in metric sabins), assumes a diffuse field and modest absorption; the Eyring formula, RT60 = −0.161 × V ÷ (S × ln(1 − α)), accounts for absorption at each reflection and gives lower values when α is high. Both are shown side by side without ranking — they are two published models of the same room. Worked check: a 5 × 4 × 2.7 m room (54 m³, 88.6 m² of surface) at α = 0.2 has A = 17.7 sabins, Sabine RT60 ≈ 0.49 s and Eyring ≈ 0.44 s. The coefficient α is frequency-dependent for real materials (bare painted drywall is often quoted around 0.05–0.1 in mid frequencies, heavy curtains and acoustic foam higher), so a single average is a simplification; furniture and occupants add absorption not counted here. Treat the output as an estimate from stated assumptions.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What absorption coefficient should I enter?</h3><p class='body'>It is the surface-averaged fraction of sound energy absorbed per reflection, between 0 and 1. Published tables give per-material, per-frequency values; a furnished living room often averages roughly 0.15–0.3, a bare hard room lower. The result scales directly with the value you enter.</p><h3>Why do Sabine and Eyring disagree?</h3><p class='body'>Sabine treats absorption as continuous and overestimates RT60 in highly absorptive rooms; Eyring models discrete reflections. At low α the two nearly coincide.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/music/metronome.html'><span class='tag'>Music Production</span><br><b>Online Metronome</b><p>Free online metronome: set BPM and beats per bar, hear an accented click generated locally in your browser. No signup, nothing uploaded.</p></a><a class='tool' href='/music/note-frequency-calculator.html'><span class='tag'>Music Production</span><br><b>Note Frequency Calculator</b><p>Calculate the frequency of any musical note in equal temperament from a reference pitch, with MIDI note number, period and wavelength.</p></a><a class='tool' href='/music/frequency-to-note-calculator.html'><span class='tag'>Music Production</span><br><b>Frequency to Note Calculator</b><p>Convert a frequency in Hz to the nearest equal-temperament note, with deviation in cents and the exact note frequency.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const l=num('len'),w=num('wid'),h=num('hei');
+const a=Math.min(0.99,Math.max(0,num('alpha')));
+const v=l*w*h,s=2*(l*w+l*h+w*h),A=s*a;
+$('vol').textContent=fmtN(v,1);$('abs').textContent=fmtN(A,1);
+$('sab').textContent=A>0?fmtN(0.161*v/A,2):'—';
+$('eyr').textContent=a>0?fmtN(-0.161*v/(s*Math.log(1-a)),2):'—';}
+onInput(calc);</script>
+</body>
+</html>

@@ -1,12 +1,12 @@
 # Starsea Tools
 
-> 570 free calculators and file tools that run entirely in the browser — no signup, no uploads, no watermarks. Every page shows its formula, method and assumptions; estimates are labeled. The site does not recommend or rank products, services or actions. Health pages give numbers and general information, not medical advice; finance and tax pages are estimates, not financial or tax advice.
+> 634 free calculators and file tools that run entirely in the browser — no signup, no uploads, no watermarks. Every page shows its formula, method and assumptions; estimates are labeled. The site does not recommend or rank products, services or actions. Health pages give numbers and general information, not medical advice; finance and tax pages are estimates, not financial or tax advice.
 
 ## Categories
 
 - [Money tools](https://tools.starseateam.com/category/finance.html): Pay, loans, mortgages and everyday money math. (195 tools)
 - [PDF & Images tools](https://tools.starseateam.com/category/pdf.html): Convert, merge, split and compress — files never leave your device. (26 tools)
-- [Health tools](https://tools.starseateam.com/category/health.html): BMI, calories and body composition estimates. General information, not medical advice. (24 tools)
+- [Health tools](https://tools.starseateam.com/category/health.html): BMI, calories and body composition estimates. General information, not medical advice. (40 tools)
 - [Home & DIY tools](https://tools.starseateam.com/category/home.html): Paint, concrete, flooring and mulch — measure once, buy right. (25 tools)
 - [Education tools](https://tools.starseateam.com/category/education.html): GPA, weighted grades and final-exam targets. (20 tools)
 - [Everyday tools](https://tools.starseateam.com/category/everyday.html): Unit conversion, dates, fuel cost and cooking measures. (56 tools)
@@ -30,6 +30,10 @@
 - [Tax tools](https://tools.starseateam.com/category/tax.html): Self-employment, property, sales and payroll tax arithmetic — editable rates, year and basis shown. (12 tools)
 - [Personalized Gifts tools](https://tools.starseateam.com/category/gifts.html): Star maps, moon phases, birth posters and gift cards — personalized prints drawn locally, nothing uploaded. (12 tools)
 - [Holidays tools](https://tools.starseateam.com/category/holidays.html): Live countdowns to Halloween, Thanksgiving, Easter, Mother's Day and birthdays — date rules stated on every page. (12 tools)
+- [Printables tools](https://tools.starseateam.com/category/printables.html): Printable planners, calendars, trackers and logs — customize, print or download, drawn locally. (12 tools)
+- [Moving & Renovation tools](https://tools.starseateam.com/category/moving.html): Moving boxes, truck and storage sizing, countertops, backsplash, flooring, trim and framing quantities — factors and assumptions shown. (12 tools)
+- [Vision & Eyewear tools](https://tools.starseateam.com/category/vision.html): Prescription conversion, PD, lens thickness, visual acuity and prism arithmetic — standard optical formulas, method shown. General information, not medical advice. (12 tools)
+- [Music Production tools](https://tools.starseateam.com/category/music.html): Metronome, note frequency, delay and reverb times, audio file size and latency — standard formulas, method shown. (12 tools)
 
 ## Popular tools
 
