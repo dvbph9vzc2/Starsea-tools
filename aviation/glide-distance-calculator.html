@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glide Distance Calculator — Altitude &amp; Glide Ratio</title>
+<meta name="description" content="Calculate still-air glide distance and descent rate from altitude above ground, glide ratio and glide speed.">
+<link rel="canonical" href="https://tools.starseateam.com/aviation/glide-distance-calculator.html">
+<meta property="og:title" content="Glide Distance Calculator — Altitude &amp; Glide Ratio">
+<meta property="og:description" content="Calculate still-air glide distance and descent rate from altitude above ground, glide ratio and glide speed.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/aviation/glide-distance-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How far can an aircraft glide from 5,000 ft at 9:1?", "acceptedAnswer": {"@type": "Answer", "text": "5,000 \u00d7 9 = 45,000 ft of horizontal distance in still air, which is about 7.41 nautical miles or 8.52 statute miles."}}, {"@type": "Question", "name": "Does wind change glide distance?", "acceptedAnswer": {"@type": "Answer", "text": "Over the ground, yes: a headwind reduces ground distance and a tailwind increases it, while the still-air distance through the air mass stays altitude \u00d7 ratio."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Glide Distance Calculator", "url": "https://tools.starseateam.com/aviation/glide-distance-calculator.html", "description": "Calculate still-air glide distance and descent rate from altitude above ground, glide ratio and glide speed.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a><a href="/category/printables.html">Printables</a><a href="/category/moving.html">Moving</a><a href="/category/vision.html">Vision</a><a href="/category/music.html">Music</a><a href="/category/aviation.html">Aviation</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/aviation.html">Aviation & Boating</a> › Glide Distance Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Glide Distance Calculator</h1>
+
+<p class="body">Enter altitude above the ground, glide ratio and glide speed to get glide distance and descent rate.</p>
+<section class="card"><div class="grid">
+<div><label>Altitude above ground (ft)</label><input id="alt" type="number" value="5000" min="0" step="100"></div>
+<div><label>Glide ratio (e.g. 9 for 9:1)</label><input id="ratio" type="number" value="9" min="0.1" step="0.1"></div>
+<div><label>Glide speed (kt)</label><input id="spd" type="number" value="65" min="1" step="1"></div>
+</div><div class="stats">
+<div class="stat"><b id="nm">—</b><span>glide distance, still air (nm)</span></div>
+<div class="stat"><b id="sm">—</b><span>glide distance (statute miles)</span></div>
+<div class="stat"><b id="sink">—</b><span>descent rate at this speed (ft/min)</span></div>
+<div class="stat"><b id="mins">—</b><span>time to descend (minutes)</span></div>
+</div></section>
+<div class='note'>General-information arithmetic with the method and assumptions shown on the page. It is not a substitute for the aircraft flight manual / pilot's operating handbook, current charts and weather, manufacturer data, or applicable regulations.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: still-air glide distance = altitude above ground × glide ratio; descent rate = horizontal speed ÷ ratio, with speed converted from knots (1 kt = 6,076 ft per hour). Worked check: 5,000 ft at a 9:1 ratio covers 45,000 ft ≈ 7.41 nm (8.52 statute miles); at 65 kt the descent rate is about 65 × 101.3 ÷ 9 ≈ 731 ft/min, giving roughly 6.8 minutes. Wind changes the distance over the ground (headwind shortens it, tailwind lengthens it), turns and maneuvering consume altitude, and the ratio itself depends on aircraft, weight, configuration and speed flown — the flight manual's best-glide figure for the specific aircraft is the input to use. The default 9:1 is an example value, not a figure for any particular aircraft.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How far can an aircraft glide from 5,000 ft at 9:1?</h3><p class='body'>5,000 × 9 = 45,000 ft of horizontal distance in still air, which is about 7.41 nautical miles or 8.52 statute miles.</p><h3>Does wind change glide distance?</h3><p class='body'>Over the ground, yes: a headwind reduces ground distance and a tailwind increases it, while the still-air distance through the air mass stays altitude × ratio.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/aviation/density-altitude-calculator.html'><span class='tag'>Aviation & Boating</span><br><b>Density Altitude Calculator</b><p>Calculate density altitude from pressure altitude and outside air temperature using the standard 120 ft per °C approximation, with ISA temperature shown.</p></a><a class='tool' href='/aviation/pressure-altitude-calculator.html'><span class='tag'>Aviation & Boating</span><br><b>Pressure Altitude Calculator</b><p>Calculate pressure altitude from field elevation and altimeter setting in inHg or hPa, with the standard-atmosphere reference shown.</p></a><a class='tool' href='/aviation/crosswind-component-calculator.html'><span class='tag'>Aviation & Boating</span><br><b>Crosswind Component Calculator</b><p>Split wind into headwind/tailwind and crosswind components for any runway heading, wind direction and wind speed, gusts included.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const alt=num('alt'),r=num('ratio')||1,spd=num('spd')||1;
+const ft=alt*r;
+$('nm').textContent=fmtN(ft/6076.12,2);
+$('sm').textContent=fmtN(ft/5280,2);
+const sink=spd*6076.12/60/r;
+$('sink').textContent=fmtN(Math.round(sink));
+$('mins').textContent=sink>0?fmtN(alt/sink,1):'—';}
+onInput(calc);</script>
+</body>
+</html>

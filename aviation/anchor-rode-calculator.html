@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anchor Rode Calculator — Scope &amp; Rode Length</title>
+<meta name="description" content="Calculate anchor rode length from water depth, bow height and scope ratio, with a scope table for comparison.">
+<link rel="canonical" href="https://tools.starseateam.com/aviation/anchor-rode-calculator.html">
+<meta property="og:title" content="Anchor Rode Calculator — Scope &amp; Rode Length">
+<meta property="og:description" content="Calculate anchor rode length from water depth, bow height and scope ratio, with a scope table for comparison.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/aviation/anchor-rode-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much rode is 7:1 scope in 15 ft of water with a 3 ft bow height?", "acceptedAnswer": {"@type": "Answer", "text": "Vertical distance is 15 + 3 = 18 ft, so 7:1 scope is 7 \u00d7 18 = 126 ft of rode."}}, {"@type": "Question", "name": "Why add bow height and tide to the depth?", "acceptedAnswer": {"@type": "Answer", "text": "Scope is measured against the full vertical distance from the bow roller to the seabed; ignoring bow height or a rising tide understates that distance and the rode length that a given ratio implies."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Anchor Rode Calculator", "url": "https://tools.starseateam.com/aviation/anchor-rode-calculator.html", "description": "Calculate anchor rode length from water depth, bow height and scope ratio, with a scope table for comparison.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a><a href="/category/printables.html">Printables</a><a href="/category/moving.html">Moving</a><a href="/category/vision.html">Vision</a><a href="/category/music.html">Music</a><a href="/category/aviation.html">Aviation</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/aviation.html">Aviation & Boating</a> › Anchor Rode Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Anchor Rode Calculator</h1>
+
+<p class="body">Enter water depth, bow-roller height and scope ratio to get the rode length that ratio implies.</p>
+<section class="card"><div class="grid">
+<div><label>Water depth (ft)</label><input id="depth" type="number" value="15" min="0" step="1"></div>
+<div><label>Bow roller height above water (ft)</label><input id="bow" type="number" value="3" min="0" step="0.5"></div>
+<div><label>Scope ratio (e.g. 7 for 7:1)</label><input id="scope" type="number" value="7" min="0.1" step="0.5"></div>
+<div><label>Tide rise allowance (ft)</label><input id="tide" type="number" value="0" min="0" step="0.5"></div>
+</div><div class="stats">
+<div class="stat"><b id="rode">—</b><span>rode length (ft)</span></div>
+<div class="stat"><b id="vert">—</b><span>total vertical distance (ft)</span></div>
+<div class="stat"><b id="angle">—</b><span>rode angle if straight (°)</span></div>
+</div>
+<table><tr><th>Scope</th><th>3:1</th><th>5:1</th><th>7:1</th><th>10:1</th></tr>
+<tr><td>Rode at 18 ft vertical (ft)</td><td>54</td><td>90</td><td>126</td><td>180</td></tr></table>
+</section>
+<div class='note'>General-information arithmetic with the method and assumptions shown on the page. It is not a substitute for the aircraft flight manual / pilot's operating handbook, current charts and weather, manufacturer data, or applicable regulations.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: rode length = scope ratio × (water depth + bow-roller height above water + any tide-rise allowance you enter); the straight-line rode angle is arcsin(1 ÷ scope). Worked check: 15 ft of water plus a 3 ft bow height is 18 ft vertical, so 7:1 scope is 126 ft of rode and 5:1 is 90 ft, as in the table. Scope figures quoted in boating references vary with conditions, bottom, anchor and rode type (all-chain rode sags into a catenary that changes the pull angle at the anchor), so this page computes the length for whatever ratio you enter rather than prescribing one. Depth should be the depth at the anchor at the highest water expected during the stay, which is what the tide allowance input is for.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How much rode is 7:1 scope in 15 ft of water with a 3 ft bow height?</h3><p class='body'>Vertical distance is 15 + 3 = 18 ft, so 7:1 scope is 7 × 18 = 126 ft of rode.</p><h3>Why add bow height and tide to the depth?</h3><p class='body'>Scope is measured against the full vertical distance from the bow roller to the seabed; ignoring bow height or a rising tide understates that distance and the rode length that a given ratio implies.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/aviation/density-altitude-calculator.html'><span class='tag'>Aviation & Boating</span><br><b>Density Altitude Calculator</b><p>Calculate density altitude from pressure altitude and outside air temperature using the standard 120 ft per °C approximation, with ISA temperature shown.</p></a><a class='tool' href='/aviation/pressure-altitude-calculator.html'><span class='tag'>Aviation & Boating</span><br><b>Pressure Altitude Calculator</b><p>Calculate pressure altitude from field elevation and altimeter setting in inHg or hPa, with the standard-atmosphere reference shown.</p></a><a class='tool' href='/aviation/crosswind-component-calculator.html'><span class='tag'>Aviation & Boating</span><br><b>Crosswind Component Calculator</b><p>Split wind into headwind/tailwind and crosswind components for any runway heading, wind direction and wind speed, gusts included.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const vert=num('depth')+num('bow')+num('tide'),scope=num('scope')||1;
+$('vert').textContent=fmtN(vert,1);
+$('rode').textContent=fmtN(vert*scope);
+$('angle').textContent=fmtN(Math.asin(Math.min(1,1/scope))*180/Math.PI,1);}
+onInput(calc);</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boat Voyage Calculator — Time, Fuel &amp; Range</title>
+<meta name="description" content="Calculate voyage time, fuel used and range from distance, speed, fuel burn and usable fuel, with reserve shown separately.">
+<link rel="canonical" href="https://tools.starseateam.com/aviation/boat-voyage-calculator.html">
+<meta property="og:title" content="Boat Voyage Calculator — Time, Fuel &amp; Range">
+<meta property="og:description" content="Calculate voyage time, fuel used and range from distance, speed, fuel burn and usable fuel, with reserve shown separately.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/aviation/boat-voyage-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long is 60 nm at 6 knots, and how much fuel at 1.5 gal/hour?", "acceptedAnswer": {"@type": "Answer", "text": "60 \u00f7 6 = 10.0 hours, using 10.0 \u00d7 1.5 = 15.0 gallons."}}, {"@type": "Question", "name": "What range does 40 gallons give at 6 knots burning 1.5 gal/hour?", "acceptedAnswer": {"@type": "Answer", "text": "Endurance is 40 \u00f7 1.5 \u2248 26.7 hours, so range \u2248 26.7 \u00d7 6 \u2248 160 nm before any reserve fraction you enter."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Boat Voyage Calculator", "url": "https://tools.starseateam.com/aviation/boat-voyage-calculator.html", "description": "Calculate voyage time, fuel used and range from distance, speed, fuel burn and usable fuel, with reserve shown separately.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a><a href="/category/printables.html">Printables</a><a href="/category/moving.html">Moving</a><a href="/category/vision.html">Vision</a><a href="/category/music.html">Music</a><a href="/category/aviation.html">Aviation</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/aviation.html">Aviation & Boating</a> › Boat Voyage Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Boat Voyage Calculator</h1>
+
+<p class="body">Enter distance, speed and fuel burn to get voyage time and fuel used; add usable fuel for range and endurance.</p>
+<section class="card"><div class="grid">
+<div><label>Distance (nm)</label><input id="dist" type="number" value="60" min="0" step="1"></div>
+<div><label>Speed (knots)</label><input id="spd" type="number" value="6" min="0.1" step="0.5"></div>
+<div><label>Fuel burn (gal/hour)</label><input id="burn" type="number" value="1.5" min="0" step="0.1"></div>
+<div><label>Usable fuel aboard (gal)</label><input id="fuel" type="number" value="40" min="0" step="1"></div>
+<div><label>Reserve fraction of fuel (%)</label><input id="res" type="number" value="0" min="0" max="90" step="5"></div>
+</div><div class="stats">
+<div class="stat"><b id="time">—</b><span>voyage time (hours)</span></div>
+<div class="stat"><b id="used">—</b><span>fuel used (gal)</span></div>
+<div class="stat"><b id="endur">—</b><span>endurance on usable fuel (hours)</span></div>
+<div class="stat"><b id="range">—</b><span>range on usable fuel (nm)</span></div>
+<div class="stat"><b id="range2">—</b><span>range after reserve (nm)</span></div>
+</div></section>
+<div class='note'>General-information arithmetic with the method and assumptions shown on the page. It is not a substitute for the aircraft flight manual / pilot's operating handbook, current charts and weather, manufacturer data, or applicable regulations.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: voyage time = distance ÷ speed; fuel used = time × burn rate; endurance = usable fuel ÷ burn rate; range = endurance × speed, with the reserve row applying whatever percentage you enter. Worked check: 60 nm at 6 kt takes 10.0 hours and at 1.5 gal/hour uses 15.0 gal; 40 gal usable at that burn is 26.7 hours of endurance and about 160 nm of range before any reserve. Speed here is speed over the ground for the time figure, while burn follows speed through the water, so current separates the two; sea state, hull fouling, loading and throttle setting all move the burn rate, which is why it is an input from your own logs or engine data rather than a table value. For the speed a displacement hull makes efficiently, see the <a href='hull-speed-calculator.html'>Hull Speed Calculator</a>.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How long is 60 nm at 6 knots, and how much fuel at 1.5 gal/hour?</h3><p class='body'>60 ÷ 6 = 10.0 hours, using 10.0 × 1.5 = 15.0 gallons.</p><h3>What range does 40 gallons give at 6 knots burning 1.5 gal/hour?</h3><p class='body'>Endurance is 40 ÷ 1.5 ≈ 26.7 hours, so range ≈ 26.7 × 6 ≈ 160 nm before any reserve fraction you enter.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/aviation/density-altitude-calculator.html'><span class='tag'>Aviation & Boating</span><br><b>Density Altitude Calculator</b><p>Calculate density altitude from pressure altitude and outside air temperature using the standard 120 ft per °C approximation, with ISA temperature shown.</p></a><a class='tool' href='/aviation/pressure-altitude-calculator.html'><span class='tag'>Aviation & Boating</span><br><b>Pressure Altitude Calculator</b><p>Calculate pressure altitude from field elevation and altimeter setting in inHg or hPa, with the standard-atmosphere reference shown.</p></a><a class='tool' href='/aviation/crosswind-component-calculator.html'><span class='tag'>Aviation & Boating</span><br><b>Crosswind Component Calculator</b><p>Split wind into headwind/tailwind and crosswind components for any runway heading, wind direction and wind speed, gusts included.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const d=num('dist'),spd=num('spd')||1,burn=num('burn'),fuel=num('fuel');
+const t=d/spd;
+$('time').textContent=fmtN(t,2);
+$('used').textContent=fmtN(t*burn,1);
+const endur=burn>0?fuel/burn:0;
+$('endur').textContent=burn>0?fmtN(endur,1):'—';
+$('range').textContent=burn>0?fmtN(endur*spd):'—';
+$('range2').textContent=burn>0?fmtN(endur*spd*(1-num('res')/100)):'—';}
+onInput(calc);</script>
+</body>
+</html>

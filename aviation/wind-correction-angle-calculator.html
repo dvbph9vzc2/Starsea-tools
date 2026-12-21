@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wind Correction Angle Calculator — Heading &amp; Groundspeed</title>
+<meta name="description" content="Solve the wind triangle: heading to fly, wind correction angle and groundspeed from course, true airspeed and wind.">
+<link rel="canonical" href="https://tools.starseateam.com/aviation/wind-correction-angle-calculator.html">
+<meta property="og:title" content="Wind Correction Angle Calculator — Heading &amp; Groundspeed">
+<meta property="og:description" content="Solve the wind triangle: heading to fly, wind correction angle and groundspeed from course, true airspeed and wind.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/aviation/wind-correction-angle-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What heading holds course 090 at 110 kt TAS with wind 360 at 20 kt?", "acceptedAnswer": {"@type": "Answer", "text": "Correction angle \u2248 arcsin(20/110) \u2248 10.5\u00b0 into the wind, so heading \u2248 100\u00b0 and groundspeed \u2248 108.2 kt."}}, {"@type": "Question", "name": "Is the heading true or magnetic?", "acceptedAnswer": {"@type": "Answer", "text": "True. Apply local magnetic variation (and any compass deviation) separately to get the magnetic/compass heading."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Wind Correction Angle Calculator", "url": "https://tools.starseateam.com/aviation/wind-correction-angle-calculator.html", "description": "Solve the wind triangle: heading to fly, wind correction angle and groundspeed from course, true airspeed and wind.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a><a href="/category/printables.html">Printables</a><a href="/category/moving.html">Moving</a><a href="/category/vision.html">Vision</a><a href="/category/music.html">Music</a><a href="/category/aviation.html">Aviation</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/aviation.html">Aviation & Boating</a> › Wind Correction Angle Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Wind Correction Angle Calculator</h1>
+
+<p class="body">Enter desired course, true airspeed and wind to get the heading to fly and the resulting groundspeed.</p>
+<section class="card"><div class="grid">
+<div><label>Desired course (°)</label><input id="course" type="number" value="90" min="0" max="360" step="1"></div>
+<div><label>True airspeed (kt)</label><input id="tas" type="number" value="110" min="1" step="1"></div>
+<div><label>Wind direction, from (°)</label><input id="wdir" type="number" value="360" min="0" max="360" step="10"></div>
+<div><label>Wind speed (kt)</label><input id="wspd" type="number" value="20" min="0" step="1"></div>
+</div><div class="stats">
+<div class="stat"><b id="wca">—</b><span>wind correction angle (°)</span></div>
+<div class="stat"><b id="heading">—</b><span>heading to fly (°)</span></div>
+<div class="stat"><b id="gs">—</b><span>groundspeed (kt)</span></div>
+</div></section>
+<div class='note'>General-information arithmetic with the method and assumptions shown on the page. It is not a substitute for the aircraft flight manual / pilot's operating handbook, current charts and weather, manufacturer data, or applicable regulations.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: the wind triangle. Wind correction angle = arcsin(wind speed × sin(wind direction − course) ÷ true airspeed); heading = course + correction angle; groundspeed = TAS × cos(correction) − wind speed × cos(wind direction − course). Worked check: course 090, TAS 110 kt, wind 360° at 20 kt — the wind is a pure left crosswind relative to the course, correction = arcsin(20/110) ≈ +10.5°, heading about 100°, groundspeed √(110² − 20²) ≈ 108.2 kt. Headings and courses here are true; magnetic variation and compass deviation are separate corrections not included. If the crosswind component exceeds TAS the course cannot be held and the page says so instead of returning a number.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What heading holds course 090 at 110 kt TAS with wind 360 at 20 kt?</h3><p class='body'>Correction angle ≈ arcsin(20/110) ≈ 10.5° into the wind, so heading ≈ 100° and groundspeed ≈ 108.2 kt.</p><h3>Is the heading true or magnetic?</h3><p class='body'>True. Apply local magnetic variation (and any compass deviation) separately to get the magnetic/compass heading.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/aviation/density-altitude-calculator.html'><span class='tag'>Aviation & Boating</span><br><b>Density Altitude Calculator</b><p>Calculate density altitude from pressure altitude and outside air temperature using the standard 120 ft per °C approximation, with ISA temperature shown.</p></a><a class='tool' href='/aviation/pressure-altitude-calculator.html'><span class='tag'>Aviation & Boating</span><br><b>Pressure Altitude Calculator</b><p>Calculate pressure altitude from field elevation and altimeter setting in inHg or hPa, with the standard-atmosphere reference shown.</p></a><a class='tool' href='/aviation/crosswind-component-calculator.html'><span class='tag'>Aviation & Boating</span><br><b>Crosswind Component Calculator</b><p>Split wind into headwind/tailwind and crosswind components for any runway heading, wind direction and wind speed, gusts included.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const course=num('course'),tas=num('tas')||1,wdir=num('wdir'),w=num('wspd');
+const rel=(wdir-course)*Math.PI/180;
+const s=w*Math.sin(rel)/tas;
+if(Math.abs(s)>1){$('wca').textContent='—';$('heading').textContent='—';$('gs').textContent='wind exceeds TAS';return;}
+const wca=Math.asin(s)*180/Math.PI;
+const heading=((course+wca)%360+360)%360;
+const gs=tas*Math.cos(wca*Math.PI/180)-w*Math.cos(rel);
+$('wca').textContent=(wca>0?'+':'')+fmtN(wca,1);
+$('heading').textContent=fmtN(heading,0).padStart(3,'0');
+$('gs').textContent=fmtN(gs,1);}
+onInput(calc);</script>
+</body>
+</html>
