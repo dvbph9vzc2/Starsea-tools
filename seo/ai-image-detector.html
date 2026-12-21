@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Image Detector — Is This Image AI-Generated? 5 Free Checks a Day | Tools2Live</title>
+<meta name="description" content="Upload an image for an AI-generated probability estimate with the visual features behind it. An unreliable estimate only — false positives are common. 5 free checks every day, no sign-up, image not stored.">
+<link rel="canonical" href="https://tools.starseateam.com/seo/ai-image-detector.html">
+<meta property="og:title" content="AI Image Detector — Is This Image AI-Generated? 5 Free Checks a Day">
+<meta property="og:description" content="Upload an image for an AI-generated probability estimate with the visual features behind it. An unreliable estimate only — false positives are common. 5 free checks every day, no sign-up, image not stored.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/seo/ai-image-detector.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How accurate is this AI image detector?", "acceptedAnswer": {"@type": "Answer", "text": "Not reliable enough to judge anyone or any image. Like all AI detectors, it misreads real photos as AI-generated and AI images as real on a regular basis, especially after editing, filters, heavy compression, illustration or CGI. Treat the percentage as a rough pattern reading only."}}, {"@type": "Question", "name": "Is my image stored?", "acceptedAnswer": {"@type": "Answer", "text": "No. The image is compressed in your browser, forwarded to the AI provider (OpenRouter) to run the reading, and is not stored by us. Only a hashed fingerprint/IP counter for the daily limit is kept, and it expires automatically."}}, {"@type": "Question", "name": "Why 5 free checks a day?", "acceptedAnswer": {"@type": "Answer", "text": "Each check costs us AI vision processing. Five free checks a day, no sign-up, resetting at midnight UTC; paid plans for more checks are coming soon (PayPal)."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "AI Image Detector", "url": "https://tools.starseateam.com/seo/ai-image-detector.html", "description": "Upload an image for an AI-generated probability estimate with the visual features behind it. An unreliable estimate only \u2014 false positives are common. 5 free checks every day, no sign-up, image not stored.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/seo.html">SEO & Webmaster</a> › AI Image Detector</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#4f46e5,#0891b2)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 13.5v-3M10.5 13.5v-5M13 13.5V9"/></svg></span><div><span class="tag">SEO & Webmaster</span>
+<h1>AI Image Detector</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#4f46e5,#0891b2)"></div>
+
+<p class="body">Upload an image and an AI vision model estimates the probability that it was AI-generated, listing the visual features it based the reading on — hands and anatomy, rendered text, lighting, background coherence and other generation artifacts. 5 checks are free every day. No sign-up, and the image is not stored.</p>
+<section class="card">
+<div style="border:2px solid #dc2626;border-radius:14px;padding:14px 16px;background:#fef2f2;margin-bottom:14px">
+<b style="font-size:16px;color:#991b1b">Read this first: this estimate is unreliable.</b>
+<p style="margin:8px 0;line-height:1.6">AI image detectors — this one included — frequently misjudge real photos as AI-generated and AI images as real, especially after editing, filters, heavy compression, illustration or CGI. <b>Do not use this result as evidence about any person or image</b> in academic, disciplinary, employment or legal decisions. It is a rough pattern reading for your own reference only.</p>
+</div>
+<label>Your image (JPEG, PNG, WebP or GIF)</label>
+<p style="margin:10px 0"><input id="imgfile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></p>
+<div id="preview" style="display:none;margin:12px 0"><img id="previewimg" alt="Your uploaded image preview" style="max-width:100%;max-height:360px;border-radius:14px;border:1px solid #e4eaf6"></div>
+<p id="imginfo" style="padding:4px 0;font-weight:700"></p>
+<p style="margin:12px 0"><button class="cta" id="go" type="button">Check image (5 free per day)</button></p>
+<div id="progwrap" style="display:none;margin:12px 0">
+<p id="progtext" style="font-weight:700;margin-bottom:6px"></p>
+<div style="height:12px;background:#e4eaf6;border-radius:999px;overflow:hidden"><div id="progbar" style="height:100%;width:0%;background:linear-gradient(90deg,#6366f1,#06b6d4);transition:width .3s"></div></div>
+</div>
+<p id="msg" class="note" style="display:none"></p>
+<div class="stats">
+<div class="stat"><b id="aipct">—</b><span>estimated AI-generated probability (unreliable)</span></div>
+<div class="stat"><b id="verdict">—</b><span>overall reading</span></div>
+</div>
+<div id="report" style="margin-top:14px;line-height:1.7"></div>
+<div id="paywall" style="display:none;margin-top:14px;border:2px solid #f59e0b;border-radius:14px;padding:16px 18px;background:#fffbeb">
+<b style="font-size:17px">Today's free image checks are used up</b>
+<p style="margin:8px 0;line-height:1.6">Free use is 5 image checks per day. Paid plans for more checks (PayPal) are <b>coming soon</b> — no payment is taken on this page yet, or come back tomorrow. Questions: <a href="mailto:tktksupport@gmail.com">tktksupport@gmail.com</a></p>
+</div>
+<label style="margin-top:14px">Report (copyable)</label>
+<textarea id="out" rows="6" readonly placeholder="A plain-text summary of the report will appear here"></textarea>
+<p style="margin-top:12px"><button class="cta" id="copybtn" type="button">Copy report</button></p>
+<p class="note" style="margin-top:14px">Free limit: 5 image checks per day. Your image is compressed in your browser (longest side 1,024 px) before sending, forwarded to an AI provider (OpenRouter) for the reading, and <b>not stored</b> by us. A browser fingerprint and your IP address are used only to enforce the daily limit. Again: false positives are common and this estimate must not be used to judge whether a person faked an image.</p>
+</section>
+<div class='note'>Free limit: 5 image checks per day for this tool (a browser fingerprint and your IP address are used only to enforce the daily limit). Your image is compressed in your browser, sent to our server and forwarded to an AI provider (OpenRouter) to produce the estimate; it is not stored by us. This is one of the few tools on this site that sends anything to a server — everything else runs locally.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: your image is compressed in your browser (longest side 1,024 px, JPEG) and sent to our server, which forwards it to an AI vision model (via OpenRouter) instructed to examine visual patterns — anatomy such as hands, teeth and ears, rendered text, object and background coherence, lighting and shadow consistency, texture repetition and other generation artifacts — and to return a probability estimate with the features behind it, using an 'uncertain' verdict freely. <b>Limits, stated plainly:</b> there is no reliable way to prove from pixels alone whether an image was AI-generated. Detectors of every kind produce frequent false positives — edited, filtered, heavily compressed, illustrated or CGI images are routinely misread as AI — and modern generators routinely produce images misread as real. Compression before sending can also erase fine artifacts. This page's percentage is a pattern guess for your own reference; it is not evidence and must not be used for academic, disciplinary, employment or legal judgments. Free use is 5 image checks per day, enforced with a browser fingerprint plus IP address (hashes only, auto-expiring). The image is not stored by us. For text, see the <a href='ai-detector.html'>AI Detector</a>.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How accurate is this AI image detector?</h3><p class='body'>Not reliable enough to judge anyone or any image. Like all AI detectors, it misreads real photos as AI-generated and AI images as real on a regular basis, especially after editing, filters, heavy compression, illustration or CGI. Treat the percentage as a rough pattern reading only.</p><h3>Is my image stored?</h3><p class='body'>No. The image is compressed in your browser, forwarded to the AI provider (OpenRouter) to run the reading, and is not stored by us. Only a hashed fingerprint/IP counter for the daily limit is kept, and it expires automatically.</p><h3>Why 5 free checks a day?</h3><p class='body'>Each check costs us AI vision processing. Five free checks a day, no sign-up, resetting at midnight UTC; paid plans for more checks are coming soon (PayPal).</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/seo/meta-tag-generator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#4f46e5,#0891b2)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 13.5v-3M10.5 13.5v-5M13 13.5V9"/></svg></span><span class='tag'>SEO & Webmaster</span><br><b>Meta Tag Generator</b><p>Generate HTML title, meta description, canonical, robots and viewport tags from your inputs, with character counts. Runs locally.</p><span class='open'>Open tool →</span></a><a class='tool' href='/seo/open-graph-generator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#4f46e5,#0891b2)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 13.5v-3M10.5 13.5v-5M13 13.5V9"/></svg></span><span class='tag'>SEO & Webmaster</span><br><b>Open Graph Tag Generator</b><p>Generate Open Graph and Twitter Card meta tags for link previews on social platforms, from your title, description, URL and image.</p><span class='open'>Open tool →</span></a><a class='tool' href='/seo/schema-jsonld-generator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#4f46e5,#0891b2)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 13.5v-3M10.5 13.5v-5M13 13.5V9"/></svg></span><span class='tag'>SEO & Webmaster</span><br><b>Schema (JSON-LD) Generator</b><p>Build schema.org JSON-LD structured data for FAQ, Article or Product pages and copy the script block into your HTML.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>
+const AI_API = "https://i5vahly34vqwdjzxnxmrbdr3lu0fjkgs.lambda-url.ap-southeast-2.on.aws";
+const AI_FREE = 1600;
+function aiWords(t){t=(t||'').trim();if(!t)return 0;
+const spaced=t.split(/\s+/).filter(Boolean).length;
+const cjk=(t.match(/[぀-ヿ㐀-䶿一-鿿豈-﫿]/g)||[]).length;
+const runs=(t.match(/[぀-ヿ㐀-䶿一-鿿豈-﫿]+/g)||[]).length;
+return spaced-runs+cjk;}
+function aiFirstWords(text,limit){
+const isCjk=c=>/[぀-ヿ㐀-䶿一-鿿豈-﫿]/.test(c);
+let count=0,cut=text.length,inRun=false;
+for(let i=0;i<text.length;i++){const c=text[i];
+if(/\s/.test(c)){inRun=false;continue;}
+if(isCjk(c)){if(count>=limit){cut=i;break;}count++;inRun=false;continue;}
+if(!inRun){if(count>=limit){cut=i;break;}count++;inRun=true;}}
+const total=aiWords(text);
+const processed=Math.min(total,limit);
+return {text:text.slice(0,cut).trim(),total,processed,remaining:Math.max(0,total-processed)};}
+async function aiFingerprint(){
+let canvas='';try{const c=document.createElement('canvas');c.width=220;c.height=40;
+const x=c.getContext('2d');x.textBaseline='top';x.font='15px Arial';
+x.fillStyle='#f60';x.fillRect(10,5,80,22);x.fillStyle='#069';
+x.fillText('Tools2Live fingerprint',12,12);x.fillStyle='rgba(102,204,0,.7)';
+x.fillText('Tools2Live fingerprint',14,14);canvas=c.toDataURL();}catch(e){}
+const parts=[canvas,navigator.userAgent,navigator.language,
+Intl.DateTimeFormat().resolvedOptions().timeZone||'',
+screen.width+'x'+screen.height+'x'+(screen.colorDepth||''),
+navigator.hardwareConcurrency||'',new Date().getTimezoneOffset()].join('|');
+try{const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(parts));
+return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');}
+catch(e){let h1=0x811c9dc5,h2=0x01000193;
+for(let i=0;i<parts.length;i++){h1=Math.imul(h1^parts.charCodeAt(i),0x01000193);
+h2=Math.imul(h2+parts.charCodeAt(i),0x85ebca6b);}
+return (h1>>>0).toString(16).padStart(8,'0')+(h2>>>0).toString(16).padStart(8,'0')
++(h1^h2>>>0).toString(16).padStart(8,'0')+(h1+h2>>>0).toString(16).padStart(8,'0');}}
+function aiSetup(limit,longMode){
+const ta=$('inp'),wc=$('wc'),msg=$('msg');
+function upd(){const n=aiWords(ta.value);
+if(longMode){wc.textContent=n.toLocaleString()+' words'+(n>limit?' — free processing covers the first '+limit.toLocaleString():'');
+wc.style.color='';}
+else{wc.textContent=n+' / '+limit+' words';wc.style.color=n>limit?'#b91c1c':'';}}
+ta.addEventListener('input',upd);upd();
+const file=$('file');
+if(file)file.addEventListener('change',()=>{
+const f=file.files&&file.files[0];if(!f)return;
+if(!/\.txt$/i.test(f.name)&&f.type&&f.type!=='text/plain'){
+msg.textContent='Only .txt files are supported for upload right now — please paste the text instead.';
+msg.style.display='block';return;}
+const reader=new FileReader();
+reader.onload=()=>{ta.value=String(reader.result||'');upd();
+msg.textContent='Loaded '+f.name+' ('+aiWords(ta.value).toLocaleString()+' words). The file was read locally in your browser.';
+msg.style.display='block';};
+reader.onerror=()=>{msg.textContent='Could not read that file — please paste the text instead.';msg.style.display='block';};
+reader.readAsText(f);});
+return {ta,msg,upd};}
+async function aiCall(path,payload){
+const r=await fetch(AI_API+path,{method:'POST',
+headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+let data={};try{data=await r.json();}catch(e){}
+if(!r.ok){const err=new Error(data.error||('Request failed ('+r.status+'). Please try again.'));
+err.status=r.status;err.paywall=!!data.paywall;err.data=data;throw err;}
+return data;}
+function aiShowPaywall(part){
+const box=$('paywall');if(!box)return;
+const t=$('paytext');
+if(t){if(part&&part.remaining>0)
+t.textContent='Processed the first '+part.processed.toLocaleString()+' words free. The remaining '
++part.remaining.toLocaleString()+' of '+part.total.toLocaleString()
++' words need a paid plan.';
+else t.textContent='Today\u2019s free allowance of 1,600 words for this tool is used up. '
++'Further words need a paid plan, or come back tomorrow.';}
+box.style.display='block';}
+function aiProgressStart(label,estSec){
+const wrap=$('progwrap'),bar=$('progbar'),txt=$('progtext');
+if(!wrap||!bar||!txt)return{segment(){},done(){},fail(){}};
+const t0=Date.now();let segBase=0,segCap=90,segLabel=label,segStart=t0,stopped=false;
+wrap.style.display='block';bar.style.width='0%';
+function render(){
+const el=(Date.now()-t0)/1000;
+const frac=1-Math.exp(-(Date.now()-segStart)/1000/Math.max(4,estSec||15));
+const pct=Math.min(segCap,segBase+(segCap-segBase)*frac);
+bar.style.width=pct.toFixed(1)+'%';
+txt.textContent=segLabel+' '+Math.floor(el)+'s · estimated '+Math.floor(pct)+'%';}
+render();
+const timer=setInterval(()=>{if(!stopped)render();},250);
+return{
+segment(i,n){segBase=i/n*100;segCap=(i+1)/n*100-2;if(i===n-1)segCap=Math.max(segBase,90);
+segLabel='Rewriting segment '+(i+1)+' of '+n+'…';segStart=Date.now();render();},
+done(text){stopped=true;clearInterval(timer);bar.style.width='100%';
+txt.textContent=(text||'Done.')+' ('+Math.round((Date.now()-t0)/1000)+'s)';},
+fail(){stopped=true;clearInterval(timer);
+txt.textContent=segLabel.replace('…','')+' stopped after '+Math.round((Date.now()-t0)/1000)+'s.';}};}
+function aiCopy(id){const o=$(id);const done=()=>{const b=$('copybtn');if(b){const t=b.textContent;b.textContent='Copied';setTimeout(()=>b.textContent=t,1500);}};
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(o.value).then(done).catch(()=>{o.select();document.execCommand('copy');done();});
+}else{o.select();document.execCommand('copy');done();}}
+
+let imgDataUrl='';
+const fileInput=$('imgfile'),msg=$('msg');
+function showMsg(t){msg.textContent=t;msg.style.display='block';}
+fileInput.addEventListener('change',()=>{
+const f=fileInput.files&&fileInput.files[0];imgDataUrl='';
+$('preview').style.display='none';$('imginfo').textContent='';
+if(!f)return;
+if(!/^image\/(jpeg|png|webp|gif)$/.test(f.type)){showMsg('Please choose a JPEG, PNG, WebP or GIF image.');return;}
+const url=URL.createObjectURL(f);const img=new Image();
+img.onload=()=>{
+URL.revokeObjectURL(url);
+const maxSide=1024,scale=Math.min(1,maxSide/Math.max(img.naturalWidth,img.naturalHeight));
+const w=Math.max(1,Math.round(img.naturalWidth*scale)),h=Math.max(1,Math.round(img.naturalHeight*scale));
+const c=document.createElement('canvas');c.width=w;c.height=h;
+c.getContext('2d').drawImage(img,0,0,w,h);
+imgDataUrl=c.toDataURL('image/jpeg',0.85);
+const pv=$('previewimg');pv.src=imgDataUrl;$('preview').style.display='block';
+$('imginfo').textContent=f.name+' — '+img.naturalWidth+'×'+img.naturalHeight+' px, compressed to '+w+'×'+h+' px in your browser before sending.';
+msg.style.display='none';};
+img.onerror=()=>{URL.revokeObjectURL(url);showMsg('Could not read that image — please try another file.');};
+img.src=url;});
+$('go').addEventListener('click',async()=>{
+msg.style.display='none';
+const pw=$('paywall');if(pw)pw.style.display='none';
+if(!imgDataUrl){showMsg('Please choose an image first.');return;}
+const btn=$('go');const label=btn.textContent;btn.disabled=true;btn.textContent='Checking…';
+const prog=aiProgressStart('Reading the image…',15);
+try{const fp=await aiFingerprint();
+const data=await aiCall('/ai-image-detector',{image:imgDataUrl,fingerprint:fp});
+prog.done('Checking done.');
+$('aipct').textContent=(data.ai_percent===null||data.ai_percent===undefined)?'—':data.ai_percent+'%';
+const labels={likely_ai:'reads as likely AI',likely_human:'reads as likely real',uncertain:'uncertain'};
+$('verdict').textContent=labels[data.verdict]||'uncertain';
+const rep=$('report');rep.textContent='';const lines=[];
+const warn=document.createElement('p');
+warn.textContent='Reminder: this is an unreliable estimate. Real photos are often misread as AI-generated; do not use it as evidence about any person or image.';
+warn.style.fontWeight='700';rep.appendChild(warn);lines.push(warn.textContent);
+if(data.summary){const p=document.createElement('p');p.textContent=data.summary;rep.appendChild(p);lines.push(data.summary);}
+const dirLabels={ai:'points to AI',human:'points to real',neutral:'neutral'};
+(data.features||[]).forEach((x,i)=>{
+const d=document.createElement('div');
+d.style.cssText='border:1px solid #e4eaf6;border-radius:12px;padding:12px 14px;margin-top:10px;background:#fff';
+const hd=document.createElement('b');
+hd.textContent=(i+1)+'. '+(x.feature||'feature')+' — '+(dirLabels[x.direction]||'neutral');d.appendChild(hd);
+if(x.observation){const q=document.createElement('p');q.textContent=x.observation;d.appendChild(q);}
+rep.appendChild(d);
+lines.push((i+1)+'. '+(x.feature||'feature')+' ('+(dirLabels[x.direction]||'neutral')+'): '+(x.observation||''));});
+$('out').value=('Estimated AI-generated probability (unreliable estimate): '+$('aipct').textContent
++' — '+$('verdict').textContent+'\n'+lines.join('\n')).trim();
+showMsg('Done. Free use is 5 image checks per day.');
+}catch(e){prog.fail();showMsg(e.message);
+if(e.paywall){const box=$('paywall');if(box)box.style.display='block';}}
+btn.disabled=false;btn.textContent=label;});
+$('copybtn').addEventListener('click',()=>aiCopy('out'));
+</script>
+</body>
+</html>

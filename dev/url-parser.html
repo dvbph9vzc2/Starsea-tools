@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>URL Parser — Break a URL into Protocol, Host, Path, and Query | Tools2Live</title>
+<meta name="description" content="Parse a URL you enter into protocol, host, port, path, query parameters, and fragment, locally in your browser.">
+<link rel="canonical" href="https://tools.starseateam.com/dev/url-parser.html">
+<meta property="og:title" content="URL Parser — Break a URL into Protocol, Host, Path, and Query">
+<meta property="og:description" content="Parse a URL you enter into protocol, host, port, path, query parameters, and fragment, locally in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/dev/url-parser.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does the port sometimes show as default?", "acceptedAnswer": {"@type": "Answer", "text": "When the URL uses the scheme's default port (443 for https, 80 for http) or omits the port, the parser reports no explicit port."}}, {"@type": "Question", "name": "Is the fragment sent to the server?", "acceptedAnswer": {"@type": "Answer", "text": "No. The fragment (after #) is handled by the browser and is not included in HTTP requests; path and query are sent."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "URL Parser", "url": "https://tools.starseateam.com/dev/url-parser.html", "description": "Parse a URL you enter into protocol, host, port, path, query parameters, and fragment, locally in your browser.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/dev.html">Dev Tools</a> › URL Parser</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><div><span class="tag">Dev Tools</span>
+<h1>URL Parser</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#334155,#0f766e)"></div>
+
+<p class="body">Enter a URL to see its components and query parameters listed separately.</p>
+<section class="card"><div class="grid">
+<div><label>URL</label><input id="urltext" type="text" value="https://example.com:8080/path/page.html?id=42&amp;lang=en#section-2"></div>
+</div><div id="table"></div></section>
+<div class='note'>Runs locally in your browser — nothing is uploaded. General information only; figures are arithmetic from the inputs and assumptions shown on the page. No product or service is recommended or ranked.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: the URL is parsed with the browser's WHATWG URL parser, the same rules browsers apply to addresses. Worked check: https://example.com:8080/path/page.html?id=42&amp;lang=en#section-2 breaks into protocol https:, host example.com, port 8080, path /path/page.html, two query parameters (id=42, lang=en), and fragment #section-2. A port equal to the scheme default (80 for http, 443 for https) is normalized away by the parser and shown as default here. Query values are percent-decoded for display; encoding and decoding individual components is on the <a href='url-encode-decode.html'>URL Encode/Decode</a> page. The fragment is never sent to the server in an HTTP request, while the path and query are. Parsing is local — the URL entered is not fetched.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Why does the port sometimes show as default?</h3><p class='body'>When the URL uses the scheme&#x27;s default port (443 for https, 80 for http) or omits the port, the parser reports no explicit port.</p><h3>Is the fragment sent to the server?</h3><p class='body'>No. The fragment (after #) is handled by the browser and is not included in HTTP requests; path and query are sent.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/dev/json-formatter.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><span class='tag'>Dev Tools</span><br><b>JSON Formatter &amp; Validator</b><p>Format, validate and minify JSON in your browser. Nothing is sent to a server.</p><span class='open'>Open tool →</span></a><a class='tool' href='/dev/base64-encode-decode.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><span class='tag'>Dev Tools</span><br><b>Base64 Encode / Decode</b><p>Encode text to Base64 or decode Base64 back to text, with full Unicode support, in your browser.</p><span class='open'>Open tool →</span></a><a class='tool' href='/dev/uuid-generator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><span class='tag'>Dev Tools</span><br><b>UUID Generator</b><p>Generate random version 4 UUIDs in bulk using a cryptographically secure source, in your browser.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function calc(){let u;try{u=new URL($('urltext').value.trim());}
+catch(e){$('table').innerHTML='<p class="body">Not a valid absolute URL (a scheme such as https:// is required).</p>';return;}
+let rows='<table>'
++'<tr><td>Protocol</td><td><b>'+esc(u.protocol)+'</b></td></tr>'
++'<tr><td>Host</td><td><b>'+esc(u.hostname)+'</b></td></tr>'
++'<tr><td>Port</td><td><b>'+(u.port||'(default for scheme)')+'</b></td></tr>'
++'<tr><td>Path</td><td><b>'+esc(u.pathname)+'</b></td></tr>'
++'<tr><td>Fragment</td><td><b>'+(esc(u.hash)||'(none)')+'</b></td></tr></table>';
+const params=[...u.searchParams.entries()];
+rows+='<p class="body">Query parameters ('+params.length+'):</p>';
+if(params.length){rows+='<table>'+params.map(p=>'<tr><td>'+esc(p[0])+'</td><td><b>'+esc(p[1])+'</b></td></tr>').join('')+'</table>';}
+$('table').innerHTML=rows;}
+onInput(calc);</script>
+</body>
+</html>
