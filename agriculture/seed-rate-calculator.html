@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seed Rate Calculator — Seeds, Pounds &amp; Bags by Acre</title>
+<meta name="description" content="Calculate seeds, pounds of seed and bags needed from acres, target plant population, germination percentage and seeds per pound.">
+<link rel="canonical" href="https://tools.starseateam.com/agriculture/seed-rate-calculator.html">
+<meta property="og:title" content="Seed Rate Calculator — Seeds, Pounds &amp; Bags by Acre">
+<meta property="og:description" content="Calculate seeds, pounds of seed and bags needed from acres, target plant population, germination percentage and seeds per pound.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/agriculture/seed-rate-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many seeds for 32,000 plants per acre on 10 acres at 90% germination?", "acceptedAnswer": {"@type": "Answer", "text": "32,000 \u00d7 10 \u00f7 0.90 \u2248 355,556 seeds. At 2,800 seeds per pound that is about 127 lb of seed."}}, {"@type": "Question", "name": "Where does seeds per pound come from?", "acceptedAnswer": {"@type": "Answer", "text": "It is printed on the seed tag or bag for many crops and varies by variety and lot, which is why it is an input here rather than a fixed value."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Seed Rate Calculator", "url": "https://tools.starseateam.com/agriculture/seed-rate-calculator.html", "description": "Calculate seeds, pounds of seed and bags needed from acres, target plant population, germination percentage and seeds per pound.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a><a href="/category/printables.html">Printables</a><a href="/category/moving.html">Moving</a><a href="/category/vision.html">Vision</a><a href="/category/music.html">Music</a><a href="/category/aviation.html">Aviation</a><a href="/category/agriculture.html">Agriculture</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/agriculture.html">Agriculture & Gardening</a> › Seed Rate Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Seed Rate Calculator</h1>
+
+<p class="body">Enter area, target plants per acre, germination and seeds per pound to get the seed quantity to sow.</p>
+<section class="card"><div class="grid">
+<div><label>Area (acres)</label><input id="acres" type="number" value="10" step="0.1" min="0"></div>
+<div><label>Target plants per acre</label><input id="target" type="number" value="32000" step="100" min="0"></div>
+<div><label>Germination (%)</label><input id="germ" type="number" value="90" step="1" min="1" max="100"></div>
+<div><label>Seeds per pound</label><input id="spl" type="number" value="2800" step="10" min="1"></div>
+<div><label>Bag size (lb)</label><input id="bag" type="number" value="50" step="1" min="1"></div>
+</div><div class="stats">
+<div class="stat"><b id="seeds">—</b><span>seeds to sow</span></div>
+<div class="stat"><b id="lb">—</b><span>pounds of seed</span></div>
+<div class="stat"><b id="bags">—</b><span>bags (rounded up)</span></div>
+<div class="stat"><b id="rate">—</b><span>seeding rate (lb/acre)</span></div>
+</div></section>
+<div class='note'>General-information arithmetic with the method and assumptions shown on the page. Rates, targets and prices are your inputs; local conditions, labels and soil or feed tests can change the applicable figures.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: seeds to sow = target plants per acre × acres ÷ germination fraction, so the expected germinated count equals the target population; pounds = seeds ÷ seeds per pound (from the seed tag), and bags round up to whole bags. Worked check: 32,000 plants/acre on 10 acres at 90% germination needs 320,000 ÷ 0.90 ≈ 355,556 seeds; at 2,800 seeds/lb that is about 127.0 lb, or 3 bags of 50 lb. Field emergence below laboratory germination is not included — if you have an emergence estimate, enter it in place of the germination figure. For area from field dimensions, see the <a href='acreage-calculator.html'>Acreage Calculator</a>.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How many seeds for 32,000 plants per acre on 10 acres at 90% germination?</h3><p class='body'>32,000 × 10 ÷ 0.90 ≈ 355,556 seeds. At 2,800 seeds per pound that is about 127 lb of seed.</p><h3>Where does seeds per pound come from?</h3><p class='body'>It is printed on the seed tag or bag for many crops and varies by variety and lot, which is why it is an input here rather than a fixed value.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/agriculture/fertilizer-calculator.html'><span class='tag'>Agriculture & Gardening</span><br><b>Fertilizer Calculator</b><p>Calculate fertilizer product pounds and bags from area, target nitrogen rate and the N-P-K analysis printed on the bag.</p></a><a class='tool' href='/agriculture/compost-calculator.html'><span class='tag'>Agriculture & Gardening</span><br><b>Compost C:N Calculator</b><p>Calculate the carbon-to-nitrogen ratio of a two-material compost mix from dry weights and carbon and nitrogen percentages.</p></a><a class='tool' href='/agriculture/irrigation-water-calculator.html'><span class='tag'>Agriculture & Gardening</span><br><b>Irrigation Water Calculator</b><p>Calculate irrigation gallons and sprinkler runtime from area, water depth in inches, sessions per week and flow rate.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const a=num('acres'),t=num('target'),g=Math.max(1,num('germ')),s=Math.max(1,num('spl')),b=Math.max(1,num('bag'));
+const seeds=t*a/(g/100),lb=seeds/s;
+$('seeds').textContent=fmtN(Math.round(seeds));$('lb').textContent=fmtN(lb,1);
+$('bags').textContent=fmtN(Math.ceil(lb/b));$('rate').textContent=fmtN(a>0?lb/a:0,2);}
+onInput(calc);</script>
+</body>
+</html>

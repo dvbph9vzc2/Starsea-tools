@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Growing Degree Days Calculator — GDD from Daily Temps</title>
+<meta name="description" content="Calculate growing degree days from daily high and low temperatures, base and cap temperatures, and days to a target accumulation.">
+<link rel="canonical" href="https://tools.starseateam.com/agriculture/growing-degree-days-calculator.html">
+<meta property="og:title" content="Growing Degree Days Calculator — GDD from Daily Temps">
+<meta property="og:description" content="Calculate growing degree days from daily high and low temperatures, base and cap temperatures, and days to a target accumulation.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/agriculture/growing-degree-days-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many GDD is an 86/64 \u00b0F day at base 50?", "acceptedAnswer": {"@type": "Answer", "text": "(86 + 64) \u00f7 2 \u2212 50 = 25.0 growing degree days with the modified-average method."}}, {"@type": "Question", "name": "Why cap the high temperature?", "acceptedAnswer": {"@type": "Answer", "text": "In the modified method, temperatures above the cap add no extra development credit, reflecting that growth response flattens at high temperature; set the cap to 0 to use the uncapped average."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Growing Degree Days Calculator", "url": "https://tools.starseateam.com/agriculture/growing-degree-days-calculator.html", "description": "Calculate growing degree days from daily high and low temperatures, base and cap temperatures, and days to a target accumulation.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a><a href="/category/printables.html">Printables</a><a href="/category/moving.html">Moving</a><a href="/category/vision.html">Vision</a><a href="/category/music.html">Music</a><a href="/category/aviation.html">Aviation</a><a href="/category/agriculture.html">Agriculture</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/agriculture.html">Agriculture & Gardening</a> › Growing Degree Days Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Growing Degree Days Calculator</h1>
+
+<p class="body">Enter daily high/low, base and cap temperatures to get the day GDD and progress toward a target total.</p>
+<section class="card"><div class="grid">
+<div><label>Daily high (°F)</label><input id="hi" type="number" value="86" step="1"></div>
+<div><label>Daily low (°F)</label><input id="lo" type="number" value="64" step="1"></div>
+<div><label>Base temperature (°F)</label><input id="base" type="number" value="50" step="1"></div>
+<div><label>Cap temperature (°F, 0 = none)</label><input id="cap" type="number" value="86" step="1" min="0"></div>
+<div><label>Accumulated so far (GDD)</label><input id="acc" type="number" value="800" step="10" min="0"></div>
+<div><label>Target accumulation (GDD)</label><input id="tgt" type="number" value="1400" step="10" min="0"></div>
+</div><div class="stats">
+<div class="stat"><b id="gdd">—</b><span>GDD for this day</span></div>
+<div class="stat"><b id="remain">—</b><span>GDD remaining to target</span></div>
+<div class="stat"><b id="days">—</b><span>days at this rate to target</span></div>
+</div></section>
+<div class='note'>General-information arithmetic with the method and assumptions shown on the page. Rates, targets and prices are your inputs; local conditions, labels and soil or feed tests can change the applicable figures.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: the modified-average method caps the high at the cap temperature, floors the low at the base temperature, then GDD = (capped high + floored low) ÷ 2 − base, never below zero. Base 50 °F with an 86 °F cap is the convention commonly used for corn; other crops use other bases, which is why both are inputs. Worked check: high 86 °F, low 64 °F, base 50 °F gives (86 + 64) ÷ 2 − 50 = 25.0 GDD for the day; from 800 accumulated toward a 1,400 target, 600 GDD remain, about 24 days at that daily rate. Targets are your inputs from variety or pest-model references.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How many GDD is an 86/64 °F day at base 50?</h3><p class='body'>(86 + 64) ÷ 2 − 50 = 25.0 growing degree days with the modified-average method.</p><h3>Why cap the high temperature?</h3><p class='body'>In the modified method, temperatures above the cap add no extra development credit, reflecting that growth response flattens at high temperature; set the cap to 0 to use the uncapped average.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/agriculture/seed-rate-calculator.html'><span class='tag'>Agriculture & Gardening</span><br><b>Seed Rate Calculator</b><p>Calculate seeds, pounds of seed and bags needed from acres, target plant population, germination percentage and seeds per pound.</p></a><a class='tool' href='/agriculture/fertilizer-calculator.html'><span class='tag'>Agriculture & Gardening</span><br><b>Fertilizer Calculator</b><p>Calculate fertilizer product pounds and bags from area, target nitrogen rate and the N-P-K analysis printed on the bag.</p></a><a class='tool' href='/agriculture/compost-calculator.html'><span class='tag'>Agriculture & Gardening</span><br><b>Compost C:N Calculator</b><p>Calculate the carbon-to-nitrogen ratio of a two-material compost mix from dry weights and carbon and nitrogen percentages.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const hi=num('hi'),lo=num('lo'),base=num('base'),cap=num('cap'),acc=num('acc'),tgt=num('tgt');
+const h=cap>0?Math.min(hi,cap):hi,l=Math.max(lo,base);
+const gdd=Math.max(0,(h+l)/2-base),remain=Math.max(0,tgt-acc);
+$('gdd').textContent=fmtN(gdd,1);$('remain').textContent=fmtN(remain);
+$('days').textContent=gdd>0?fmtN(Math.ceil(remain/gdd)):'—';}
+onInput(calc);</script>
+</body>
+</html>

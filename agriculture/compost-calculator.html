@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compost Calculator — Carbon-to-Nitrogen (C:N) Ratio</title>
+<meta name="description" content="Calculate the carbon-to-nitrogen ratio of a two-material compost mix from dry weights and carbon and nitrogen percentages.">
+<link rel="canonical" href="https://tools.starseateam.com/agriculture/compost-calculator.html">
+<meta property="og:title" content="Compost Calculator — Carbon-to-Nitrogen (C:N) Ratio">
+<meta property="og:description" content="Calculate the carbon-to-nitrogen ratio of a two-material compost mix from dry weights and carbon and nitrogen percentages.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/agriculture/compost-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the C:N of 30 lb at 45% C / 0.75% N mixed with 20 lb at 40% C / 2.5% N?", "acceptedAnswer": {"@type": "Answer", "text": "Carbon totals 21.5 lb and nitrogen 0.73 lb, so the mix is about 29.7:1."}}, {"@type": "Question", "name": "Why dry weight instead of fresh weight?", "acceptedAnswer": {"@type": "Answer", "text": "Water adds weight but no carbon or nitrogen, so fresh-weight percentages change with moisture; dry-weight percentages are the stable basis for the ratio."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Compost C:N Calculator", "url": "https://tools.starseateam.com/agriculture/compost-calculator.html", "description": "Calculate the carbon-to-nitrogen ratio of a two-material compost mix from dry weights and carbon and nitrogen percentages.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a><a href="/category/printables.html">Printables</a><a href="/category/moving.html">Moving</a><a href="/category/vision.html">Vision</a><a href="/category/music.html">Music</a><a href="/category/aviation.html">Aviation</a><a href="/category/agriculture.html">Agriculture</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/agriculture.html">Agriculture & Gardening</a> › Compost C:N Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Compost C:N Calculator</h1>
+
+<p class="body">Enter dry weight and carbon/nitrogen percentages for two materials to get the mix ratio.</p>
+<section class="card"><div class="grid">
+<div><label>Material 1 dry weight (lb)</label><input id="w1" type="number" value="30" step="1" min="0"></div>
+<div><label>Material 1 carbon (%)</label><input id="c1" type="number" value="45" step="1" min="0"></div>
+<div><label>Material 1 nitrogen (%)</label><input id="n1" type="number" value="0.75" step="0.05" min="0"></div>
+<div><label>Material 2 dry weight (lb)</label><input id="w2" type="number" value="20" step="1" min="0"></div>
+<div><label>Material 2 carbon (%)</label><input id="c2" type="number" value="40" step="1" min="0"></div>
+<div><label>Material 2 nitrogen (%)</label><input id="n2" type="number" value="2.5" step="0.05" min="0"></div>
+</div><div class="stats">
+<div class="stat"><b id="ratio">—</b><span>mix C:N ratio</span></div>
+<div class="stat"><b id="tc">—</b><span>total carbon (lb)</span></div>
+<div class="stat"><b id="tn">—</b><span>total nitrogen (lb)</span></div>
+<div class="stat"><b id="r1">—</b><span>material 1 C:N</span></div>
+<div class="stat"><b id="r2">—</b><span>material 2 C:N</span></div>
+</div></section>
+<div class='note'>General-information arithmetic with the method and assumptions shown on the page. Rates, targets and prices are your inputs; local conditions, labels and soil or feed tests can change the applicable figures.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: mass balance on a dry-weight basis. Total carbon = Σ dry weight × carbon %, total nitrogen = Σ dry weight × nitrogen %, and the mix ratio is total carbon ÷ total nitrogen. Worked check: 30 lb of material at 45% C and 0.75% N (60:1) plus 20 lb at 40% C and 2.5% N (16:1) gives 21.5 lb carbon and 0.73 lb nitrogen, a mix of about 29.7:1. Extension references commonly cite a starting range around 25–30:1; the percentages for real materials vary with moisture and source, so treat the result as an estimate from your inputs. Wet weights should be reduced to dry weight first (dry = wet × (1 − moisture fraction)).</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What is the C:N of 30 lb at 45% C / 0.75% N mixed with 20 lb at 40% C / 2.5% N?</h3><p class='body'>Carbon totals 21.5 lb and nitrogen 0.73 lb, so the mix is about 29.7:1.</p><h3>Why dry weight instead of fresh weight?</h3><p class='body'>Water adds weight but no carbon or nitrogen, so fresh-weight percentages change with moisture; dry-weight percentages are the stable basis for the ratio.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/agriculture/seed-rate-calculator.html'><span class='tag'>Agriculture & Gardening</span><br><b>Seed Rate Calculator</b><p>Calculate seeds, pounds of seed and bags needed from acres, target plant population, germination percentage and seeds per pound.</p></a><a class='tool' href='/agriculture/fertilizer-calculator.html'><span class='tag'>Agriculture & Gardening</span><br><b>Fertilizer Calculator</b><p>Calculate fertilizer product pounds and bags from area, target nitrogen rate and the N-P-K analysis printed on the bag.</p></a><a class='tool' href='/agriculture/irrigation-water-calculator.html'><span class='tag'>Agriculture & Gardening</span><br><b>Irrigation Water Calculator</b><p>Calculate irrigation gallons and sprinkler runtime from area, water depth in inches, sessions per week and flow rate.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const w1=num('w1'),c1=num('c1'),n1=num('n1'),w2=num('w2'),c2=num('c2'),n2=num('n2');
+const tc=w1*c1/100+w2*c2/100,tn=w1*n1/100+w2*n2/100;
+$('ratio').textContent=tn>0?fmtN(tc/tn,1)+' : 1':'—';$('tc').textContent=fmtN(tc,1);$('tn').textContent=fmtN(tn,2);
+$('r1').textContent=n1>0?fmtN(c1/n1,0)+' : 1':'—';$('r2').textContent=n2>0?fmtN(c2/n2,0)+' : 1':'—';}
+onInput(calc);</script>
+</body>
+</html>
