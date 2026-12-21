@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI Paraphraser — Rewrite Text Online, Free Once a Day | Tools2Live</title>
-<meta name="description" content="Rewrite up to 2,000 words with AI in standard, fluency, academic or concise mode. Free once a day, no sign-up.">
+<meta name="description" content="Rewrite up to 2,000 words with AI: reduce-similarity, standard, fluency, academic or concise mode, with a local word-overlap comparison. Free once a day, no sign-up.">
 <link rel="canonical" href="https://tools.starseateam.com/seo/ai-paraphraser.html">
 <meta property="og:title" content="AI Paraphraser — Rewrite Text Online, Free Once a Day">
-<meta property="og:description" content="Rewrite up to 2,000 words with AI in standard, fluency, academic or concise mode. Free once a day, no sign-up.">
+<meta property="og:description" content="Rewrite up to 2,000 words with AI: reduce-similarity, standard, fluency, academic or concise mode, with a local word-overlap comparison. Free once a day, no sign-up.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tools.starseateam.com/seo/ai-paraphraser.html">
 <link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the paraphraser really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 one paraphrase of up to 2,000 words per day, no sign-up. The limit exists because each rewrite costs us AI processing; it resets at midnight UTC."}}, {"@type": "Question", "name": "Is my text stored?", "acceptedAnswer": {"@type": "Answer", "text": "No. The text is forwarded to the AI provider (OpenRouter) to produce the rewrite and is not stored by us. Only a hashed fingerprint/IP counter for the daily limit is kept, and it expires automatically."}}, {"@type": "Question", "name": "Will a rewrite pass a plagiarism check?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily, and that is not its purpose. Rewording does not change where ideas came from; cite your sources. Use the rewrite to improve clarity of your own writing."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "AI Paraphraser", "url": "https://tools.starseateam.com/seo/ai-paraphraser.html", "description": "Rewrite up to 2,000 words with AI in standard, fluency, academic or concise mode. Free once a day, no sign-up.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "AI Paraphraser", "url": "https://tools.starseateam.com/seo/ai-paraphraser.html", "description": "Rewrite up to 2,000 words with AI: reduce-similarity, standard, fluency, academic or concise mode, with a local word-overlap comparison. Free once a day, no sign-up.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 
 </head>
 <body>
@@ -23,12 +23,13 @@
 <div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#4f46e5,#0891b2)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 13.5v-3M10.5 13.5v-5M13 13.5V9"/></svg></span><div><span class="tag">SEO & Webmaster</span>
 <h1>AI Paraphraser</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#4f46e5,#0891b2)"></div>
 
-<p class="body">Paste up to 2,000 words, pick a mode, and get an AI rewrite that keeps your meaning. Free once a day, no sign-up.</p>
+<p class="body">Paste up to 2,000 words, pick a mode — Reduce Similarity by default — and get an AI rewrite that keeps your meaning, plus a local word-overlap comparison against the original. Free once a day, no sign-up.</p>
 <section class="card">
 <label>Your text</label>
 <textarea id="inp" rows="8" placeholder="Paste the text you want rewritten (up to 2,000 words)"></textarea>
 <div class="grid">
 <div><label>Mode</label><select id="mode">
+<option value="reduce-similarity" selected>Reduce Similarity — strong rewording, same meaning</option>
 <option value="standard">Standard — clear and natural</option>
 <option value="fluency">Fluency — smoother phrasing</option>
 <option value="academic">Academic — formal tone</option>
@@ -40,6 +41,11 @@
 <p id="msg" class="note" style="display:none"></p>
 <label>Rewritten text</label>
 <textarea id="out" rows="8" readonly placeholder="Your rewritten text will appear here"></textarea>
+<div class="stats" id="simbox" style="display:none;margin-top:12px">
+<div class="stat"><b id="simword">—</b><span>word overlap with original (Jaccard)</span></div>
+<div class="stat"><b id="simsent">—</b><span>identical sentences kept</span></div>
+</div>
+<p class="note" id="simnote" style="display:none;margin-top:8px">Similarity figures are computed locally in your browser: word overlap is the Jaccard index of the two texts' word sets, and identical sentences counts original sentences that appear unchanged in the rewrite. They describe wording overlap only — they are not a plagiarism score and do not guarantee any checker result. Rewording does not make copied material original: cite your sources.</p>
 <p style="margin-top:12px"><button class="cta" id="copybtn" type="button">Copy result</button></p>
 <p class="note" style="margin-top:14px">Free limit: 1 paraphrase per day, up to 2,000 words. A browser fingerprint and your IP address are used only to enforce the daily limit. Your text is sent to our server and forwarded to an AI provider (OpenRouter) to produce the rewrite; it is not stored by us.</p>
 </section>
@@ -101,6 +107,16 @@ if(navigator.clipboard&&navigator.clipboard.writeText){
 navigator.clipboard.writeText(o.value).then(done).catch(()=>{o.select();document.execCommand('copy');done();});
 }else{o.select();document.execCommand('copy');done();}}
 
+function aiSimilarity(a,b){
+const toks=t=>(t.toLowerCase().match(/[a-z0-9]+(?:'[a-z]+)?|[぀-ヿ㐀-䶿一-鿿豈-﫿]/g)||[]);
+const A=new Set(toks(a)),B=new Set(toks(b));
+let inter=0;A.forEach(w=>{if(B.has(w))inter++;});
+const union=A.size+B.size-inter;
+const sents=t=>t.split(/[.!?。！？\n]+/).map(x=>x.trim().toLowerCase().replace(/\s+/g,' ')).filter(x=>x.length>2);
+const sa=sents(a),sb=new Set(sents(b));
+const identical=sa.filter(x=>sb.has(x)).length;
+return {jaccard:union?Math.round(inter/union*100):0,identical,
+sentences:sa.length,sentencePct:sa.length?Math.round(identical/sa.length*100):0};}
 const S=aiSetup(2000);
 $('go').addEventListener('click',async()=>{
 const text=S.ta.value.trim();S.msg.style.display='none';
@@ -110,6 +126,10 @@ const btn=$('go');btn.disabled=true;btn.textContent='Rewriting…';
 try{const fp=await aiFingerprint();
 const data=await aiCall('/paraphrase',{text,mode:$('mode').value,fingerprint:fp});
 $('out').value=data.result||'';
+const sim=aiSimilarity(text,data.result||'');
+$('simword').textContent=sim.jaccard+'%';
+$('simsent').textContent=sim.identical+' of '+sim.sentences+' ('+sim.sentencePct+'%)';
+$('simbox').style.display='';$('simnote').style.display='block';
 S.msg.textContent='Done. That was today\u2019s free paraphrase — the next free one is available tomorrow.';
 S.msg.style.display='block';
 }catch(e){S.msg.textContent=e.message;S.msg.style.display='block';}
