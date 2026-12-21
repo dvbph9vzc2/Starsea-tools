@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Factorial Calculator — n! Value, Digits and Trailing Zeros | Tools2Live</title>
+<meta name="description" content="Calculate n factorial (n!) with its number of digits and count of trailing zeros.">
+<link rel="canonical" href="https://tools.starseateam.com/math/factorial-calculator.html">
+<meta property="og:title" content="Factorial Calculator — n! Value, Digits and Trailing Zeros">
+<meta property="og:description" content="Calculate n factorial (n!) with its number of digits and count of trailing zeros.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/math/factorial-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is 10 factorial?", "acceptedAnswer": {"@type": "Answer", "text": "10! = 3,628,800, with 7 digits and 2 trailing zeros."}}, {"@type": "Question", "name": "Why is 0! equal to 1?", "acceptedAnswer": {"@type": "Answer", "text": "It is the empty product: the convention keeps formulas such as nCr consistent when r = 0 or r = n, and matches (n+1)! = (n+1) \u00d7 n! extended down to n = 0."}}, {"@type": "Question", "name": "How many trailing zeros does 25! have?", "acceptedAnswer": {"@type": "Answer", "text": "floor(25/5) + floor(25/25) = 5 + 1 = 6."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Factorial Calculator", "url": "https://tools.starseateam.com/math/factorial-calculator.html", "description": "Calculate n factorial (n!) with its number of digits and count of trailing zeros.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/math.html">Math</a> › Factorial Calculator</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#2563eb,#7c3aed)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14M12 4v16M6 20h12"/></svg></span><div><span class="tag">Math</span>
+<h1>Factorial Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#2563eb,#7c3aed)"></div>
+
+<p class="body">Enter a non-negative whole number.</p>
+<section class="card"><div class="grid"><div><label>n</label><input id="n" type="number" value="10" step="1"></div></div><div class="stats"><div class="stat"><b id="result">—</b><span>n!</span></div><div class="stat"><b id="digits">—</b><span>number of digits</span></div><div class="stat"><b id="zeros">—</b><span>trailing zeros</span></div><div class="stat"><b id="prev">—</b><span>(n − 1)!</span></div></div></section>
+<div class='note'>Runs locally in your browser — nothing is uploaded. General information only; figures are arithmetic from the inputs and definitions shown on the page. No product or service is recommended or ranked.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: n! = 1 × 2 × … × n, with 0! defined as 1. The digit count comes from summing log<sub>10</sub> of each factor, and trailing zeros are counted by Legendre's formula — floor(n/5) + floor(n/25) + floor(n/125) + …, since each trailing zero needs a factor pair 2 × 5 and factors of 5 are the scarcer ones. Worked check: 10! = 3,628,800, which has 7 digits and 2 trailing zeros (floor(10/5) = 2); 9! = 362,880. Above 170! the value exceeds the largest finite double-precision number, so the page shows it in scientific notation instead. Factorials inside counting formulas are on the <a href='permutation-combination-calculator.html'>Permutation &amp; Combination Calculator</a> page.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What is 10 factorial?</h3><p class='body'>10! = 3,628,800, with 7 digits and 2 trailing zeros.</p><h3>Why is 0! equal to 1?</h3><p class='body'>It is the empty product: the convention keeps formulas such as nCr consistent when r = 0 or r = n, and matches (n+1)! = (n+1) × n! extended down to n = 0.</p><h3>How many trailing zeros does 25! have?</h3><p class='body'>floor(25/5) + floor(25/25) = 5 + 1 = 6.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/math/prime-number-checker.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#2563eb,#7c3aed)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14M12 4v16M6 20h12"/></svg></span><span class='tag'>Math</span><br><b>Prime Number Checker</b><p>Check whether a whole number is prime, list its divisors, and find the previous and next prime numbers.</p><span class='open'>Open tool →</span></a><a class='tool' href='/math/gcd-lcm-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#2563eb,#7c3aed)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14M12 4v16M6 20h12"/></svg></span><span class='tag'>Math</span><br><b>GCD &amp; LCM Calculator</b><p>Calculate the greatest common divisor (GCD/GCF) and least common multiple (LCM) of two whole numbers, with the simplified ratio.</p><span class='open'>Open tool →</span></a><a class='tool' href='/math/logarithm-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#2563eb,#7c3aed)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14M12 4v16M6 20h12"/></svg></span><span class='tag'>Math</span><br><b>Logarithm Calculator</b><p>Calculate logarithms of a number: base 10, natural log (ln), base 2, and a base you enter, using the change-of-base formula.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const n=Math.floor(num('n'));
+if(n<0){$('result').textContent='n must be 0 or more';
+$('digits').textContent='—';$('zeros').textContent='—';$('prev').textContent='—';return;}
+let logSum=0;for(let i=2;i<=n;i++)logSum+=Math.log10(i);
+let zeros=0;for(let p=5;p<=n;p*=5)zeros+=Math.floor(n/p);
+if(n<=170){let f=1;for(let i=2;i<=n;i++)f*=i;
+$('result').textContent=fmtN(Math.round(f),0);}else{
+const digits=Math.floor(logSum)+1;
+const lead=Math.pow(10,logSum-Math.floor(logSum));
+$('result').textContent='≈ '+fmtN(lead,4)+' × 10^'+fmtN(digits-1,0);}
+$('digits').textContent=fmtN(Math.floor(logSum)+1,0);
+$('zeros').textContent=fmtN(zeros,0);
+if(n>=1&&n-1<=170){let f=1;for(let i=2;i<=n-1;i++)f*=i;
+$('prev').textContent=fmtN(Math.round(f),0);}else $('prev').textContent=n===0?'—':'too large to display';}
+onInput(calc);</script>
+</body>
+</html>
