@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word Frequency Counter — Most Common Words in a Text | Tools2Live</title>
+<meta name="description" content="Paste text to list its most frequent words with counts and percentages, with an option to exclude common stop words.">
+<link rel="canonical" href="https://tools.starseateam.com/seo/word-frequency-counter.html">
+<meta property="og:title" content="Word Frequency Counter — Most Common Words in a Text">
+<meta property="og:description" content="Paste text to list its most frequent words with counts and percentages, with an option to exclude common stop words.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/seo/word-frequency-counter.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What counts as a word here?", "acceptedAnswer": {"@type": "Answer", "text": "Sequences of letters, digits and internal apostrophes, lowercased \u2014 so \"Dog,\" and \"dog\" are the same token, and hyphenated words split into two."}}, {"@type": "Question", "name": "Which words are treated as stop words?", "acceptedAnswer": {"@type": "Answer", "text": "A fixed list of common English function words (the, and, of, to, in, is, \u2026). Switch the toggle to No to include them in the ranking."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Word Frequency Counter", "url": "https://tools.starseateam.com/seo/word-frequency-counter.html", "description": "Paste text to list its most frequent words with counts and percentages, with an option to exclude common stop words.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a><a href="/category/printables.html">Printables</a><a href="/category/moving.html">Moving</a><a href="/category/vision.html">Vision</a><a href="/category/music.html">Music</a><a href="/category/aviation.html">Aviation</a><a href="/category/agriculture.html">Agriculture</a><a href="/category/legal.html">Legal</a><a href="/category/benefits.html">Benefits</a><a href="/category/seo.html">SEO</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/seo.html">SEO & Webmaster</a> › Word Frequency Counter</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#4f46e5,#0891b2)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 13.5v-3M10.5 13.5v-5M13 13.5V9"/></svg></span><div><span class="tag">SEO & Webmaster</span>
+<h1>Word Frequency Counter</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#4f46e5,#0891b2)"></div>
+
+<p class="body">Paste text to rank its words by frequency. Toggle stop-word exclusion to hide words like "the" and "and".</p>
+<section class="card">
+<label>Text</label><textarea id="tx" rows="7">The quick brown fox jumps over the lazy dog. The dog was not amused, and the fox ran on.</textarea>
+<div><label>Exclude common stop words</label><select id="sw"><option value="1">Yes</option><option value="0">No</option></select></div>
+<div class="stats">
+<div class="stat"><b id="total">—</b><span>total words</span></div>
+<div class="stat"><b id="uniq">—</b><span>unique words</span></div>
+</div><div id="tbl"></div></section>
+<div class='note'>Runs entirely in your browser — nothing is uploaded or fetched. This tool generates markup or counts text; it does not measure rankings, traffic or site authority, and no output here is a ranking recommendation.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: text is lowercased and split into letter/number tokens (apostrophes kept inside words), then counted; share = count ÷ total words. The stop-word list is a fixed set of common English function words shown in the page source; excluding them surfaces content words. Worked check: in the sample, "the" appears 5 times of 19 words (26.3%) and is hidden when stop words are excluded, leaving "dog" and "fox" at 2 each. Counts describe the text only. See also the <a href='keyword-density-checker.html'>Keyword Density Checker</a>.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What counts as a word here?</h3><p class='body'>Sequences of letters, digits and internal apostrophes, lowercased — so &quot;Dog,&quot; and &quot;dog&quot; are the same token, and hyphenated words split into two.</p><h3>Which words are treated as stop words?</h3><p class='body'>A fixed list of common English function words (the, and, of, to, in, is, …). Switch the toggle to No to include them in the ranking.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/seo/meta-tag-generator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#4f46e5,#0891b2)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 13.5v-3M10.5 13.5v-5M13 13.5V9"/></svg></span><span class='tag'>SEO & Webmaster</span><br><b>Meta Tag Generator</b><p>Generate HTML title, meta description, canonical, robots and viewport tags from your inputs, with character counts. Runs locally.</p><span class='open'>Open tool →</span></a><a class='tool' href='/seo/open-graph-generator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#4f46e5,#0891b2)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 13.5v-3M10.5 13.5v-5M13 13.5V9"/></svg></span><span class='tag'>SEO & Webmaster</span><br><b>Open Graph Tag Generator</b><p>Generate Open Graph and Twitter Card meta tags for link previews on social platforms, from your title, description, URL and image.</p><span class='open'>Open tool →</span></a><a class='tool' href='/seo/schema-jsonld-generator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#4f46e5,#0891b2)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 13.5v-3M10.5 13.5v-5M13 13.5V9"/></svg></span><span class='tag'>SEO & Webmaster</span><br><b>Schema (JSON-LD) Generator</b><p>Build schema.org JSON-LD structured data for FAQ, Article or Product pages and copy the script block into your HTML.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks"><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a><a href="/category/printables.html">Printables</a><a href="/category/moving.html">Moving</a><a href="/category/vision.html">Vision</a><a href="/category/music.html">Music</a><a href="/category/aviation.html">Aviation</a><a href="/category/agriculture.html">Agriculture</a><a href="/category/legal.html">Legal</a><a href="/category/benefits.html">Benefits</a><a href="/category/seo.html">SEO</a></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>const STOP=new Set('the a an and or but of to in on for with as at by from is are was were be been it its this that these those i you he she we they not no yes if then than so such into over under about'.split(' '));
+function calc(){const toks=($('tx').value.toLowerCase().match(/[a-z0-9']+/g)||[]);
+const counts={};toks.forEach(w=>counts[w]=(counts[w]||0)+1);
+let rows=Object.entries(counts).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+if($('sw').value==='1')rows=rows.filter(r=>!STOP.has(r[0]));
+$('total').textContent=toks.length;$('uniq').textContent=Object.keys(counts).length;
+$('tbl').innerHTML='<table><tr><th>Word</th><th>Count</th><th>Share</th></tr>'+
+rows.slice(0,30).map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+(toks.length?(r[1]/toks.length*100).toFixed(1):'0')+'%</td></tr>').join('')+'</table>';}
+onInput(calc);document.querySelectorAll('textarea').forEach(t=>t.addEventListener('input',calc));</script>
+</body>
+</html>

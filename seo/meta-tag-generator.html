@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meta Tag Generator — Title, Description, Canonical &amp; Robots Tags | Tools2Live</title>
+<meta name="description" content="Generate HTML title, meta description, canonical, robots and viewport tags from your inputs, with character counts. Runs locally.">
+<link rel="canonical" href="https://tools.starseateam.com/seo/meta-tag-generator.html">
+<meta property="og:title" content="Meta Tag Generator — Title, Description, Canonical &amp; Robots Tags">
+<meta property="og:description" content="Generate HTML title, meta description, canonical, robots and viewport tags from your inputs, with character counts. Runs locally.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/seo/meta-tag-generator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a canonical tag for?", "acceptedAnswer": {"@type": "Answer", "text": "It names the preferred URL among duplicates (for example with and without tracking parameters). Search engines treat it as a strong hint, not an order."}}, {"@type": "Question", "name": "Meta robots or robots.txt?", "acceptedAnswer": {"@type": "Answer", "text": "Meta robots controls indexing of one page; robots.txt controls whether crawlers may fetch URLs at all. A page blocked in robots.txt can still appear in results without a snippet if other pages link to it."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Meta Tag Generator", "url": "https://tools.starseateam.com/seo/meta-tag-generator.html", "description": "Generate HTML title, meta description, canonical, robots and viewport tags from your inputs, with character counts. Runs locally.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a><a href="/category/printables.html">Printables</a><a href="/category/moving.html">Moving</a><a href="/category/vision.html">Vision</a><a href="/category/music.html">Music</a><a href="/category/aviation.html">Aviation</a><a href="/category/agriculture.html">Agriculture</a><a href="/category/legal.html">Legal</a><a href="/category/benefits.html">Benefits</a><a href="/category/seo.html">SEO</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/seo.html">SEO & Webmaster</a> › Meta Tag Generator</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#4f46e5,#0891b2)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 13.5v-3M10.5 13.5v-5M13 13.5V9"/></svg></span><div><span class="tag">SEO & Webmaster</span>
+<h1>Meta Tag Generator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#4f46e5,#0891b2)"></div>
+
+<p class="body">Fill in the fields and copy the generated tags into your page's <head>. Character counts update as you type.</p>
+<section class="card"><div class="grid">
+<div><label>Page title</label><input id="t" type="text" value="Free Online Calculators and Tools"></div>
+<div><label>Meta description</label><input id="d" type="text" value="Free calculators, converters and PDF tools that run in your browser. No sign-up, nothing uploaded."></div>
+<div><label>Canonical URL</label><input id="u" type="text" value="https://example.com/tools/"></div>
+<div><label>Robots directive</label><select id="r"><option>index, follow</option><option>noindex, follow</option><option>index, nofollow</option><option>noindex, nofollow</option></select></div>
+<div><label>Author (optional)</label><input id="a" type="text" value=""></div>
+<div><label>Charset</label><select id="c"><option>UTF-8</option><option>ISO-8859-1</option></select></div>
+</div><div class="stats">
+<div class="stat"><b id="tc">—</b><span>title characters</span></div>
+<div class="stat"><b id="dc">—</b><span>description characters</span></div>
+</div><label>Generated tags</label><textarea id="out" rows="8" readonly></textarea>
+<p style="margin-top:12px"><button class='cta' type='button' onclick="(navigator.clipboard?navigator.clipboard.writeText(document.getElementById('out').value).catch(()=>{const o=document.getElementById('out');o.select();document.execCommand('copy');}):document.getElementById('out').select())">Copy output</button></p></section>
+<div class='note'>Runs entirely in your browser — nothing is uploaded or fetched. This tool generates markup or counts text; it does not measure rankings, traffic or site authority, and no output here is a ranking recommendation.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: the tags are assembled verbatim from your inputs with HTML-escaping of &amp;, quotes and &lt; in attribute values. The canonical link declares the preferred URL for duplicate or near-duplicate pages; it is a hint search engines may honor, not a redirect — use a 301 redirect when a page has permanently moved. Robots meta directives apply only to the page carrying them; robots.txt controls crawling instead (see the <a href='robots-txt-generator.html'>Robots.txt Generator</a>). Character counts are plain counts; how much text a search result displays depends on pixel width, covered by the <a href='title-meta-length-checker.html'>Title &amp; Meta Length Checker</a>.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What is a canonical tag for?</h3><p class='body'>It names the preferred URL among duplicates (for example with and without tracking parameters). Search engines treat it as a strong hint, not an order.</p><h3>Meta robots or robots.txt?</h3><p class='body'>Meta robots controls indexing of one page; robots.txt controls whether crawlers may fetch URLs at all. A page blocked in robots.txt can still appear in results without a snippet if other pages link to it.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/seo/open-graph-generator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#4f46e5,#0891b2)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 13.5v-3M10.5 13.5v-5M13 13.5V9"/></svg></span><span class='tag'>SEO & Webmaster</span><br><b>Open Graph Tag Generator</b><p>Generate Open Graph and Twitter Card meta tags for link previews on social platforms, from your title, description, URL and image.</p><span class='open'>Open tool →</span></a><a class='tool' href='/seo/schema-jsonld-generator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#4f46e5,#0891b2)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 13.5v-3M10.5 13.5v-5M13 13.5V9"/></svg></span><span class='tag'>SEO & Webmaster</span><br><b>Schema (JSON-LD) Generator</b><p>Build schema.org JSON-LD structured data for FAQ, Article or Product pages and copy the script block into your HTML.</p><span class='open'>Open tool →</span></a><a class='tool' href='/seo/robots-txt-generator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#4f46e5,#0891b2)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 13.5v-3M10.5 13.5v-5M13 13.5V9"/></svg></span><span class='tag'>SEO & Webmaster</span><br><b>Robots.txt Generator</b><p>Build a robots.txt file: user-agent rules, disallow and allow paths, crawl-delay and sitemap reference. Download or copy.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks"><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a><a href="/category/printables.html">Printables</a><a href="/category/moving.html">Moving</a><a href="/category/vision.html">Vision</a><a href="/category/music.html">Music</a><a href="/category/aviation.html">Aviation</a><a href="/category/agriculture.html">Agriculture</a><a href="/category/legal.html">Legal</a><a href="/category/benefits.html">Benefits</a><a href="/category/seo.html">SEO</a></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');function calc(){const t=$('t').value.trim(),d=$('d').value.trim(),u=$('u').value.trim(),a=$('a').value.trim();
+let lines=['<meta charset="'+$('c').value+'">','<meta name="viewport" content="width=device-width, initial-scale=1">'];
+if(t)lines.push('<title>'+esc(t)+'</title>');
+if(d)lines.push('<meta name="description" content="'+esc(d)+'">');
+lines.push('<meta name="robots" content="'+$('r').value+'">');
+if(u)lines.push('<link rel="canonical" href="'+esc(u)+'">');
+if(a)lines.push('<meta name="author" content="'+esc(a)+'">');
+$('out').value=lines.join('\n');$('tc').textContent=t.length;$('dc').textContent=d.length;}
+onInput(calc);</script>
+</body>
+</html>
