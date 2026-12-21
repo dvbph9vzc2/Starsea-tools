@@ -1,6 +1,6 @@
 # Tools2Live
 
-> 777 free calculators and file tools that run entirely in the browser — no signup, no uploads, no watermarks. Every page shows its formula, method and assumptions; estimates are labeled. The site does not recommend or rank products, services or actions. Health pages give numbers and general information, not medical advice; finance and tax pages are estimates, not financial or tax advice.
+> 789 free calculators and file tools that run entirely in the browser — no signup, no uploads, no watermarks. Every page shows its formula, method and assumptions; estimates are labeled. The site does not recommend or rank products, services or actions. Health pages give numbers and general information, not medical advice; finance and tax pages are estimates, not financial or tax advice.
 
 ## Categories
 
@@ -16,7 +16,7 @@
 - [Real Estate tools](https://tools.starseateam.com/category/real-estate.html): Cap rate, cash flow and rent vs buy. (3 tools)
 - [Travel tools](https://tools.starseateam.com/category/travel.html): Time zones, currency and trip budgets. (6 tools)
 - [Pets tools](https://tools.starseateam.com/category/pets.html): Dog age, feeding and care calculators. (4 tools)
-- [Beauty tools](https://tools.starseateam.com/category/beauty.html): Skincare routines, sunscreen, makeup expiry and hair care tools. (22 tools)
+- [Beauty tools](https://tools.starseateam.com/category/beauty.html): Skincare routines, sunscreen, makeup expiry and hair care tools. (34 tools)
 - [Food & Cooking tools](https://tools.starseateam.com/category/food.html): Dough, coffee ratios and cooking times by weight. (18 tools)
 - [Sports & Outdoors tools](https://tools.starseateam.com/category/sports.html): Golf, baseball, cycling and swimming numbers. (4 tools)
 - [Wedding & Events tools](https://tools.starseateam.com/category/wedding.html): Drink, cake, seating, tent and rental quantities for events. (12 tools)
