@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prejudgment Interest Calculator — Interest Between Two Dates | Tools2Live</title>
+<meta name="description" content="Calculate simple interest on an amount between a start and end date at an annual rate you enter, with day count and per diem.">
+<link rel="canonical" href="https://tools.starseateam.com/legal/prejudgment-interest-calculator.html">
+<meta property="og:title" content="Prejudgment Interest Calculator — Interest Between Two Dates">
+<meta property="og:description" content="Calculate simple interest on an amount between a start and end date at an annual rate you enter, with day count and per diem.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/legal/prejudgment-interest-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much is 4% simple interest on $20,000 for one year?", "acceptedAnswer": {"@type": "Answer", "text": "$800.00 for a 365-day span, about $2.19 per day."}}, {"@type": "Question", "name": "Is interest compounded here?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 this is simple interest on the principal only, on a 365-day year."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Prejudgment Interest Calculator", "url": "https://tools.starseateam.com/legal/prejudgment-interest-calculator.html", "description": "Calculate simple interest on an amount between a start and end date at an annual rate you enter, with day count and per diem.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a><a href="/category/printables.html">Printables</a><a href="/category/moving.html">Moving</a><a href="/category/vision.html">Vision</a><a href="/category/music.html">Music</a><a href="/category/aviation.html">Aviation</a><a href="/category/agriculture.html">Agriculture</a><a href="/category/legal.html">Legal</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/legal.html">Legal</a> › Prejudgment Interest Calculator</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#475569,#1d4ed8)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M6 21h12M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.6 3.6 0 0 0 5 0L5 6zM19 6l-2.5 6a3.6 3.6 0 0 0 5 0L19 6z"/></svg></span><div><span class="tag">Legal</span>
+<h1>Prejudgment Interest Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#475569,#1d4ed8)"></div>
+
+<p class="body">Enter the amount, annual rate and the start and end dates to get simple interest for that span.</p>
+<section class="card"><div class="grid">
+<div><label>Principal amount ($)</label><input id="amt" type="number" value="20000" step="100" min="0"></div>
+<div><label>Annual interest rate (%)</label><input id="rate" type="number" value="4" step="0.1" min="0"></div>
+<div><label>Start date</label><input id="start" type="date" value="2025-01-01"></div>
+<div><label>End date</label><input id="end" type="date" value="2026-01-01"></div>
+</div><div class="stats">
+<div class="stat"><b id="interest">—</b><span>interest for the span</span></div>
+<div class="stat"><b id="total">—</b><span>principal + interest</span></div>
+<div class="stat"><b id="dcount">—</b><span>days in span</span></div>
+<div class="stat"><b id="perdiem">—</b><span>interest per day</span></div>
+</div></section>
+<div class='note'>General-information arithmetic with the method and assumptions shown on the page — not legal advice. Deadlines, limitation periods, rates and fees depend on the jurisdiction, the document and the facts; confirm the applicable rule before relying on a date or amount.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: day count is end date minus start date in calendar days; simple interest = principal × annual rate × days ÷ 365. Worked check: $20,000 at 4% from 2025-01-01 to 2026-01-01 is 365 days and $800.00 of interest, about $2.19 per day. Whether prejudgment interest is available, from what date, and at what rate are questions of the applicable law; all three are inputs here. Compounding is not modeled. See also the <a href='post-judgment-interest-calculator.html'>Post-Judgment Interest Calculator</a>.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How much is 4% simple interest on $20,000 for one year?</h3><p class='body'>$800.00 for a 365-day span, about $2.19 per day.</p><h3>Is interest compounded here?</h3><p class='body'>No — this is simple interest on the principal only, on a 365-day year.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/legal/business-day-deadline-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#475569,#1d4ed8)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M6 21h12M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.6 3.6 0 0 0 5 0L5 6zM19 6l-2.5 6a3.6 3.6 0 0 0 5 0L19 6z"/></svg></span><span class='tag'>Legal</span><br><b>Business Day Deadline Calculator</b><p>Add a number of business days to a start date, skipping Saturdays and Sundays, and see the deadline date and calendar days spanned.</p><span class='open'>Open tool →</span></a><a class='tool' href='/legal/statute-of-limitations-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#475569,#1d4ed8)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M6 21h12M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.6 3.6 0 0 0 5 0L5 6zM19 6l-2.5 6a3.6 3.6 0 0 0 5 0L19 6z"/></svg></span><span class='tag'>Legal</span><br><b>Statute of Limitations Date Calculator</b><p>Calculate the date a limitation period ends from a start date plus years and months, with days remaining from today.</p><span class='open'>Open tool →</span></a><a class='tool' href='/legal/age-of-majority-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#475569,#1d4ed8)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M6 21h12M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.6 3.6 0 0 0 5 0L5 6zM19 6l-2.5 6a3.6 3.6 0 0 0 5 0L19 6z"/></svg></span><span class='tag'>Legal</span><br><b>Age Threshold Date Calculator</b><p>Calculate the date a person reaches a given age from their date of birth, plus current age and days until that date.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks"><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a><a href="/category/printables.html">Printables</a><a href="/category/moving.html">Moving</a><a href="/category/vision.html">Vision</a><a href="/category/music.html">Music</a><a href="/category/aviation.html">Aviation</a><a href="/category/agriculture.html">Agriculture</a><a href="/category/legal.html">Legal</a></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>const pd=id=>{const v=$(id).value;return v?new Date(v+'T00:00:00Z'):null};const fd=d=>d?d.toLocaleDateString('en-US',{timeZone:'UTC',weekday:'short',year:'numeric',month:'short',day:'numeric'}):'—';const addD=(d,n)=>{const x=new Date(d);x.setUTCDate(x.getUTCDate()+n);return x};const days=(a,b)=>Math.round((b-a)/864e5);function calc(){const a=num('amt'),r=num('rate')/100,s=pd('start'),e=pd('end');if(!s||!e)return;
+const d=Math.max(0,days(s,e));const i=a*r*d/365;
+$('interest').textContent=fmt$2(i);$('total').textContent=fmt$2(a+i);$('dcount').textContent=fmtN(d);$('perdiem').textContent=fmt$2(a*r/365);}
+onInput(calc);</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Post-Judgment Interest Calculator — Simple Interest &amp; Per Diem | Tools2Live</title>
+<meta name="description" content="Calculate simple post-judgment interest from judgment amount, annual rate and days, with the daily (per diem) amount.">
+<link rel="canonical" href="https://tools.starseateam.com/legal/post-judgment-interest-calculator.html">
+<meta property="og:title" content="Post-Judgment Interest Calculator — Simple Interest &amp; Per Diem">
+<meta property="og:description" content="Calculate simple post-judgment interest from judgment amount, annual rate and days, with the daily (per diem) amount.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/legal/post-judgment-interest-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much interest accrues on a $50,000 judgment at 5% in one year?", "acceptedAnswer": {"@type": "Answer", "text": "$2,500.00 of simple interest (365 days), about $6.85 per day, for a total of $52,500.00."}}, {"@type": "Question", "name": "What rate should I enter?", "acceptedAnswer": {"@type": "Answer", "text": "The rate stated in the judgment or set by the applicable statute. Rates vary by jurisdiction and can change, so the rate is an editable input rather than a fixed value."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Post-Judgment Interest Calculator", "url": "https://tools.starseateam.com/legal/post-judgment-interest-calculator.html", "description": "Calculate simple post-judgment interest from judgment amount, annual rate and days, with the daily (per diem) amount.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a><a href="/category/printables.html">Printables</a><a href="/category/moving.html">Moving</a><a href="/category/vision.html">Vision</a><a href="/category/music.html">Music</a><a href="/category/aviation.html">Aviation</a><a href="/category/agriculture.html">Agriculture</a><a href="/category/legal.html">Legal</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/legal.html">Legal</a> › Post-Judgment Interest Calculator</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#475569,#1d4ed8)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M6 21h12M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.6 3.6 0 0 0 5 0L5 6zM19 6l-2.5 6a3.6 3.6 0 0 0 5 0L19 6z"/></svg></span><div><span class="tag">Legal</span>
+<h1>Post-Judgment Interest Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#475569,#1d4ed8)"></div>
+
+<p class="body">Enter the judgment amount, the annual interest rate that applies, and the number of days to get accrued interest and the total.</p>
+<section class="card"><div class="grid">
+<div><label>Judgment amount ($)</label><input id="amt" type="number" value="50000" step="100" min="0"></div>
+<div><label>Annual interest rate (%)</label><input id="rate" type="number" value="5" step="0.1" min="0"></div>
+<div><label>Days since judgment</label><input id="d" type="number" value="365" step="1" min="0"></div>
+</div><div class="stats">
+<div class="stat"><b id="interest">—</b><span>accrued interest</span></div>
+<div class="stat"><b id="total">—</b><span>judgment + interest</span></div>
+<div class="stat"><b id="perdiem">—</b><span>interest per day</span></div>
+</div></section>
+<div class='note'>General-information arithmetic with the method and assumptions shown on the page — not legal advice. Deadlines, limitation periods, rates and fees depend on the jurisdiction, the document and the facts; confirm the applicable rule before relying on a date or amount.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: simple interest on a 365-day year — interest = judgment × annual rate × days ÷ 365, and the per diem is judgment × rate ÷ 365. Worked check: $50,000 at 5% for 365 days accrues $2,500.00, a per diem of about $6.85, for a total of $52,500.00. The applicable rate is an input: post-judgment rates are set by statute or the judgment itself and can change over time or compound in some jurisdictions, none of which is modeled here. For interest over a date range see the <a href='prejudgment-interest-calculator.html'>Prejudgment Interest Calculator</a>.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How much interest accrues on a $50,000 judgment at 5% in one year?</h3><p class='body'>$2,500.00 of simple interest (365 days), about $6.85 per day, for a total of $52,500.00.</p><h3>What rate should I enter?</h3><p class='body'>The rate stated in the judgment or set by the applicable statute. Rates vary by jurisdiction and can change, so the rate is an editable input rather than a fixed value.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/legal/business-day-deadline-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#475569,#1d4ed8)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M6 21h12M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.6 3.6 0 0 0 5 0L5 6zM19 6l-2.5 6a3.6 3.6 0 0 0 5 0L19 6z"/></svg></span><span class='tag'>Legal</span><br><b>Business Day Deadline Calculator</b><p>Add a number of business days to a start date, skipping Saturdays and Sundays, and see the deadline date and calendar days spanned.</p><span class='open'>Open tool →</span></a><a class='tool' href='/legal/statute-of-limitations-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#475569,#1d4ed8)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M6 21h12M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.6 3.6 0 0 0 5 0L5 6zM19 6l-2.5 6a3.6 3.6 0 0 0 5 0L19 6z"/></svg></span><span class='tag'>Legal</span><br><b>Statute of Limitations Date Calculator</b><p>Calculate the date a limitation period ends from a start date plus years and months, with days remaining from today.</p><span class='open'>Open tool →</span></a><a class='tool' href='/legal/age-of-majority-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#475569,#1d4ed8)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M6 21h12M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.6 3.6 0 0 0 5 0L5 6zM19 6l-2.5 6a3.6 3.6 0 0 0 5 0L19 6z"/></svg></span><span class='tag'>Legal</span><br><b>Age Threshold Date Calculator</b><p>Calculate the date a person reaches a given age from their date of birth, plus current age and days until that date.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks"><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a><a href="/category/printables.html">Printables</a><a href="/category/moving.html">Moving</a><a href="/category/vision.html">Vision</a><a href="/category/music.html">Music</a><a href="/category/aviation.html">Aviation</a><a href="/category/agriculture.html">Agriculture</a><a href="/category/legal.html">Legal</a></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const a=num('amt'),r=num('rate')/100,d=num('d');
+const i=a*r*d/365;
+$('interest').textContent=fmt$2(i);$('total').textContent=fmt$2(a+i);$('perdiem').textContent=fmt$2(a*r/365);}
+onInput(calc);</script>
+</body>
+</html>
