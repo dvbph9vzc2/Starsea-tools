@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Lens Supply Calculator — How Long a Box Lasts</title>
+<meta name="description" content="Calculate how many days a contact lens supply lasts from lenses per box, number of boxes, replacement schedule and eyes wearing them.">
+<link rel="canonical" href="https://tools.starseateam.com/vision/contact-lens-supply-calculator.html">
+<meta property="og:title" content="Contact Lens Supply Calculator — How Long a Box Lasts">
+<meta property="og:description" content="Calculate how many days a contact lens supply lasts from lenses per box, number of boxes, replacement schedule and eyes wearing them.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/vision/contact-lens-supply-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long does a 90-pack of daily lenses last?", "acceptedAnswer": {"@type": "Answer", "text": "Worn in both eyes every day, 90 lenses are 45 pairs, so 45 days. Two 90-packs (one per eye) last 90 days by the same arithmetic."}}, {"@type": "Question", "name": "Why round down to whole pairs?", "acceptedAnswer": {"@type": "Answer", "text": "A leftover single lens does not make a wearable pair for two-eye wear, so the day count uses complete pairs. The total lens count is shown separately."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Contact Lens Supply Calculator", "url": "https://tools.starseateam.com/vision/contact-lens-supply-calculator.html", "description": "Calculate how many days a contact lens supply lasts from lenses per box, number of boxes, replacement schedule and eyes wearing them.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a><a href="/category/printables.html">Printables</a><a href="/category/moving.html">Moving</a><a href="/category/vision.html">Vision</a><a href="/category/music.html">Music</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/vision.html">Vision & Eyewear</a> › Contact Lens Supply Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Contact Lens Supply Calculator</h1>
+
+<p class="body">Enter lenses per box, boxes, replacement interval and start date to get days of supply and the run-out date.</p>
+<section class="card"><div class="grid">
+<div><label>Lenses per box</label><input id="per" type="number" value="30" min="1" step="1"></div>
+<div><label>Boxes</label><input id="boxes" type="number" value="2" min="1" step="1"></div>
+<div><label>Wear days per lens</label><input id="wear" type="number" value="1" min="1" step="1"></div>
+<div><label>Eyes wearing lenses</label><input id="eyes" type="number" value="2" min="1" max="2" step="1"></div>
+<div><label>Start date</label><input id="start" type="date" value="2026-12-19"></div>
+</div><div class="stats">
+<div class="stat"><b id="total">—</b><span>total lenses</span></div>
+<div class="stat"><b id="days">—</b><span>days of supply</span></div>
+<div class="stat"><b id="months">—</b><span>approximate months</span></div>
+<div class="stat"><b id="out">—</b><span>supply runs out around</span></div>
+</div></section>
+<div class='note'>General optical information and arithmetic only — not medical advice and not a prescription. Prescription values come from an eye examination; figures here are computed from the numbers you enter using the method shown on the page.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: total lenses = lenses per box × boxes; pairs = total ÷ eyes wearing lenses (rounded down to whole pairs); days of supply = pairs × wear days per lens; the run-out date is the start date plus the days of supply. Worked check: two 30-lens boxes of daily lenses worn in both eyes give 60 lenses = 30 pairs = 30 days of supply, about 1.0 month, running out around 2027-01-18 from a 2026-12-19 start. The same arithmetic with 6-lens boxes of 30-day lenses: 2 boxes give 6 pairs × 30 days = 180 days. The calculation assumes every lens is used for its full wear interval with no spares, losses or skipped days, and that both eyes use the same box count — enter separate calculations per eye if the two eyes have different supplies. Replacement schedules are set at fitting; this page only counts supply.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How long does a 90-pack of daily lenses last?</h3><p class='body'>Worn in both eyes every day, 90 lenses are 45 pairs, so 45 days. Two 90-packs (one per eye) last 90 days by the same arithmetic.</p><h3>Why round down to whole pairs?</h3><p class='body'>A leftover single lens does not make a wearable pair for two-eye wear, so the day count uses complete pairs. The total lens count is shown separately.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/vision/eyeglass-prescription-converter.html'><span class='tag'>Vision & Eyewear</span><br><b>Eyeglass Prescription Converter</b><p>Convert a glasses prescription between plus- and minus-cylinder form and calculate the spherical equivalent from sphere, cylinder and axis.</p></a><a class='tool' href='/vision/contact-lens-prescription-converter.html'><span class='tag'>Vision & Eyewear</span><br><b>Glasses to Contact Lens Converter</b><p>Convert a spectacle sphere power to the equivalent power at the cornea using the vertex-distance formula, rounded to quarter diopters.</p></a><a class='tool' href='/vision/pupillary-distance-calculator.html'><span class='tag'>Vision & Eyewear</span><br><b>Pupillary Distance Calculator</b><p>Add monocular PD measurements into a binocular PD and compute frame PD and per-eye decentration from lens width and bridge size.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const total=num('per')*num('boxes');
+const pairs=num('eyes')>0?total/num('eyes'):0;
+const days=Math.floor(pairs)*num('wear');
+$('total').textContent=fmtN(total);$('days').textContent=fmtN(days);
+$('months').textContent=fmtN(days/30.44,1);
+const sv=$('start').value;
+if(sv&&days>0){const d=new Date(sv+'T00:00:00');d.setDate(d.getDate()+days);
+$('out').textContent=d.toISOString().slice(0,10);}else{$('out').textContent='—';}}
+onInput(calc);</script>
+</body>
+</html>

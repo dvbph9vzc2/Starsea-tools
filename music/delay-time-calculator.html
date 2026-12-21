@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delay Time Calculator — BPM to Milliseconds &amp; Note Values</title>
+<meta name="description" content="Convert tempo in BPM to delay times in milliseconds for quarter, eighth, dotted and triplet note values, with the matching LFO rate in Hz.">
+<link rel="canonical" href="https://tools.starseateam.com/music/delay-time-calculator.html">
+<meta property="og:title" content="Delay Time Calculator — BPM to Milliseconds &amp; Note Values">
+<meta property="og:description" content="Convert tempo in BPM to delay times in milliseconds for quarter, eighth, dotted and triplet note values, with the matching LFO rate in Hz.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/music/delay-time-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What delay time is a dotted eighth at 120 BPM?", "acceptedAnswer": {"@type": "Answer", "text": "375 ms: a quarter note is 500 ms, an eighth is 250 ms, and the dot adds half of the eighth (125 ms)."}}, {"@type": "Question", "name": "How do I convert delay milliseconds to Hz?", "acceptedAnswer": {"@type": "Answer", "text": "Divide 1000 by the milliseconds. A 250 ms cycle is 4 Hz; a 500 ms cycle is 2 Hz."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Delay Time Calculator", "url": "https://tools.starseateam.com/music/delay-time-calculator.html", "description": "Convert tempo in BPM to delay times in milliseconds for quarter, eighth, dotted and triplet note values, with the matching LFO rate in Hz.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a><a href="/category/printables.html">Printables</a><a href="/category/moving.html">Moving</a><a href="/category/vision.html">Vision</a><a href="/category/music.html">Music</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/music.html">Music Production</a> › Delay Time Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Delay Time Calculator</h1>
+
+<p class="body">Enter a tempo to get delay times for common note values, in milliseconds and hertz.</p>
+<section class="card"><div class="grid">
+<div><label>Tempo (BPM)</label><input id="bpm" type="number" value="120" min="1" step="0.1"></div>
+</div><div class="stats">
+<div class="stat"><b id="q">—</b><span>quarter note (ms)</span></div>
+<div class="stat"><b id="e">—</b><span>eighth note (ms)</span></div>
+<div class="stat"><b id="de">—</b><span>dotted eighth (ms)</span></div>
+<div class="stat"><b id="te">—</b><span>eighth triplet (ms)</span></div>
+</div><div id="table"></div></section>
+<div class='note'>Equal-temperament and standard audio arithmetic with the method shown on the page. Reference pitch, room contents and equipment behavior vary, so treat results as calculations from your inputs, not measurements.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: one quarter-note beat at a given tempo lasts 60,000 ÷ BPM milliseconds; every other note value is a stated multiple of that beat (dotted = ×1.5 of the plain value, triplet = three in the time of two). Worked check: at 120 BPM a quarter note is 500 ms, an eighth 250 ms, a dotted eighth 375 ms and an eighth triplet about 166.7 ms. The Hz column is 1000 ÷ milliseconds, the rate an LFO would need to cycle once per note value. These are exact arithmetic values; whether a delay is set to a grid value or offset from it is a production choice this page does not rank. Tempo itself can be measured with the <a href='bpm-tap-counter.html'>BPM Tap Counter</a> and heard on the <a href='metronome.html'>Metronome</a>.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What delay time is a dotted eighth at 120 BPM?</h3><p class='body'>375 ms: a quarter note is 500 ms, an eighth is 250 ms, and the dot adds half of the eighth (125 ms).</p><h3>How do I convert delay milliseconds to Hz?</h3><p class='body'>Divide 1000 by the milliseconds. A 250 ms cycle is 4 Hz; a 500 ms cycle is 2 Hz.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/music/metronome.html'><span class='tag'>Music Production</span><br><b>Online Metronome</b><p>Free online metronome: set BPM and beats per bar, hear an accented click generated locally in your browser. No signup, nothing uploaded.</p></a><a class='tool' href='/music/note-frequency-calculator.html'><span class='tag'>Music Production</span><br><b>Note Frequency Calculator</b><p>Calculate the frequency of any musical note in equal temperament from a reference pitch, with MIDI note number, period and wavelength.</p></a><a class='tool' href='/music/frequency-to-note-calculator.html'><span class='tag'>Music Production</span><br><b>Frequency to Note Calculator</b><p>Convert a frequency in Hz to the nearest equal-temperament note, with deviation in cents and the exact note frequency.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const bpm=num('bpm');if(bpm<=0){$('table').innerHTML='';return;}
+const beat=60000/bpm;
+$('q').textContent=fmtN(beat,1);$('e').textContent=fmtN(beat/2,1);
+$('de').textContent=fmtN(beat*0.75,1);$('te').textContent=fmtN(beat/3,1);
+const rows=[['Whole note',4],['Half note',2],['Dotted quarter',1.5],['Quarter note',1],
+['Quarter triplet',2/3],['Dotted eighth',0.75],['Eighth note',0.5],['Eighth triplet',1/3],
+['Sixteenth note',0.25],['Sixteenth triplet',1/6],['Thirty-second note',0.125]];
+$('table').innerHTML='<table><tr><th>Note value</th><th>Beats</th><th>Delay (ms)</th><th>Rate (Hz)</th></tr>'+
+rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+fmtN(r[1],3)+'</td><td>'+fmtN(beat*r[1],1)+'</td><td>'+fmtN(1000/(beat*r[1]),2)+'</td></tr>').join('')+'</table>';}
+onInput(calc);</script>
+</body>
+</html>

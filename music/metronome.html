@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Metronome — BPM Click Track with Accent</title>
+<meta name="description" content="Free online metronome: set BPM and beats per bar, hear an accented click generated locally in your browser. No signup, nothing uploaded.">
+<link rel="canonical" href="https://tools.starseateam.com/music/metronome.html">
+<meta property="og:title" content="Online Metronome — BPM Click Track with Accent">
+<meta property="og:description" content="Free online metronome: set BPM and beats per bar, hear an accented click generated locally in your browser. No signup, nothing uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/music/metronome.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long is one beat at 120 BPM?", "acceptedAnswer": {"@type": "Answer", "text": "60 \u00f7 120 = 0.5 seconds, or 500 milliseconds. At 60 BPM a beat lasts exactly 1 second; at 180 BPM it lasts 333 ms."}}, {"@type": "Question", "name": "Does the metronome keep playing if I change the tempo?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. New BPM and beats-per-bar values apply to beats scheduled after the change; the click does not restart."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Online Metronome", "url": "https://tools.starseateam.com/music/metronome.html", "description": "Free online metronome: set BPM and beats per bar, hear an accented click generated locally in your browser. No signup, nothing uploaded.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a><a href="/category/printables.html">Printables</a><a href="/category/moving.html">Moving</a><a href="/category/vision.html">Vision</a><a href="/category/music.html">Music</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/music.html">Music Production</a> › Online Metronome</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Online Metronome</h1>
+
+<p class="body">Set the tempo and beats per bar, then start the click. The accent marks beat 1 of each bar.</p>
+<section class="card"><div class="grid">
+<div><label>Tempo (BPM)</label><input id="bpm" type="number" value="120" min="20" max="300" step="1"></div>
+<div><label>Beats per bar</label><select id="beats"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>9</option><option>12</option></select></div>
+<div><label>Accent on beat 1</label><select id="accent"><option value="1" selected>On</option><option value="0">Off</option></select></div>
+</div><p style="margin-top:16px"><button class="cta" id="toggle" type="button">Start</button></p>
+<div class="stats">
+<div class="stat"><b id="beat">—</b><span>current beat</span></div>
+<div class="stat"><b id="interval">—</b><span>milliseconds per beat</span></div>
+<div class="stat"><b id="barlen">—</b><span>seconds per bar</span></div>
+<div class="stat"><b id="hz">—</b><span>beats per second (Hz)</span></div>
+</div></section>
+<div class='note'>Equal-temperament and standard audio arithmetic with the method shown on the page. Reference pitch, room contents and equipment behavior vary, so treat results as calculations from your inputs, not measurements.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: one beat lasts 60 ÷ BPM seconds, so 120 BPM gives a beat every 0.5 seconds (500 ms), a 4-beat bar every 2.0 seconds, and 2 beats per second. Clicks are scheduled ahead on the Web Audio clock (a 25 ms timer keeps roughly 120 ms of clicks queued), which keeps timing steadier than firing each click from a plain timer. The accent click is a higher pitch (1568 Hz, G6) than the regular click (1046 Hz, C6) — a stated convention of this page, adjustable only by turning the accent off. Changing BPM or beats per bar while playing takes effect from the next scheduled beat. To find the tempo of something you hear, use the <a href='bpm-tap-counter.html'>BPM Tap Counter</a>; for delay and reverb times derived from tempo, see the <a href='delay-time-calculator.html'>Delay Time Calculator</a>.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How long is one beat at 120 BPM?</h3><p class='body'>60 ÷ 120 = 0.5 seconds, or 500 milliseconds. At 60 BPM a beat lasts exactly 1 second; at 180 BPM it lasts 333 ms.</p><h3>Does the metronome keep playing if I change the tempo?</h3><p class='body'>Yes. New BPM and beats-per-bar values apply to beats scheduled after the change; the click does not restart.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/music/note-frequency-calculator.html'><span class='tag'>Music Production</span><br><b>Note Frequency Calculator</b><p>Calculate the frequency of any musical note in equal temperament from a reference pitch, with MIDI note number, period and wavelength.</p></a><a class='tool' href='/music/frequency-to-note-calculator.html'><span class='tag'>Music Production</span><br><b>Frequency to Note Calculator</b><p>Convert a frequency in Hz to the nearest equal-temperament note, with deviation in cents and the exact note frequency.</p></a><a class='tool' href='/music/transpose-calculator.html'><span class='tag'>Music Production</span><br><b>Transpose Calculator</b><p>Transpose any note up or down by a number of semitones, with the new note name, frequency ratio and resulting frequency.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>let ctx=null,timer=null,nextTime=0,beatIdx=0,playing=false;
+function calc(){const bpm=Math.min(300,Math.max(20,num('bpm')||120)),beats=parseInt($('beats').value);
+$('interval').textContent=fmtN(60000/bpm,1);
+$('barlen').textContent=fmtN(beats*60/bpm,2);
+$('hz').textContent=fmtN(bpm/60,2);}
+function click(t,accent){const o=ctx.createOscillator(),g=ctx.createGain();
+o.frequency.value=accent?1568:1046;g.gain.setValueAtTime(0.5,t);
+g.gain.exponentialRampToValueAtTime(0.001,t+0.07);
+o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+0.08);}
+function schedule(){const bpm=Math.min(300,Math.max(20,num('bpm')||120)),beats=parseInt($('beats').value);
+while(nextTime<ctx.currentTime+0.12){const b=beatIdx%beats;
+click(nextTime,$('accent').value==='1'&&b===0);
+const delay=Math.max(0,(nextTime-ctx.currentTime)*1000),shown=b+1;
+setTimeout(()=>{if(playing)$('beat').textContent=shown;},delay);
+nextTime+=60/bpm;beatIdx++;}}
+$('toggle').addEventListener('click',()=>{if(playing){playing=false;clearInterval(timer);
+$('toggle').textContent='Start';$('beat').textContent='—';return;}
+ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();
+playing=true;beatIdx=0;nextTime=ctx.currentTime+0.06;schedule();timer=setInterval(schedule,25);
+$('toggle').textContent='Stop';});
+onInput(calc);</script>
+</body>
+</html>

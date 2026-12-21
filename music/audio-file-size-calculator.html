@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audio File Size Calculator — WAV PCM &amp; Bitrate</title>
+<meta name="description" content="Calculate uncompressed audio file size from sample rate, bit depth, channels and duration, plus the size at a given compressed bitrate.">
+<link rel="canonical" href="https://tools.starseateam.com/music/audio-file-size-calculator.html">
+<meta property="og:title" content="Audio File Size Calculator — WAV PCM &amp; Bitrate">
+<meta property="og:description" content="Calculate uncompressed audio file size from sample rate, bit depth, channels and duration, plus the size at a given compressed bitrate.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/music/audio-file-size-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How big is one minute of CD audio?", "acceptedAnswer": {"@type": "Answer", "text": "44.1 kHz, 16-bit stereo is 1,411.2 kbps, which is 10.58 MB per minute uncompressed."}}, {"@type": "Question", "name": "Why is my WAV slightly larger than the calculation?", "acceptedAnswer": {"@type": "Answer", "text": "The calculation counts audio data only. WAV headers, cue markers and embedded metadata add bytes, and some editors pad files to block boundaries."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Audio File Size Calculator", "url": "https://tools.starseateam.com/music/audio-file-size-calculator.html", "description": "Calculate uncompressed audio file size from sample rate, bit depth, channels and duration, plus the size at a given compressed bitrate.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a><a href="/category/printables.html">Printables</a><a href="/category/moving.html">Moving</a><a href="/category/vision.html">Vision</a><a href="/category/music.html">Music</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/music.html">Music Production</a> › Audio File Size Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Audio File Size Calculator</h1>
+
+<p class="body">Enter sample rate, bit depth, channels and duration for the uncompressed size, and a bitrate for the compressed size.</p>
+<section class="card"><div class="grid">
+<div><label>Sample rate (Hz)</label><select id="rate"><option>22050</option><option>44100</option><option selected>48000</option><option>88200</option><option>96000</option><option>176400</option><option>192000</option></select></div>
+<div><label>Bit depth</label><select id="bits"><option>16</option><option selected>24</option><option>32</option></select></div>
+<div><label>Channels</label><select id="ch"><option value="1">1 (mono)</option><option value="2" selected>2 (stereo)</option><option value="6">6 (5.1)</option><option value="8">8 (7.1)</option></select></div>
+<div><label>Duration (seconds)</label><input id="dur" type="number" value="180" min="0" step="1"></div>
+<div><label>Compressed bitrate (kbps)</label><input id="kbps" type="number" value="320" min="0" step="1"></div>
+</div><div class="stats">
+<div class="stat"><b id="pcmrate">—</b><span>uncompressed bitrate (kbps)</span></div>
+<div class="stat"><b id="pcmsize">—</b><span>uncompressed size (MB)</span></div>
+<div class="stat"><b id="permin">—</b><span>uncompressed per minute (MB)</span></div>
+<div class="stat"><b id="compsize">—</b><span>size at bitrate (MB)</span></div>
+</div></section>
+<div class='note'>Equal-temperament and standard audio arithmetic with the method shown on the page. Reference pitch, room contents and equipment behavior vary, so treat results as calculations from your inputs, not measurements.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: uncompressed PCM bitrate = sample rate × bit depth × channels, and size = bitrate × duration ÷ 8. Worked check: 48 kHz, 24-bit stereo is 48,000 × 24 × 2 = 2,304 kbps, so 180 seconds is 51.84 MB (17.28 MB per minute); the same 180 seconds at a constant 320 kbps compressed bitrate is 7.20 MB. Sizes here use decimal MB (1 MB = 1,000,000 bytes); in binary MiB the 51.84 MB figure is about 49.4 MiB. File headers and metadata add a small fixed amount not counted here, and variable-bitrate compressed files vary around their average bitrate. Sample rate and bit depth are shown as arithmetic inputs only — this page does not rank formats or settings.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How big is one minute of CD audio?</h3><p class='body'>44.1 kHz, 16-bit stereo is 1,411.2 kbps, which is 10.58 MB per minute uncompressed.</p><h3>Why is my WAV slightly larger than the calculation?</h3><p class='body'>The calculation counts audio data only. WAV headers, cue markers and embedded metadata add bytes, and some editors pad files to block boundaries.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/music/metronome.html'><span class='tag'>Music Production</span><br><b>Online Metronome</b><p>Free online metronome: set BPM and beats per bar, hear an accented click generated locally in your browser. No signup, nothing uploaded.</p></a><a class='tool' href='/music/note-frequency-calculator.html'><span class='tag'>Music Production</span><br><b>Note Frequency Calculator</b><p>Calculate the frequency of any musical note in equal temperament from a reference pitch, with MIDI note number, period and wavelength.</p></a><a class='tool' href='/music/frequency-to-note-calculator.html'><span class='tag'>Music Production</span><br><b>Frequency to Note Calculator</b><p>Convert a frequency in Hz to the nearest equal-temperament note, with deviation in cents and the exact note frequency.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const rate=parseInt($('rate').value),bits=parseInt($('bits').value),
+ch=parseInt($('ch').value),dur=num('dur'),kbps=num('kbps');
+const bps=rate*bits*ch;
+$('pcmrate').textContent=fmtN(bps/1000);
+$('pcmsize').textContent=fmtN(bps*dur/8/1e6,2);
+$('permin').textContent=fmtN(bps*60/8/1e6,2);
+$('compsize').textContent=fmtN(kbps*1000*dur/8/1e6,2);}
+onInput(calc);</script>
+</body>
+</html>

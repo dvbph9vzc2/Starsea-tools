@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moving Truck Size Calculator — Cubic Feet to Truck Length</title>
+<meta name="description" content="Match an estimated load volume in cubic feet to typical rental truck sizes and see how full each size would be.">
+<link rel="canonical" href="https://tools.starseateam.com/moving/moving-truck-size-calculator.html">
+<meta property="og:title" content="Moving Truck Size Calculator — Cubic Feet to Truck Length">
+<meta property="og:description" content="Match an estimated load volume in cubic feet to typical rental truck sizes and see how full each size would be.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/moving/moving-truck-size-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why apply a usable percentage?", "acceptedAnswer": {"@type": "Answer", "text": "Furniture shapes leave voids, and wheel wells and door tracks reduce usable space. The usable-share input models that gap; 90% is a planning assumption you can change."}}, {"@type": "Question", "name": "What if no listed size fits?", "acceptedAnswer": {"@type": "Answer", "text": "The load exceeds the largest typical single truck at your usable percentage, which in practice means a larger vehicle, a trailer, or more than one trip. The table still shows the fill percentages for comparison."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Moving Truck Size Calculator", "url": "https://tools.starseateam.com/moving/moving-truck-size-calculator.html", "description": "Match an estimated load volume in cubic feet to typical rental truck sizes and see how full each size would be.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a><a href="/category/printables.html">Printables</a><a href="/category/moving.html">Moving</a><a href="/category/vision.html">Vision</a><a href="/category/music.html">Music</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/moving.html">Moving & Renovation</a> › Moving Truck Size Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Moving Truck Size Calculator</h1>
+
+<p class="body">Enter your estimated load volume to see which typical truck sizes it fits in and the fill percentage of each.</p>
+<section class="card"><div class="grid">
+<div><label>Estimated load volume (cubic feet)</label><input id="vol" type="number" value="800" min="0" step="10"></div>
+<div><label>Usable share of interior (%)</label><input id="use" type="number" value="90" min="1" max="100" step="1"></div>
+</div><div class="stats">
+<div class="stat"><b id="fit">—</b><span>smallest listed size that fits</span></div>
+<div class="stat"><b id="fill">—</b><span>fill of that size</span></div>
+</div><div id="tbl"></div></section>
+<div class='note'>Estimate using the planning factors and assumptions shown on the page — every factor is an editable input, so replace defaults with your own counts, measurements and quoted rates. Actual quantities vary with contents, layout and product dimensions.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: each listed size has a typical published interior volume; the usable volume is that figure times your usable-share input (loads rarely pack to 100% of the box), and the result is the smallest listed size whose usable volume covers your load. Worked check: an 800 cu ft load at 90% usable needs 889 cu ft of interior, so the 17 ft size (about 865 cu ft) does not cover it and the 20 ft size (about 1,015 cu ft) is the smallest that fits, at 79% of interior volume. Interior volumes vary by rental company and model year — treat the table as typical values and compare against the specific truck's published dimensions. Estimating load volume from rooms: a furnished bedroom is often planned at roughly 150–250 cu ft and a living room at 200–300 cu ft, but contents vary widely.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Why apply a usable percentage?</h3><p class='body'>Furniture shapes leave voids, and wheel wells and door tracks reduce usable space. The usable-share input models that gap; 90% is a planning assumption you can change.</p><h3>What if no listed size fits?</h3><p class='body'>The load exceeds the largest typical single truck at your usable percentage, which in practice means a larger vehicle, a trailer, or more than one trip. The table still shows the fill percentages for comparison.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/moving/moving-boxes-calculator.html'><span class='tag'>Moving & Renovation</span><br><b>Moving Boxes Calculator</b><p>Estimate how many moving boxes a home needs from bedroom, bathroom, kitchen and living-room counts, split by box size.</p></a><a class='tool' href='/moving/countertop-area-calculator.html'><span class='tag'>Moving & Renovation</span><br><b>Countertop Area Calculator</b><p>Calculate countertop square footage from up to three counter runs with depth and waste allowance.</p></a><a class='tool' href='/moving/backsplash-tile-calculator.html'><span class='tag'>Moving & Renovation</span><br><b>Backsplash Tile Calculator</b><p>Calculate backsplash area, tile count and boxes from wall length, height, tile size and waste allowance.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>const SIZES=[['Cargo van',250],['10 ft truck',400],['15 ft truck',760],['17 ft truck',865],['20 ft truck',1015],['26 ft truck',1680]];
+function calc(){const v=num('vol'),u=num('use')/100;let fit=null;
+$('tbl').innerHTML='<table><tr><th>Typical size</th><th>Interior volume (cu ft)</th><th>Usable at your %</th><th>Your load as % of interior</th></tr>'+
+SIZES.map(s=>{const ok=v<=s[1]*u;if(ok&&!fit)fit=s;
+return '<tr><td>'+s[0]+'</td><td>'+fmtN(s[1])+'</td><td>'+fmtN(s[1]*u)+'</td><td>'+(s[1]?fmtN(v/s[1]*100)+'%':'—')+'</td></tr>';}).join('')+'</table>';
+$('fit').textContent=fit?fit[0]:'Larger than listed sizes / two trips';
+$('fill').textContent=fit?fmtN(v/fit[1]*100)+'%':'—';}
+onInput(calc);</script>
+</body>
+</html>
