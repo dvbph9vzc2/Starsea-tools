@@ -1,6 +1,6 @@
 # Starsea Tools
 
-> 646 free calculators and file tools that run entirely in the browser — no signup, no uploads, no watermarks. Every page shows its formula, method and assumptions; estimates are labeled. The site does not recommend or rank products, services or actions. Health pages give numbers and general information, not medical advice; finance and tax pages are estimates, not financial or tax advice.
+> 658 free calculators and file tools that run entirely in the browser — no signup, no uploads, no watermarks. Every page shows its formula, method and assumptions; estimates are labeled. The site does not recommend or rank products, services or actions. Health pages give numbers and general information, not medical advice; finance and tax pages are estimates, not financial or tax advice.
 
 ## Categories
 
@@ -35,6 +35,7 @@
 - [Vision & Eyewear tools](https://tools.starseateam.com/category/vision.html): Prescription conversion, PD, lens thickness, visual acuity and prism arithmetic — standard optical formulas, method shown. General information, not medical advice. (12 tools)
 - [Music Production tools](https://tools.starseateam.com/category/music.html): Metronome, note frequency, delay and reverb times, audio file size and latency — standard formulas, method shown. (12 tools)
 - [Aviation & Boating tools](https://tools.starseateam.com/category/aviation.html): Density altitude, crosswind, wind triangle, fuel, weight and balance, hull speed and anchor scope — standard formulas, method shown. General information only. (12 tools)
+- [Agriculture & Gardening tools](https://tools.starseateam.com/category/agriculture.html): Seed rate, fertilizer, compost C:N, irrigation, livestock feed, hay, grain shrink and growing degree days — standard formulas, method shown. (12 tools)
 
 ## Popular tools
 
