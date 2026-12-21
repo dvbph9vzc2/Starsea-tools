@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JWT Decoder — Decode Header and Payload Locally | Tools2Live</title>
+<meta name="description" content="Decode a JSON Web Token&#x27;s header and payload in your browser and show its expiry as a date. The signature is not verified.">
+<link rel="canonical" href="https://tools.starseateam.com/dev/jwt-decoder.html">
+<meta property="og:title" content="JWT Decoder — Decode Header and Payload Locally">
+<meta property="og:description" content="Decode a JSON Web Token&#x27;s header and payload in your browser and show its expiry as a date. The signature is not verified.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/dev/jwt-decoder.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does decoding a JWT verify it?", "acceptedAnswer": {"@type": "Answer", "text": "No. Decoding reads the header and payload; verification checks the signature against the issuer's key and is a separate step this page does not perform."}}, {"@type": "Question", "name": "Is it safe to paste a real token here?", "acceptedAnswer": {"@type": "Answer", "text": "This page decodes locally in your browser and sends nothing anywhere. As a general practice, treat live tokens as credentials and avoid pasting them into third-party sites whose behavior you cannot inspect."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "JWT Decoder", "url": "https://tools.starseateam.com/dev/jwt-decoder.html", "description": "Decode a JSON Web Token's header and payload in your browser and show its expiry as a date. The signature is not verified.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/dev.html">Dev Tools</a> › JWT Decoder</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><div><span class="tag">Dev Tools</span>
+<h1>JWT Decoder</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#334155,#0f766e)"></div>
+
+<p class="body">Paste a JWT to decode its header and payload. Decoding happens locally; the signature is not verified.</p>
+<section class="card">
+<label>Token</label>
+<textarea id="jwt" rows="4" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fffdf5;font-size:14px;font-family:monospace">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyLCJleHAiOjE3NjcyMjU2MDB9.signature-not-checked</textarea>
+<p class="body" id="status"></p>
+<label>Header</label><div id="header" class="body" style="white-space:pre-wrap;font-family:monospace"></div>
+<label>Payload</label><div id="payload" class="body" style="white-space:pre-wrap;font-family:monospace"></div>
+</section>
+<div class='note'>Runs locally in your browser — nothing is uploaded. General information only; figures are arithmetic from the inputs and assumptions shown on the page. No product or service is recommended or ranked.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: a JWT (RFC 7519) is three base64url-encoded parts joined by dots — header, payload, signature. The first two parts decode to JSON without any key, which is what this page does; the third part is a signature over the first two and is not checked here, so a decoded token's claims are only as trustworthy as a verification step performed with the issuer's key. Worked check: the sample token's header decodes to alg HS256, typ JWT, and its payload carries sub, name, iat (issued-at), and exp (expiry) claims, with the timestamps shown as dates. Because payloads are merely encoded, not encrypted, any holder of a token can read its claims — the reason sensitive data is not placed in JWT payloads. Timestamps are Unix seconds; conversion is also on the <a href='timestamp-converter.html'>Timestamp Converter</a> page, and plain base64 on the <a href='base64-encode-decode.html'>Base64 Encode/Decode</a> page. Nothing pasted here leaves your browser.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Does decoding a JWT verify it?</h3><p class='body'>No. Decoding reads the header and payload; verification checks the signature against the issuer&#x27;s key and is a separate step this page does not perform.</p><h3>Is it safe to paste a real token here?</h3><p class='body'>This page decodes locally in your browser and sends nothing anywhere. As a general practice, treat live tokens as credentials and avoid pasting them into third-party sites whose behavior you cannot inspect.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/dev/json-formatter.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><span class='tag'>Dev Tools</span><br><b>JSON Formatter &amp; Validator</b><p>Format, validate and minify JSON in your browser. Nothing is sent to a server.</p><span class='open'>Open tool →</span></a><a class='tool' href='/dev/base64-encode-decode.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><span class='tag'>Dev Tools</span><br><b>Base64 Encode / Decode</b><p>Encode text to Base64 or decode Base64 back to text, with full Unicode support, in your browser.</p><span class='open'>Open tool →</span></a><a class='tool' href='/dev/uuid-generator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><span class='tag'>Dev Tools</span><br><b>UUID Generator</b><p>Generate random version 4 UUIDs in bulk using a cryptographically secure source, in your browser.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>function b64url(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';
+return decodeURIComponent(escape(atob(s)));}
+function calc(){const t=$('jwt').value.trim(),parts=t.split('.');
+if(parts.length!==3){$('status').textContent='A JWT has three dot-separated parts; this input has '+parts.length+'.';
+$('header').textContent='';$('payload').textContent='';return;}
+try{const header=JSON.parse(b64url(parts[0])),payload=JSON.parse(b64url(parts[1]));
+$('header').textContent=JSON.stringify(header,null,2);
+$('payload').textContent=JSON.stringify(payload,null,2);
+let msg='Decoded locally. Signature not verified — decoding shows contents, not authenticity.';
+if(payload.exp)msg+=' exp '+payload.exp+' = '+new Date(payload.exp*1000).toISOString()+' ('+(payload.exp*1000>Date.now()?'in the future':'in the past')+').';
+if(payload.iat)msg+=' iat = '+new Date(payload.iat*1000).toISOString()+'.';
+$('status').textContent=msg;
+}catch(e){$('status').textContent='Could not decode: '+e.message;$('header').textContent='';$('payload').textContent='';}}
+document.querySelectorAll('textarea').forEach(i=>i.addEventListener('input',calc));calc();</script>
+</body>
+</html>
