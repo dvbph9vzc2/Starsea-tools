@@ -1,10 +1,10 @@
 # Tools2Live
 
-> 735 free calculators and file tools that run entirely in the browser — no signup, no uploads, no watermarks. Every page shows its formula, method and assumptions; estimates are labeled. The site does not recommend or rank products, services or actions. Health pages give numbers and general information, not medical advice; finance and tax pages are estimates, not financial or tax advice.
+> 751 free calculators and file tools that run entirely in the browser — no signup, no uploads, no watermarks. Every page shows its formula, method and assumptions; estimates are labeled. The site does not recommend or rank products, services or actions. Health pages give numbers and general information, not medical advice; finance and tax pages are estimates, not financial or tax advice.
 
 ## Categories
 
-- [Money tools](https://tools.starseateam.com/category/finance.html): Pay, loans, mortgages and everyday money math. (195 tools)
+- [Money tools](https://tools.starseateam.com/category/finance.html): Pay, loans, mortgages and everyday money math. (211 tools)
 - [PDF & Images tools](https://tools.starseateam.com/category/pdf.html): Convert, merge, split and compress — files never leave your device. (26 tools)
 - [Health tools](https://tools.starseateam.com/category/health.html): BMI, calories and body composition estimates. General information, not medical advice. (40 tools)
 - [Home & DIY tools](https://tools.starseateam.com/category/home.html): Paint, concrete, flooring and mulch — measure once, buy right. (25 tools)
