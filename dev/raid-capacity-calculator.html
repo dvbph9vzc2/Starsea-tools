@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAID Capacity Calculator — Usable Space by RAID Level | Tools2Live</title>
+<meta name="description" content="Calculate usable capacity and parity/mirror overhead for RAID 0, 1, 5, 6, and 10 from drive count and size you enter.">
+<link rel="canonical" href="https://tools.starseateam.com/dev/raid-capacity-calculator.html">
+<meta property="og:title" content="RAID Capacity Calculator — Usable Space by RAID Level">
+<meta property="og:description" content="Calculate usable capacity and parity/mirror overhead for RAID 0, 1, 5, 6, and 10 from drive count and size you enter.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/dev/raid-capacity-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much usable space is four 4 TB drives in RAID 5?", "acceptedAnswer": {"@type": "Answer", "text": "(4 \u2212 1) \u00d7 4 TB = 12 TB usable, about 10.91 TiB, with 4 TB of parity overhead."}}, {"@type": "Question", "name": "What if the drives are different sizes?", "acceptedAnswer": {"@type": "Answer", "text": "Most implementations size each member to the smallest drive, so enter the smallest drive's size and the drive count."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "RAID Capacity Calculator", "url": "https://tools.starseateam.com/dev/raid-capacity-calculator.html", "description": "Calculate usable capacity and parity/mirror overhead for RAID 0, 1, 5, 6, and 10 from drive count and size you enter.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/dev.html">Dev Tools</a> › RAID Capacity Calculator</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><div><span class="tag">Dev Tools</span>
+<h1>RAID Capacity Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#334155,#0f766e)"></div>
+
+<p class="body">Enter the number of drives, the size of each, and a RAID level.</p>
+<section class="card"><div class="grid">
+<div><label>Drives</label><input id="drives" type="number" value="4" step="1"></div>
+<div><label>Size per drive (TB)</label><input id="drivesize" type="number" value="4" step="0.5"></div>
+<div><label>RAID level</label><select id="level">
+<option value="0">RAID 0 (striping)</option><option value="1">RAID 1 (mirroring)</option>
+<option value="5" selected>RAID 5 (single parity)</option><option value="6">RAID 6 (double parity)</option>
+<option value="10">RAID 10 (mirrored stripes)</option></select></div>
+</div><div class="stats">
+<div class="stat"><b id="result">—</b><span>usable capacity</span></div>
+<div class="stat"><b id="raw">—</b><span>raw capacity</span></div>
+<div class="stat"><b id="overhead">—</b><span>parity / mirror overhead</span></div>
+<div class="stat"><b id="tib">—</b><span>usable (TiB)</span></div>
+</div></section>
+<div class='note'>Runs locally in your browser — nothing is uploaded. General information only; figures are arithmetic from the inputs and assumptions shown on the page. No product or service is recommended or ranked.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method (equal-size drives): RAID 0 usable = n × size; RAID 1 = one drive's size; RAID 5 = (n − 1) × size; RAID 6 = (n − 2) × size; RAID 10 = (n ÷ 2) × size with an even drive count. Worked check: four 4 TB drives give 16 TB raw; usable capacity is 16 TB in RAID 0, 4 TB in RAID 1, 12 TB in RAID 5 (10.91 TiB), and 8 TB in RAID 6 or RAID 10. Sizes here are decimal terabytes as drives are labeled; the TiB figure converts the same byte count to binary units. With mixed drive sizes, most implementations build the array from the smallest drive's size, so entering the smallest size gives the corresponding figure. Filesystem overhead, hot spares, and controller metadata reduce usable space further and are not counted. The levels differ in fault tolerance and performance characteristics beyond capacity; this page presents capacity arithmetic only and does not recommend a level. Unit background is on the <a href='file-size-converter.html'>File Size Converter</a> page.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How much usable space is four 4 TB drives in RAID 5?</h3><p class='body'>(4 − 1) × 4 TB = 12 TB usable, about 10.91 TiB, with 4 TB of parity overhead.</p><h3>What if the drives are different sizes?</h3><p class='body'>Most implementations size each member to the smallest drive, so enter the smallest drive&#x27;s size and the drive count.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/dev/json-formatter.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><span class='tag'>Dev Tools</span><br><b>JSON Formatter &amp; Validator</b><p>Format, validate and minify JSON in your browser. Nothing is sent to a server.</p><span class='open'>Open tool →</span></a><a class='tool' href='/dev/base64-encode-decode.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><span class='tag'>Dev Tools</span><br><b>Base64 Encode / Decode</b><p>Encode text to Base64 or decode Base64 back to text, with full Unicode support, in your browser.</p><span class='open'>Open tool →</span></a><a class='tool' href='/dev/uuid-generator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><span class='tag'>Dev Tools</span><br><b>UUID Generator</b><p>Generate random version 4 UUIDs in bulk using a cryptographically secure source, in your browser.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const n=Math.floor(num('drives')),s=num('drivesize'),lvl=$('level').value;
+let usable=null;
+if(lvl==='0'&&n>=1)usable=n*s;
+else if(lvl==='1'&&n>=2)usable=s;
+else if(lvl==='5'&&n>=3)usable=(n-1)*s;
+else if(lvl==='6'&&n>=4)usable=(n-2)*s;
+else if(lvl==='10'&&n>=4&&n%2===0)usable=n/2*s;
+$('raw').textContent=(n>0&&s>0)?fmtN(n*s,2)+' TB':'—';
+if(usable===null){$('result').textContent='—';$('overhead').textContent='drive count does not fit this level';$('tib').textContent='—';return;}
+$('result').textContent=fmtN(usable,2)+' TB';
+$('overhead').textContent=fmtN(n*s-usable,2)+' TB ('+fmtN((1-usable/(n*s))*100,1)+'%)';
+$('tib').textContent=fmtN(usable*1e12/Math.pow(1024,4),2)+' TiB';}
+onInput(calc);</script>
+</body>
+</html>
