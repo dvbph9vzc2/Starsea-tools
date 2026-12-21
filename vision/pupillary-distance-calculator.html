@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pupillary Distance (PD) Calculator — Monocular PD &amp; Decentration</title>
+<meta name="description" content="Add monocular PD measurements into a binocular PD and compute frame PD and per-eye decentration from lens width and bridge size.">
+<link rel="canonical" href="https://tools.starseateam.com/vision/pupillary-distance-calculator.html">
+<meta property="og:title" content="Pupillary Distance (PD) Calculator — Monocular PD &amp; Decentration">
+<meta property="og:description" content="Add monocular PD measurements into a binocular PD and compute frame PD and per-eye decentration from lens width and bridge size.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/vision/pupillary-distance-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between monocular and binocular PD?", "acceptedAnswer": {"@type": "Answer", "text": "Monocular PD is measured from the center of the nose to each pupil separately; binocular PD is the full pupil-to-pupil distance, the sum of the two monocular values."}}, {"@type": "Question", "name": "Why does decentration matter?", "acceptedAnswer": {"@type": "Answer", "text": "It determines where the lens optical center sits relative to the blank, which affects finished edge thickness and whether a given blank diameter can be cut for the frame."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pupillary Distance Calculator", "url": "https://tools.starseateam.com/vision/pupillary-distance-calculator.html", "description": "Add monocular PD measurements into a binocular PD and compute frame PD and per-eye decentration from lens width and bridge size.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a><a href="/category/printables.html">Printables</a><a href="/category/moving.html">Moving</a><a href="/category/vision.html">Vision</a><a href="/category/music.html">Music</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/vision.html">Vision & Eyewear</a> › Pupillary Distance Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Pupillary Distance Calculator</h1>
+
+<p class="body">Enter monocular PD values and frame measurements to get binocular PD, frame PD and decentration per eye.</p>
+<section class="card"><div class="grid">
+<div><label>Right monocular PD (mm)</label><input id="pdr" type="number" value="31" min="0" step="0.5"></div>
+<div><label>Left monocular PD (mm)</label><input id="pdl" type="number" value="31" min="0" step="0.5"></div>
+<div><label>Lens width (mm)</label><input id="lw" type="number" value="52" min="0" step="1"></div>
+<div><label>Bridge width (mm)</label><input id="bw" type="number" value="18" min="0" step="1"></div>
+</div><div class="stats">
+<div class="stat"><b id="bin">—</b><span>binocular PD (mm)</span></div>
+<div class="stat"><b id="fpd">—</b><span>frame PD = lens + bridge (mm)</span></div>
+<div class="stat"><b id="dec">—</b><span>decentration per eye (mm)</span></div>
+</div></section>
+<div class='note'>General optical information and arithmetic only — not medical advice and not a prescription. Prescription values come from an eye examination; figures here are computed from the numbers you enter using the method shown on the page.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: binocular PD = right monocular PD + left monocular PD. Frame PD = lens width + bridge width (the distance between the two lens centers in an uncut frame). Decentration per eye = (frame PD − binocular PD) ÷ 2, the distance each lens optical center is shifted inward from the frame's geometric center so it sits in front of the pupil. Worked check: monocular PDs of 31 + 31 mm give a 62 mm binocular PD; a 52 mm lens with an 18 mm bridge has a 70 mm frame PD, so decentration is (70 − 62) ÷ 2 = 4.0 mm per eye. Larger decentration means the finished lens is cut further from the blank's center, which increases edge thickness on the outer side for minus lenses — the lens thickness page shows that geometry. PD is measured during an eye examination or frame fitting; typical adult values fall roughly in the 54–74 mm range, stated here as a reference interval only.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What is the difference between monocular and binocular PD?</h3><p class='body'>Monocular PD is measured from the center of the nose to each pupil separately; binocular PD is the full pupil-to-pupil distance, the sum of the two monocular values.</p><h3>Why does decentration matter?</h3><p class='body'>It determines where the lens optical center sits relative to the blank, which affects finished edge thickness and whether a given blank diameter can be cut for the frame.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/vision/eyeglass-prescription-converter.html'><span class='tag'>Vision & Eyewear</span><br><b>Eyeglass Prescription Converter</b><p>Convert a glasses prescription between plus- and minus-cylinder form and calculate the spherical equivalent from sphere, cylinder and axis.</p></a><a class='tool' href='/vision/contact-lens-prescription-converter.html'><span class='tag'>Vision & Eyewear</span><br><b>Glasses to Contact Lens Converter</b><p>Convert a spectacle sphere power to the equivalent power at the cornea using the vertex-distance formula, rounded to quarter diopters.</p></a><a class='tool' href='/vision/lens-thickness-calculator.html'><span class='tag'>Vision & Eyewear</span><br><b>Lens Thickness Calculator</b><p>Estimate eyeglass lens edge and center thickness from prescription power, lens diameter, refractive index and minimum thickness.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const bin=num('pdr')+num('pdl'),fpd=num('lw')+num('bw');
+$('bin').textContent=fmtN(bin,1);$('fpd').textContent=fmtN(fpd,1);
+$('dec').textContent=fmtN((fpd-bin)/2,1);}
+onInput(calc);</script>
+</body>
+</html>

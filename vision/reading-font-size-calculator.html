@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading Font Size Calculator — Letter Height by Distance &amp; Visual Angle</title>
+<meta name="description" content="Compute the letter height that subtends a given visual angle at a reading distance, and the approximate point size it corresponds to.">
+<link rel="canonical" href="https://tools.starseateam.com/vision/reading-font-size-calculator.html">
+<meta property="og:title" content="Reading Font Size Calculator — Letter Height by Distance &amp; Visual Angle">
+<meta property="og:description" content="Compute the letter height that subtends a given visual angle at a reading distance, and the approximate point size it corresponds to.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/vision/reading-font-size-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does this relate to 20/20?", "acceptedAnswer": {"@type": "Answer", "text": "A 20/20 letter subtends 5 arcminutes. Entering 5 arcminutes at any distance gives the physical height of a threshold 20/20 letter at that distance; 10 arcminutes is the 20/40 letter size."}}, {"@type": "Question", "name": "Why is the point size approximate?", "acceptedAnswer": {"@type": "Answer", "text": "Point size measures the font's em square, not the visible letter height. The ratio between cap height and em size varies by typeface, which is why the share is an editable input."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Reading Font Size Calculator", "url": "https://tools.starseateam.com/vision/reading-font-size-calculator.html", "description": "Compute the letter height that subtends a given visual angle at a reading distance, and the approximate point size it corresponds to.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a><a href="/category/printables.html">Printables</a><a href="/category/moving.html">Moving</a><a href="/category/vision.html">Vision</a><a href="/category/music.html">Music</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/vision.html">Vision & Eyewear</a> › Reading Font Size Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Reading Font Size Calculator</h1>
+
+<p class="body">Enter a viewing distance and letter visual angle to get the letter height in millimeters and approximate point size.</p>
+<section class="card"><div class="grid">
+<div><label>Viewing distance (cm)</label><input id="dist" type="number" value="40" min="5" step="1"></div>
+<div><label>Letter height angle (arcminutes)</label><input id="arc" type="number" value="10" min="1" step="1"></div>
+<div><label>Cap-height share of font size (%)</label><input id="cap" type="number" value="70" min="30" max="100" step="1"></div>
+</div><div class="stats">
+<div class="stat"><b id="mm">—</b><span>letter (cap) height (mm)</span></div>
+<div class="stat"><b id="pt">—</b><span>approximate font size (pt)</span></div>
+<div class="stat"><b id="px">—</b><span>cap height at 96 dpi (px)</span></div>
+</div></section>
+<div class='note'>General optical information and arithmetic only — not medical advice and not a prescription. Prescription values come from an eye examination; figures here are computed from the numbers you enter using the method shown on the page.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: letter height = distance × tan(angle), with the angle in arcminutes (1 degree = 60 arcminutes). Reference point: a 20/20 Snellen letter subtends 5 arcminutes in total height, so at 40 cm its height is 400 × tan(5′) ≈ 0.58 mm — the threshold geometry of the acuity chart, not a comfortable reading size. The default 10 arcminutes (twice the 20/20 letter height, the size of a 20/40 letter) gives 1.16 mm cap height at 40 cm. Font point size is estimated by dividing cap height by the cap-height share input (around 70% for many text fonts, stated as an editable assumption) and converting millimeters to points (1 pt = 1/72 inch). Actual legibility depends on the typeface, contrast, lighting and the reader; this page computes geometry only and does not recommend a size.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How does this relate to 20/20?</h3><p class='body'>A 20/20 letter subtends 5 arcminutes. Entering 5 arcminutes at any distance gives the physical height of a threshold 20/20 letter at that distance; 10 arcminutes is the 20/40 letter size.</p><h3>Why is the point size approximate?</h3><p class='body'>Point size measures the font&#x27;s em square, not the visible letter height. The ratio between cap height and em size varies by typeface, which is why the share is an editable input.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/vision/eyeglass-prescription-converter.html'><span class='tag'>Vision & Eyewear</span><br><b>Eyeglass Prescription Converter</b><p>Convert a glasses prescription between plus- and minus-cylinder form and calculate the spherical equivalent from sphere, cylinder and axis.</p></a><a class='tool' href='/vision/contact-lens-prescription-converter.html'><span class='tag'>Vision & Eyewear</span><br><b>Glasses to Contact Lens Converter</b><p>Convert a spectacle sphere power to the equivalent power at the cornea using the vertex-distance formula, rounded to quarter diopters.</p></a><a class='tool' href='/vision/pupillary-distance-calculator.html'><span class='tag'>Vision & Eyewear</span><br><b>Pupillary Distance Calculator</b><p>Add monocular PD measurements into a binocular PD and compute frame PD and per-eye decentration from lens width and bridge size.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const d=num('dist')*10,arc=num('arc'),cap=num('cap')/100;
+const h=d*Math.tan(arc/60*Math.PI/180);
+$('mm').textContent=fmtN(h,2);
+$('pt').textContent=cap>0?fmtN(h/cap*72/25.4,1):'—';
+$('px').textContent=fmtN(h/25.4*96,1);}
+onInput(calc);</script>
+</body>
+</html>

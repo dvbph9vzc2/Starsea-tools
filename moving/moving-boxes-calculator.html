@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moving Boxes Calculator — How Many Boxes by Room Count</title>
+<meta name="description" content="Estimate how many moving boxes a home needs from bedroom, bathroom, kitchen and living-room counts, split by box size.">
+<link rel="canonical" href="https://tools.starseateam.com/moving/moving-boxes-calculator.html">
+<meta property="og:title" content="Moving Boxes Calculator — How Many Boxes by Room Count">
+<meta property="og:description" content="Estimate how many moving boxes a home needs from bedroom, bathroom, kitchen and living-room counts, split by box size.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/moving/moving-boxes-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many boxes does a 3-bedroom house need?", "acceptedAnswer": {"@type": "Answer", "text": "At the default planning factors on this page, a 3-bedroom, 2-bathroom home with a kitchen, living room and one other room estimates at 67 boxes before rounding by size. Homes with more stored items run higher; edit the per-room factors to reflect that."}}, {"@type": "Question", "name": "Why round each size up separately?", "acceptedAnswer": {"@type": "Answer", "text": "Boxes are bought by size, so each size count is rounded up to a whole box. The rounded sizes can sum to slightly more than the unrounded total, which is the extra shown in the worked check."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Moving Boxes Calculator", "url": "https://tools.starseateam.com/moving/moving-boxes-calculator.html", "description": "Estimate how many moving boxes a home needs from bedroom, bathroom, kitchen and living-room counts, split by box size.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a><a href="/category/printables.html">Printables</a><a href="/category/moving.html">Moving</a><a href="/category/vision.html">Vision</a><a href="/category/music.html">Music</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/moving.html">Moving & Renovation</a> › Moving Boxes Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Moving Boxes Calculator</h1>
+
+<p class="body">Enter your room counts to estimate total moving boxes and the split across small, medium, large and wardrobe sizes.</p>
+<section class="card"><div class="grid">
+<div><label>Bedrooms</label><input id="bed" type="number" value="3" min="0" step="1"></div>
+<div><label>Bathrooms</label><input id="bath" type="number" value="2" min="0" step="1"></div>
+<div><label>Kitchens</label><input id="kit" type="number" value="1" min="0" step="1"></div>
+<div><label>Living / dining rooms</label><input id="liv" type="number" value="1" min="0" step="1"></div>
+<div><label>Other rooms (office, garage…)</label><input id="oth" type="number" value="1" min="0" step="1"></div>
+<div><label>Boxes per bedroom (planning factor)</label><input id="fbed" type="number" value="10" min="0" step="1"></div>
+<div><label>Boxes per bathroom</label><input id="fbath" type="number" value="4" min="0" step="1"></div>
+<div><label>Boxes per kitchen</label><input id="fkit" type="number" value="15" min="0" step="1"></div>
+<div><label>Boxes per living room</label><input id="fliv" type="number" value="8" min="0" step="1"></div>
+<div><label>Boxes per other room</label><input id="foth" type="number" value="6" min="0" step="1"></div>
+</div><div class="stats">
+<div class="stat"><b id="total">—</b><span>total boxes estimated</span></div>
+<div class="stat"><b id="small">—</b><span>small (30%)</span></div>
+<div class="stat"><b id="med">—</b><span>medium (40%)</span></div>
+<div class="stat"><b id="large">—</b><span>large (20%)</span></div>
+<div class="stat"><b id="ward">—</b><span>wardrobe (10%)</span></div>
+</div></section>
+<div class='note'>Estimate using the planning factors and assumptions shown on the page — every factor is an editable input, so replace defaults with your own counts, measurements and quoted rates. Actual quantities vary with contents, layout and product dimensions.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: total = Σ rooms × boxes-per-room planning factor, then split 30% small / 40% medium / 20% large / 10% wardrobe, each rounded up. Worked check: 3 bedrooms, 2 bathrooms, 1 kitchen, 1 living room and 1 other room at the default factors give 30 + 8 + 15 + 8 + 6 = 67 boxes, split 21 small, 27 medium, 14 large and 7 wardrobe (69 after rounding each size up). The factors are planning assumptions, not a standard — a kitchen with few dishes or a bedroom with a large wardrobe shifts the count, so edit the factors to match how full your rooms are. Books and other heavy items are usually packed in small boxes to keep each box liftable; that weight constraint is one reason the small share is as high as 30%.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How many boxes does a 3-bedroom house need?</h3><p class='body'>At the default planning factors on this page, a 3-bedroom, 2-bathroom home with a kitchen, living room and one other room estimates at 67 boxes before rounding by size. Homes with more stored items run higher; edit the per-room factors to reflect that.</p><h3>Why round each size up separately?</h3><p class='body'>Boxes are bought by size, so each size count is rounded up to a whole box. The rounded sizes can sum to slightly more than the unrounded total, which is the extra shown in the worked check.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/moving/moving-truck-size-calculator.html'><span class='tag'>Moving & Renovation</span><br><b>Moving Truck Size Calculator</b><p>Match an estimated load volume in cubic feet to typical rental truck sizes and see how full each size would be.</p></a><a class='tool' href='/moving/countertop-area-calculator.html'><span class='tag'>Moving & Renovation</span><br><b>Countertop Area Calculator</b><p>Calculate countertop square footage from up to three counter runs with depth and waste allowance.</p></a><a class='tool' href='/moving/backsplash-tile-calculator.html'><span class='tag'>Moving & Renovation</span><br><b>Backsplash Tile Calculator</b><p>Calculate backsplash area, tile count and boxes from wall length, height, tile size and waste allowance.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const t=num('bed')*num('fbed')+num('bath')*num('fbath')+num('kit')*num('fkit')+num('liv')*num('fliv')+num('oth')*num('foth');
+$('total').textContent=fmtN(t);$('small').textContent=fmtN(Math.ceil(t*0.3));
+$('med').textContent=fmtN(Math.ceil(t*0.4));$('large').textContent=fmtN(Math.ceil(t*0.2));
+$('ward').textContent=fmtN(Math.ceil(t*0.1));}
+onInput(calc);</script>
+</body>
+</html>

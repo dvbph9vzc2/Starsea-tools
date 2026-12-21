@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading Glasses Power Calculator — Diopters by Working Distance</title>
+<meta name="description" content="Estimate the plus power corresponding to a reading distance with the vergence formula 1/distance, minus a reserve you enter.">
+<link rel="canonical" href="https://tools.starseateam.com/vision/reading-glasses-power-calculator.html">
+<meta property="og:title" content="Reading Glasses Power Calculator — Diopters by Working Distance">
+<meta property="og:description" content="Estimate the plus power corresponding to a reading distance with the vergence formula 1/distance, minus a reserve you enter.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/vision/reading-glasses-power-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does a closer reading distance need more plus power?", "acceptedAnswer": {"@type": "Answer", "text": "Vergence demand is the reciprocal of distance: halving the distance doubles the diopters. Moving a page from 50 cm to 25 cm raises the demand from +2.00 D to +4.00 D."}}, {"@type": "Question", "name": "What is the reserve input for?", "acceptedAnswer": {"@type": "Answer", "text": "It lets you subtract a chosen amount from the full vergence demand, modeling the portion of focusing effort supplied by the eye itself. The page does not prescribe a value; it applies the number you enter."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Reading Glasses Power Calculator", "url": "https://tools.starseateam.com/vision/reading-glasses-power-calculator.html", "description": "Estimate the plus power corresponding to a reading distance with the vergence formula 1/distance, minus a reserve you enter.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a><a href="/category/printables.html">Printables</a><a href="/category/moving.html">Moving</a><a href="/category/vision.html">Vision</a><a href="/category/music.html">Music</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/vision.html">Vision & Eyewear</a> › Reading Glasses Power Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Reading Glasses Power Calculator</h1>
+
+<p class="body">Enter a reading distance and an optional reserve to compute the corresponding plus power in diopters.</p>
+<section class="card"><div class="grid">
+<div><label>Reading distance (cm)</label><input id="dist" type="number" value="40" min="10" step="1"></div>
+<div><label>Reserve subtracted (D)</label><input id="res" type="number" value="0" min="0" step="0.25"></div>
+</div><div class="stats">
+<div class="stat"><b id="gross">—</b><span>vergence demand 100 ÷ distance (D)</span></div>
+<div class="stat"><b id="net">—</b><span>after reserve (D)</span></div>
+<div class="stat"><b id="round">—</b><span>rounded to nearest 0.25 D</span></div>
+</div></section>
+<div class='note'>General optical information and arithmetic only — not medical advice and not a prescription. Prescription values come from an eye examination; figures here are computed from the numbers you enter using the method shown on the page.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: light from a page at distance d cm reaches the eye with vergence demand 100 ÷ d diopters — the same reciprocal relation as the diopter definition. Worked check: at 40 cm the demand is 100 ÷ 40 = +2.50 D; at 33 cm it is +3.03 D; at 50 cm, +2.00 D. The reserve input subtracts an amount you choose (in optical calculations a portion of the eye's own focusing amplitude is often left in reserve, and the appropriate value is individual). This is vergence arithmetic for a distance, labeled as an estimate: it does not account for an existing distance prescription, astigmatism, or differences between the two eyes, and ready-made reading glasses have the same power in both lenses with a fixed optical-center spacing. A near prescription is determined in an examination; this page only shows the distance-to-diopter relation.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Why does a closer reading distance need more plus power?</h3><p class='body'>Vergence demand is the reciprocal of distance: halving the distance doubles the diopters. Moving a page from 50 cm to 25 cm raises the demand from +2.00 D to +4.00 D.</p><h3>What is the reserve input for?</h3><p class='body'>It lets you subtract a chosen amount from the full vergence demand, modeling the portion of focusing effort supplied by the eye itself. The page does not prescribe a value; it applies the number you enter.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/vision/eyeglass-prescription-converter.html'><span class='tag'>Vision & Eyewear</span><br><b>Eyeglass Prescription Converter</b><p>Convert a glasses prescription between plus- and minus-cylinder form and calculate the spherical equivalent from sphere, cylinder and axis.</p></a><a class='tool' href='/vision/contact-lens-prescription-converter.html'><span class='tag'>Vision & Eyewear</span><br><b>Glasses to Contact Lens Converter</b><p>Convert a spectacle sphere power to the equivalent power at the cornea using the vertex-distance formula, rounded to quarter diopters.</p></a><a class='tool' href='/vision/pupillary-distance-calculator.html'><span class='tag'>Vision & Eyewear</span><br><b>Pupillary Distance Calculator</b><p>Add monocular PD measurements into a binocular PD and compute frame PD and per-eye decentration from lens width and bridge size.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>const f2=v=>'+'+v.toFixed(2);
+function calc(){const d=num('dist'),r=num('res');
+const g=d>0?100/d:0,net=Math.max(g-r,0);
+$('gross').textContent=f2(g);$('net').textContent=f2(net);
+$('round').textContent=f2(Math.round(net*4)/4);}
+onInput(calc);</script>
+</body>
+</html>
