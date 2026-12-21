@@ -148,6 +148,26 @@ t.textContent='Processed the first '+part.processed.toLocaleString()+' words fre
 else t.textContent='Today\u2019s free allowance of 2,500 words for this tool is used up. '
 +'Further words need a paid plan, or come back tomorrow.';}
 box.style.display='block';}
+function aiProgressStart(label,estSec){
+const wrap=$('progwrap'),bar=$('progbar'),txt=$('progtext');
+if(!wrap||!bar||!txt)return{segment(){},done(){},fail(){}};
+const t0=Date.now();let segBase=0,segCap=90,segLabel=label,segStart=t0,stopped=false;
+wrap.style.display='block';bar.style.width='0%';
+function render(){
+const el=(Date.now()-t0)/1000;
+const frac=1-Math.exp(-(Date.now()-segStart)/1000/Math.max(4,estSec||15));
+const pct=Math.min(segCap,segBase+(segCap-segBase)*frac);
+bar.style.width=pct.toFixed(1)+'%';
+txt.textContent=segLabel+' '+Math.floor(el)+'s · estimated '+Math.floor(pct)+'%';}
+render();
+const timer=setInterval(()=>{if(!stopped)render();},250);
+return{
+segment(i,n){segBase=i/n*100;segCap=(i+1)/n*100-2;if(i===n-1)segCap=Math.max(segBase,90);
+segLabel='Rewriting segment '+(i+1)+' of '+n+'…';segStart=Date.now();render();},
+done(text){stopped=true;clearInterval(timer);bar.style.width='100%';
+txt.textContent=(text||'Done.')+' ('+Math.round((Date.now()-t0)/1000)+'s)';},
+fail(){stopped=true;clearInterval(timer);
+txt.textContent=segLabel.replace('…','')+' stopped after '+Math.round((Date.now()-t0)/1000)+'s.';}};}
 function aiCopy(id){const o=$(id);const done=()=>{const b=$('copybtn');if(b){const t=b.textContent;b.textContent='Copied';setTimeout(()=>b.textContent=t,1500);}};
 if(navigator.clipboard&&navigator.clipboard.writeText){
 navigator.clipboard.writeText(o.value).then(done).catch(()=>{o.select();document.execCommand('copy');done();});
@@ -197,15 +217,14 @@ const sendText=part.text;
 const segs=aiSplit(sendText);
 const btn=$('go');btn.disabled=true;btn.textContent='Rewriting…';
 const done=[];
+const prog=aiProgressStart('Rewriting…',Math.max(8,aiWords(sendText)/segs.length/110));
 try{const fp=await aiFingerprint();
-if(segs.length>1)$('progwrap').style.display='block';
 for(let i=0;i<segs.length;i++){
-if(segs.length>1){$('progtext').textContent='Rewriting segment '+(i+1)+' of '+segs.length+'…';
-$('progbar').style.width=Math.round(i/segs.length*100)+'%';}
+if(segs.length>1)prog.segment(i,segs.length);
 const data=await aiCall('/paraphrase',{text:segs[i],mode:$('mode').value,fingerprint:fp});
 done.push(data.result||'');
 $('out').value=done.join('\n\n');}
-if(segs.length>1){$('progtext').textContent='All '+segs.length+' segments done.';$('progbar').style.width='100%';}
+prog.done(segs.length>1?'All '+segs.length+' segments done.':'Rewriting done.');
 const sim=aiSimilarity(sendText,done.join('\n\n'));
 $('simword').textContent=sim.jaccard+'%';
 $('simsent').textContent=sim.identical+' of '+sim.sentences+' ('+sim.sentencePct+'%)';
@@ -214,7 +233,7 @@ if(AI_LONG&&part.remaining>0){aiShowPaywall(part);
 S.msg.textContent='Done — rewrote the first '+part.processed.toLocaleString()+' of '+part.total.toLocaleString()+' words free.';}
 else S.msg.textContent=AI_LONG?'Done. Free paraphrasing covers the first 2,500 words per day.':'Done. That was today\u2019s free paraphrase — the next free one is available tomorrow.';
 S.msg.style.display='block';
-}catch(e){
+}catch(e){prog.fail();
 if(done.length){$('out').value=done.join('\n\n');
 S.msg.textContent='Stopped after '+done.length+' of '+segs.length+' segments: '+e.message+' Completed segments are shown above and counted toward today\u2019s free words.';}
 else S.msg.textContent=e.message;
