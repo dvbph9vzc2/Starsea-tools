@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VA Combined Disability Rating Calculator — Combined Ratings Table Formula | Tools2Live</title>
+<meta name="description" content="Combine multiple VA disability percentages with the whole-person formula (1 minus the product of remaining efficiency) and round to the nearest 10.">
+<link rel="canonical" href="https://tools.starseateam.com/benefits/va-combined-disability-rating-calculator.html">
+<meta property="og:title" content="VA Combined Disability Rating Calculator — Combined Ratings Table Formula">
+<meta property="og:description" content="Combine multiple VA disability percentages with the whole-person formula (1 minus the product of remaining efficiency) and round to the nearest 10.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/benefits/va-combined-disability-rating-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What do 50%, 30% and 20% ratings combine to?", "acceptedAnswer": {"@type": "Answer", "text": "72% exact, which rounds to a 70% combined rating \u2014 not the 100% a simple sum would suggest."}}, {"@type": "Question", "name": "How is rounding done?", "acceptedAnswer": {"@type": "Answer", "text": "The exact combined value is rounded to the nearest 10, with a value ending in 5 rounding up."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "VA Combined Disability Rating Calculator", "url": "https://tools.starseateam.com/benefits/va-combined-disability-rating-calculator.html", "description": "Combine multiple VA disability percentages with the whole-person formula (1 minus the product of remaining efficiency) and round to the nearest 10.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a><a href="/category/printables.html">Printables</a><a href="/category/moving.html">Moving</a><a href="/category/vision.html">Vision</a><a href="/category/music.html">Music</a><a href="/category/aviation.html">Aviation</a><a href="/category/agriculture.html">Agriculture</a><a href="/category/legal.html">Legal</a><a href="/category/benefits.html">Benefits</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/benefits.html">Benefits</a> › VA Combined Disability Rating Calculator</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#0891b2,#155e75)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span><div><span class="tag">Benefits</span>
+<h1>VA Combined Disability Rating Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#0891b2,#155e75)"></div>
+
+<p class="body">Enter up to four disability percentages to combine them the VA way — each applies to the remaining whole-person efficiency, not added directly.</p>
+<section class="card"><div class="grid">
+<div><label>Rating 1 (%)</label><input id="r1" type="number" value="50" step="10" min="0" max="100"></div>
+<div><label>Rating 2 (%)</label><input id="r2" type="number" value="30" step="10" min="0" max="100"></div>
+<div><label>Rating 3 (%)</label><input id="r3" type="number" value="20" step="10" min="0" max="100"></div>
+<div><label>Rating 4 (%)</label><input id="r4" type="number" value="0" step="10" min="0" max="100"></div>
+</div><div class="stats">
+<div class="stat"><b id="result">—</b><span>combined rating (rounded to nearest 10)</span></div>
+<div class="stat"><b id="exact">—</b><span>exact combined value before rounding</span></div>
+<div class="stat"><b id="sum">—</b><span>simple sum, for comparison</span></div>
+</div></section>
+<div class='note'>Estimate arithmetic with the method, year and assumptions shown on the page — not a benefits determination. Eligibility, exact amounts and current program parameters are set by the administering agency and your record; confirm with the agency before relying on a figure.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: VA combines ratings against remaining whole-person efficiency — combined = 1 − (1 − r1)(1 − r2)(1 − r3)… — then rounds to the nearest 10, with values ending in 5 rounding up. Worked check: 50%, 30% and 20% give 1 − (0.50 × 0.70 × 0.80) = 1 − 0.28 = 72% exact, which rounds to a 70% combined rating, while the simple sum would be 100%. The bilateral factor for paired limbs, individual unemployability and the monthly compensation amounts attached to each rating are outside this calculation.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What do 50%, 30% and 20% ratings combine to?</h3><p class='body'>72% exact, which rounds to a 70% combined rating — not the 100% a simple sum would suggest.</p><h3>How is rounding done?</h3><p class='body'>The exact combined value is rounded to the nearest 10, with a value ending in 5 rounding up.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/benefits/social-security-benefit-estimator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#0891b2,#155e75)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span><span class='tag'>Benefits</span><br><b>Social Security Benefit Estimator (PIA)</b><p>Estimate a Social Security primary insurance amount (PIA) from average indexed monthly earnings using the 90/32/15 bend-point formula, with editable bend points.</p><span class='open'>Open tool →</span></a><a class='tool' href='/benefits/social-security-claiming-age-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#0891b2,#155e75)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span><span class='tag'>Benefits</span><br><b>Social Security Claiming Age Calculator</b><p>Calculate a Social Security monthly benefit at a chosen claiming age from the PIA, using the 5/9% and 5/12% early-claiming reduction and delayed retirement credits.</p><span class='open'>Open tool →</span></a><a class='tool' href='/benefits/full-retirement-age-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#0891b2,#155e75)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span><span class='tag'>Benefits</span><br><b>Full Retirement Age Calculator</b><p>Find the Social Security full retirement age for a date of birth from the statutory birth-year table, with the calendar date it is reached.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks"><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a><a href="/category/printables.html">Printables</a><a href="/category/moving.html">Moving</a><a href="/category/vision.html">Vision</a><a href="/category/music.html">Music</a><a href="/category/aviation.html">Aviation</a><a href="/category/agriculture.html">Agriculture</a><a href="/category/legal.html">Legal</a><a href="/category/benefits.html">Benefits</a></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const rs=['r1','r2','r3','r4'].map(id=>Math.min(100,Math.max(0,num(id))));
+let eff=1;rs.forEach(r=>{eff*=1-r/100;});
+const exact=(1-eff)*100,rounded=Math.min(100,Math.round(exact/10)*10);
+$('result').textContent=fmtN(rounded)+'%';$('exact').textContent=fmtN(exact,1)+'%';
+$('sum').textContent=fmtN(rs.reduce((a,b)=>a+b,0))+'%';}
+onInput(calc);</script>
+</body>
+</html>
