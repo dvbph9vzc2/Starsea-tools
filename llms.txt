@@ -1,6 +1,6 @@
 # Tools2Live
 
-> 864 free calculators and file tools that run entirely in the browser — no signup, no uploads, no watermarks. Every page shows its formula, method and assumptions; estimates are labeled. The site does not recommend or rank products, services or actions. Health pages give numbers and general information, not medical advice; finance and tax pages are estimates, not financial or tax advice.
+> 876 free calculators and file tools that run entirely in the browser — no signup, no uploads, no watermarks. Every page shows its formula, method and assumptions; estimates are labeled. The site does not recommend or rank products, services or actions. Health pages give numbers and general information, not medical advice; finance and tax pages are estimates, not financial or tax advice.
 
 ## Categories
 
@@ -13,7 +13,7 @@
 - [Dev Tools tools](https://tools.starseateam.com/category/dev.html): JSON, Base64 and UUID utilities that run locally. (24 tools)
 - [Business tools](https://tools.starseateam.com/category/business.html): Margins, markup and break-even math for small business. (16 tools)
 - [Auto tools](https://tools.starseateam.com/category/auto.html): Car loans, MPG and running costs. (7 tools)
-- [Real Estate tools](https://tools.starseateam.com/category/real-estate.html): Cap rate, cash flow and rent vs buy. (3 tools)
+- [Real Estate tools](https://tools.starseateam.com/category/real-estate.html): Cap rate, cash flow and rent vs buy. (15 tools)
 - [Travel tools](https://tools.starseateam.com/category/travel.html): Time zones, currency and trip budgets. (18 tools)
 - [Pets tools](https://tools.starseateam.com/category/pets.html): Dog age, feeding and care calculators. (16 tools)
 - [Beauty tools](https://tools.starseateam.com/category/beauty.html): Skincare routines, sunscreen, makeup expiry and hair care tools. (34 tools)
