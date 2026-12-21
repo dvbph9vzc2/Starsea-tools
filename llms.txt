@@ -1,6 +1,6 @@
 # Tools2Live
 
-> 723 free calculators and file tools that run entirely in the browser — no signup, no uploads, no watermarks. Every page shows its formula, method and assumptions; estimates are labeled. The site does not recommend or rank products, services or actions. Health pages give numbers and general information, not medical advice; finance and tax pages are estimates, not financial or tax advice.
+> 735 free calculators and file tools that run entirely in the browser — no signup, no uploads, no watermarks. Every page shows its formula, method and assumptions; estimates are labeled. The site does not recommend or rank products, services or actions. Health pages give numbers and general information, not medical advice; finance and tax pages are estimates, not financial or tax advice.
 
 ## Categories
 
@@ -39,6 +39,7 @@
 - [Legal tools](https://tools.starseateam.com/category/legal.html): Deadline, limitation-period, contract, interest, fee and garnishment arithmetic — inputs and methods shown. General information, not legal advice. (12 tools)
 - [Benefits tools](https://tools.starseateam.com/category/benefits.html): Social Security, Medicare dates, unemployment, SNAP, SSI, VA ratings, COBRA and leave benefits — editable program parameters, methods shown. Estimates only. (12 tools)
 - [SEO & Webmaster tools](https://tools.starseateam.com/category/seo.html): Meta tags, Open Graph, schema, robots.txt, sitemaps, keyword counts and SERP previews — generators that run locally, methods shown. (13 tools)
+- [Creator Economy tools](https://tools.starseateam.com/category/creator.html): TikTok, Instagram, podcast, newsletter, livestream and membership revenue arithmetic — editable rates, ranges and methods shown. (12 tools)
 
 ## Popular tools
 
