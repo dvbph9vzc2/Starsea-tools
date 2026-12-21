@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tuition Cost Calculator — Per-Credit Cost Over a Degree | Tools2Live</title>
+<meta name="description" content="Estimate total tuition and fees over a degree from cost per credit, credits per term, terms per year, yearly fees and an annual increase rate.">
+<link rel="canonical" href="https://tools.starseateam.com/education/tuition-cost-calculator.html">
+<meta property="og:title" content="Tuition Cost Calculator — Per-Credit Cost Over a Degree">
+<meta property="og:description" content="Estimate total tuition and fees over a degree from cost per credit, credits per term, terms per year, yearly fees and an annual increase rate.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/education/tuition-cost-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a year at $450 per credit, 15 credits a term, two terms and $1,200 fees?", "acceptedAnswer": {"@type": "Answer", "text": "$14,700 \u2014 $13,500 tuition plus $1,200 fees."}}, {"@type": "Question", "name": "What is the four-year estimate at a 3% annual increase?", "acceptedAnswer": {"@type": "Answer", "text": "About $61,499 in total, from the year-by-year compounding shown in the method."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Tuition Cost Calculator", "url": "https://tools.starseateam.com/education/tuition-cost-calculator.html", "description": "Estimate total tuition and fees over a degree from cost per credit, credits per term, terms per year, yearly fees and an annual increase rate.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a><a href="/category/printables.html">Printables</a><a href="/category/moving.html">Moving</a><a href="/category/vision.html">Vision</a><a href="/category/music.html">Music</a><a href="/category/aviation.html">Aviation</a><a href="/category/agriculture.html">Agriculture</a><a href="/category/legal.html">Legal</a><a href="/category/benefits.html">Benefits</a><a href="/category/seo.html">SEO</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/education.html">Education</a> › Tuition Cost Calculator</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#6366f1,#4f46e5)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9L12 4.5 21.5 9 12 13.5 2.5 9z"/><path d="M6.5 11v5c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-5M21.5 9v5"/></svg></span><div><span class="tag">Education</span>
+<h1>Tuition Cost Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#6366f1,#4f46e5)"></div>
+
+<p class="body">Enter cost per credit, course load and fees. The estimate projects each year with the annual increase rate entered; all figures are inputs, not quoted prices.</p>
+<section class="card"><div class="grid">
+<div><label>Cost per credit ($)</label><input id="cpc" type="number" value="450" step="10" min="0"></div>
+<div><label>Credits per term</label><input id="cpt" type="number" value="15" step="1" min="0"></div>
+<div><label>Terms per year</label><input id="tpy" type="number" value="2" step="1" min="1"></div>
+<div><label>Fees per year ($)</label><input id="fees" type="number" value="1200" step="50" min="0"></div>
+<div><label>Years</label><input id="yrs" type="number" value="4" step="1" min="1" max="10"></div>
+<div><label>Annual increase (%)</label><input id="inc" type="number" value="3" step="0.5" min="0"></div>
+</div><div class="stats">
+<div class="stat"><b id="result">—</b><span>first-year tuition and fees</span></div>
+<div class="stat"><b id="total">—</b><span>estimated total over the years entered</span></div>
+<div class="stat"><b id="credits">—</b><span>total credits</span></div>
+</div></section>
+<div class='note'>Arithmetic with the method and assumptions shown on the page. Score concordances, GPA weightings, attendance rules and tuition figures vary by institution — confirm current figures and policies with the school or testing agency before relying on a result.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: first-year cost = cost per credit × credits per term × terms per year + yearly fees; each later year multiplies by (1 + annual increase) for that year. Worked check: $450 per credit × 15 credits × 2 terms + $1,200 fees = $14,700 in year one; over four years at a 3% annual increase the total is about $61,499 for 120 credits. This is an estimate from the inputs: published tuition may be flat-rate rather than per-credit, and housing, books, program fees, financial aid and tax treatment are outside the calculation. For loan repayment arithmetic see the <a href='../finance/student-loan-calculator.html'>Student Loan Calculator</a>, and for weekly time load the <a href='credit-hours-calculator.html'>Credit Hours Calculator</a>.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What is a year at $450 per credit, 15 credits a term, two terms and $1,200 fees?</h3><p class='body'>$14,700 — $13,500 tuition plus $1,200 fees.</p><h3>What is the four-year estimate at a 3% annual increase?</h3><p class='body'>About $61,499 in total, from the year-by-year compounding shown in the method.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/education/gpa-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#6366f1,#4f46e5)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9L12 4.5 21.5 9 12 13.5 2.5 9z"/><path d="M6.5 11v5c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-5M21.5 9v5"/></svg></span><span class='tag'>Education</span><br><b>GPA Calculator</b><p>Calculate semester GPA from course grades and credits, and combine it with your cumulative GPA.</p><span class='open'>Open tool →</span></a><a class='tool' href='/education/grade-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#6366f1,#4f46e5)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9L12 4.5 21.5 9 12 13.5 2.5 9z"/><path d="M6.5 11v5c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-5M21.5 9v5"/></svg></span><span class='tag'>Education</span><br><b>Grade Calculator</b><p>Calculate your weighted course grade from assignments, quizzes and exams with different weights.</p><span class='open'>Open tool →</span></a><a class='tool' href='/education/final-grade-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#6366f1,#4f46e5)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9L12 4.5 21.5 9 12 13.5 2.5 9z"/><path d="M6.5 11v5c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-5M21.5 9v5"/></svg></span><span class='tag'>Education</span><br><b>Final Grade Calculator</b><p>Work out the final exam score you need to reach your target course grade.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks"><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a><a href="/category/printables.html">Printables</a><a href="/category/moving.html">Moving</a><a href="/category/vision.html">Vision</a><a href="/category/music.html">Music</a><a href="/category/aviation.html">Aviation</a><a href="/category/agriculture.html">Agriculture</a><a href="/category/legal.html">Legal</a><a href="/category/benefits.html">Benefits</a><a href="/category/seo.html">SEO</a></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const y1=Math.max(0,num('cpc'))*Math.max(0,num('cpt'))*Math.max(1,num('tpy'))+Math.max(0,num('fees'));
+const yrs=Math.min(10,Math.max(1,Math.round(num('yrs')))),r=Math.max(0,num('inc'))/100;
+let total=0;for(let i=0;i<yrs;i++)total+=y1*Math.pow(1+r,i);
+$('result').textContent=fmt$(y1);$('total').textContent=fmt$(total);
+$('credits').textContent=fmtN(num('cpt')*num('tpy')*yrs);}
+onInput(calc);</script>
+</body>
+</html>
