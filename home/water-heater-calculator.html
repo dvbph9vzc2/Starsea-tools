@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Water Heater Calculator — Heating Energy, Recovery Time and Cost per Tank | Tools2Live</title>
+<meta name="description" content="Calculate the energy to heat a tank of water from inlet to set temperature, the recovery time at a stated element power, and the cost per full tank.">
+<link rel="canonical" href="https://tools.starseateam.com/home/water-heater-calculator.html">
+<meta property="og:title" content="Water Heater Calculator — Heating Energy, Recovery Time and Cost per Tank">
+<meta property="og:description" content="Calculate the energy to heat a tank of water from inlet to set temperature, the recovery time at a stated element power, and the cost per full tank.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/home/water-heater-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much energy heats 50 gallons from 55 \u00b0F to 120 \u00b0F?", "acceptedAnswer": {"@type": "Answer", "text": "27,105 BTU of heat, about 7.94 kWh; at 0.95 efficiency the input is about 8.36 kWh, roughly $1.42 at $0.17 per kWh."}}, {"@type": "Question", "name": "How is recovery time calculated here?", "acceptedAnswer": {"@type": "Answer", "text": "Energy input divided by input power: 8.36 kWh \u00f7 4.5 kW \u2248 1.86 hours for a full tank heated through the full temperature rise."}}, {"@type": "Question", "name": "What does efficiency mean in this calculation?", "acceptedAnswer": {"@type": "Answer", "text": "The share of input energy that ends up as heat in the water. Input energy is the heat required divided by this factor, so lower efficiency means more input for the same tank."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Water Heater Calculator", "url": "https://tools.starseateam.com/home/water-heater-calculator.html", "description": "Calculate the energy to heat a tank of water from inlet to set temperature, the recovery time at a stated element power, and the cost per full tank.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/home.html">Home & DIY</a> › Water Heater Calculator</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#f59e0b,#d97706)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9.5"/><path d="M10 21v-6h4v6"/></svg></span><div><span class="tag">Home & DIY</span>
+<h1>Water Heater Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#f59e0b,#d97706)"></div>
+
+<p class="body">Enter tank size, temperatures, efficiency and element power. Efficiency and rate are editable.</p>
+<section class="card"><div class="grid"><div><label>Tank size (gallons)</label><input id="gal" type="number" value="50" step="any"></div><div><label>Inlet water temperature (°F)</label><input id="inlet" type="number" value="55" step="any"></div><div><label>Set temperature (°F)</label><input id="set" type="number" value="120" step="any"></div><div><label>Efficiency (0–1, e.g. 0.95)</label><input id="eff" type="number" value="0.95" step="any"></div><div><label>Element / burner input power (kW)</label><input id="kw" type="number" value="4.5" step="any"></div><div><label>Energy price ($ per kWh)</label><input id="rate" type="number" value="0.17" step="any"></div></div><div class="stats"><div class="stat"><b id="result">—</b><span>energy input per full tank (kWh)</span></div><div class="stat"><b id="btu">—</b><span>heat added to water (BTU)</span></div><div class="stat"><b id="recovery">—</b><span>recovery time for a full tank (hours)</span></div><div class="stat"><b id="cost">—</b><span>cost per full tank ($)</span></div></div></section>
+<div class='note'>Runs locally in your browser — nothing is uploaded. Figures are arithmetic from the inputs, rates and assumptions shown on the page; rates and rules of thumb are editable estimates, not quotes. No product or service is recommended or ranked.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: heat added = gallons × 8.34 lb per gallon × temperature rise in °F, in BTU (1 BTU raises 1 lb of water by 1 °F); kWh = BTU ÷ 3,412.14, and energy input divides by efficiency. Worked check with the defaults: 50 gallons heated from 55 °F to 120 °F (a 65 °F rise) takes 50 × 8.34 × 65 = 27,105 BTU, which is 7.94 kWh of heat, or 8.36 kWh of input at 0.95 efficiency — about $1.42 at $0.17 per kWh, and about 1.86 hours of recovery at 4.5 kW. Standby losses while water sits in the tank are not included, and usable hot water before the outlet temperature drops is less than the full tank volume. Shower hot-water use is on the <a href='shower-water-usage-calculator.html'>Shower Water Usage Calculator</a> page.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How much energy heats 50 gallons from 55 °F to 120 °F?</h3><p class='body'>27,105 BTU of heat, about 7.94 kWh; at 0.95 efficiency the input is about 8.36 kWh, roughly $1.42 at $0.17 per kWh.</p><h3>How is recovery time calculated here?</h3><p class='body'>Energy input divided by input power: 8.36 kWh ÷ 4.5 kW ≈ 1.86 hours for a full tank heated through the full temperature rise.</p><h3>What does efficiency mean in this calculation?</h3><p class='body'>The share of input energy that ends up as heat in the water. Input energy is the heat required divided by this factor, so lower efficiency means more input for the same tank.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/home/paint-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#f59e0b,#d97706)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9.5"/><path d="M10 21v-6h4v6"/></svg></span><span class='tag'>Home & DIY</span><br><b>Paint Calculator</b><p>Calculate gallons of paint for any room, including doors, windows, coats and primer.</p><span class='open'>Open tool →</span></a><a class='tool' href='/home/concrete-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#f59e0b,#d97706)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9.5"/><path d="M10 21v-6h4v6"/></svg></span><span class='tag'>Home & DIY</span><br><b>Concrete Calculator</b><p>Calculate cubic yards of concrete and number of 60lb/80lb bags for slabs, patios and footings.</p><span class='open'>Open tool →</span></a><a class='tool' href='/home/square-footage-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#f59e0b,#d97706)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9.5"/><path d="M10 21v-6h4v6"/></svg></span><span class='tag'>Home & DIY</span><br><b>Square Footage Calculator</b><p>Calculate square footage for rooms and flooring, including waste allowance and box counts.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const g=num('gal'),dt=num('set')-num('inlet'),eff=num('eff');
+const btu=g*8.34*dt,kwh=btu/3412.14;
+const input=eff>0?kwh/eff:NaN;
+$('result').textContent=isFinite(input)?fmtN(input,2)+' kWh':'—';
+$('btu').textContent=fmtN(btu,0)+' BTU';
+$('recovery').textContent=(isFinite(input)&&num('kw')>0)?fmtN(input/num('kw'),2)+' h':'—';
+$('cost').textContent=isFinite(input)?fmt$2(input*num('rate')):'—';}
+onInput(calc);</script>
+</body>
+</html>

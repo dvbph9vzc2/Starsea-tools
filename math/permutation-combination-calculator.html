@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Permutation and Combination Calculator — nPr and nCr | Tools2Live</title>
+<meta name="description" content="Calculate permutations nPr and combinations nCr for choosing r items from n, with both formulas stated.">
+<link rel="canonical" href="https://tools.starseateam.com/math/permutation-combination-calculator.html">
+<meta property="og:title" content="Permutation and Combination Calculator — nPr and nCr">
+<meta property="og:description" content="Calculate permutations nPr and combinations nCr for choosing r items from n, with both formulas stated.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/math/permutation-combination-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is 10 choose 3?", "acceptedAnswer": {"@type": "Answer", "text": "120: 10! \u00f7 (3! \u00d7 7!) = 720 \u00f7 6."}}, {"@type": "Question", "name": "What is 10P3?", "acceptedAnswer": {"@type": "Answer", "text": "720 ordered arrangements: 10 \u00d7 9 \u00d7 8."}}, {"@type": "Question", "name": "What is the difference between nPr and nCr?", "acceptedAnswer": {"@type": "Answer", "text": "nPr counts orderings as distinct; nCr does not. nPr is always r! times nCr for the same n and r."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Permutation & Combination Calculator", "url": "https://tools.starseateam.com/math/permutation-combination-calculator.html", "description": "Calculate permutations nPr and combinations nCr for choosing r items from n, with both formulas stated.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/math.html">Math</a> › Permutation &amp; Combination Calculator</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#2563eb,#7c3aed)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14M12 4v16M6 20h12"/></svg></span><div><span class="tag">Math</span>
+<h1>Permutation &amp; Combination Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#2563eb,#7c3aed)"></div>
+
+<p class="body">Enter n (items available) and r (items chosen).</p>
+<section class="card"><div class="grid"><div><label>n (items available)</label><input id="n" type="number" value="10" step="1"></div><div><label>r (items chosen)</label><input id="r" type="number" value="3" step="1"></div></div><div class="stats"><div class="stat"><b id="result">—</b><span>combinations nCr (order does not matter)</span></div><div class="stat"><b id="perm">—</b><span>permutations nPr (order matters)</span></div><div class="stat"><b id="factn">—</b><span>n! (arrangements of all n)</span></div><div class="stat"><b id="ratio">—</b><span>nPr ÷ nCr (= r!)</span></div></div></section>
+<div class='note'>Runs locally in your browser — nothing is uploaded. General information only; figures are arithmetic from the inputs and definitions shown on the page. No product or service is recommended or ranked.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: permutations count ordered arrangements, nPr = n! ÷ (n − r)!; combinations count unordered selections, nCr = n! ÷ (r! (n − r)!). The two differ by exactly r!, the number of orders of the r chosen items. Worked check: choosing 3 from 10 gives 10P3 = 10 × 9 × 8 = 720 ordered arrangements and 10C3 = 720 ÷ 3! = 720 ÷ 6 = 120 unordered selections. Counts are computed through summed logarithms and rounded, which keeps large n from overflowing intermediate factorials. Factorials themselves are on the <a href='factorial-calculator.html'>Factorial Calculator</a> page.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What is 10 choose 3?</h3><p class='body'>120: 10! ÷ (3! × 7!) = 720 ÷ 6.</p><h3>What is 10P3?</h3><p class='body'>720 ordered arrangements: 10 × 9 × 8.</p><h3>What is the difference between nPr and nCr?</h3><p class='body'>nPr counts orderings as distinct; nCr does not. nPr is always r! times nCr for the same n and r.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/math/prime-number-checker.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#2563eb,#7c3aed)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14M12 4v16M6 20h12"/></svg></span><span class='tag'>Math</span><br><b>Prime Number Checker</b><p>Check whether a whole number is prime, list its divisors, and find the previous and next prime numbers.</p><span class='open'>Open tool →</span></a><a class='tool' href='/math/gcd-lcm-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#2563eb,#7c3aed)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14M12 4v16M6 20h12"/></svg></span><span class='tag'>Math</span><br><b>GCD &amp; LCM Calculator</b><p>Calculate the greatest common divisor (GCD/GCF) and least common multiple (LCM) of two whole numbers, with the simplified ratio.</p><span class='open'>Open tool →</span></a><a class='tool' href='/math/logarithm-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#2563eb,#7c3aed)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14M12 4v16M6 20h12"/></svg></span><span class='tag'>Math</span><br><b>Logarithm Calculator</b><p>Calculate logarithms of a number: base 10, natural log (ln), base 2, and a base you enter, using the change-of-base formula.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>function logFact(n){let s=0;for(let i=2;i<=n;i++)s+=Math.log(i);return s;}
+function calc(){const n=Math.floor(num('n')),r=Math.floor(num('r'));
+if(n<0||r<0||r>n){$('result').textContent='enter 0 ≤ r ≤ n';
+$('perm').textContent='—';$('factn').textContent='—';$('ratio').textContent='—';return;}
+const comb=Math.exp(logFact(n)-logFact(r)-logFact(n-r));
+const perm=Math.exp(logFact(n)-logFact(n-r));
+$('result').textContent=fmtN(Math.round(comb),0);
+$('perm').textContent=fmtN(Math.round(perm),0);
+$('factn').textContent=n<=170?fmtN(Math.round(Math.exp(logFact(n))),0):'too large to display';
+$('ratio').textContent=fmtN(Math.round(Math.exp(logFact(r))),0);}
+onInput(calc);</script>
+</body>
+</html>

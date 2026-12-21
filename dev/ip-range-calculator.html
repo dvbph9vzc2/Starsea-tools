@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IP Range Calculator — Address Count Between Two IPv4 Addresses | Tools2Live</title>
+<meta name="description" content="Count the IPv4 addresses in a range you enter and show the span in addresses and equivalent prefix size.">
+<link rel="canonical" href="https://tools.starseateam.com/dev/ip-range-calculator.html">
+<meta property="og:title" content="IP Range Calculator — Address Count Between Two IPv4 Addresses">
+<meta property="og:description" content="Count the IPv4 addresses in a range you enter and show the span in addresses and equivalent prefix size.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/dev/ip-range-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many addresses are in 192.168.1.10 to 192.168.1.200?", "acceptedAnswer": {"@type": "Answer", "text": "200 \u2212 10 + 1 = 191 addresses, counting both endpoints."}}, {"@type": "Question", "name": "Is every range a CIDR block?", "acceptedAnswer": {"@type": "Answer", "text": "Only ranges whose size is a power of two and whose first address is aligned to that size. Other ranges are expressed as several CIDR prefixes."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "IP Range Calculator", "url": "https://tools.starseateam.com/dev/ip-range-calculator.html", "description": "Count the IPv4 addresses in a range you enter and show the span in addresses and equivalent prefix size.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/dev.html">Dev Tools</a> › IP Range Calculator</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><div><span class="tag">Dev Tools</span>
+<h1>IP Range Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#334155,#0f766e)"></div>
+
+<p class="body">Enter the first and last IPv4 addresses of a range.</p>
+<section class="card"><div class="grid">
+<div><label>First address</label><input id="ipstart" type="text" value="192.168.1.10"></div>
+<div><label>Last address</label><input id="ipend" type="text" value="192.168.1.200"></div>
+</div><div class="stats">
+<div class="stat"><b id="result">—</b><span>addresses in range (inclusive)</span></div>
+<div class="stat"><b id="span">—</b><span>span (last − first)</span></div>
+<div class="stat"><b id="equiv">—</b><span>equivalent prefix size</span></div>
+</div></section>
+<div class='note'>Runs locally in your browser — nothing is uploaded. General information only; figures are arithmetic from the inputs and assumptions shown on the page. No product or service is recommended or ranked.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: each IPv4 address is a 32-bit number (a.b.c.d = a×2<sup>24</sup> + b×2<sup>16</sup> + c×2<sup>8</sup> + d), and the inclusive count is last − first + 1. Worked check: 192.168.1.10 through 192.168.1.200 is 191 addresses — smaller than a /24 block (256) and larger than a /25 (128), and not itself a single CIDR block because 191 is not a power of two and the start is not aligned. Ranges that are not aligned power-of-two blocks decompose into several CIDR prefixes in routing and firewall rules; aligned blocks are computed on the <a href='subnet-calculator.html'>Subnet Calculator</a> and <a href='subnet-splitter.html'>Subnet Splitter</a> pages. The count includes network and broadcast addresses of any subnets inside the range, since it is a raw address count.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How many addresses are in 192.168.1.10 to 192.168.1.200?</h3><p class='body'>200 − 10 + 1 = 191 addresses, counting both endpoints.</p><h3>Is every range a CIDR block?</h3><p class='body'>Only ranges whose size is a power of two and whose first address is aligned to that size. Other ranges are expressed as several CIDR prefixes.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/dev/json-formatter.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><span class='tag'>Dev Tools</span><br><b>JSON Formatter &amp; Validator</b><p>Format, validate and minify JSON in your browser. Nothing is sent to a server.</p><span class='open'>Open tool →</span></a><a class='tool' href='/dev/base64-encode-decode.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><span class='tag'>Dev Tools</span><br><b>Base64 Encode / Decode</b><p>Encode text to Base64 or decode Base64 back to text, with full Unicode support, in your browser.</p><span class='open'>Open tool →</span></a><a class='tool' href='/dev/uuid-generator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><span class='tag'>Dev Tools</span><br><b>UUID Generator</b><p>Generate random version 4 UUIDs in bulk using a cryptographically secure source, in your browser.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>function toInt(ip){return ip.split('.').reduce((a,o)=>(a<<8)+parseInt(o),0)>>>0;}
+function valid(s){const p=s.trim().split('.');return p.length===4&&p.every(x=>/^\d+$/.test(x)&&+x<=255);}
+function calc(){const a=$('ipstart').value,b=$('ipend').value;
+if(!valid(a)||!valid(b)){$('result').textContent='—';$('span').textContent='—';$('equiv').textContent='enter two IPv4 addresses';return;}
+const lo=Math.min(toInt(a),toInt(b)),hi=Math.max(toInt(a),toInt(b)),count=hi-lo+1;
+$('result').textContent=fmtN(count);$('span').textContent=fmtN(hi-lo);
+const bits=Math.log2(count);
+$('equiv').textContent=Number.isInteger(bits)?'/'+(32-bits)+' ('+fmtN(count)+' addresses)':'between /'+Math.ceil(32-bits)+' and /'+Math.floor(32-bits)+' in size';}
+onInput(calc);</script>
+</body>
+</html>

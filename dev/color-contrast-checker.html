@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Color Contrast Checker — WCAG Contrast Ratio | Tools2Live</title>
+<meta name="description" content="Calculate the WCAG 2.x contrast ratio between two hex colors, with the AA and AAA threshold figures shown for comparison.">
+<link rel="canonical" href="https://tools.starseateam.com/dev/color-contrast-checker.html">
+<meta property="og:title" content="Color Contrast Checker — WCAG Contrast Ratio">
+<meta property="og:description" content="Calculate the WCAG 2.x contrast ratio between two hex colors, with the AA and AAA threshold figures shown for comparison.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/dev/color-contrast-checker.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the contrast ratio of #767676 on white?", "acceptedAnswer": {"@type": "Answer", "text": "About 4.54:1 by the WCAG 2.x formula \u2014 just above the 4.5:1 AA figure for normal text."}}, {"@type": "Question", "name": "Why is the ratio not symmetric in appearance?", "acceptedAnswer": {"@type": "Answer", "text": "The formula is symmetric in the two colors, but perceived readability also depends on font weight, size, and which color is the text; the ratio itself only measures luminance difference."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Color Contrast Checker", "url": "https://tools.starseateam.com/dev/color-contrast-checker.html", "description": "Calculate the WCAG 2.x contrast ratio between two hex colors, with the AA and AAA threshold figures shown for comparison.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/dev.html">Dev Tools</a> › Color Contrast Checker</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><div><span class="tag">Dev Tools</span>
+<h1>Color Contrast Checker</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#334155,#0f766e)"></div>
+
+<p class="body">Enter a text (foreground) color and a background color as hex values.</p>
+<section class="card"><div class="grid">
+<div><label>Foreground hex</label><input id="fgcolor" type="text" value="#1f2937"></div>
+<div><label>Background hex</label><input id="bgcolor" type="text" value="#ffffff"></div>
+</div><div class="stats">
+<div class="stat"><b id="result">—</b><span>contrast ratio</span></div>
+<div class="stat"><b id="fglum">—</b><span>foreground relative luminance</span></div>
+<div class="stat"><b id="bglum">—</b><span>background relative luminance</span></div>
+<div class="stat"><b id="aa">—</b><span>vs WCAG AA normal text (4.5:1)</span></div>
+</div><p class="body" id="preview" style="padding:14px;border-radius:10px">Sample text at the entered colors.</p></section>
+<div class='note'>Runs locally in your browser — nothing is uploaded. General information only; figures are arithmetic from the inputs and assumptions shown on the page. No product or service is recommended or ranked.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method (WCAG 2.x): each sRGB channel is linearized (c ÷ 12.92 if c ≤ 0.03928, otherwise ((c + 0.055) ÷ 1.055)<sup>2.4</sup>), relative luminance L = 0.2126·R + 0.7152·G + 0.0722·B, and the contrast ratio is (L<sub>lighter</sub> + 0.05) ÷ (L<sub>darker</sub> + 0.05), ranging from 1:1 (identical colors) to 21:1 (black on white). Worked check: #1f2937 on #ffffff has luminance about 0.0215 against 1.0000, giving 14.68:1; the mid-gray #767676 on white gives 4.54:1. For reference, WCAG 2.x level AA specifies at least 4.5:1 for normal text and 3:1 for large text, and level AAA specifies 7:1 and 4.5:1 respectively — the figures are stated here so the computed ratio can be compared with them; which level applies to a given project is set by that project's requirements. Hex/RGB/HSL conversion is on the <a href='color-converter.html'>Color Converter</a> page.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What is the contrast ratio of #767676 on white?</h3><p class='body'>About 4.54:1 by the WCAG 2.x formula — just above the 4.5:1 AA figure for normal text.</p><h3>Why is the ratio not symmetric in appearance?</h3><p class='body'>The formula is symmetric in the two colors, but perceived readability also depends on font weight, size, and which color is the text; the ratio itself only measures luminance difference.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/dev/json-formatter.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><span class='tag'>Dev Tools</span><br><b>JSON Formatter &amp; Validator</b><p>Format, validate and minify JSON in your browser. Nothing is sent to a server.</p><span class='open'>Open tool →</span></a><a class='tool' href='/dev/base64-encode-decode.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><span class='tag'>Dev Tools</span><br><b>Base64 Encode / Decode</b><p>Encode text to Base64 or decode Base64 back to text, with full Unicode support, in your browser.</p><span class='open'>Open tool →</span></a><a class='tool' href='/dev/uuid-generator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><span class='tag'>Dev Tools</span><br><b>UUID Generator</b><p>Generate random version 4 UUIDs in bulk using a cryptographically secure source, in your browser.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>function parseHex(s){s=s.trim().replace(/^#/,'');if(/^[0-9a-fA-F]{3}$/.test(s))s=s.split('').map(c=>c+c).join('');
+if(!/^[0-9a-fA-F]{6}$/.test(s))return null;return [0,2,4].map(i=>parseInt(s.substr(i,2),16)/255);}
+function lum(rgb){const c=rgb.map(v=>v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4));
+return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2];}
+function calc(){const fg=parseHex($('fgcolor').value),bg=parseHex($('bgcolor').value);
+if(!fg||!bg){$('result').textContent='—';$('aa').textContent='enter 3- or 6-digit hex';return;}
+const lf=lum(fg),lb=lum(bg),ratio=(Math.max(lf,lb)+0.05)/(Math.min(lf,lb)+0.05);
+$('result').textContent=fmtN(ratio,2)+':1';
+$('fglum').textContent=fmtN(lf,4);$('bglum').textContent=fmtN(lb,4);
+$('aa').textContent=ratio>=4.5?'at or above 4.5:1':'below 4.5:1';
+const p=$('preview');p.style.color=$('fgcolor').value;p.style.background=$('bgcolor').value;}
+onInput(calc);</script>
+</body>
+</html>
