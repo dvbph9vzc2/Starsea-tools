@@ -1,6 +1,6 @@
 # Tools2Live
 
-> 686 free calculators and file tools that run entirely in the browser — no signup, no uploads, no watermarks. Every page shows its formula, method and assumptions; estimates are labeled. The site does not recommend or rank products, services or actions. Health pages give numbers and general information, not medical advice; finance and tax pages are estimates, not financial or tax advice.
+> 698 free calculators and file tools that run entirely in the browser — no signup, no uploads, no watermarks. Every page shows its formula, method and assumptions; estimates are labeled. The site does not recommend or rank products, services or actions. Health pages give numbers and general information, not medical advice; finance and tax pages are estimates, not financial or tax advice.
 
 ## Categories
 
@@ -37,6 +37,7 @@
 - [Aviation & Boating tools](https://tools.starseateam.com/category/aviation.html): Density altitude, crosswind, wind triangle, fuel, weight and balance, hull speed and anchor scope — standard formulas, method shown. General information only. (12 tools)
 - [Agriculture & Gardening tools](https://tools.starseateam.com/category/agriculture.html): Seed rate, fertilizer, compost C:N, irrigation, livestock feed, hay, grain shrink and growing degree days — standard formulas, method shown. (12 tools)
 - [Legal tools](https://tools.starseateam.com/category/legal.html): Deadline, limitation-period, contract, interest, fee and garnishment arithmetic — inputs and methods shown. General information, not legal advice. (12 tools)
+- [Benefits tools](https://tools.starseateam.com/category/benefits.html): Social Security, Medicare dates, unemployment, SNAP, SSI, VA ratings, COBRA and leave benefits — editable program parameters, methods shown. Estimates only. (12 tools)
 
 ## Popular tools
 
