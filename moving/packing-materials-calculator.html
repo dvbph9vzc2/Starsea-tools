@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Packing Materials Calculator — Tape, Paper and Bubble Wrap</title>
+<meta name="description" content="Estimate tape rolls, packing paper and bubble wrap from box count with editable per-box factors.">
+<link rel="canonical" href="https://tools.starseateam.com/moving/packing-materials-calculator.html">
+<meta property="og:title" content="Packing Materials Calculator — Tape, Paper and Bubble Wrap">
+<meta property="og:description" content="Estimate tape rolls, packing paper and bubble wrap from box count with editable per-box factors.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/moving/packing-materials-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much tape does one box use?", "acceptedAnswer": {"@type": "Answer", "text": "Sealing a box typically uses a strip along the center seam plus reinforcement on the bottom \u2014 roughly 3\u20135 feet of tape per box depending on size. A standard 55-yard roll therefore covers on the order of 15 boxes, the default factor here."}}, {"@type": "Question", "name": "Paper or bubble wrap for dishes?", "acceptedAnswer": {"@type": "Answer", "text": "Both are used: paper for wrapping and cushioning individual pieces, bubble wrap for added impact protection on fragile items. The per-box factors let you weight the mix toward either material."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Packing Materials Calculator", "url": "https://tools.starseateam.com/moving/packing-materials-calculator.html", "description": "Estimate tape rolls, packing paper and bubble wrap from box count with editable per-box factors.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a><a href="/category/printables.html">Printables</a><a href="/category/moving.html">Moving</a><a href="/category/vision.html">Vision</a><a href="/category/music.html">Music</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/moving.html">Moving & Renovation</a> › Packing Materials Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Packing Materials Calculator</h1>
+
+<p class="body">Enter your box count to estimate tape, packing paper and bubble wrap quantities.</p>
+<section class="card"><div class="grid">
+<div><label>Number of boxes</label><input id="boxes" type="number" value="67" min="0" step="1"></div>
+<div><label>Boxes per tape roll (factor)</label><input id="tape" type="number" value="15" min="1" step="1"></div>
+<div><label>Packing paper per box (lb)</label><input id="paper" type="number" value="0.5" min="0" step="0.1"></div>
+<div><label>Bubble wrap per box (sq ft)</label><input id="bub" type="number" value="2" min="0" step="0.5"></div>
+</div><div class="stats">
+<div class="stat"><b id="rolls">—</b><span>tape rolls</span></div>
+<div class="stat"><b id="paperlb">—</b><span>packing paper (lb)</span></div>
+<div class="stat"><b id="bubsf">—</b><span>bubble wrap (sq ft)</span></div>
+</div></section>
+<div class='note'>Estimate using the planning factors and assumptions shown on the page — every factor is an editable input, so replace defaults with your own counts, measurements and quoted rates. Actual quantities vary with contents, layout and product dimensions.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: tape rolls = boxes ÷ boxes-per-roll factor, rounded up; paper = boxes × lb per box; bubble wrap = boxes × sq ft per box. Worked check: 67 boxes at the default factors need ceil(67 ÷ 15) = 5 tape rolls, 33.5 lb of packing paper and 134 sq ft of bubble wrap. The factors are planning assumptions: a kitchen-heavy move with many fragile items uses more paper and wrap per box, while clothing and linens use little. Packing paper is commonly sold in 10–25 lb bundles and bubble wrap in rolls measured in square feet, so the outputs are in those units. Pair this page with the moving boxes calculator to get the box count first.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How much tape does one box use?</h3><p class='body'>Sealing a box typically uses a strip along the center seam plus reinforcement on the bottom — roughly 3–5 feet of tape per box depending on size. A standard 55-yard roll therefore covers on the order of 15 boxes, the default factor here.</p><h3>Paper or bubble wrap for dishes?</h3><p class='body'>Both are used: paper for wrapping and cushioning individual pieces, bubble wrap for added impact protection on fragile items. The per-box factors let you weight the mix toward either material.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/moving/moving-boxes-calculator.html'><span class='tag'>Moving & Renovation</span><br><b>Moving Boxes Calculator</b><p>Estimate how many moving boxes a home needs from bedroom, bathroom, kitchen and living-room counts, split by box size.</p></a><a class='tool' href='/moving/moving-truck-size-calculator.html'><span class='tag'>Moving & Renovation</span><br><b>Moving Truck Size Calculator</b><p>Match an estimated load volume in cubic feet to typical rental truck sizes and see how full each size would be.</p></a><a class='tool' href='/moving/countertop-area-calculator.html'><span class='tag'>Moving & Renovation</span><br><b>Countertop Area Calculator</b><p>Calculate countertop square footage from up to three counter runs with depth and waste allowance.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const b=num('boxes');
+$('rolls').textContent=num('tape')>0?fmtN(Math.ceil(b/num('tape'))):'—';
+$('paperlb').textContent=fmtN(b*num('paper'),1);
+$('bubsf').textContent=fmtN(b*num('bub'));}
+onInput(calc);</script>
+</body>
+</html>

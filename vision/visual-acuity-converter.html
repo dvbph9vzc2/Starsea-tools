@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visual Acuity Converter — 20/20, 6/6, Decimal &amp; logMAR</title>
+<meta name="description" content="Convert visual acuity between Snellen 20/x (feet), metric 6/x, decimal acuity and logMAR using the standard definitions.">
+<link rel="canonical" href="https://tools.starseateam.com/vision/visual-acuity-converter.html">
+<meta property="og:title" content="Visual Acuity Converter — 20/20, 6/6, Decimal &amp; logMAR">
+<meta property="og:description" content="Convert visual acuity between Snellen 20/x (feet), metric 6/x, decimal acuity and logMAR using the standard definitions.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/vision/visual-acuity-converter.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does 20/40 mean?", "acceptedAnswer": {"@type": "Answer", "text": "The eye reads at 20 feet a letter that the reference standard eye reads at 40 feet. It is a ratio of distances, equivalent to decimal acuity 0.50 and logMAR 0.30."}}, {"@type": "Question", "name": "Why is logMAR used in research?", "acceptedAnswer": {"@type": "Answer", "text": "It is an interval scale: equal logMAR steps represent equal ratios of letter size, so values can be averaged and compared statistically, unlike Snellen fractions."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Visual Acuity Converter", "url": "https://tools.starseateam.com/vision/visual-acuity-converter.html", "description": "Convert visual acuity between Snellen 20/x (feet), metric 6/x, decimal acuity and logMAR using the standard definitions.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a><a href="/category/printables.html">Printables</a><a href="/category/moving.html">Moving</a><a href="/category/vision.html">Vision</a><a href="/category/music.html">Music</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/vision.html">Vision & Eyewear</a> › Visual Acuity Converter</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Visual Acuity Converter</h1>
+
+<p class="body">Enter the denominator of a 20/x acuity value to see the metric, decimal and logMAR equivalents.</p>
+<section class="card"><div class="grid">
+<div><label>Snellen denominator (the x in 20/x)</label><input id="den" type="number" value="40" min="5" step="5"></div>
+</div><div class="stats">
+<div class="stat"><b id="imp">—</b><span>imperial (feet)</span></div>
+<div class="stat"><b id="met">—</b><span>metric (meters)</span></div>
+<div class="stat"><b id="dec">—</b><span>decimal acuity</span></div>
+<div class="stat"><b id="log">—</b><span>logMAR</span></div>
+</div></section>
+<div class='note'>General optical information and arithmetic only — not medical advice and not a prescription. Prescription values come from an eye examination; figures here are computed from the numbers you enter using the method shown on the page.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: decimal acuity = 20 ÷ x for a 20/x Snellen value; logMAR = log<sub>10</sub>(x ÷ 20), the logarithm of the minimum angle of resolution relative to 20/20; the metric form scales the numerator to 6 meters, 6/(6x/20). Worked check: 20/40 gives decimal 0.50, logMAR 0.30 and metric 6/12; 20/20 gives decimal 1.00, logMAR 0.00 and 6/6; 20/200 gives decimal 0.10 and logMAR 1.00. Each 0.10 step in logMAR corresponds to one line on a logMAR chart. Snellen denominators in common use are a fixed set of chart lines (20/15, 20/20, 20/25, 20/30, 20/40, 20/50, 20/70, 20/100, 20/200), so values between lines are arithmetic conversions rather than chart readings. Acuity is measured in an examination; this page only converts between notations.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What does 20/40 mean?</h3><p class='body'>The eye reads at 20 feet a letter that the reference standard eye reads at 40 feet. It is a ratio of distances, equivalent to decimal acuity 0.50 and logMAR 0.30.</p><h3>Why is logMAR used in research?</h3><p class='body'>It is an interval scale: equal logMAR steps represent equal ratios of letter size, so values can be averaged and compared statistically, unlike Snellen fractions.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/vision/eyeglass-prescription-converter.html'><span class='tag'>Vision & Eyewear</span><br><b>Eyeglass Prescription Converter</b><p>Convert a glasses prescription between plus- and minus-cylinder form and calculate the spherical equivalent from sphere, cylinder and axis.</p></a><a class='tool' href='/vision/contact-lens-prescription-converter.html'><span class='tag'>Vision & Eyewear</span><br><b>Glasses to Contact Lens Converter</b><p>Convert a spectacle sphere power to the equivalent power at the cornea using the vertex-distance formula, rounded to quarter diopters.</p></a><a class='tool' href='/vision/pupillary-distance-calculator.html'><span class='tag'>Vision & Eyewear</span><br><b>Pupillary Distance Calculator</b><p>Add monocular PD measurements into a binocular PD and compute frame PD and per-eye decentration from lens width and bridge size.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const x=Math.max(num('den'),1);
+$('imp').textContent='20/'+fmtN(x);
+$('met').textContent='6/'+fmtN(6*x/20,1);
+$('dec').textContent=fmtN(20/x,2);
+$('log').textContent=fmtN(Math.log10(x/20),2);}
+onInput(calc);</script>
+</body>
+</html>

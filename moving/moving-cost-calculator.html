@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moving Cost Calculator — Distance, Labor and Rental Inputs</title>
+<meta name="description" content="Build a moving cost estimate from distance rate, labor hours, truck rental and supplies, with a low–high range.">
+<link rel="canonical" href="https://tools.starseateam.com/moving/moving-cost-calculator.html">
+<meta property="og:title" content="Moving Cost Calculator — Distance, Labor and Rental Inputs">
+<meta property="og:description" content="Build a moving cost estimate from distance rate, labor hours, truck rental and supplies, with a low–high range.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/moving/moving-cost-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why show a range instead of one number?", "acceptedAnswer": {"@type": "Answer", "text": "Several inputs (labor hours, final mileage, supplies used) are themselves estimates. The \u00b1 range makes that uncertainty explicit rather than presenting a single figure as exact."}}, {"@type": "Question", "name": "What rate structure do movers use?", "acceptedAnswer": {"@type": "Answer", "text": "Local moves are commonly billed hourly with a crew size; long-distance moves are commonly priced by weight or volume plus distance. This calculator's components can represent either by setting the unused components to zero."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Moving Cost Calculator", "url": "https://tools.starseateam.com/moving/moving-cost-calculator.html", "description": "Build a moving cost estimate from distance rate, labor hours, truck rental and supplies, with a low\u2013high range.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a><a href="/category/printables.html">Printables</a><a href="/category/moving.html">Moving</a><a href="/category/vision.html">Vision</a><a href="/category/music.html">Music</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/moving.html">Moving & Renovation</a> › Moving Cost Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Moving Cost Calculator</h1>
+
+<p class="body">Enter your distance, labor and rental figures to total a moving cost estimate with an uncertainty range.</p>
+<section class="card"><div class="grid">
+<div><label>Distance (miles)</label><input id="mi" type="number" value="500" min="0" step="10"></div>
+<div><label>Distance rate ($/mile, your quote)</label><input id="rate" type="number" value="1.2" min="0" step="0.05"></div>
+<div><label>Labor hours</label><input id="hrs" type="number" value="6" min="0" step="0.5"></div>
+<div><label>Labor rate ($/hour, your quote)</label><input id="lrate" type="number" value="60" min="0" step="5"></div>
+<div><label>Truck / vehicle rental ($)</label><input id="truck" type="number" value="300" min="0" step="10"></div>
+<div><label>Packing supplies ($)</label><input id="sup" type="number" value="150" min="0" step="10"></div>
+<div><label>Range ± (%)</label><input id="rng" type="number" value="20" min="0" step="5"></div>
+</div><div class="stats">
+<div class="stat"><b id="total">—</b><span>estimated total</span></div>
+<div class="stat"><b id="low">—</b><span>low end of range</span></div>
+<div class="stat"><b id="high">—</b><span>high end of range</span></div>
+</div><div id="tbl"></div></section>
+<div class='note'>Estimate using the planning factors and assumptions shown on the page — every factor is an editable input, so replace defaults with your own counts, measurements and quoted rates. Actual quantities vary with contents, layout and product dimensions.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: total = miles × distance rate + hours × labor rate + truck rental + supplies; the range applies your ± percentage to the total. Worked check: 500 miles at $1.20 ($600) + 6 hours at $60 ($360) + $300 truck + $150 supplies = $1,410, with a ±20% range of $1,128–$1,692. The default rates are arithmetic examples only, not market quotes — moving prices vary by region, season, home size and services included, so replace every rate with figures from your own quotes. Items not modeled unless added into the inputs: fuel, tolls, insurance/valuation coverage, storage, packing service, and fees for stairs, long carries or shuttles.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Why show a range instead of one number?</h3><p class='body'>Several inputs (labor hours, final mileage, supplies used) are themselves estimates. The ± range makes that uncertainty explicit rather than presenting a single figure as exact.</p><h3>What rate structure do movers use?</h3><p class='body'>Local moves are commonly billed hourly with a crew size; long-distance moves are commonly priced by weight or volume plus distance. This calculator&#x27;s components can represent either by setting the unused components to zero.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/moving/moving-boxes-calculator.html'><span class='tag'>Moving & Renovation</span><br><b>Moving Boxes Calculator</b><p>Estimate how many moving boxes a home needs from bedroom, bathroom, kitchen and living-room counts, split by box size.</p></a><a class='tool' href='/moving/moving-truck-size-calculator.html'><span class='tag'>Moving & Renovation</span><br><b>Moving Truck Size Calculator</b><p>Match an estimated load volume in cubic feet to typical rental truck sizes and see how full each size would be.</p></a><a class='tool' href='/moving/countertop-area-calculator.html'><span class='tag'>Moving & Renovation</span><br><b>Countertop Area Calculator</b><p>Calculate countertop square footage from up to three counter runs with depth and waste allowance.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const parts=[['Distance',num('mi')*num('rate')],['Labor',num('hrs')*num('lrate')],
+['Truck / vehicle',num('truck')],['Supplies',num('sup')]];
+const t=parts.reduce((s,p)=>s+p[1],0);
+$('tbl').innerHTML='<table><tr><th>Component</th><th>Amount</th><th>Share</th></tr>'+
+parts.map(p=>'<tr><td>'+p[0]+'</td><td>'+fmt$2(p[1])+'</td><td>'+(t?fmtN(p[1]/t*100)+'%':'—')+'</td></tr>').join('')+'</table>';
+$('total').textContent=fmt$2(t);
+$('low').textContent=fmt$2(t*(1-num('rng')/100));
+$('high').textContent=fmt$2(t*(1+num('rng')/100));}
+onInput(calc);</script>
+</body>
+</html>

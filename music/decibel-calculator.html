@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Decibel Calculator — Add Levels, Power &amp; Amplitude Ratios</title>
+<meta name="description" content="Add two sound levels in decibels, and convert a decibel change into power and amplitude ratios using the standard logarithmic definitions.">
+<link rel="canonical" href="https://tools.starseateam.com/music/decibel-calculator.html">
+<meta property="og:title" content="Decibel Calculator — Add Levels, Power &amp; Amplitude Ratios">
+<meta property="og:description" content="Add two sound levels in decibels, and convert a decibel change into power and amplitude ratios using the standard logarithmic definitions.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/music/decibel-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why doesn't 80 dB + 80 dB equal 160 dB?", "acceptedAnswer": {"@type": "Answer", "text": "Because decibels measure a ratio on a log scale. Two equal incoherent sources double the power, and doubling power is +3.01 dB."}}, {"@type": "Question", "name": "How many dB is double the amplitude?", "acceptedAnswer": {"@type": "Answer", "text": "20 \u00d7 log10(2) \u2248 6.02 dB. Double the power is 10 \u00d7 log10(2) \u2248 3.01 dB."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Decibel Calculator", "url": "https://tools.starseateam.com/music/decibel-calculator.html", "description": "Add two sound levels in decibels, and convert a decibel change into power and amplitude ratios using the standard logarithmic definitions.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Starsea<span>Tools</span></a>
+<nav><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/home.html">Home &amp; DIY</a><a href="/category/education.html">Education</a><a href="/category/everyday.html">Everyday</a><a href="/category/dev.html">Dev Tools</a><a href="/category/business.html">Business</a><a href="/category/auto.html">Auto</a><a href="/category/real-estate.html">Real Estate</a><a href="/category/travel.html">Travel</a><a href="/category/pets.html">Pets</a><a href="/category/beauty.html">Beauty</a><a href="/category/food.html">Food</a><a href="/category/sports.html">Sports</a><a href="/category/wedding.html">Wedding</a><a href="/category/parenting.html">Parenting</a><a href="/category/weather.html">Weather</a><a href="/category/electrical.html">Electrical</a><a href="/category/pool.html">Pool &amp; Outdoor</a><a href="/category/jewelry.html">Jewelry &amp; Fashion</a><a href="/category/ecommerce.html">E-commerce</a><a href="/category/career.html">HR &amp; Career</a><a href="/category/tax.html">Tax</a><a href="/category/gifts.html">Gifts</a><a href="/category/holidays.html">Holidays</a><a href="/category/printables.html">Printables</a><a href="/category/moving.html">Moving</a><a href="/category/vision.html">Vision</a><a href="/category/music.html">Music</a></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/music.html">Music Production</a> › Decibel Calculator</p>
+<h1 style="font-size:clamp(26px,4.5vw,38px);line-height:1.2">Decibel Calculator</h1>
+
+<p class="body">Enter two levels to add them correctly in decibels, and a change in dB to see its power and amplitude ratios.</p>
+<section class="card"><div class="grid">
+<div><label>Level 1 (dB)</label><input id="l1" type="number" value="80" step="0.1"></div>
+<div><label>Level 2 (dB)</label><input id="l2" type="number" value="80" step="0.1"></div>
+<div><label>Change to convert (dB)</label><input id="chg" type="number" value="6" step="0.1"></div>
+</div><div class="stats">
+<div class="stat"><b id="sum">—</b><span>combined level (dB)</span></div>
+<div class="stat"><b id="powr">—</b><span>power ratio of change</span></div>
+<div class="stat"><b id="ampr">—</b><span>amplitude ratio of change</span></div>
+<div class="stat"><b id="diff">—</b><span>difference between levels (dB)</span></div>
+</div></section>
+<div class='note'>Equal-temperament and standard audio arithmetic with the method shown on the page. Reference pitch, room contents and equipment behavior vary, so treat results as calculations from your inputs, not measurements.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: decibels are logarithmic, so levels add through their underlying power: combined = 10 × log<sub>10</sub>(10<sup>L1/10</sup> + 10<sup>L2/10</sup>), which assumes the two sources are incoherent (uncorrelated). Worked check: 80 dB + 80 dB = 83.01 dB, not 160 — doubling power adds 3.01 dB. A change of +6 dB is a power ratio of 10<sup>0.6</sup> ≈ ×3.98 and an amplitude (voltage/pressure) ratio of 10<sup>6/20</sup> ≈ ×2.00; +10 dB is ×10 power, +20 dB is ×100 power and ×10 amplitude. When one level is 10 dB or more below the other, the combined level is within about 0.4 dB of the louder one. Coherent sources (identical in-phase signals) add by amplitude instead and can reach +6 dB for two equal sources; that case is not what this page computes.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Why doesn&#x27;t 80 dB + 80 dB equal 160 dB?</h3><p class='body'>Because decibels measure a ratio on a log scale. Two equal incoherent sources double the power, and doubling power is +3.01 dB.</p><h3>How many dB is double the amplitude?</h3><p class='body'>20 × log10(2) ≈ 6.02 dB. Double the power is 10 × log10(2) ≈ 3.01 dB.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/music/metronome.html'><span class='tag'>Music Production</span><br><b>Online Metronome</b><p>Free online metronome: set BPM and beats per bar, hear an accented click generated locally in your browser. No signup, nothing uploaded.</p></a><a class='tool' href='/music/note-frequency-calculator.html'><span class='tag'>Music Production</span><br><b>Note Frequency Calculator</b><p>Calculate the frequency of any musical note in equal temperament from a reference pitch, with MIDI note number, period and wavelength.</p></a><a class='tool' href='/music/frequency-to-note-calculator.html'><span class='tag'>Music Production</span><br><b>Frequency to Note Calculator</b><p>Convert a frequency in Hz to the nearest equal-temperament note, with deviation in cents and the exact note frequency.</p></a></div>
+</main>
+<footer>Free tools that run in your browser — no signup, no uploads.
+<br><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+<br>Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const a=num('l1'),b=num('l2'),c=num('chg');
+$('sum').textContent=fmtN(10*Math.log10(Math.pow(10,a/10)+Math.pow(10,b/10)),2);
+$('powr').textContent='×'+fmtN(Math.pow(10,c/10),3);
+$('ampr').textContent='×'+fmtN(Math.pow(10,c/20),3);
+$('diff').textContent=fmtN(Math.abs(a-b),1);}
+onInput(calc);</script>
+</body>
+</html>
