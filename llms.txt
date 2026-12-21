@@ -1,6 +1,6 @@
 # Tools2Live
 
-> 888 free calculators and file tools that run entirely in the browser — no signup, no uploads, no watermarks. Every page shows its formula, method and assumptions; estimates are labeled. The site does not recommend or rank products, services or actions. Health pages give numbers and general information, not medical advice; finance and tax pages are estimates, not financial or tax advice.
+> 904 free calculators and file tools that run entirely in the browser — no signup, no uploads, no watermarks. Every page shows its formula, method and assumptions; estimates are labeled. The site does not recommend or rank products, services or actions. Health pages give numbers and general information, not medical advice; finance and tax pages are estimates, not financial or tax advice.
 
 ## Categories
 
@@ -27,7 +27,7 @@
 - [Jewelry & Fashion tools](https://tools.starseateam.com/category/jewelry.html): Gold karat and melt value, pearl, hat, glove, belt, watch, necklace and bracelet sizes — conventions and methods shown. (12 tools)
 - [E-commerce tools](https://tools.starseateam.com/category/ecommerce.html): Marketplace fees, returns, shipping, inventory and store metrics — editable rates, methods and assumptions shown. (12 tools)
 - [HR & Career tools](https://tools.starseateam.com/category/career.html): Turnover, cost per hire, FTE, overtime cost, schedules and compensation — standard formulas, method shown. (12 tools)
-- [Tax tools](https://tools.starseateam.com/category/tax.html): Self-employment, property, sales and payroll tax arithmetic — editable rates, year and basis shown. (63 tools)
+- [Tax tools](https://tools.starseateam.com/category/tax.html): Self-employment, property, sales and payroll tax arithmetic — editable rates, year and basis shown. (79 tools)
 - [Personalized Gifts tools](https://tools.starseateam.com/category/gifts.html): Star maps, moon phases, birth posters and gift cards — personalized prints drawn locally, nothing uploaded. (12 tools)
 - [Holidays tools](https://tools.starseateam.com/category/holidays.html): Live countdowns to Halloween, Thanksgiving, Easter, Mother's Day and birthdays — date rules stated on every page. (12 tools)
 - [Printables tools](https://tools.starseateam.com/category/printables.html): Printable planners, calendars, trackers and logs — customize, print or download, drawn locally. (12 tools)
@@ -54,7 +54,7 @@
 - [Calorie Calculator (TDEE)](https://tools.starseateam.com/health/calorie-calculator.html): Estimate daily calorie needs (TDEE) from age, sex, height, weight and activity level using the Mifflin-St Jeor equation.
 - [JPG to PDF Converter](https://tools.starseateam.com/pdf/jpg-to-pdf.html): Convert JPG and PNG images to a PDF in your browser. Free, unlimited, files never leave your device.
 - [Merge PDF Files](https://tools.starseateam.com/pdf/merge-pdf.html): Merge multiple PDF files into one in your browser. Free, private, no signup or watermark.
-- [Edit PDF — Add Text](https://tools.starseateam.com/pdf/edit-pdf.html): Add text anywhere on a PDF and cover old text with a white-out box, entirely in your browser. Free, no upload, no watermark.
+- [Edit PDF — Add, Cover or True-Delete Text](https://tools.starseateam.com/pdf/edit-pdf.html): Add text to a PDF, white-out old text, or true-delete text from the content stream so it can no longer be copied or extracted. Free, in your browser, no upload.
 - [OCR — Image & Scanned PDF to Text](https://tools.starseateam.com/pdf/ocr-image-to-text.html): Extract text from images and scanned PDFs with OCR that runs on your device. Free, private, files never leave your phone or computer.
 - [QR Code Generator](https://tools.starseateam.com/pdf/qr-code-generator.html): Create QR codes for links, Wi-Fi, text and contact details. Free forever, generated in your browser, no tracking redirects.
 - [Password Generator](https://tools.starseateam.com/pdf/password-generator.html): Generate strong random passwords with a cryptographically secure generator, entirely in your browser.
