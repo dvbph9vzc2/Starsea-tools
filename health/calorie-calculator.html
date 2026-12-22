@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Calorie Calculator — BMR, TDEE &amp; Daily Calorie Needs | Tools2Live</title>
-<meta name="description" content="Estimate daily calorie needs (TDEE) from age, sex, height, weight and activity level using the Mifflin-St Jeor equation.">
+<title>Calorie Calculator — BMR &amp; TDEE by Three Formulas | Tools2Live</title>
+<meta name="description" content="Estimate BMR and daily calorie needs (TDEE) with the Mifflin-St Jeor, Harris-Benedict and Katch-McArdle equations side by side, activity-level table, goal-difference arithmetic and macro splits.">
 <link rel="canonical" href="https://tools.starseateam.com/health/calorie-calculator.html">
-<meta property="og:title" content="Calorie Calculator — BMR, TDEE &amp; Daily Calorie Needs">
-<meta property="og:description" content="Estimate daily calorie needs (TDEE) from age, sex, height, weight and activity level using the Mifflin-St Jeor equation.">
+<meta property="og:title" content="Calorie Calculator — BMR &amp; TDEE by Three Formulas">
+<meta property="og:description" content="Estimate BMR and daily calorie needs (TDEE) with the Mifflin-St Jeor, Harris-Benedict and Katch-McArdle equations side by side, activity-level table, goal-difference arithmetic and macro splits.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tools.starseateam.com/health/calorie-calculator.html">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is BMR vs TDEE?", "acceptedAnswer": {"@type": "Answer", "text": "BMR is what you burn at complete rest. TDEE adds daily movement and exercise \u2014 it is the number that matters for weight maintenance."}}, {"@type": "Question", "name": "How accurate is this?", "acceptedAnswer": {"@type": "Answer", "text": "Equations typically land within about 10% for most people. Your real maintenance level is best found by tracking intake and weight trend for a few weeks."}}, {"@type": "Question", "name": "How big a deficit is reasonable?", "acceptedAnswer": {"@type": "Answer", "text": "Many guidelines suggest 250\u2013500 calories a day for gradual loss. Very low intakes can be unsafe; a clinician or dietitian can advise on your situation."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calorie Calculator (TDEE)", "url": "https://tools.starseateam.com/health/calorie-calculator.html", "description": "Estimate daily calorie needs (TDEE) from age, sex, height, weight and activity level using the Mifflin-St Jeor equation.", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between BMR and TDEE?", "acceptedAnswer": {"@type": "Answer", "text": "BMR is the estimated energy use at complete rest. TDEE multiplies BMR by an activity factor (1.2\u20131.9 here) to include daily movement and exercise. At the defaults, BMR 1,758 \u00d7 1.55 = TDEE 2,724 kcal/day."}}, {"@type": "Question", "name": "Why do the three formulas give different numbers?", "acceptedAnswer": {"@type": "Answer", "text": "They were fitted on different study populations and use different inputs: Mifflin-St Jeor and Harris-Benedict use weight, height, age and sex with different coefficients; Katch-McArdle uses lean body mass only. At the defaults they span 1,758\u20131,837 kcal/day. The table lists them side by side without ranking."}}, {"@type": "Question", "name": "How accurate is a calorie estimate?", "acceptedAnswer": {"@type": "Answer", "text": "These are regression equations, so individual error is built in, and the activity factor adds a second approximation. The spread across the three equations and across adjacent activity levels on this page shows the size of that uncertainty in numbers."}}, {"@type": "Question", "name": "How much difference does the activity level make?", "acceptedAnswer": {"@type": "Answer", "text": "Each step multiplies the whole BMR: at the defaults, sedentary gives 2,109 kcal/day and very active 3,340 kcal/day, a difference of 1,231 kcal/day from the factor alone. The activity table shows every level at your inputs."}}, {"@type": "Question", "name": "What does the body fat % input change?", "acceptedAnswer": {"@type": "Answer", "text": "Only the Katch-McArdle row. It converts weight to lean body mass \u2014 180 lb at 20% body fat is 65.3 kg lean \u2014 and applies 370 + 21.6 \u00d7 lean kg = 1,781 kcal/day. Enter 0 to omit that equation."}}, {"@type": "Question", "name": "What does a 500 kcal daily difference add up to?", "acceptedAnswer": {"@type": "Answer", "text": "3,500 kcal per week, which at the conventional 7,700 kcal/kg (3,500 kcal/lb) approximation is an energy equivalent of about 0.45 kg or 1.0 lb per week. That is unit arithmetic, not a prediction of weight change for any individual."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calorie Calculator (TDEE)", "url": "https://tools.starseateam.com/health/calorie-calculator.html", "description": "Estimate BMR and daily calorie needs (TDEE) with the Mifflin-St Jeor, Harris-Benedict and Katch-McArdle equations side by side, activity-level table, goal-difference arithmetic and macro splits.", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 
 </head>
 <body>
@@ -23,29 +23,50 @@
 <div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#ec4899,#f43f5e)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8 3.8c0 5.7-8 10.7-8 10.7z"/><path d="M6.5 12h3l1.5-2.5 2 4 1.5-1.5h3"/></svg></span><div><span class="tag">Health</span>
 <h1>Calorie Calculator (TDEE)</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#ec4899,#f43f5e)"></div>
 
-<p class="body">Estimate how many calories you burn per day, and the intake levels that correspond to maintaining, losing or gaining weight.</p>
+<p class="body">Age, sex, height, weight and activity in; basal metabolic rate (BMR) and total daily energy expenditure (TDEE) out — computed by three published equations side by side so the spread between formulas is visible. Estimates only; not medical advice.</p>
 <section class="card"><div class="grid">
+<div><label>Units</label><select id="units"><option value="us">US (ft / in / lb)</option><option value="metric">Metric (cm / kg)</option></select></div>
 <div><label>Sex</label><select id="sex"><option value="m">Male</option><option value="f">Female</option></select></div>
-<div><label>Age</label><input id="age" type="number" value="35" min="15" max="100"></div>
-<div><label>Weight (lb)</label><input id="weight" type="number" value="180" min="0"></div>
-<div><label>Height (inches total)</label><input id="height" type="number" value="70" min="0"></div>
+<div><label>Age (years)</label><input id="age" type="number" value="35" min="15" max="100"></div>
+<div><label id="wlabel">Weight (lb)</label><input id="weight" type="number" value="180" min="0" step="any"></div>
+<div id="h-us"><label>Height (feet)</label><input id="feet" type="number" value="5" min="0"></div>
+<div id="h-us2"><label>Height (inches)</label><input id="inches" type="number" value="10" min="0" max="11.9" step="any"></div>
+<div id="h-metric" style="display:none"><label>Height (cm)</label><input id="cm" type="number" value="177.8" min="0" step="any"></div>
 <div><label>Activity level</label><select id="act">
-<option value="1.2">Sedentary (desk job, little exercise)</option>
-<option value="1.375">Light (exercise 1–3 days/week)</option>
-<option value="1.55" selected>Moderate (exercise 3–5 days/week)</option>
-<option value="1.725">Active (exercise 6–7 days/week)</option>
-<option value="1.9">Very active (physical job + training)</option></select></div>
+<option value="1.2">Sedentary (desk job, little exercise) ×1.2</option>
+<option value="1.375">Light (exercise 1–3 days/week) ×1.375</option>
+<option value="1.55" selected>Moderate (exercise 3–5 days/week) ×1.55</option>
+<option value="1.725">Active (exercise 6–7 days/week) ×1.725</option>
+<option value="1.9">Very active (physical job + training) ×1.9</option></select></div>
+<div><label>Body fat % (for Katch-McArdle; 0 to skip)</label><input id="bf" type="number" value="20" min="0" max="70" step="any"></div>
+<div><label>Daily difference from TDEE (kcal)</label><select id="delta">
+<option value="-1000">TDEE − 1,000</option><option value="-750">TDEE − 750</option>
+<option value="-500" selected>TDEE − 500</option><option value="-250">TDEE − 250</option>
+<option value="0">TDEE ± 0</option><option value="250">TDEE + 250</option>
+<option value="500">TDEE + 500</option></select></div>
 </div><div class="stats">
-<div class="stat"><b id="bmr">0</b><span>BMR (at rest)</span></div>
-<div class="stat"><b id="tdee">0</b><span>maintenance calories</span></div>
-<div class="stat"><b id="lose">0</b><span>mild deficit (−250)</span></div>
-<div class="stat"><b id="lose2">0</b><span>deficit (−500)</span></div>
-<div class="stat"><b id="gain">0</b><span>surplus (+250)</span></div>
-</div></section>
+<div class="stat"><b id="bmr">—</b><span>BMR, Mifflin-St Jeor (kcal/day)</span></div>
+<div class="stat"><b id="tdee">—</b><span>TDEE at selected activity (kcal/day)</span></div>
+<div class="stat"><b id="target">—</b><span>TDEE plus selected difference</span></div>
+<div class="stat"><b id="bmrrange">—</b><span>BMR across the formulas shown</span></div>
+<div class="stat"><b id="tdeerange">—</b><span>TDEE across the formulas shown</span></div>
+<div class="stat"><b id="weekly">—</b><span>weekly energy equivalent of the difference</span></div>
+</div>
+<h3 style="margin-top:18px">TDEE by activity level (Mifflin-St Jeor)</h3>
+<div id="chart"></div>
+<h3 style="margin-top:18px">Three BMR equations, same inputs</h3>
+<div id="formulas"></div>
+<h3 style="margin-top:18px">Activity levels (Mifflin-St Jeor)</h3>
+<div id="acttable"></div>
+<h3 style="margin-top:18px">Daily difference arithmetic (Mifflin-St Jeor TDEE)</h3>
+<div id="deltatable"></div>
+<h3 style="margin-top:18px">Macro grams at the selected intake, by split</h3>
+<div id="macros"></div>
+</section>
 <div class='note'>This tool shows general information from standard formulas. It is not medical advice and does not diagnose or treat anything. For personal health decisions, talk to a qualified professional.</div>
 <h2 class="sec">How it works</h2>
-<p class='body'>This uses the Mifflin-St Jeor equation, the formula most dietitians consider the best general estimate of basal metabolic rate (BMR), multiplied by an activity factor to get total daily energy expenditure (TDEE).</p><p class='body'>A deficit of about 500 calories a day corresponds to roughly a pound a week of weight change on paper; real results vary with adherence, water weight and metabolic adaptation. Treat the output as a starting estimate and adjust based on your actual trend over 2–3 weeks.</p>
-<div class="faq"><h2 class="sec">FAQ</h2><h3>What is BMR vs TDEE?</h3><p class='body'>BMR is what you burn at complete rest. TDEE adds daily movement and exercise — it is the number that matters for weight maintenance.</p><h3>How accurate is this?</h3><p class='body'>Equations typically land within about 10% for most people. Your real maintenance level is best found by tracking intake and weight trend for a few weeks.</p><h3>How big a deficit is reasonable?</h3><p class='body'>Many guidelines suggest 250–500 calories a day for gradual loss. Very low intakes can be unsafe; a clinician or dietitian can advise on your situation.</p></div>
+<p class='body'>Method: BMR is estimated by three published equations, then TDEE = BMR × an activity factor. Mifflin-St Jeor (1990): men 10×kg + 6.25×cm − 5×age + 5; women 10×kg + 6.25×cm − 5×age − 161. Harris-Benedict as revised by Roza and Shizgal (1984): men 88.362 + 13.397×kg + 4.799×cm − 5.677×age; women 447.593 + 9.247×kg + 3.098×cm − 4.330×age. Katch-McArdle: 370 + 21.6 × lean body mass in kg, where lean mass = weight × (1 − body fat %); it needs a body-fat input and ignores age, sex and height. Activity factors are the conventional multipliers paired with these equations: 1.2 sedentary, 1.375 light, 1.55 moderate, 1.725 active, 1.9 very active. US inputs are converted with 1 lb = 0.45359237 kg and 1 in = 2.54 cm.</p><p class='body'>Worked check with the defaults (male, 35, 180 lb = 81.65 kg, 5 ft 10 in = 177.8 cm, moderate activity, 20% body fat): Mifflin-St Jeor BMR = 816 + 1,111 − 175 + 5 = 1,758 kcal/day, TDEE = 1,758 × 1.55 = 2,724 kcal/day, and TDEE − 500 = 2,224 kcal/day. Harris-Benedict gives BMR 1,837 and Katch-McArdle 1,781 kcal/day at the same inputs, a spread of 79 kcal/day before the activity multiplier. All three are estimates from regression equations, not measurements; the activity factor is a single multiplier for the whole day, so two people selecting the same level can differ. The daily-difference table converts a kcal difference to a weekly energy equivalent at 7,700 kcal/kg (3,500 kcal/lb) as arithmetic only.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What is the difference between BMR and TDEE?</h3><p class='body'>BMR is the estimated energy use at complete rest. TDEE multiplies BMR by an activity factor (1.2–1.9 here) to include daily movement and exercise. At the defaults, BMR 1,758 × 1.55 = TDEE 2,724 kcal/day.</p><h3>Why do the three formulas give different numbers?</h3><p class='body'>They were fitted on different study populations and use different inputs: Mifflin-St Jeor and Harris-Benedict use weight, height, age and sex with different coefficients; Katch-McArdle uses lean body mass only. At the defaults they span 1,758–1,837 kcal/day. The table lists them side by side without ranking.</p><h3>How accurate is a calorie estimate?</h3><p class='body'>These are regression equations, so individual error is built in, and the activity factor adds a second approximation. The spread across the three equations and across adjacent activity levels on this page shows the size of that uncertainty in numbers.</p><h3>How much difference does the activity level make?</h3><p class='body'>Each step multiplies the whole BMR: at the defaults, sedentary gives 2,109 kcal/day and very active 3,340 kcal/day, a difference of 1,231 kcal/day from the factor alone. The activity table shows every level at your inputs.</p><h3>What does the body fat % input change?</h3><p class='body'>Only the Katch-McArdle row. It converts weight to lean body mass — 180 lb at 20% body fat is 65.3 kg lean — and applies 370 + 21.6 × lean kg = 1,781 kcal/day. Enter 0 to omit that equation.</p><h3>What does a 500 kcal daily difference add up to?</h3><p class='body'>3,500 kcal per week, which at the conventional 7,700 kcal/kg (3,500 kcal/lb) approximation is an energy equivalent of about 0.45 kg or 1.0 lb per week. That is unit arithmetic, not a prediction of weight change for any individual.</p></div>
 <h2 class="sec">Related tools</h2>
 <div class="tools"><a class='tool' href='/health/ideal-weight-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#ec4899,#f43f5e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8 3.8c0 5.7-8 10.7-8 10.7z"/><path d="M6.5 12h3l1.5-2.5 2 4 1.5-1.5h3"/></svg></span><span class='tag'>Health</span><br><b>Ideal Weight Calculator</b><p>See the healthy weight range for your height from BMI 18.5–24.9, plus common formula estimates.</p><span class='open'>Open tool →</span></a><a class='tool' href='/health/body-fat-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#ec4899,#f43f5e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8 3.8c0 5.7-8 10.7-8 10.7z"/><path d="M6.5 12h3l1.5-2.5 2 4 1.5-1.5h3"/></svg></span><span class='tag'>Health</span><br><b>Body Fat Calculator</b><p>Estimate body fat percentage from waist, neck and height measurements using the US Navy circumference method.</p><span class='open'>Open tool →</span></a><a class='tool' href='/health/macro-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#ec4899,#f43f5e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8 3.8c0 5.7-8 10.7-8 10.7z"/><path d="M6.5 12h3l1.5-2.5 2 4 1.5-1.5h3"/></svg></span><span class='tag'>Health</span><br><b>Macro Calculator</b><p>Split your daily calories into protein, carbohydrate and fat grams for balanced, high-protein or low-carb eating.</p><span class='open'>Open tool →</span></a></div>
 </main>
@@ -59,11 +80,64 @@
 <div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
 </footer>
 <script src="/assets/app.js"></script>
-<script>function calc(){const kg=num('weight')*0.453592,cm=num('height')*2.54,age=num('age');
-let bmr=10*kg+6.25*cm-5*age+($('sex').value==='m'?5:-161);
-const tdee=bmr*parseFloat($('act').value);
-$('bmr').textContent=fmtN(bmr);$('tdee').textContent=fmtN(tdee);
-$('lose').textContent=fmtN(tdee-250);$('lose2').textContent=fmtN(tdee-500);$('gain').textContent=fmtN(tdee+250);}
+<script>let prevUnit='us';
+function convUnits(){const u=$('units').value;if(u===prevUnit)return;
+const w=num('weight');
+if(u==='metric'){const tot=num('feet')*12+num('inches');
+$('weight').value=(w*0.45359237).toFixed(1);$('cm').value=(tot*2.54).toFixed(1);}
+else{const tot=num('cm')/2.54;
+$('weight').value=(w/0.45359237).toFixed(1);
+$('feet').value=Math.floor(tot/12);$('inches').value=(tot%12).toFixed(1);}
+prevUnit=u;calc();}
+function calc(){const us=$('units').value==='us';
+$('h-us').style.display=us?'':'none';$('h-us2').style.display=us?'':'none';
+$('h-metric').style.display=us?'none':'';
+$('wlabel').textContent=us?'Weight (lb)':'Weight (kg)';
+let kg,cm;if(us){kg=num('weight')*0.45359237;cm=(num('feet')*12+num('inches'))*2.54;}
+else{kg=num('weight');cm=num('cm');}
+const age=num('age'),male=$('sex').value==='m',act=parseFloat($('act').value);
+const delta=parseFloat($('delta').value),bf=num('bf');
+if(!kg||!cm){$('bmr').textContent='—';return;}
+const mif=10*kg+6.25*cm-5*age+(male?5:-161);
+const hb=male?88.362+13.397*kg+4.799*cm-5.677*age
+:447.593+9.247*kg+3.098*cm-4.330*age;
+const katch=(bf>0&&bf<100)?370+21.6*kg*(1-bf/100):null;
+const all=[['Mifflin-St Jeor',mif],['Harris-Benedict (revised)',hb]];
+if(katch!==null)all.push(['Katch-McArdle',katch]);
+const bmrs=all.map(a=>a[1]);
+$('bmr').textContent=fmtN(mif);
+$('tdee').textContent=fmtN(mif*act);
+$('target').textContent=fmtN(mif*act+delta);
+$('bmrrange').textContent=fmtN(Math.min(...bmrs))+'–'+fmtN(Math.max(...bmrs));
+$('tdeerange').textContent=fmtN(Math.min(...bmrs)*act)+'–'+fmtN(Math.max(...bmrs)*act);
+$('weekly').textContent=fmtN(delta*7)+' kcal ≈ '+fmtN(Math.abs(delta)*7/7700,2)+' kg / '
++fmtN(Math.abs(delta)*7/3500,2)+' lb';
+const acts=[['Sedentary',1.2],['Light',1.375],['Moderate',1.55],['Active',1.725],['Very active',1.9]];
+const vals=acts.map(a=>mif*a[1]),max=Math.max(...vals);
+let svg='<svg viewBox="0 0 860 250" style="width:100%;max-width:860px" role="img" aria-label="TDEE by activity level chart">';
+acts.forEach((a,i)=>{const h=170*vals[i]/max,x=60+i*160;
+svg+='<rect x="'+x+'" y="'+(200-h)+'" width="100" height="'+h+'" rx="6" fill="'+(a[1]===act?'#db2777':'#f9a8d4')+'"/>'
++'<text x="'+(x+50)+'" y="'+(192-h)+'" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">'+fmtN(vals[i])+'</text>'
++'<text x="'+(x+50)+'" y="222" font-size="14" text-anchor="middle" fill="#475569">'+a[0]+'</text>'
++'<text x="'+(x+50)+'" y="242" font-size="12" text-anchor="middle" fill="#64748b">×'+a[1]+'</text>';});
+svg+='</svg><p class="body">Dark bar: the activity level selected above. Values are Mifflin-St Jeor BMR × the activity factor, in kcal/day.</p>';
+$('chart').innerHTML=svg;
+$('formulas').innerHTML='<table><tr><th>Equation</th><th>BMR (kcal/day)</th><th>TDEE at selected activity</th><th>TDEE plus selected difference</th></tr>'
++all.map(a=>'<tr><td>'+a[0]+'</td><td>'+fmtN(a[1])+'</td><td>'+fmtN(a[1]*act)+'</td><td>'+fmtN(a[1]*act+delta)+'</td></tr>').join('')
++(katch===null?'<tr><td>Katch-McArdle</td><td colspan="3">enter a body fat % above 0 to include this equation</td></tr>':'')
++'</table><p class="body">The three equations use different inputs and were fitted on different study populations, so they give different numbers for the same person — the spread between the lowest and highest BMR above is '+fmtN(Math.max(...bmrs)-Math.min(...bmrs))+' kcal/day at the current inputs. The figures are listed side by side; this page does not rank the equations.</p>';
+$('acttable').innerHTML='<table><tr><th>Activity level</th><th>Factor</th><th>TDEE (kcal/day)</th><th>Difference vs sedentary</th></tr>'
++acts.map(a=>'<tr><td>'+a[0]+'</td><td>×'+a[1]+'</td><td>'+fmtN(mif*a[1])+'</td><td>+'+fmtN(mif*(a[1]-1.2))+'</td></tr>').join('')+'</table>';
+$('deltatable').innerHTML='<table><tr><th>Daily difference</th><th>Intake (kcal/day)</th><th>Weekly total difference</th><th>Energy equivalent per week</th></tr>'
++[-1000,-750,-500,-250,0,250,500].map(d=>'<tr><td>'+(d>0?'+':'')+fmtN(d)+' kcal</td><td>'+fmtN(mif*act+d)
++'</td><td>'+(d>0?'+':'')+fmtN(d*7)+' kcal</td><td>'+fmtN(Math.abs(d)*7/7700,2)+' kg / '+fmtN(Math.abs(d)*7/3500,2)+' lb</td></tr>').join('')
++'</table><p class="body">Energy equivalents use the conventional approximations 7,700 kcal per kg and 3,500 kcal per lb. They are arithmetic conversions of the daily difference, not predictions: actual weight change also depends on adherence, water shifts and metabolic adaptation, none of which are in these formulas.</p>';
+const intake=mif*act+delta;
+$('macros').innerHTML='<table><tr><th>Split (protein / carbs / fat)</th><th>Protein (g)</th><th>Carbs (g)</th><th>Fat (g)</th></tr>'
++[[30,40,30],[40,30,30],[25,50,25],[35,35,30]].map(s=>'<tr><td>'+s[0]+'% / '+s[1]+'% / '+s[2]+'%</td><td>'
++fmtN(intake*s[0]/100/4)+'</td><td>'+fmtN(intake*s[1]/100/4)+'</td><td>'+fmtN(intake*s[2]/100/9)+'</td></tr>').join('')
++'</table><p class="body">Grams use 4 kcal per gram of protein or carbohydrate and 9 kcal per gram of fat, at the selected intake of '+fmtN(intake)+' kcal/day. The splits are arithmetic examples listed side by side, not recommendations. See also the <a href="macro-calculator.html">Macro Calculator</a>.</p>';}
+$('units').addEventListener('change',convUnits);
 onInput(calc);</script>
 </body>
 </html>

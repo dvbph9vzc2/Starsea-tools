@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tip Calculator — Split the Bill Fairly | Tools2Live</title>
-<meta name="description" content="Calculate tips and split restaurant bills between any number of people, with tax handled correctly.">
+<title>Tip Calculator — Tip Amount, Total &amp; Split Per Person | Tools2Live</title>
+<meta name="description" content="Calculate a tip amount from any bill and percent, with the bill entered before or after tax, tip figured on the pre-tax or post-tax amount, rounding options, a 10–30% table and a per-person split.">
 <link rel="canonical" href="https://tools.starseateam.com/finance/tip-calculator.html">
-<meta property="og:title" content="Tip Calculator — Split the Bill Fairly">
-<meta property="og:description" content="Calculate tips and split restaurant bills between any number of people, with tax handled correctly.">
+<meta property="og:title" content="Tip Calculator — Tip Amount, Total &amp; Split Per Person">
+<meta property="og:description" content="Calculate a tip amount from any bill and percent, with the bill entered before or after tax, tip figured on the pre-tax or post-tax amount, rounding options, a 10–30% table and a per-person split.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tools.starseateam.com/finance/tip-calculator.html">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do you tip on the total with tax?", "acceptedAnswer": {"@type": "Answer", "text": "Customarily no \u2014 tip on the pre-tax subtotal. On a big bill the difference is real money."}}, {"@type": "Question", "name": "How much should I tip delivery drivers?", "acceptedAnswer": {"@type": "Answer", "text": "15\u201320% is common, with a $3\u20135 minimum for small orders, more in bad weather or for long distances."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Tip Calculator", "url": "https://tools.starseateam.com/finance/tip-calculator.html", "description": "Calculate tips and split restaurant bills between any number of people, with tax handled correctly.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is the tip amount calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Base amount \u00d7 percent \u00f7 100. At the defaults, $86.00 \u00d7 20% = $17.20. The base is the pre-tax or post-tax amount, whichever is selected above, and the side-by-side table shows both."}}, {"@type": "Question", "name": "What is the arithmetic difference between tipping on the pre-tax and post-tax amount?", "acceptedAnswer": {"@type": "Answer", "text": "The percent of the tax. With $86.00 before tax and 8.5% tax ($7.31), 20% of the pre-tax amount is $17.20 and 20% of the $93.31 post-tax amount is $18.66 \u2014 a difference of $1.46, which is 20% of $7.31. Both totals are listed above; the choice between them is an input on this page."}}, {"@type": "Question", "name": "My bill already includes tax. What do I enter?", "acceptedAnswer": {"@type": "Answer", "text": "Set the bill-type choice to after tax and enter the full amount. With a tax rate, the pre-tax amount is backed out by division: $93.31 at 8.5% gives $93.31 \u00f7 1.085 = $86.00 before tax and $7.31 of tax. With the tax entered as a dollar amount, it is subtracted instead."}}, {"@type": "Question", "name": "How does the split handle cents that do not divide evenly?", "acceptedAnswer": {"@type": "Answer", "text": "Each share is the total divided by the number of people, rounded to cents for display. $110.51 between 2 is exactly $55.255, shown as $55.26; two payments of $55.26 sum to $110.52, one cent over. The rounding options above instead round the total or each share up to a whole dollar and state the added amount."}}, {"@type": "Question", "name": "What does the rounding option change?", "acceptedAnswer": {"@type": "Answer", "text": "It rounds the total, or each share, up to the next whole dollar and counts the difference in the tip figure, so the effective percent rises slightly and is stated under the results. At the defaults, rounding the $110.51 total up adds $0.49, making the tip $17.69, or 20.57% of the $86.00 pre-tax amount."}}, {"@type": "Question", "name": "Can I enter the tax as a dollar amount instead of a rate?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 switch the tax entry choice to a dollar amount and type the tax figure from the receipt. The pre-tax amount is then the bill itself (bill entered before tax) or the bill minus the tax amount (bill entered after tax), and every other figure follows the same formulas."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Tip Calculator", "url": "https://tools.starseateam.com/finance/tip-calculator.html", "description": "Calculate a tip amount from any bill and percent, with the bill entered before or after tax, tip figured on the pre-tax or post-tax amount, rounding options, a 10\u201330% table and a per-person split.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 
 </head>
 <body>
@@ -23,23 +23,49 @@
 <div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><div><span class="tag">Money</span>
 <h1>Tip Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#10b981,#059669)"></div>
 
-<p class="body">Tip on the pre-tax amount like a local, and split the total without table math.</p>
+<p class="body">Bill and percent in; tip amount, total and per-person shares out. The tax handling is an explicit choice below — whether the bill you enter already includes tax, and whether the percent applies to the pre-tax or post-tax amount — and both bases are shown side by side.</p>
 <section class="card"><div class="grid">
-<div><label>Bill before tax ($)</label><input id="bill" type="number" value="86" min="0"></div>
-<div><label>Tax (%)</label><input id="tax" type="number" value="8.5" min="0"></div>
-<div><label>Tip (%)</label><input id="tip" type="number" value="20" min="0"></div>
-<div><label>Split between (people)</label><input id="people" type="number" value="2" min="1"></div>
+<div><label>Bill amount ($)</label><input id="bill" type="number" value="86" min="0" step="any"></div>
+<div><label>The bill amount entered is</label><select id="billtype">
+<option value="pre">Before tax (subtotal)</option>
+<option value="post">After tax (tax already included)</option></select></div>
+<div><label>Tax, entered as</label><select id="taxtype">
+<option value="pct">A percent rate</option>
+<option value="amt">A dollar amount</option></select></div>
+<div><label>Tax rate (%) or tax amount ($)</label><input id="tax" type="number" value="8.5" min="0" step="any"></div>
+<div><label>Tip percent (%)</label><input id="tip" type="number" value="20" min="0" step="any"></div>
+<div><label>Percent applies to</label><select id="tipbase">
+<option value="pre">Pre-tax amount</option>
+<option value="post">Post-tax amount</option></select></div>
+<div><label>Split between (people)</label><input id="people" type="number" value="2" min="1" step="1"></div>
+<div><label>Rounding</label><select id="round">
+<option value="none">No rounding</option>
+<option value="total">Round total up to the nearest dollar</option>
+<option value="each">Round each share up to the nearest dollar</option></select></div>
 </div><div class="stats">
-<div class="stat"><b id="tipamt">$0</b><span>tip</span></div>
-<div class="stat"><b id="total">$0</b><span>total with tax &amp; tip</span></div>
-<div class="stat"><b id="each">$0</b><span>per person</span></div>
-</div></section>
-
+<div class="stat"><b id="pretax">—</b><span>pre-tax amount</span></div>
+<div class="stat"><b id="taxamt">—</b><span>tax amount</span></div>
+<div class="stat"><b id="tipamt">—</b><span>tip amount</span></div>
+<div class="stat"><b id="total">—</b><span>total to pay</span></div>
+<div class="stat"><b id="each">—</b><span>per person</span></div>
+<div class="stat"><b id="tipeach">—</b><span>tip share per person</span></div>
+</div>
+<p class="body" id="roundnote"></p>
+<h3 style="margin-top:18px">Tip amount at each percent, 10% to 30% (same bill and tax settings)</h3>
+<div id="chart"></div>
+<h3 style="margin-top:18px">Tip table, 10% to 30%</h3>
+<div id="tiptable"></div>
+<h3 style="margin-top:18px">Per-person breakdown at the selected percent</h3>
+<div id="breakdown"></div>
+<h3 style="margin-top:18px">The two tax bases, side by side</h3>
+<div id="bases"></div>
+</section>
+<div class='note'>Amounts only, from the inputs shown. The percent and the tax base are choices made by the person using this page; customs and typical percentages vary by country, venue and service type.</div>
 <h2 class="sec">How it works</h2>
-<p class='body'>In the US, 15–20% is standard for table service, 20%+ for great service, and tipping is calculated on the pre-tax subtotal. For counter service and takeout, tipping is optional.</p>
-<div class="faq"><h2 class="sec">FAQ</h2><h3>Do you tip on the total with tax?</h3><p class='body'>Customarily no — tip on the pre-tax subtotal. On a big bill the difference is real money.</p><h3>How much should I tip delivery drivers?</h3><p class='body'>15–20% is common, with a $3–5 minimum for small orders, more in bad weather or for long distances.</p></div>
+<p class='body'>Method: tip amount = base × percent ÷ 100, where the base is whichever amount is selected above. Tax is resolved first, in one of four combinations. If the bill is entered before tax, the pre-tax amount is the bill itself and tax is either the dollar amount entered or pre-tax × rate ÷ 100. If the bill is entered after tax with a rate, the pre-tax amount is backed out by division, bill ÷ (1 + rate ÷ 100), and tax is the remainder; with a dollar tax amount, pre-tax is bill minus that amount. Total to pay = pre-tax + tax + tip, and each per-person figure is the corresponding whole-bill figure divided by the number of people. Rounding, when selected, rounds the total or each share up to the next whole dollar and counts the added amount in the tip figure, with the effective percent stated under the results.</p><p class='body'>Worked check with the defaults ($86.00 before tax, 8.5% tax rate, 20% applied to the pre-tax amount, split between 2): tax = $86.00 × 8.5% = $7.31, tip = $86.00 × 20% = $17.20, total = $86.00 + $7.31 + $17.20 = $110.51, and each share is $55.26 (exactly $55.255, rounded to cents), of which the tip share is $8.60. Applying the same 20% to the post-tax amount instead gives 20% of $93.31 = $18.66, a difference of $1.46, which is 20% of the $7.31 tax. Entering the $93.31 post-tax figure with the bill-type choice set to after tax returns the same $86.00 pre-tax amount, because $93.31 ÷ 1.085 = $86.00. The percent is an input chosen by the person using the page; this page reports the amounts that follow from it.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How is the tip amount calculated?</h3><p class='body'>Base amount × percent ÷ 100. At the defaults, $86.00 × 20% = $17.20. The base is the pre-tax or post-tax amount, whichever is selected above, and the side-by-side table shows both.</p><h3>What is the arithmetic difference between tipping on the pre-tax and post-tax amount?</h3><p class='body'>The percent of the tax. With $86.00 before tax and 8.5% tax ($7.31), 20% of the pre-tax amount is $17.20 and 20% of the $93.31 post-tax amount is $18.66 — a difference of $1.46, which is 20% of $7.31. Both totals are listed above; the choice between them is an input on this page.</p><h3>My bill already includes tax. What do I enter?</h3><p class='body'>Set the bill-type choice to after tax and enter the full amount. With a tax rate, the pre-tax amount is backed out by division: $93.31 at 8.5% gives $93.31 ÷ 1.085 = $86.00 before tax and $7.31 of tax. With the tax entered as a dollar amount, it is subtracted instead.</p><h3>How does the split handle cents that do not divide evenly?</h3><p class='body'>Each share is the total divided by the number of people, rounded to cents for display. $110.51 between 2 is exactly $55.255, shown as $55.26; two payments of $55.26 sum to $110.52, one cent over. The rounding options above instead round the total or each share up to a whole dollar and state the added amount.</p><h3>What does the rounding option change?</h3><p class='body'>It rounds the total, or each share, up to the next whole dollar and counts the difference in the tip figure, so the effective percent rises slightly and is stated under the results. At the defaults, rounding the $110.51 total up adds $0.49, making the tip $17.69, or 20.57% of the $86.00 pre-tax amount.</p><h3>Can I enter the tax as a dollar amount instead of a rate?</h3><p class='body'>Yes — switch the tax entry choice to a dollar amount and type the tax figure from the receipt. The pre-tax amount is then the bill itself (bill entered before tax) or the bill minus the tax amount (bill entered after tax), and every other figure follows the same formulas.</p></div>
 <h2 class="sec">Related tools</h2>
-<div class="tools"><a class='tool' href='/finance/hourly-to-salary-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Hourly to Salary Calculator</b><p>Convert any hourly wage to yearly, monthly, biweekly and weekly pay. Free, instant, no signup.</p><span class='open'>Open tool →</span></a><a class='tool' href='/finance/salary-to-hourly-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Salary to Hourly Calculator</b><p>Convert a yearly salary to an hourly wage, monthly and biweekly pay. Free and instant.</p><span class='open'>Open tool →</span></a><a class='tool' href='/finance/mortgage-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Mortgage Calculator</b><p>Estimate your monthly mortgage payment with principal, interest, property tax, insurance, PMI and HOA. See total interest and amortization.</p><span class='open'>Open tool →</span></a></div>
+<div class="tools"><a class='tool' href='/finance/salary-to-hourly-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Salary to Hourly Calculator</b><p>Convert a yearly salary to an hourly wage, monthly and biweekly pay. Free and instant.</p><span class='open'>Open tool →</span></a><a class='tool' href='/finance/overtime-pay-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Overtime Pay Calculator</b><p>Calculate overtime pay at time-and-a-half or double time, plus your full weekly paycheck.</p><span class='open'>Open tool →</span></a><a class='tool' href='/finance/paycheck-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Paycheck Calculator</b><p>Estimate take-home pay from salary: federal income tax, Social Security, Medicare and optional state tax. 2025 figures.</p><span class='open'>Open tool →</span></a></div>
 </main>
 <footer><div class="cols">
 <div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
@@ -51,10 +77,59 @@
 <div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
 </footer>
 <script src="/assets/app.js"></script>
-<script>function calc(){const b=num('bill'),tip=b*num('tip')/100;
-const total=b*(1+num('tax')/100)+tip;
-$('tipamt').textContent=fmt$2(tip);$('total').textContent=fmt$2(total);
-$('each').textContent=fmt$2(total/Math.max(num('people'),1));}
+<script>function calc(){const bill=Math.max(num('bill'),0),taxIn=Math.max(num('tax'),0);
+const tipPct=Math.max(num('tip'),0);
+const people=Math.max(1,Math.floor(num('people'))||1);
+let pre,taxAmt;
+if($('taxtype').value==='amt'){taxAmt=taxIn;
+pre=$('billtype').value==='post'?Math.max(bill-taxAmt,0):bill;}
+else if($('billtype').value==='post'){pre=bill/(1+taxIn/100);taxAmt=bill-pre;}
+else{pre=bill;taxAmt=pre*taxIn/100;}
+const post=pre+taxAmt;
+const base=$('tipbase').value==='post'?post:pre;
+let tip=base*tipPct/100,total=post+tip,each=total/people,extra=0;
+const rnd=$('round').value;
+if(rnd==='total'&&total>0){extra=Math.ceil(total)-total;tip+=extra;total+=extra;each=total/people;}
+if(rnd==='each'&&each>0){const up=Math.ceil(each);extra=(up-each)*people;tip+=extra;total+=extra;each=up;}
+$('pretax').textContent=fmt$2(pre);
+$('taxamt').textContent=fmt$2(taxAmt);
+$('tipamt').textContent=fmt$2(tip);
+$('total').textContent=fmt$2(total);
+$('each').textContent=fmt$2(each);
+$('tipeach').textContent=fmt$2(tip/people);
+$('roundnote').textContent=extra>0.004?'Rounding added '+fmt$2(extra)
++' to the total; that amount is counted in the tip figure above, so the effective tip percent is '
++fmtN(base?tip/base*100:0,2)+'% of the '+($('tipbase').value==='post'?'post-tax':'pre-tax')+' amount.':'';
+const pcts=[10,12,15,18,20,22,25,28,30];
+const tips=pcts.map(p=>base*p/100),max=Math.max(...tips,1);
+let svg='<svg viewBox="0 0 860 250" style="width:100%;max-width:860px" role="img" aria-label="Tip amount by percent chart">';
+pcts.forEach((p,i)=>{const h=170*tips[i]/max,x=40+i*92;
+svg+='<rect x="'+x+'" y="'+(200-h)+'" width="68" height="'+h+'" rx="6" fill="'+(p===tipPct?'#0f766e':'#5eead4')+'"/>'
++'<text x="'+(x+34)+'" y="'+(192-h)+'" font-size="13" font-weight="700" text-anchor="middle" fill="#1e293b">'+fmt$2(tips[i])+'</text>'
++'<text x="'+(x+34)+'" y="222" font-size="13" text-anchor="middle" fill="#475569">'+p+'%</text>';});
+svg+='</svg><p class="body">Tip amount at each percent of the '+($('tipbase').value==='post'?'post-tax':'pre-tax')
++' amount ('+fmt$2(base)+'), before any rounding; a darker bar marks an exact match with the percent entered ('+fmtN(tipPct,2)+'%).</p>';
+$('chart').innerHTML=svg;
+$('tiptable').innerHTML='<table><tr><th>Tip percent</th><th>Tip amount</th><th>Total to pay</th><th>Per person ('+people+')</th></tr>'
++pcts.map((p,i)=>'<tr><td>'+p+'%'+(p===tipPct?' ← entered':'')+'</td><td>'+fmt$2(tips[i])+'</td><td>'
++fmt$2(post+tips[i])+'</td><td>'+fmt$2((post+tips[i])/people)+'</td></tr>').join('')
++'</table><p class="body">Every row uses the same bill and tax settings, with the percent applied to the '
++($('tipbase').value==='post'?'post-tax':'pre-tax')+' amount of '+fmt$2(base)+', and no rounding. '
++'Fixed single-bill pages: <a href="tip-on-80-dollar-bill.html">tip amounts on an $80 bill</a>, '
++'<a href="tip-on-120-dollar-bill.html">tip amounts on a $120 bill</a>, '
++'<a href="20-percent-tip-on-100.html">20% tip on $100</a>; the <a href="../everyday/tip-chart.html">Tip Chart</a> lists common bill amounts side by side.</p>';
+$('breakdown').innerHTML='<table><tr><th>Component</th><th>Whole bill</th><th>Per person ('+people+')</th></tr>'
++[['Pre-tax amount',pre],['Tax',taxAmt],['Tip',tip],['Total',total]]
+.map(r=>'<tr><td>'+r[0]+'</td><td>'+fmt$2(r[1])+'</td><td>'+fmt$2(r[1]/people)+'</td></tr>').join('')
++'</table><p class="body">Shares are the whole-bill amounts divided by '+people
++'; each figure is rounded to cents for display, so rounded shares can differ from the rounded total by a cent.</p>';
+const tipPre=pre*tipPct/100,tipPost=post*tipPct/100;
+$('bases').innerHTML='<table><tr><th>Percent applied to</th><th>Base amount</th><th>Tip at '+fmtN(tipPct,2)+'%</th><th>Total to pay</th><th>Per person</th></tr>'
++[['Pre-tax amount',pre,tipPre],['Post-tax amount',post,tipPost]]
+.map(r=>'<tr><td>'+r[0]+'</td><td>'+fmt$2(r[1])+'</td><td>'+fmt$2(r[2])+'</td><td>'
++fmt$2(post+r[2])+'</td><td>'+fmt$2((post+r[2])/people)+'</td></tr>').join('')
++'</table><p class="body">At the current inputs the two bases differ by '+fmt$2(Math.abs(tipPost-tipPre))
++' of tip, which is the entered percent of the '+fmt$2(taxAmt)+' tax amount. The figures are listed side by side; which base applies is set by the choice above. Tax arithmetic on its own is on the <a href="sales-tax-calculator.html">Sales Tax Calculator</a> page.</p>';}
 onInput(calc);</script>
 </body>
 </html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quilt Backing Yardage Calculator — Widths of Fabric &amp; Both Orientations | Tools2Live</title>
+<meta name="description" content="Calculate quilt backing yardage from quilt size, overhang, fabric width and seam allowance, shown for both fabric orientations side by side.">
+<link rel="canonical" href="https://tools.starseateam.com/fiber-arts/quilt-backing-yardage-calculator.html">
+<meta property="og:title" content="Quilt Backing Yardage Calculator — Widths of Fabric &amp; Both Orientations">
+<meta property="og:description" content="Calculate quilt backing yardage from quilt size, overhang, fabric width and seam allowance, shown for both fabric orientations side by side.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/fiber-arts/quilt-backing-yardage-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much backing for a 60 \u00d7 80 in quilt with 4 in overhang on 44 in fabric?", "acceptedAnswer": {"@type": "Answer", "text": "Backing must be 68 \u00d7 88 in. Two 44 in widths joined with 0.5 in seams assemble to 87 in wide, so 2 widths \u00d7 88 in = 176 in = 4.89 yd lengthwise. Crosswise needs 3 widths of 68 in = 5.67 yd."}}, {"@type": "Question", "name": "What changes with 108 in wide backing fabric?", "acceptedAnswer": {"@type": "Answer", "text": "One width covers 68 in, so yardage is just the 88 in length: 2.44 yd."}}, {"@type": "Question", "name": "Why does each join lose twice the seam allowance?", "acceptedAnswer": {"@type": "Answer", "text": "Both pieces contribute their allowance to the seam, so the assembled width is the sum of cut widths minus 2 \u00d7 allowance per join."}}, {"@type": "Question", "name": "How much overhang should I enter?", "acceptedAnswer": {"@type": "Answer", "text": "The figure your quilting setup requires; the table shows yardage at 2\u20138 in so the cost of each choice is visible."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Quilt Backing Yardage Calculator", "url": "https://tools.starseateam.com/fiber-arts/quilt-backing-yardage-calculator.html", "description": "Calculate quilt backing yardage from quilt size, overhang, fabric width and seam allowance, shown for both fabric orientations side by side.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/fiber-arts.html">Fiber Arts & Sewing</a> › Quilt Backing Yardage Calculator</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#be185d,#0f766e)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="14" r="6.5"/><path d="M5 10.5c3 2.5 7 3.5 11 2.5M4.5 15c3.5 2 7.5 2.5 11.5 1M7 8.5c2.5 3.5 6 5.5 10 6M15 9l6-6M18.5 5.5L21 3"/></svg></span><div><span class="tag">Fiber Arts & Sewing</span>
+<h1>Quilt Backing Yardage Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#be185d,#0f766e)"></div>
+
+<p class="body">Backing widths and yardage in both orientations, from quilt size and overhang.</p>
+<section class="card"><div class="grid"><div><label>Quilt top width (inches)</label><input id="qw" type="number" value="60" min="0" step="any"></div><div><label>Quilt top length (inches)</label><input id="ql" type="number" value="80" min="0" step="any"></div><div><label>Backing overhang beyond top, each side (inches)</label><input id="over" type="number" value="4" min="0" step="any"></div><div><label>Usable fabric width (inches)</label><input id="fw" type="number" value="44" min="0" step="any"></div><div><label>Seam allowance for joining widths (inches)</label><input id="sa" type="number" value="0.5" min="0" step="any"></div><div><label>Extra allowance (%)</label><input id="extra" type="number" value="0" min="0" step="any"></div></div><div class="stats"><div class="stat"><b id="need">—</b><span>backing size needed</span></div><div class="stat"><b id="widths">—</b><span>widths of fabric (lengthwise)</span></div><div class="stat"><b id="yards">—</b><span>yardage, lengthwise orientation</span></div><div class="stat"><b id="yards2">—</b><span>yardage, crosswise orientation</span></div></div></section><section class="card"><table class="tbl"><thead><tr><th>Overhang each side</th><th>Backing size</th><th>Lengthwise yardage</th></tr></thead><tbody id="rows"></tbody></table></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: backing size = quilt top plus overhang on every side. Widths of fabric joined side by side lose twice the seam allowance at each join, so assembled width = widths × fabric width − 2 × seam allowance × (widths − 1); the calculator solves for the smallest whole number of widths covering the needed width, and yardage = widths × needed length ÷ 36, plus your extra percentage. Lengthwise orientation runs each width along the quilt's length; crosswise swaps the dimensions. Both figures are shown side by side as arithmetic — seam placement and print direction are construction choices the numbers do not decide. Overhang is an input: longarm quilting commonly asks for several inches per side, hand or domestic-machine quilting less; enter the figure your quilting method requires. Related: <a href='quilt-binding-yardage-calculator.html'>Quilt Binding Yardage Calculator</a> and <a href='fabric-yardage-calculator.html'>Fabric Yardage Calculator</a>.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How much backing for a 60 × 80 in quilt with 4 in overhang on 44 in fabric?</h3><p class='body'>Backing must be 68 × 88 in. Two 44 in widths joined with 0.5 in seams assemble to 87 in wide, so 2 widths × 88 in = 176 in = 4.89 yd lengthwise. Crosswise needs 3 widths of 68 in = 5.67 yd.</p><h3>What changes with 108 in wide backing fabric?</h3><p class='body'>One width covers 68 in, so yardage is just the 88 in length: 2.44 yd.</p><h3>Why does each join lose twice the seam allowance?</h3><p class='body'>Both pieces contribute their allowance to the seam, so the assembled width is the sum of cut widths minus 2 × allowance per join.</p><h3>How much overhang should I enter?</h3><p class='body'>The figure your quilting setup requires; the table shows yardage at 2–8 in so the cost of each choice is visible.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/fiber-arts/yarn-yardage-estimator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#be185d,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="14" r="6.5"/><path d="M5 10.5c3 2.5 7 3.5 11 2.5M4.5 15c3.5 2 7.5 2.5 11.5 1M7 8.5c2.5 3.5 6 5.5 10 6M15 9l6-6M18.5 5.5L21 3"/></svg></span><span class='tag'>Fiber Arts & Sewing</span><br><b>Yarn Yardage Estimator</b><p>Estimate project yarn yardage from a measured swatch: yarn per square inch scaled to project area, plus allowance, skeins and meters.</p><span class='open'>Open tool →</span></a><a class='tool' href='/fiber-arts/gauge-swatch-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#be185d,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="14" r="6.5"/><path d="M5 10.5c3 2.5 7 3.5 11 2.5M4.5 15c3.5 2 7.5 2.5 11.5 1M7 8.5c2.5 3.5 6 5.5 10 6M15 9l6-6M18.5 5.5L21 3"/></svg></span><span class='tag'>Fiber Arts & Sewing</span><br><b>Gauge &amp; Swatch Calculator</b><p>Calculate stitches and rows per inch from a counted swatch, and the stitch and row counts a target width and height imply.</p><span class='open'>Open tool →</span></a><a class='tool' href='/fiber-arts/cast-on-stitch-count-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#be185d,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="14" r="6.5"/><path d="M5 10.5c3 2.5 7 3.5 11 2.5M4.5 15c3.5 2 7.5 2.5 11.5 1M7 8.5c2.5 3.5 6 5.5 10 6M15 9l6-6M18.5 5.5L21 3"/></svg></span><span class='tag'>Fiber Arts & Sewing</span><br><b>Cast-On Stitch Count Calculator</b><p>Calculate cast-on stitches from target width and gauge, adjusted to a pattern repeat plus edge stitches, with resulting width and tail length estimate.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const M=v=>Math.max(v,0);
+function plan(nw,nl){const fw=M(num('fw')),sa=M(num('sa'));
+const denom=fw-2*sa;if(denom<=0)return null;
+const widths=Math.max(Math.ceil((nw-2*sa)/denom),1);
+const yards=widths*nl/36*(1+M(num('extra'))/100);
+return{widths:widths,yards:yards};}
+const nw=M(num('qw'))+2*M(num('over')),nl=M(num('ql'))+2*M(num('over'));
+$('need').textContent=fmtN(nw,1)+' × '+fmtN(nl,1)+' in';
+const a=plan(nw,nl),b=plan(nl,nw);
+$('widths').textContent=a?fmtN(a.widths):'—';
+$('yards').textContent=a?fmtN(a.yards,2)+' yd':'—';
+$('yards2').textContent=b?fmtN(b.yards,2)+' yd':'—';
+$('rows').innerHTML=[2,3,4,6,8].map(o=>{const w=M(num('qw'))+2*o,l=M(num('ql'))+2*o;
+const p=plan(w,l);
+return '<tr><td>'+o+' in</td><td>'+fmtN(w,0)+' × '+fmtN(l,0)+' in</td><td>'+(p?fmtN(p.yards,2)+' yd ('+fmtN(p.widths)+' widths)':'—')+'</td></tr>';}).join('');}
+onInput(calc);</script>
+</body>
+</html>

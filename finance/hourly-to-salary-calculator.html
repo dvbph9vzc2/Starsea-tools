@@ -3,44 +3,68 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hourly to Salary Calculator — Convert Hourly Wage to Yearly Salary | Tools2Live</title>
-<meta name="description" content="Convert any hourly wage to yearly, monthly, biweekly and weekly pay. Free, instant, no signup.">
+<title>Salary Calculator — Hourly Wage to Yearly, Monthly &amp; Biweekly Pay | Tools2Live</title>
+<meta name="description" content="Convert between hourly wage and yearly, monthly, semimonthly, biweekly and weekly salary, with overtime, paid or unpaid PTO, effective pay per hour worked and reference tables. Gross pay, before taxes.">
 <link rel="canonical" href="https://tools.starseateam.com/finance/hourly-to-salary-calculator.html">
-<meta property="og:title" content="Hourly to Salary Calculator — Convert Hourly Wage to Yearly Salary">
-<meta property="og:description" content="Convert any hourly wage to yearly, monthly, biweekly and weekly pay. Free, instant, no signup.">
+<meta property="og:title" content="Salary Calculator — Hourly Wage to Yearly, Monthly &amp; Biweekly Pay">
+<meta property="og:description" content="Convert between hourly wage and yearly, monthly, semimonthly, biweekly and weekly salary, with overtime, paid or unpaid PTO, effective pay per hour worked and reference tables. Gross pay, before taxes.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tools.starseateam.com/finance/hourly-to-salary-calculator.html">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much is $20 an hour yearly?", "acceptedAnswer": {"@type": "Answer", "text": "At 40 hours a week for 52 weeks, $20 an hour is $41,600 a year before taxes, about $3,467 a month or $1,600 per biweekly paycheck."}}, {"@type": "Question", "name": "How many work hours are in a year?", "acceptedAnswer": {"@type": "Answer", "text": "Full-time work is typically 2,080 hours a year: 40 hours a week \u00d7 52 weeks. With two weeks of unpaid time off it is 2,000 hours."}}, {"@type": "Question", "name": "Does this include overtime?", "acceptedAnswer": {"@type": "Answer", "text": "No. This calculator assumes straight-time pay. Use the overtime pay calculator for time-and-a-half earnings."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Hourly to Salary Calculator", "url": "https://tools.starseateam.com/finance/hourly-to-salary-calculator.html", "description": "Convert any hourly wage to yearly, monthly, biweekly and weekly pay. Free, instant, no signup.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much is $25 an hour per year?", "acceptedAnswer": {"@type": "Answer", "text": "At 40 hours a week for 52 weeks with no overtime, $25 \u00d7 2,080 hours = $52,000 a year before taxes. With the page defaults (2 overtime hours a week at time-and-a-half) it is $55,900; set overtime to 0 for the straight-time figure."}}, {"@type": "Question", "name": "How do I convert a salary to an hourly rate?", "acceptedAnswer": {"@type": "Answer", "text": "Divide annual gross by paid hours: a $55,900 salary over 2,080 scheduled hours with no overtime is $26.88/hour. If part of that salary is overtime premium, the straight-time rate is lower \u2014 select Annual salary above and the equation solves for it with your overtime settings."}}, {"@type": "Question", "name": "Why is biweekly pay not half of monthly pay?", "acceptedAnswer": {"@type": "Answer", "text": "There are 26 biweekly periods but 12 months in a year. Annual \u00f7 26 against annual \u00f7 12: at $55,900 that is $2,150 biweekly against $4,658 monthly, and two biweekly checks ($4,300) fall short of one monthly amount, with two months a year containing three biweekly checks."}}, {"@type": "Question", "name": "How is overtime pay calculated here?", "acceptedAnswer": {"@type": "Answer", "text": "Overtime hours \u00d7 hourly rate \u00d7 the multiplier you enter. The defaults: 2 hours/week \u00d7 52 weeks \u00d7 $25 \u00d7 1.5 = $3,900 a year. Whether overtime is owed, and at what multiplier, depends on job classification and jurisdiction; this page does the arithmetic for the inputs given."}}, {"@type": "Question", "name": "What is PTO worth, and what does it do to the effective rate?", "acceptedAnswer": {"@type": "Answer", "text": "PTO hours \u00d7 straight-time rate: 15 days at 8 hours and $25 is $3,000 of paid time. Paid PTO leaves annual gross unchanged but reduces hours actually worked, raising gross per hour actually worked from $25.60 (counting overtime hours) to $27.08 at the defaults. Unpaid PTO instead subtracts its value from annual gross."}}, {"@type": "Question", "name": "Are these figures before or after tax?", "acceptedAnswer": {"@type": "Answer", "text": "Before. Everything on this page is gross pay: income tax, Social Security and Medicare, state tax, insurance premiums and retirement contributions are not subtracted, and no tax rate is assumed. The Paycheck Calculator linked above estimates take-home pay from gross."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Salary Calculator", "url": "https://tools.starseateam.com/finance/hourly-to-salary-calculator.html", "description": "Convert between hourly wage and yearly, monthly, semimonthly, biweekly and weekly salary, with overtime, paid or unpaid PTO, effective pay per hour worked and reference tables. Gross pay, before taxes.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 
 </head>
 <body>
 <header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
 <nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
 <main>
-<p class="crumb"><a href="/">Home</a> › <a href="/category/finance.html">Money</a> › Hourly to Salary Calculator</p>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/finance.html">Money</a> › Salary Calculator</p>
 <div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><div><span class="tag">Money</span>
-<h1>Hourly to Salary Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#10b981,#059669)"></div>
+<h1>Salary Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#10b981,#059669)"></div>
 
-<p class="body">Type an hourly wage and see what it pays per year, month, biweekly paycheck and week — before taxes.</p>
+<p class="body">Hourly wage to yearly salary — or yearly, monthly, biweekly or weekly pay back to an hourly rate — with overtime and PTO folded in. All figures are gross pay before taxes and deductions.</p>
 <section class="card"><div class="grid">
-<div><label>Hourly wage ($)</label><input id="wage" type="number" value="20" min="0" step="0.25"></div>
-<div><label>Hours per week</label><input id="hours" type="number" value="40" min="0" max="168"></div>
-<div><label>Weeks per year</label><input id="weeks" type="number" value="52" min="0" max="52"></div>
+<div><label>Start from</label><select id="mode">
+<option value="hourly">Hourly wage</option><option value="annual">Annual salary</option>
+<option value="monthly">Monthly salary</option><option value="semimonthly">Semimonthly pay (24/yr)</option>
+<option value="biweekly">Biweekly pay (26/yr)</option><option value="weekly">Weekly pay</option></select></div>
+<div><label>Amount ($)</label><input id="amount" type="number" value="25" min="0" step="any"></div>
+<div><label>Scheduled hours per week</label><input id="hpw" type="number" value="40" min="0" max="168" step="any"></div>
+<div><label>Workdays per week</label><input id="days" type="number" value="5" min="1" max="7" step="any"></div>
+<div><label>Weeks per year (including PTO weeks)</label><input id="weeks" type="number" value="52" min="0" max="52" step="any"></div>
+<div><label>Overtime hours per week</label><input id="ot" type="number" value="2" min="0" max="80" step="any"></div>
+<div><label>Overtime multiplier (1.5 = time-and-a-half)</label><input id="otmult" type="number" value="1.5" min="1" step="0.25"></div>
+<div><label>PTO / vacation days per year</label><input id="pto" type="number" value="15" min="0" max="260" step="any"></div>
+<div><label>PTO is</label><select id="ptotype"><option value="paid">Paid</option><option value="unpaid">Unpaid</option></select></div>
 </div><div class="stats">
-<div class="stat"><b id="yearly">$0</b><span>per year</span></div>
-<div class="stat"><b id="monthly">$0</b><span>per month</span></div>
-<div class="stat"><b id="biweekly">$0</b><span>biweekly paycheck</span></div>
-<div class="stat"><b id="weekly">$0</b><span>per week</span></div>
-<div class="stat"><b id="daily">$0</b><span>per day (8h)</span></div>
-</div><div id="table"></div></section>
-
+<div class="stat"><b id="hourly">—</b><span>hourly rate (straight-time)</span></div>
+<div class="stat"><b id="annual">—</b><span>gross per year</span></div>
+<div class="stat"><b id="monthly">—</b><span>gross per month (÷12)</span></div>
+<div class="stat"><b id="biweekly">—</b><span>gross biweekly (÷26)</span></div>
+<div class="stat"><b id="weekly">—</b><span>gross per working week</span></div>
+<div class="stat"><b id="daily">—</b><span>gross per workday</span></div>
+<div class="stat"><b id="otpay">—</b><span>overtime pay per year</span></div>
+<div class="stat"><b id="ptoval">—</b><span>PTO value at straight-time rate</span></div>
+<div class="stat"><b id="eff">—</b><span>gross per hour actually worked</span></div>
+</div>
+<h3 style="margin-top:18px">Annual gross at other hourly wages (same schedule, overtime and PTO settings)</h3>
+<div id="chart"></div>
+<h3 style="margin-top:18px">Pay-period conversion</h3>
+<div id="periods"></div>
+<h3 style="margin-top:18px">Hourly wage reference table (same schedule settings)</h3>
+<div id="wageref"></div>
+<h3 style="margin-top:18px">Overtime scenarios at your hourly rate</h3>
+<div id="ottable"></div>
+<h3 style="margin-top:18px">Paid PTO scenarios at your hourly rate</h3>
+<div id="ptotable"></div>
+</section>
+<div class='note'>Gross pay only, before taxes and deductions. Estimates from the inputs shown; overtime eligibility and PTO terms depend on employer policy and applicable law.</div>
 <h2 class="sec">How it works</h2>
-<p class='body'>Yearly pay = hourly wage × hours per week × weeks per year. A full-time year is usually 2,080 hours (40 hours × 52 weeks), so a quick estimate is wage × 2,080 — or simply double the wage and add three zeros: $20/hour ≈ $40,000 a year (exactly $41,600).</p><p class='body'>These are gross figures before taxes, insurance and retirement contributions. Your take-home pay will be lower depending on your state and deductions.</p>
-<div class="faq"><h2 class="sec">FAQ</h2><h3>How much is $20 an hour yearly?</h3><p class='body'>At 40 hours a week for 52 weeks, $20 an hour is $41,600 a year before taxes, about $3,467 a month or $1,600 per biweekly paycheck.</p><h3>How many work hours are in a year?</h3><p class='body'>Full-time work is typically 2,080 hours a year: 40 hours a week × 52 weeks. With two weeks of unpaid time off it is 2,000 hours.</p><h3>Does this include overtime?</h3><p class='body'>No. This calculator assumes straight-time pay. Use the overtime pay calculator for time-and-a-half earnings.</p></div>
+<p class='body'>Method: scheduled straight-time hours = hours per week × weeks per year (40 × 52 = 2,080 for a standard full-time year). Annual gross = hourly rate × (scheduled hours + overtime multiplier × overtime hours − unpaid PTO hours). Paid PTO does not change annual gross; it changes hours actually worked, which is scheduled + overtime − PTO hours, and gross per hour actually worked = annual gross ÷ that figure. Starting from an annual, monthly, semimonthly, biweekly or weekly amount reverses the same equation: the amount is annualized (×1, ×12, ×24, ×26, or ×weeks entered) and divided by the bracketed hours term to solve for the straight-time hourly rate, so overtime and unpaid PTO settings affect the solved rate. Weeks per year is taken to include PTO weeks, and a PTO day is one scheduled day (hours per week ÷ workdays per week).</p><p class='body'>Worked check with the defaults ($25/hour, 40 hours/week, 52 weeks, 2 overtime hours/week at ×1.5, 15 paid PTO days): straight-time pay = $25 × 2,080 = $52,000; overtime pay = $25 × 1.5 × 104 hours = $3,900; annual gross = $55,900, which is $4,658 per month, $2,329 semimonthly, $2,150 biweekly, $1,075 per working week and $215 per workday. The 15 PTO days are 120 hours worth $3,000 at the straight-time rate; hours actually worked = 2,080 + 104 − 120 = 2,064, so gross per hour actually worked = $55,900 ÷ 2,064 = $27.08. Every figure is gross pay before income tax, payroll tax, insurance and retirement deductions; for take-home arithmetic see the <a href='paycheck-calculator.html'>Paycheck Calculator</a>, and for the single-direction conversion the <a href='salary-to-hourly-calculator.html'>Salary to Hourly Calculator</a>. Overtime eligibility and required multipliers are set by law and employer policy; the multiplier here is an input, not a determination.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How much is $25 an hour per year?</h3><p class='body'>At 40 hours a week for 52 weeks with no overtime, $25 × 2,080 hours = $52,000 a year before taxes. With the page defaults (2 overtime hours a week at time-and-a-half) it is $55,900; set overtime to 0 for the straight-time figure.</p><h3>How do I convert a salary to an hourly rate?</h3><p class='body'>Divide annual gross by paid hours: a $55,900 salary over 2,080 scheduled hours with no overtime is $26.88/hour. If part of that salary is overtime premium, the straight-time rate is lower — select Annual salary above and the equation solves for it with your overtime settings.</p><h3>Why is biweekly pay not half of monthly pay?</h3><p class='body'>There are 26 biweekly periods but 12 months in a year. Annual ÷ 26 against annual ÷ 12: at $55,900 that is $2,150 biweekly against $4,658 monthly, and two biweekly checks ($4,300) fall short of one monthly amount, with two months a year containing three biweekly checks.</p><h3>How is overtime pay calculated here?</h3><p class='body'>Overtime hours × hourly rate × the multiplier you enter. The defaults: 2 hours/week × 52 weeks × $25 × 1.5 = $3,900 a year. Whether overtime is owed, and at what multiplier, depends on job classification and jurisdiction; this page does the arithmetic for the inputs given.</p><h3>What is PTO worth, and what does it do to the effective rate?</h3><p class='body'>PTO hours × straight-time rate: 15 days at 8 hours and $25 is $3,000 of paid time. Paid PTO leaves annual gross unchanged but reduces hours actually worked, raising gross per hour actually worked from $25.60 (counting overtime hours) to $27.08 at the defaults. Unpaid PTO instead subtracts its value from annual gross.</p><h3>Are these figures before or after tax?</h3><p class='body'>Before. Everything on this page is gross pay: income tax, Social Security and Medicare, state tax, insurance premiums and retirement contributions are not subtracted, and no tax rate is assumed. The Paycheck Calculator linked above estimates take-home pay from gross.</p></div>
 <h2 class="sec">Related tools</h2>
-<div class="tools"><a class='tool' href='/finance/salary-to-hourly-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Salary to Hourly Calculator</b><p>Convert a yearly salary to an hourly wage, monthly and biweekly pay. Free and instant.</p><span class='open'>Open tool →</span></a><a class='tool' href='/finance/mortgage-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Mortgage Calculator</b><p>Estimate your monthly mortgage payment with principal, interest, property tax, insurance, PMI and HOA. See total interest and amortization.</p><span class='open'>Open tool →</span></a><a class='tool' href='/finance/loan-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Loan Calculator</b><p>Calculate monthly payments and total interest for auto, personal and student loans. Free and instant.</p><span class='open'>Open tool →</span></a></div>
+<div class="tools"><a class='tool' href='/finance/salary-to-hourly-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Salary to Hourly Calculator</b><p>Convert a yearly salary to an hourly wage, monthly and biweekly pay. Free and instant.</p><span class='open'>Open tool →</span></a><a class='tool' href='/finance/overtime-pay-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Overtime Pay Calculator</b><p>Calculate overtime pay at time-and-a-half or double time, plus your full weekly paycheck.</p><span class='open'>Open tool →</span></a><a class='tool' href='/finance/paycheck-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Paycheck Calculator</b><p>Estimate take-home pay from salary: federal income tax, Social Security, Medicare and optional state tax. 2025 figures.</p><span class='open'>Open tool →</span></a></div>
 </main>
 <footer><div class="cols">
 <div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
@@ -52,11 +76,51 @@
 <div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
 </footer>
 <script src="/assets/app.js"></script>
-<script>function calc(){const w=num('wage'),h=num('hours'),wk=num('weeks');
-const yr=w*h*wk;$('yearly').textContent=fmt$(yr);$('monthly').textContent=fmt$(yr/12);
-$('biweekly').textContent=fmt$(yr/26);$('weekly').textContent=fmt$(w*h);$('daily').textContent=fmt$(w*8);
-let rows=[10,12,15,16,17,18,19,20,22,25,30,35,40,50].map(x=>'<tr><td>$'+x+'/hour</td><td>'+fmt$(x*h*wk)+'</td><td>'+fmt$(x*h*wk/12)+'</td></tr>').join('');
-$('table').innerHTML='<table><tr><th>Hourly wage</th><th>Yearly ('+h+'h/wk)</th><th>Monthly</th></tr>'+rows+'</table>';}
+<script>function calc(){const hpw=num('hpw'),days=Math.max(num('days'),1),weeks=num('weeks');
+const ot=num('ot'),mult=num('otmult'),pto=num('pto'),paid=$('ptotype').value==='paid';
+const S=hpw*weeks,O=ot*weeks,P=pto*(hpw/days);
+const denom=S+mult*O-(paid?0:P);
+const mode=$('mode').value,amt=num('amount');
+let H,G;
+if(mode==='hourly'){H=amt;G=H*denom;}
+else{const per={annual:1,monthly:12,semimonthly:24,biweekly:26,weekly:weeks}[mode];
+G=amt*per;H=denom>0?G/denom:0;}
+const otpay=H*mult*O,ptoval=H*P,worked=S+O-P;
+$('hourly').textContent=fmt$2(H);
+$('annual').textContent=fmt$(G);
+$('monthly').textContent=fmt$(G/12);
+$('biweekly').textContent=fmt$(G/26);
+$('weekly').textContent=fmt$(weeks?G/weeks:0);
+$('daily').textContent=fmt$(weeks?G/weeks/days:0);
+$('otpay').textContent=fmt$(otpay);
+$('ptoval').textContent=fmt$(ptoval)+(paid?' (paid)':' (deducted)');
+$('eff').textContent=worked>0?fmt$2(G/worked):'—';
+const wages=[15,20,25,30,35,40,50],vals=wages.map(w=>w*denom),max=Math.max(...vals,1);
+let svg='<svg viewBox="0 0 860 250" style="width:100%;max-width:860px" role="img" aria-label="Annual gross by hourly wage chart">';
+wages.forEach((w,i)=>{const h=170*vals[i]/max,x=40+i*118;
+svg+='<rect x="'+x+'" y="'+(200-h)+'" width="84" height="'+h+'" rx="6" fill="'+(Math.abs(w-H)<0.01?'#059669':'#6ee7b7')+'"/>'
++'<text x="'+(x+42)+'" y="'+(192-h)+'" font-size="14" font-weight="700" text-anchor="middle" fill="#1e293b">'+fmt$(vals[i])+'</text>'
++'<text x="'+(x+42)+'" y="222" font-size="14" text-anchor="middle" fill="#475569">$'+w+'/hr</text>';});
+svg+='</svg><p class="body">Your hourly rate is '+fmt$2(H)+' and your annual gross at the current settings is '+fmt$(G)+'. Bars use the same hours, overtime and PTO settings; a darker bar marks an exact match with your rate.</p>';
+$('chart').innerHTML=svg;
+$('periods').innerHTML='<table><tr><th>Pay period</th><th>Periods per year</th><th>Gross per period</th><th>Arithmetic</th></tr>'
++[['Annual',1,G,'—'],['Monthly',12,G/12,'annual ÷ 12'],['Semimonthly',24,G/24,'annual ÷ 24'],
+['Biweekly',26,G/26,'annual ÷ 26'],['Weekly (working weeks)',weeks,weeks?G/weeks:0,'annual ÷ weeks entered'],
+['Daily (workdays)',weeks*days,weeks?G/weeks/days:0,'weekly ÷ workdays per week']]
+.map(r=>'<tr><td>'+r[0]+'</td><td>'+fmtN(r[1])+'</td><td>'+fmt$2(r[2])+'</td><td>'+r[3]+'</td></tr>').join('')
++'</table><p class="body">Monthly, semimonthly and biweekly amounts divide the annual gross by 12, 24 and 26 calendar periods; weekly and daily amounts divide by the weeks and workdays entered. That is why biweekly pay is not simply half of monthly pay: 26 biweekly periods against 12 months.</p>';
+$('wageref').innerHTML='<table><tr><th>Hourly wage</th><th>Annual gross</th><th>Monthly</th><th>Biweekly</th></tr>'
++[12,15,18,20,22,25,30,35,40,50,60,75,100].map(w=>'<tr><td>'+fmt$2(w)+'</td><td>'+fmt$(w*denom)
++'</td><td>'+fmt$(w*denom/12)+'</td><td>'+fmt$(w*denom/26)+'</td></tr>').join('')+'</table>';
+$('ottable').innerHTML='<table><tr><th>Overtime hours/week</th><th>Overtime pay/year</th><th>Total annual gross</th></tr>'
++[0,2,5,10].map(o=>'<tr><td>'+o+'</td><td>'+fmt$(H*mult*o*weeks)+'</td><td>'
++fmt$(H*(S+mult*o*weeks-(paid?0:P)))+'</td></tr>').join('')
++'</table><p class="body">At '+fmt$2(H)+'/hour and a ×'+mult+' overtime multiplier. The straight-time rate is held fixed; starting from an annual salary instead would solve for a different rate.</p>';
+$('ptotable').innerHTML='<table><tr><th>Paid PTO days/year</th><th>PTO hours</th><th>PTO pay value</th><th>Gross per hour actually worked</th></tr>'
++[0,5,10,15,20,25].map(d=>{const ph=d*(hpw/days),wk=S+O-ph;
+return '<tr><td>'+d+'</td><td>'+fmtN(ph)+'</td><td>'+fmt$(H*ph)+'</td><td>'
++(wk>0?fmt$2(H*(S+mult*O)/wk):'—')+'</td></tr>';}).join('')
++'</table><p class="body">Paid-PTO scenarios: annual gross stays at the straight-time-plus-overtime total while hours actually worked fall, so gross per hour actually worked rises. PTO hours use your scheduled day length ('+fmtN(hpw/days,1)+' hours).</p>';}
 onInput(calc);</script>
 </body>
 </html>

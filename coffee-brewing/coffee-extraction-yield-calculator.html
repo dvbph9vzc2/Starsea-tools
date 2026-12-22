@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coffee Extraction Yield Calculator — TDS &amp; Extraction Percentage | Tools2Live</title>
+<meta name="description" content="Calculate coffee extraction yield from dose, beverage mass and TDS reading, plus the TDS a target extraction implies.">
+<link rel="canonical" href="https://tools.starseateam.com/coffee-brewing/coffee-extraction-yield-calculator.html">
+<meta property="og:title" content="Coffee Extraction Yield Calculator — TDS &amp; Extraction Percentage">
+<meta property="og:description" content="Calculate coffee extraction yield from dose, beverage mass and TDS reading, plus the TDS a target extraction implies.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/coffee-brewing/coffee-extraction-yield-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What extraction is 20 g dose, 320 g beverage at 1.35% TDS?", "acceptedAnswer": {"@type": "Answer", "text": "Dissolved solids = 320 \u00d7 1.35% = 4.32 g; extraction yield = 4.32 \u00f7 20 = 21.6%. The brew ratio is 1 : 17 (340 g water)."}}, {"@type": "Question", "name": "What TDS gives 20% extraction in that setup?", "acceptedAnswer": {"@type": "Answer", "text": "20 \u00d7 20% \u00f7 320 = 1.25% TDS."}}, {"@type": "Question", "name": "Why is beverage mass less than brew water?", "acceptedAnswer": {"@type": "Answer", "text": "Grounds retain roughly their own mass or more in liquid, so part of the brew water never reaches the cup."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Coffee Extraction Yield Calculator", "url": "https://tools.starseateam.com/coffee-brewing/coffee-extraction-yield-calculator.html", "description": "Calculate coffee extraction yield from dose, beverage mass and TDS reading, plus the TDS a target extraction implies.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/coffee-brewing.html">Coffee & Home Brewing</a> › Coffee Extraction Yield Calculator</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#92400e,#78350f)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9z"/><path d="M16 10h2a3 3 0 0 1 0 6h-2M8 3c0 1.5-1 2-1 3.5M12 3c0 1.5-1 2-1 3.5"/></svg></span><div><span class="tag">Coffee & Home Brewing</span>
+<h1>Coffee Extraction Yield Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#92400e,#78350f)"></div>
+
+<p class="body">Extraction yield from a refractometer TDS reading, dose and beverage mass.</p>
+<section class="card"><div class="grid"><div><label>Coffee dose (g)</label><input id="dose" type="number" value="20" min="0" step="any"></div><div><label>Brew water (g)</label><input id="water" type="number" value="340" min="0" step="any"></div><div><label>Beverage mass (g)</label><input id="bev" type="number" value="320" min="0" step="any"></div><div><label>TDS reading (%)</label><input id="tds" type="number" value="1.35" min="0" step="any"></div><div><label>Target extraction to check (%)</label><input id="targetey" type="number" value="20" min="0" step="any"></div></div><div class="stats"><div class="stat"><b id="ey">—</b><span>extraction yield</span></div><div class="stat"><b id="solids">—</b><span>dissolved solids in cup</span></div><div class="stat"><b id="ratio">—</b><span>brew ratio (dose : water)</span></div><div class="stat"><b id="tdsneed">—</b><span>TDS needed for target extraction</span></div></div></section>
+<div class='note'>TDS readings depend on refractometer calibration and sample temperature; extraction yield inherits that uncertainty.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: dissolved solids = beverage mass × TDS%; extraction yield = dissolved solids ÷ dose × 100. This is the standard refractometer calculation: TDS is the concentration in the cup, extraction yield is the share of the original dose that dissolved. Beverage mass is what reached the cup or server, which is less than brew water because the grounds retain liquid — enter both as weighed. The target field inverts the formula (TDS = dose × target% ÷ beverage mass) for any target you enter; reference ranges published by coffee organizations are not applied here as a verdict on a brew. Related: <a href='espresso-yield-ratio-calculator.html'>Espresso Yield Ratio Calculator</a> and <a href='cold-brew-ratio-calculator.html'>Cold Brew Ratio Calculator</a>.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What extraction is 20 g dose, 320 g beverage at 1.35% TDS?</h3><p class='body'>Dissolved solids = 320 × 1.35% = 4.32 g; extraction yield = 4.32 ÷ 20 = 21.6%. The brew ratio is 1 : 17 (340 g water).</p><h3>What TDS gives 20% extraction in that setup?</h3><p class='body'>20 × 20% ÷ 320 = 1.25% TDS.</p><h3>Why is beverage mass less than brew water?</h3><p class='body'>Grounds retain roughly their own mass or more in liquid, so part of the brew water never reaches the cup.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/coffee-brewing/espresso-yield-ratio-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#92400e,#78350f)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9z"/><path d="M16 10h2a3 3 0 0 1 0 6h-2M8 3c0 1.5-1 2-1 3.5M12 3c0 1.5-1 2-1 3.5"/></svg></span><span class='tag'>Coffee & Home Brewing</span><br><b>Espresso Yield Ratio Calculator</b><p>Calculate espresso brew ratio from dose and beverage yield, average flow rate from shot time, and the yield a target ratio implies.</p><span class='open'>Open tool →</span></a><a class='tool' href='/coffee-brewing/cold-brew-ratio-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#92400e,#78350f)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9z"/><path d="M16 10h2a3 3 0 0 1 0 6h-2M8 3c0 1.5-1 2-1 3.5M12 3c0 1.5-1 2-1 3.5"/></svg></span><span class='tag'>Coffee & Home Brewing</span><br><b>Cold Brew Ratio Calculator</b><p>Calculate cold brew concentrate strength, dilution, coffee per serving and whole servings from coffee, water and serving size.</p><span class='open'>Open tool →</span></a><a class='tool' href='/coffee-brewing/coffee-grind-size-water-temperature-converter.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#92400e,#78350f)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9z"/><path d="M16 10h2a3 3 0 0 1 0 6h-2M8 3c0 1.5-1 2-1 3.5M12 3c0 1.5-1 2-1 3.5"/></svg></span><span class='tag'>Coffee & Home Brewing</span><br><b>Coffee Grind Size &amp; Water Temperature Converter</b><p>Convert coffee grind size between microns, millimeters and approximate mesh, and water temperature between Celsius and Fahrenheit with boiling point at altitude.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const d=num('dose'),bev=num('bev'),tds=num('tds');
+const solids=bev*tds/100;
+$('solids').textContent=fmtN(solids,2)+' g';
+$('ey').textContent=fmtN(d>0?solids/d*100:0,1)+'%';
+$('ratio').textContent='1 : '+fmtN(d>0?num('water')/d:0,1);
+$('tdsneed').textContent=fmtN(bev>0?d*num('targetey')/100/bev*100:0,2)+'%';}
+onInput(calc);</script>
+</body>
+</html>

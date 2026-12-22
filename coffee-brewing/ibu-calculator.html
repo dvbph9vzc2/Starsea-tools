@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IBU Calculator — Hop Bitterness by the Tinseth Formula | Tools2Live</title>
+<meta name="description" content="Calculate IBU from hop weight, alpha acid percentage, boil time, wort volume and wort gravity using the Tinseth utilization model.">
+<link rel="canonical" href="https://tools.starseateam.com/coffee-brewing/ibu-calculator.html">
+<meta property="og:title" content="IBU Calculator — Hop Bitterness by the Tinseth Formula">
+<meta property="og:description" content="Calculate IBU from hop weight, alpha acid percentage, boil time, wort volume and wort gravity using the Tinseth utilization model.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/coffee-brewing/ibu-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What IBU do 30 g of 5% alpha hops give at 60 minutes in 20 L of 1.050 wort?", "acceptedAnswer": {"@type": "Answer", "text": "Utilization is about 23.1%, so IBU = 30,000 mg \u00d7 5% \u00d7 0.231 \u00f7 20 \u2248 17.3 IBU."}}, {"@type": "Question", "name": "How do late additions change the result?", "acceptedAnswer": {"@type": "Answer", "text": "Shorter boil time lowers utilization in the formula, so the same hops contribute fewer IBU; enter each addition separately and sum."}}, {"@type": "Question", "name": "Why do different calculators disagree?", "acceptedAnswer": {"@type": "Answer", "text": "They use different utilization models. Consistency within one model is what makes recipe comparisons meaningful."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "IBU Calculator", "url": "https://tools.starseateam.com/coffee-brewing/ibu-calculator.html", "description": "Calculate IBU from hop weight, alpha acid percentage, boil time, wort volume and wort gravity using the Tinseth utilization model.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/coffee-brewing.html">Coffee & Home Brewing</a> › IBU Calculator</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#92400e,#78350f)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9z"/><path d="M16 10h2a3 3 0 0 1 0 6h-2M8 3c0 1.5-1 2-1 3.5M12 3c0 1.5-1 2-1 3.5"/></svg></span><div><span class="tag">Coffee & Home Brewing</span>
+<h1>IBU Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#92400e,#78350f)"></div>
+
+<p class="body">Bitterness units from a hop addition, by the Tinseth utilization model.</p>
+<section class="card"><div class="grid"><div><label>Hop weight (g)</label><input id="grams" type="number" value="30" min="0" step="any"></div><div><label>Alpha acid (%)</label><input id="alpha" type="number" value="5" min="0" step="any"></div><div><label>Boil time for this addition (minutes)</label><input id="boil" type="number" value="60" min="0" step="any"></div><div><label>Wort volume into fermenter (liters)</label><input id="volume" type="number" value="20" min="0" step="any"></div><div><label>Wort gravity (SG)</label><input id="gravity" type="number" value="1.05" min="0" step="0.001"></div></div><div class="stats"><div class="stat"><b id="ibu">—</b><span>IBU from this addition</span></div><div class="stat"><b id="util">—</b><span>utilization (Tinseth)</span></div><div class="stat"><b id="alpha_mg">—</b><span>alpha acid added</span></div><div class="stat"><b id="perg">—</b><span>IBU per gram of hops</span></div></div></section>
+<div class='note'>Tinseth model estimate; laboratory IBU and other utilization models differ.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: Tinseth utilization = 1.65 × 0.000125^(SG−1) × (1 − e^(−0.04 × boil minutes)) ÷ 4.15, and IBU = hop grams × 1,000 × alpha% × utilization ÷ wort liters. IBU is milligrams of isomerized alpha acid per liter. For several additions, run the calculator per addition with its own boil time and add the IBU figures. The Tinseth model is one of several published utilization models (Rager and Garetz are others) and they differ by several IBU on the same recipe; measured laboratory IBU also varies with process losses, so treat the result as a model estimate for comparing recipes on a consistent basis. Alpha acid percentage is taken from the hop package as entered. Related: <a href='beer-abv-calculator.html'>Beer ABV Calculator</a> and <a href='specific-gravity-plato-brix-converter.html'>Specific Gravity Converter</a>.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What IBU do 30 g of 5% alpha hops give at 60 minutes in 20 L of 1.050 wort?</h3><p class='body'>Utilization is about 23.1%, so IBU = 30,000 mg × 5% × 0.231 ÷ 20 ≈ 17.3 IBU.</p><h3>How do late additions change the result?</h3><p class='body'>Shorter boil time lowers utilization in the formula, so the same hops contribute fewer IBU; enter each addition separately and sum.</p><h3>Why do different calculators disagree?</h3><p class='body'>They use different utilization models. Consistency within one model is what makes recipe comparisons meaningful.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/coffee-brewing/espresso-yield-ratio-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#92400e,#78350f)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9z"/><path d="M16 10h2a3 3 0 0 1 0 6h-2M8 3c0 1.5-1 2-1 3.5M12 3c0 1.5-1 2-1 3.5"/></svg></span><span class='tag'>Coffee & Home Brewing</span><br><b>Espresso Yield Ratio Calculator</b><p>Calculate espresso brew ratio from dose and beverage yield, average flow rate from shot time, and the yield a target ratio implies.</p><span class='open'>Open tool →</span></a><a class='tool' href='/coffee-brewing/coffee-extraction-yield-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#92400e,#78350f)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9z"/><path d="M16 10h2a3 3 0 0 1 0 6h-2M8 3c0 1.5-1 2-1 3.5M12 3c0 1.5-1 2-1 3.5"/></svg></span><span class='tag'>Coffee & Home Brewing</span><br><b>Coffee Extraction Yield Calculator</b><p>Calculate coffee extraction yield from dose, beverage mass and TDS reading, plus the TDS a target extraction implies.</p><span class='open'>Open tool →</span></a><a class='tool' href='/coffee-brewing/cold-brew-ratio-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#92400e,#78350f)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9z"/><path d="M16 10h2a3 3 0 0 1 0 6h-2M8 3c0 1.5-1 2-1 3.5M12 3c0 1.5-1 2-1 3.5"/></svg></span><span class='tag'>Coffee & Home Brewing</span><br><b>Cold Brew Ratio Calculator</b><p>Calculate cold brew concentrate strength, dilution, coffee per serving and whole servings from coffee, water and serving size.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const sg=num('gravity'),t=num('boil');
+const util=1.65*Math.pow(0.000125,sg-1)*(1-Math.exp(-0.04*t))/4.15;
+const mg=num('grams')*1000*num('alpha')/100;
+const ibu=num('volume')>0?mg*util/num('volume'):0;
+$('ibu').textContent=fmtN(ibu,1)+' IBU';
+$('util').textContent=fmtN(util*100,1)+'%';
+$('alpha_mg').textContent=fmtN(mg,0)+' mg';
+$('perg').textContent=fmtN(num('grams')>0?ibu/num('grams'):0,2);}
+onInput(calc);</script>
+</body>
+</html>

@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Discount Calculator — Sale Price &amp; How Much You Save | Tools2Live</title>
-<meta name="description" content="Calculate sale prices with stacked discounts and sales tax. See exactly what you pay and save.">
+<title>Discount Calculator — Sale Price, Stacked Discounts, Tax &amp; Savings | Tools2Live</title>
+<meta name="description" content="Calculate a sale price from an original price and percent off, including a second stacked discount and sales tax, with a savings table across discount levels and reverse calculations for the original price or the percent off.">
 <link rel="canonical" href="https://tools.starseateam.com/finance/discount-calculator.html">
-<meta property="og:title" content="Discount Calculator — Sale Price &amp; How Much You Save">
-<meta property="og:description" content="Calculate sale prices with stacked discounts and sales tax. See exactly what you pay and save.">
+<meta property="og:title" content="Discount Calculator — Sale Price, Stacked Discounts, Tax &amp; Savings">
+<meta property="og:description" content="Calculate a sale price from an original price and percent off, including a second stacked discount and sales tax, with a savings table across discount levels and reverse calculations for the original price or the percent off.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tools.starseateam.com/finance/discount-calculator.html">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is 50% off plus 20% off equal to 70% off?", "acceptedAnswer": {"@type": "Answer", "text": "No. You pay 0.5 \u00d7 0.8 = 40% of the price, so the effective discount is 60%."}}, {"@type": "Question", "name": "How do I find the original price from a sale price?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the sale price by (1 \u2212 discount). A $90 item at 25% off was originally $120."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Discount Calculator", "url": "https://tools.starseateam.com/finance/discount-calculator.html", "description": "Calculate sale prices with stacked discounts and sales tax. See exactly what you pay and save.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is 25% off plus an extra 10% off equal to 35% off?", "acceptedAnswer": {"@type": "Answer", "text": "No. The second discount applies to the reduced price: $120.00 \u00d7 0.75 = $90.00, then $90.00 \u00d7 0.90 = $81.00. That is 67.5% of the original price remaining, an effective discount of 32.5%. The comparison table above shows the added-percents figure alongside the stacked result."}}, {"@type": "Question", "name": "How do I find the original price from a sale price?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the sale price by the fraction that remains: original = sale \u00f7 (1 \u2212 discount \u00f7 100). An $81.00 sale price at 32.5% off gives $81.00 \u00f7 0.675 = $120.00. The reverse section above does this; at a 100% discount the original price cannot be recovered and shows as \u2014."}}, {"@type": "Question", "name": "How do I work out the percent off from two prices?", "acceptedAnswer": {"@type": "Answer", "text": "Percent off = (1 \u2212 sale price \u00f7 original price) \u00d7 100. From $120.00 to $81.00: (1 \u2212 0.675) \u00d7 100 = 32.50% off, and the sale price is 67.50% of the original. Both figures are shown in the second reverse section."}}, {"@type": "Question", "name": "Is sales tax figured on the discounted price or the original price?", "acceptedAnswer": {"@type": "Answer", "text": "On this page, on the discounted price: $81.00 \u00d7 8.5% = $6.89 of tax at the defaults. Actual treatment depends on the jurisdiction and on whether the discount is a store discount or a manufacturer coupon, so the basis is stated here and the rate is left as an input."}}, {"@type": "Question", "name": "Does the amount saved include tax?", "acceptedAnswer": {"@type": "Answer", "text": "No. Amount saved is original price minus sale price before tax \u2014 $39.00 at the defaults. Because tax here is a percent of the discounted price, the tax amount also falls (from $10.20 on $120.00 to $6.89 on $81.00 at 8.5%), but that tax difference is reported through the tax and final-price figures, not inside the savings figure."}}, {"@type": "Question", "name": "What happens at a 100% discount?", "acceptedAnswer": {"@type": "Answer", "text": "The sale price, tax amount and final price are all $0.00 and the effective discount is 100.00%. In the reverse section, a 100% discount makes the original price unrecoverable from a $0.00 sale price, so that result displays as \u2014 instead of a number."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Discount Calculator", "url": "https://tools.starseateam.com/finance/discount-calculator.html", "description": "Calculate a sale price from an original price and percent off, including a second stacked discount and sales tax, with a savings table across discount levels and reverse calculations for the original price or the percent off.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 
 </head>
 <body>
@@ -23,23 +23,46 @@
 <div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><div><span class="tag">Money</span>
 <h1>Discount Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#10b981,#059669)"></div>
 
-<p class="body">See the real final price after discounts — including the sneaky second discount and tax.</p>
+<p class="body">Original price and percent off in; sale price, amount saved and final price with tax out — including a second discount stacked on the first, a table across discount levels, and the two reverse questions (original price from a sale price, percent off from two prices).</p>
 <section class="card"><div class="grid">
-<div><label>Original price ($)</label><input id="price" type="number" value="120" min="0"></div>
-<div><label>Discount (%)</label><input id="off" type="number" value="25" min="0" max="100"></div>
-<div><label>Extra discount (%) <small>e.g. coupon on top</small></label><input id="off2" type="number" value="0" min="0" max="100"></div>
-<div><label>Sales tax (%)</label><input id="tax" type="number" value="0" min="0"></div>
+<div><label>Original price ($)</label><input id="price" type="number" value="120" min="0" step="any"></div>
+<div><label>Discount (%)</label><input id="off" type="number" value="25" min="0" max="100" step="any"></div>
+<div><label>Extra discount on the reduced price (%)</label><input id="off2" type="number" value="10" min="0" max="100" step="any"></div>
+<div><label>Sales tax on the discounted price (%)</label><input id="tax" type="number" value="8.5" min="0" step="any"></div>
 </div><div class="stats">
-<div class="stat"><b id="final">$0</b><span>you pay</span></div>
-<div class="stat"><b id="save">$0</b><span>you save</span></div>
-<div class="stat"><b id="eff">0%</b><span>effective discount</span></div>
-</div></section>
-
+<div class="stat"><b id="after1">—</b><span>after the first discount</span></div>
+<div class="stat"><b id="after2">—</b><span>sale price after both discounts</span></div>
+<div class="stat"><b id="save">—</b><span>amount saved vs original price</span></div>
+<div class="stat"><b id="eff">—</b><span>effective combined discount</span></div>
+<div class="stat"><b id="taxamt">—</b><span>sales tax amount</span></div>
+<div class="stat"><b id="final">—</b><span>final price with tax</span></div>
+</div>
+<h3 style="margin-top:18px">Final price at each single-discount level (same original price and tax rate)</h3>
+<div id="chart"></div>
+<h3 style="margin-top:18px">Savings table by discount level (single discount, before the extra discount)</h3>
+<div id="savetable"></div>
+<h3 style="margin-top:18px">How the two discounts combine</h3>
+<div id="stack"></div>
+<h3 style="margin-top:18px">Reverse: original price from a sale price</h3><div class="grid">
+<div><label>Sale price before tax ($)</label><input id="revsale" type="number" value="81" min="0" step="any"></div>
+<div><label>Discount that was applied (%)</label><input id="revoff" type="number" value="32.5" min="0" max="100" step="any"></div></div>
+<div class="stats">
+<div class="stat"><b id="revorig">—</b><span>original price</span></div>
+<div class="stat"><b id="revsave">—</b><span>amount that was saved</span></div></div>
+<h3 style="margin-top:18px">Reverse: percent off from two prices</h3><div class="grid">
+<div><label>Original price ($)</label><input id="orig2" type="number" value="120" min="0" step="any"></div>
+<div><label>Sale price before tax ($)</label><input id="sale2" type="number" value="81" min="0" step="any"></div></div>
+<div class="stats">
+<div class="stat"><b id="pctoff">—</b><span>percent off</span></div>
+<div class="stat"><b id="pctsave">—</b><span>amount saved</span></div>
+<div class="stat"><b id="pctpay">—</b><span>sale price as a percent of original</span></div></div>
+</section>
+<div class='note'>Amounts only, from the inputs shown. Tax is figured on the discounted price at the rate entered; actual tax treatment varies by jurisdiction and discount type.</div>
 <h2 class="sec">How it works</h2>
-<p class='body'>Stacked discounts multiply, they don't add: 25% off plus an extra 10% off is not 35% off — it's 1 − (0.75 × 0.90) = 32.5% off. Stores count on shoppers adding them up.</p>
-<div class="faq"><h2 class="sec">FAQ</h2><h3>Is 50% off plus 20% off equal to 70% off?</h3><p class='body'>No. You pay 0.5 × 0.8 = 40% of the price, so the effective discount is 60%.</p><h3>How do I find the original price from a sale price?</h3><p class='body'>Divide the sale price by (1 − discount). A $90 item at 25% off was originally $120.</p></div>
+<p class='body'>Method: sale price = original price × (1 − discount ÷ 100). A second discount applies to the already-reduced price, so the combined price is original × (1 − first ÷ 100) × (1 − extra ÷ 100) and the effective combined discount is 1 minus that product of remaining fractions. Sales tax is then figured on the discounted price: tax amount = sale price × tax rate ÷ 100, final price = sale price + tax amount. Amount saved is original price minus sale price before tax, so it does not include any tax difference. The reverse calculations invert the same formula: original price = sale price ÷ (1 − discount ÷ 100), undefined at a 100% discount, and percent off = (1 − sale price ÷ original price) × 100. Discount inputs are clamped to 0–100%.</p><p class='body'>Worked check with the defaults ($120.00 original, 25% off, then an extra 10% off, 8.5% tax): after the first discount the price is $120.00 × 0.75 = $90.00; the extra 10% applies to $90.00, giving $81.00, so the amount saved is $39.00 and the effective combined discount is 32.50% — not 35%, because 0.75 × 0.90 = 0.675 of the price remains. Tax is $81.00 × 8.5% = $6.89 (exactly $6.885) and the final price is $87.89. The reverse defaults undo the same example: $81.00 at 32.5% off came from $81.00 ÷ 0.675 = $120.00, and $81.00 against a $120.00 original is 32.50% off with the sale price at 67.50% of the original. Whether tax is charged on the discounted price or the original price depends on the jurisdiction and the kind of discount; this page states its basis (the discounted price) and the rate is an input, not a lookup.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Is 25% off plus an extra 10% off equal to 35% off?</h3><p class='body'>No. The second discount applies to the reduced price: $120.00 × 0.75 = $90.00, then $90.00 × 0.90 = $81.00. That is 67.5% of the original price remaining, an effective discount of 32.5%. The comparison table above shows the added-percents figure alongside the stacked result.</p><h3>How do I find the original price from a sale price?</h3><p class='body'>Divide the sale price by the fraction that remains: original = sale ÷ (1 − discount ÷ 100). An $81.00 sale price at 32.5% off gives $81.00 ÷ 0.675 = $120.00. The reverse section above does this; at a 100% discount the original price cannot be recovered and shows as —.</p><h3>How do I work out the percent off from two prices?</h3><p class='body'>Percent off = (1 − sale price ÷ original price) × 100. From $120.00 to $81.00: (1 − 0.675) × 100 = 32.50% off, and the sale price is 67.50% of the original. Both figures are shown in the second reverse section.</p><h3>Is sales tax figured on the discounted price or the original price?</h3><p class='body'>On this page, on the discounted price: $81.00 × 8.5% = $6.89 of tax at the defaults. Actual treatment depends on the jurisdiction and on whether the discount is a store discount or a manufacturer coupon, so the basis is stated here and the rate is left as an input.</p><h3>Does the amount saved include tax?</h3><p class='body'>No. Amount saved is original price minus sale price before tax — $39.00 at the defaults. Because tax here is a percent of the discounted price, the tax amount also falls (from $10.20 on $120.00 to $6.89 on $81.00 at 8.5%), but that tax difference is reported through the tax and final-price figures, not inside the savings figure.</p><h3>What happens at a 100% discount?</h3><p class='body'>The sale price, tax amount and final price are all $0.00 and the effective discount is 100.00%. In the reverse section, a 100% discount makes the original price unrecoverable from a $0.00 sale price, so that result displays as — instead of a number.</p></div>
 <h2 class="sec">Related tools</h2>
-<div class="tools"><a class='tool' href='/finance/hourly-to-salary-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Hourly to Salary Calculator</b><p>Convert any hourly wage to yearly, monthly, biweekly and weekly pay. Free, instant, no signup.</p><span class='open'>Open tool →</span></a><a class='tool' href='/finance/salary-to-hourly-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Salary to Hourly Calculator</b><p>Convert a yearly salary to an hourly wage, monthly and biweekly pay. Free and instant.</p><span class='open'>Open tool →</span></a><a class='tool' href='/finance/mortgage-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Mortgage Calculator</b><p>Estimate your monthly mortgage payment with principal, interest, property tax, insurance, PMI and HOA. See total interest and amortization.</p><span class='open'>Open tool →</span></a></div>
+<div class="tools"><a class='tool' href='/finance/salary-to-hourly-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Salary to Hourly Calculator</b><p>Convert a yearly salary to an hourly wage, monthly and biweekly pay. Free and instant.</p><span class='open'>Open tool →</span></a><a class='tool' href='/finance/overtime-pay-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Overtime Pay Calculator</b><p>Calculate overtime pay at time-and-a-half or double time, plus your full weekly paycheck.</p><span class='open'>Open tool →</span></a><a class='tool' href='/finance/paycheck-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Paycheck Calculator</b><p>Estimate take-home pay from salary: federal income tax, Social Security, Medicare and optional state tax. 2025 figures.</p><span class='open'>Open tool →</span></a></div>
 </main>
 <footer><div class="cols">
 <div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
@@ -51,11 +74,54 @@
 <div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
 </footer>
 <script src="/assets/app.js"></script>
-<script>function calc(){const p=num('price');
-const after=p*(1-num('off')/100)*(1-num('off2')/100);
-const final=after*(1+num('tax')/100);
-$('final').textContent=fmt$2(final);$('save').textContent=fmt$2(p-after);
-$('eff').textContent=p?fmtN((1-after/p)*100,1)+'%':'—';}
+<script>function clampPct(v){return Math.min(Math.max(v,0),100);}
+function calc(){const p=Math.max(num('price'),0);
+const off=clampPct(num('off')),off2=clampPct(num('off2')),tax=Math.max(num('tax'),0);
+const after1=p*(1-off/100),after2=after1*(1-off2/100);
+const taxAmt=after2*tax/100,final=after2+taxAmt;
+$('after1').textContent=fmt$2(after1);
+$('after2').textContent=fmt$2(after2);
+$('save').textContent=fmt$2(p-after2);
+$('eff').textContent=p?fmtN((1-after2/p)*100,2)+'%':'—';
+$('taxamt').textContent=fmt$2(taxAmt);
+$('final').textContent=fmt$2(final);
+const levels=[5,10,15,20,25,30,40,50,60,70,80,90];
+const finals=levels.map(l=>p*(1-l/100)*(1+tax/100));
+const max=Math.max(...finals,1);
+let svg='<svg viewBox="0 0 860 250" style="width:100%;max-width:860px" role="img" aria-label="Final price by discount level chart">';
+levels.forEach((l,i)=>{const h=170*finals[i]/max,x=24+i*70;
+svg+='<rect x="'+x+'" y="'+(200-h)+'" width="52" height="'+h+'" rx="6" fill="'+(l===off?'#059669':'#6ee7b7')+'"/>'
++'<text x="'+(x+26)+'" y="'+(192-h)+'" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">'+fmt$(finals[i])+'</text>'
++'<text x="'+(x+26)+'" y="222" font-size="12" text-anchor="middle" fill="#475569">'+l+'% off</text>';});
+svg+='</svg><p class="body">Final price including '+fmtN(tax,2)+'% tax on the discounted price, for a single discount on '
++fmt$2(p)+' with no extra discount; a darker bar marks an exact match with the first discount entered ('+fmtN(off,2)+'%).</p>';
+$('chart').innerHTML=svg;
+$('savetable').innerHTML='<table><tr><th>Discount</th><th>Sale price before tax</th><th>Amount saved</th><th>Tax at '+fmtN(tax,2)+'%</th><th>Final price</th></tr>'
++levels.map(l=>{const s=p*(1-l/100);return '<tr><td>'+l+'% off'+(l===off?' ← entered':'')+'</td><td>'
++fmt$2(s)+'</td><td>'+fmt$2(p-s)+'</td><td>'+fmt$2(s*tax/100)+'</td><td>'+fmt$2(s*(1+tax/100))+'</td></tr>';}).join('')
++'</table><p class="body">Single-discount rows on the '+fmt$2(p)+' original price; the extra discount above is not included in this table. '
++'Fixed single-level pages: <a href="15-percent-off-calculator.html">15% off</a>, <a href="20-percent-off-calculator.html">20% off</a>, '
++'<a href="25-percent-off-calculator.html">25% off</a>, <a href="50-percent-off-calculator.html">50% off</a>. '
++'The underlying percent arithmetic is on the <a href="percentage-calculator.html">Percentage Calculator</a> page, and tax on its own on the <a href="sales-tax-calculator.html">Sales Tax Calculator</a> page.</p>';
+const eff=(1-(1-off/100)*(1-off2/100))*100;
+$('stack').innerHTML='<table><tr><th>Scenario</th><th>Price before tax</th><th>Amount saved</th><th>Effective discount</th></tr>'
++[['First discount only ('+fmtN(off,2)+'%)',after1],
+['Extra discount only ('+fmtN(off2,2)+'%)',p*(1-off2/100)],
+['Both, stacked (extra applies to the reduced price)',after2],
+['The two percents added ('+fmtN(off+off2,2)+'%, for comparison)',p*(1-clampPct(off+off2)/100)]]
+.map(r=>'<tr><td>'+r[0]+'</td><td>'+fmt$2(r[1])+'</td><td>'+fmt$2(p-r[1])+'</td><td>'
++(p?fmtN((1-r[1]/p)*100,2)+'%':'—')+'</td></tr>').join('')
++'</table><p class="body">Stacked discounts multiply the remaining fractions: (1 − '+fmtN(off/100,4)+') × (1 − '
++fmtN(off2/100,4)+') = '+fmtN((1-off/100)*(1-off2/100),4)+' of the original price remains, an effective discount of '
++fmtN(eff,2)+'%. Adding the percents would give '+fmtN(off+off2,2)+'%, which is listed only to show the difference.</p>';
+const revSale=Math.max(num('revsale'),0),revOff=clampPct(num('revoff'));
+if(revOff<100){const orig=revSale/(1-revOff/100);
+$('revorig').textContent=fmt$2(orig);$('revsave').textContent=fmt$2(orig-revSale);}
+else{$('revorig').textContent='—';$('revsave').textContent='—';}
+const orig2=Math.max(num('orig2'),0),sale2=Math.max(num('sale2'),0);
+$('pctoff').textContent=orig2?fmtN((1-sale2/orig2)*100,2)+'%':'—';
+$('pctsave').textContent=fmt$2(orig2-sale2);
+$('pctpay').textContent=orig2?fmtN(sale2/orig2*100,2)+'%':'—';}
 onInput(calc);</script>
 </body>
 </html>

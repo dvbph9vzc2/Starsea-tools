@@ -1,10 +1,10 @@
 # Tools2Live
 
-> 1150 free calculators and file tools that run entirely in the browser — no signup, no uploads, no watermarks. Every page shows its formula, method and assumptions; estimates are labeled. The site does not recommend or rank products, services or actions. Health pages give numbers and general information, not medical advice; finance and tax pages are estimates, not financial or tax advice.
+> 1296 free calculators and file tools that run entirely in the browser — no signup, no uploads, no watermarks. Every page shows its formula, method and assumptions; estimates are labeled. The site does not recommend or rank products, services or actions. Health pages give numbers and general information, not medical advice; finance and tax pages are estimates, not financial or tax advice.
 
 ## Categories
 
-- [Money tools](https://tools.starseateam.com/category/finance.html): Pay, loans, mortgages and everyday money math. (278 tools)
+- [Money tools](https://tools.starseateam.com/category/finance.html): Pay, loans, mortgages and everyday money math. (400 tools)
 - [PDF & Images tools](https://tools.starseateam.com/category/pdf.html): Convert, merge, split and compress — files never leave your device. (24 tools)
 - [Health tools](https://tools.starseateam.com/category/health.html): BMI, calories and body composition estimates. General information, not medical advice. (52 tools)
 - [Home & DIY tools](https://tools.starseateam.com/category/home.html): Paint, concrete, flooring and mulch — measure once, buy right. (49 tools)
@@ -48,18 +48,20 @@
 - [Language & Text tools](https://tools.starseateam.com/category/text.html): Character counts, find and replace, extraction, Morse code and text cleanup — everything runs locally, nothing uploaded. (12 tools)
 - [SVG & Design tools](https://tools.starseateam.com/category/svg.html): Text, monogram, curved-text and shape SVG generators, drawn locally; font dependency stated on text pages. (12 tools)
 - [3D Printing tools](https://tools.starseateam.com/category/3d-printing.html): Print cost and time, layer height, nozzle flow, supports, infill, spool remaining and calibration arithmetic — formulas and assumptions shown. (13 tools)
+- [Coffee & Home Brewing tools](https://tools.starseateam.com/category/coffee-brewing.html): Espresso yield, extraction, cold brew, ABV, gravity, IBU, carbonation and yeast pitching arithmetic — formulas and assumptions shown, nothing recommended or ranked. (12 tools)
+- [Fiber Arts & Sewing tools](https://tools.starseateam.com/category/fiber-arts.html): Yarn yardage, gauge, cast-on, blanket and hat sizing, hook and needle conversions, fabric and quilt yardage — formulas and assumptions shown, nothing recommended or ranked. (12 tools)
 
 ## Popular tools
 
 - [Mortgage Calculator](https://tools.starseateam.com/finance/mortgage-calculator.html): Estimate your monthly mortgage payment with principal, interest, property tax, insurance, PMI and HOA. Full amortization schedule, balance chart and extra-payment savings.
 - [Loan Calculator](https://tools.starseateam.com/finance/loan-calculator.html): Calculate monthly payments, total interest and a full amortization schedule for auto, personal and student loans, with extra-payment savings and balance chart.
-- [Percentage Calculator](https://tools.starseateam.com/finance/percentage-calculator.html): Work out percentages instantly: what percent of a number, percent increase or decrease, and percent difference.
-- [Hourly to Salary Calculator](https://tools.starseateam.com/finance/hourly-to-salary-calculator.html): Convert any hourly wage to yearly, monthly, biweekly and weekly pay. Free, instant, no signup.
+- [Percentage Calculator](https://tools.starseateam.com/finance/percentage-calculator.html): Five percentage calculations in one place: what is X% of Y, X is what percent of Y, percent change, percent difference, and increase or decrease by a percent, with a reference table and chart.
+- [Salary Calculator](https://tools.starseateam.com/finance/hourly-to-salary-calculator.html): Convert between hourly wage and yearly, monthly, semimonthly, biweekly and weekly salary, with overtime, paid or unpaid PTO, effective pay per hour worked and reference tables. Gross pay, before taxes.
 - [Paycheck Calculator](https://tools.starseateam.com/finance/paycheck-calculator.html): Estimate take-home pay from salary: federal income tax, Social Security, Medicare and optional state tax. 2025 figures.
 - [Compound Interest Calculator](https://tools.starseateam.com/finance/compound-interest-calculator.html): Project investment growth with compound interest, monthly contributions, compounding frequency and inflation adjustment. Year-by-year table and growth chart.
-- [Tip Calculator](https://tools.starseateam.com/finance/tip-calculator.html): Calculate tips and split restaurant bills between any number of people, with tax handled correctly.
-- [BMI Calculator](https://tools.starseateam.com/health/bmi-calculator.html): Calculate BMI from height and weight with category and healthy weight range for your height.
-- [Calorie Calculator (TDEE)](https://tools.starseateam.com/health/calorie-calculator.html): Estimate daily calorie needs (TDEE) from age, sex, height, weight and activity level using the Mifflin-St Jeor equation.
+- [Tip Calculator](https://tools.starseateam.com/finance/tip-calculator.html): Calculate a tip amount from any bill and percent, with the bill entered before or after tax, tip figured on the pre-tax or post-tax amount, rounding options, a 10–30% table and a per-person split.
+- [BMI Calculator](https://tools.starseateam.com/health/bmi-calculator.html): Calculate BMI in US or metric units with the WHO adult reference ranges, healthy weight range for your height, BMI Prime, Ponderal Index, body surface area and waist-to-height ratio.
+- [Calorie Calculator (TDEE)](https://tools.starseateam.com/health/calorie-calculator.html): Estimate BMR and daily calorie needs (TDEE) with the Mifflin-St Jeor, Harris-Benedict and Katch-McArdle equations side by side, activity-level table, goal-difference arithmetic and macro splits.
 - [JPG to PDF Converter](https://tools.starseateam.com/pdf/jpg-to-pdf.html): Convert JPG and PNG images to a PDF in your browser. Free, unlimited, files never leave your device.
 - [Merge PDF Files](https://tools.starseateam.com/pdf/merge-pdf.html): Merge multiple PDF files into one in your browser. Free, private, no signup or watermark.
 - [Edit PDF — Add, Cover or True-Delete Text](https://tools.starseateam.com/pdf/edit-pdf.html): Add text to a PDF, white-out old text, or true-delete text from the content stream so it can no longer be copied or extracted. Free, in your browser, no upload.
