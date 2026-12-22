@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Days Between Dates Calculator — Duration &amp; Business Days | Tools2Live</title>
-<meta name="description" content="Count days, weeks and business days between any two dates, or add days to a date.">
+<title>Days Between Dates Calculator — Calendar Days, Business Days, Weeks &amp; Years-Months-Days | Tools2Live</title>
+<meta name="description" content="Count the exact days between two dates under both counting conventions (difference and inclusive), with business days, weekend days, weeks, a years-months-days breakdown, leap days included, weekday counts and a date adder.">
 <link rel="canonical" href="https://tools.starseateam.com/everyday/days-between-dates.html">
-<meta property="og:title" content="Days Between Dates Calculator — Duration &amp; Business Days">
-<meta property="og:description" content="Count days, weeks and business days between any two dates, or add days to a date.">
+<meta property="og:title" content="Days Between Dates Calculator — Calendar Days, Business Days, Weeks &amp; Years-Months-Days">
+<meta property="og:description" content="Count the exact days between two dates under both counting conventions (difference and inclusive), with business days, weekend days, weeks, a years-months-days breakdown, leap days included, weekday counts and a date adder.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tools.starseateam.com/everyday/days-between-dates.html">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many business days in a year?", "acceptedAnswer": {"@type": "Answer", "text": "About 260 weekdays, minus public holidays \u2014 typically 250\u2013252 working days in the US."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Days Between Dates Calculator", "url": "https://tools.starseateam.com/everyday/days-between-dates.html", "description": "Count days, weeks and business days between any two dates, or add days to a date.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many days are between two dates?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the counting convention, so this page shows both: the date difference (end minus start, counting midnights crossed) and the inclusive count (both endpoints, difference + 1). January 1 to December 31, 2026 is a difference of 364 days and an inclusive count of 365. A hotel night, a deadline and a multi-day event each conventionally use one or the other; the definitions are printed next to every figure."}}, {"@type": "Question", "name": "What is the difference between calendar days and business days?", "acceptedAnswer": {"@type": "Answer", "text": "Calendar days count every date; business days here count only Monday-to-Friday dates, with public holidays not subtracted because they vary by country and employer. In the inclusive span January 1 to December 31, 2026 there are 365 calendar days, of which 261 are business days and 104 are weekend days. On a 90-day term the gap between the two counts is about 26 days, which is why contracts specify which one applies."}}, {"@type": "Question", "name": "How do I add 90 days to a date?", "acceptedAnswer": {"@type": "Answer", "text": "Use the adder: enter the base date and 90 as calendar days. January 5, 2026 plus 90 calendar days is April 5, 2026. Note the inclusive span from January 5 to April 5 contains 91 dates; adding N days and counting N dates inclusive are different operations that differ by one, and the adder performs the addition."}}, {"@type": "Question", "name": "How are business days added?", "acceptedAnswer": {"@type": "Answer", "text": "By stepping one calendar day at a time and counting only Monday-to-Friday landings, without counting the base date. Monday, January 5, 2026 plus 10 business days is Monday, January 19, 2026 \u2014 a 14-calendar-day span skipping 4 weekend days. Negative values step backward the same way. If a holiday inside the span is excluded by the rule you are following, move one further business day per such holiday."}}, {"@type": "Question", "name": "How many business days are in a year?", "acceptedAnswer": {"@type": "Answer", "text": "A 364-day span of 52 exact weeks always contains 260 weekdays, whatever day it starts on. A 365-day calendar year contains 261 weekdays when its extra day falls Monday to Friday (2026, which begins and ends on a Thursday, has 261) and 260 when it falls on a weekend; a leap year has 262 or 261. Public holidays then reduce the working-day count further, by an amount that depends on jurisdiction and employer."}}, {"@type": "Question", "name": "How do leap years affect the count?", "acceptedAnswer": {"@type": "Answer", "text": "February 29 is counted like any other date when it falls inside the span, and the table reports how many leap days the span contains. January 1, 2024 to January 1, 2025 is 366 days because February 29, 2024 is inside. The leap rule is divisible by 4, except century years, which must be divisible by 400: 2000 was a leap year, 1900 was not, and 2100 will not be."}}, {"@type": "Question", "name": "Why does the years-months-days breakdown sometimes look odd at month ends?", "acceptedAnswer": {"@type": "Answer", "text": "Because months have unequal lengths, the breakdown borrows the previous month length when the end day-of-month is smaller than the start day-of-month. January 31 to February 28 is 28 days and decomposes as 0 months, 28 days under this rule, since February has no 31st; spreadsheet-style end-of-month clamping would call the same span one month. The raw day difference is identical under every convention and is the figure to compare."}}, {"@type": "Question", "name": "What happens if the end date is before the start date?", "acceptedAnswer": {"@type": "Answer", "text": "The date difference is shown negative, preserving the direction of the question, while the inclusive count, business days and breakdown describe the span between the two dates. December 31, 2026 to January 1, 2026 is a difference of \u2212364 days with the same 365-day inclusive span as the forward direction."}}, {"@type": "Question", "name": "Do time zones or daylight saving change the result?", "acceptedAnswer": {"@type": "Answer", "text": "No. Dates are converted to whole UTC day numbers before subtracting, so a 23- or 25-hour local day at a daylight-saving change still counts as one calendar day. The inputs are dates without times; if you need elapsed hours between two moments, that is a different quantity, covered by the Time Duration Calculator for clock times."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Days Between Dates Calculator", "url": "https://tools.starseateam.com/everyday/days-between-dates.html", "description": "Count the exact days between two dates under both counting conventions (difference and inclusive), with business days, weekend days, weeks, a years-months-days breakdown, leap days included, weekday counts and a date adder.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 
 </head>
 <body>
@@ -23,20 +23,77 @@
 <div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#0ea5e9,#0284c7)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><div><span class="tag">Everyday</span>
 <h1>Days Between Dates Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#0ea5e9,#0284c7)"></div>
 
-<p class="body">Exact duration between two dates — calendar days, business days, and weeks.</p>
-<section class="card"><div class="grid">
-<div><label>Start date</label><input id="start" type="date"></div>
-<div><label>End date</label><input id="end" type="date"></div>
+<p class="body">Enter a start date and an end date to get the span between them stated every common way at once: the plain date difference, the inclusive count that includes both endpoints, business days (Monday to Friday) and weekend days under each convention, whole weeks plus remaining days, a years-months-days breakdown, total hours, and how many February 29ths the span contains. The two counting conventions differ by exactly one day, and which one a contract, deadline or anniversary uses is a matter of its own wording, so this page shows both with their definitions instead of silently picking one. A date adder below adds calendar days or business days to any base date, in either direction.</p>
+<section class="card">
+<div class="grid">
+<div><label>Start date</label><input id="start" type="date" value="2026-01-01"></div>
+<div><label>End date</label><input id="end" type="date" value="2026-12-31"></div>
 </div><div class="stats">
-<div class="stat"><b id="days">0</b><span>calendar days</span></div>
-<div class="stat"><b id="biz">0</b><span>business days (Mon–Fri)</span></div>
-<div class="stat"><b id="weeks">0</b><span>weeks</span></div>
-<div class="stat"><b id="ymd">—</b><span>years / months / days</span></div>
-</div></section>
-
+<div class="stat"><b id="diff">—</b><span>date difference (end minus start)</span></div>
+<div class="stat"><b id="incl">—</b><span>inclusive count (both endpoints)</span></div>
+<div class="stat"><b id="biz">—</b><span>business days in the inclusive span</span></div>
+<div class="stat"><b id="ymd">—</b><span>years / months / days breakdown</span></div>
+</div>
+<h3 style="margin-top:20px">The same span under each counting convention</h3>
+<div id="conventions"></div>
+<div id="chart"></div>
+<h3 style="margin-top:18px">Weekday counts and year-by-year split (inclusive span)</h3>
+<div id="weekdays"></div>
+<div id="years"></div>
+<h3 style="margin-top:22px">Add days to a date</h3>
+<div class="grid">
+<div><label>Base date</label><input id="base" type="date" value="2026-01-05"></div>
+<div><label>Calendar days to add (negative subtracts)</label><input id="addcal" type="number" value="90" step="1"></div>
+<div><label>Business days to add (negative subtracts)</label><input id="addbiz" type="number" value="10" step="1"></div>
+</div><div class="stats">
+<div class="stat"><b id="calresult">—</b><span>base plus calendar days</span></div>
+<div class="stat"><b id="bizresult">—</b><span>base plus business days</span></div>
+<div class="stat"><b id="bizspan">—</b><span>calendar span of the business-day move</span></div>
+</div>
+<h3 style="margin-top:18px">Weeks reference table</h3>
+<table><tr><th>Weeks</th><th>Calendar days</th><th>Weekdays (Mon–Fri) in any such run of consecutive days</th><th>Weekend days</th></tr>
+<tr><td>1 week</td><td>7</td><td>5</td><td>2</td></tr>
+<tr><td>2 weeks</td><td>14</td><td>10</td><td>4</td></tr>
+<tr><td>4 weeks</td><td>28</td><td>20</td><td>8</td></tr>
+<tr><td>13 weeks</td><td>91</td><td>65</td><td>26</td></tr>
+<tr><td>26 weeks</td><td>182</td><td>130</td><td>52</td></tr>
+<tr><td>52 weeks</td><td>364</td><td>260</td><td>104</td></tr></table>
+<p class="body">Any run of 7 consecutive days contains each weekday exactly once, so the weekday and weekend counts in this table do not depend on the starting day; a 364-day span always contains 260 weekdays, while a 365-day calendar year contains 261 weekdays when its extra day falls Monday to Friday and 260 when it falls on a weekend. The defaults above are an example: January 1 to December 31, 2026 is a difference of 364 days and an inclusive count of 365, with 261 weekdays and 104 weekend days, because 2026 begins and ends on a Thursday.</p>
+<h3 style="margin-top:18px">Month lengths and the leap-year rule</h3>
+<table><tr><th>Month</th><th>Days</th><th>Month</th><th>Days</th></tr>
+<tr><td>January</td><td>31</td><td>July</td><td>31</td></tr>
+<tr><td>February</td><td>28, or 29 in a leap year</td><td>August</td><td>31</td></tr>
+<tr><td>March</td><td>31</td><td>September</td><td>30</td></tr>
+<tr><td>April</td><td>30</td><td>October</td><td>31</td></tr>
+<tr><td>May</td><td>31</td><td>November</td><td>30</td></tr>
+<tr><td>June</td><td>30</td><td>December</td><td>31</td></tr></table>
+<p class="body">A year is a leap year when it is divisible by 4, except century years, which are leap years only when divisible by 400: 2024 and 2000 were leap years, 1900 was not, and 2100 will not be. The rule makes the average Gregorian year 365.2425 days, which is the divisor used for the decimal-years figure in the table above. For an exact age from a birth date see the <a href="../health/age-calculator.html">Age Calculator</a>; for hours between clock times see the <a href="time-duration-calculator.html">Time Duration Calculator</a>; to add a duration to a date with months and years as units, the adder above covers days and business days.</p>
+</section>
+<div class='note'>Calendar arithmetic in your browser; nothing is uploaded. Business days exclude Saturdays and Sundays only — public holidays, and whether a deadline counts its trigger day, follow the rules of the document or jurisdiction in question.</div>
 <h2 class="sec">How it works</h2>
-<p class='body'>Business days here exclude Saturdays and Sundays but not public holidays, which vary by country and employer. For contract deadlines, check whether the agreement counts calendar or business days — the difference on a 90-day term is about 26 days.</p>
-<div class="faq"><h2 class="sec">FAQ</h2><h3>How many business days in a year?</h3><p class='body'>About 260 weekdays, minus public holidays — typically 250–252 working days in the US.</p></div>
+<p class='body'>Method: dates are converted to whole days since an epoch in UTC, so daylight-saving changes and time zones cannot add or remove an hour from the count, and the date difference is the plain subtraction of those day numbers. That difference counts midnights crossed: January 1 to January 2 is 1 day, and a date to itself is 0. The inclusive count adds 1, counting both endpoint dates, so January 1 to January 2 touches 2 calendar dates and a single date counts as 1. Neither convention is the correct one in the abstract: a hotel stay of January 1 to January 2 is 1 night by difference and 2 calendar dates inclusive, an event running January 1 through January 2 is usually described as 2 days inclusive, and a 90-day term starting January 5, 2026 ends April 5, 2026 by difference (January 5 plus 90 days) while the inclusive span from January 5 to April 5 contains 91 dates. The table therefore labels every figure with its definition, and the one-day gap between the first two rows is the whole content of most off-by-one disputes. Business days are Monday-to-Friday dates; the page gives the inclusive count and the two half-open variants (excluding the start, excluding the end) because deadline rules commonly exclude the trigger day, and it does not subtract public holidays, which depend on country, state and employer and would need a holiday calendar the page does not claim to have. Worked check on the defaults: January 1, 2026 is a Thursday and December 31, 2026 is also a Thursday; the difference is 364 days, exactly 52 weeks; the inclusive count is 365; weekdays number 261 (52 full weeks contribute 260, and the extra inclusive day is a Thursday) and weekend days 104; the years-months-days breakdown is 0 years, 11 months, 30 days; total hours are 364 × 24 = 8,736; and no February 29 falls inside, because 2026 is not a leap year.</p><p class='body'>The years-months-days breakdown is calendar arithmetic, not division: whole years from the start date, then whole months, then the remaining days, borrowing the length of the month before the end date when the end day-of-month is smaller than the start day-of-month. That is why January 31 to February 28 is 0 years, 0 months, 28 days in a non-leap year rather than one month — February has no 31st, so a whole calendar month from January 31 is not completed until March 3 under the borrowing rule used here, and other conventions (end-of-month clamping, as in many spreadsheet EDATE functions, where January 31 plus one month is February 28) give a different decomposition of the same 28-day difference. The raw day difference is convention-free and is the figure to compare across spans; the breakdown is a human-readable restatement whose month component depends on which months the span covers. Leap days are counted where they fall: January 1, 2024 to January 1, 2025 is a difference of 366 days with one February 29 inside (February 29, 2024), an inclusive count of 367, 263 weekdays and 104 weekend days in the inclusive span, and a breakdown of exactly 1 year, 0 months, 0 days. Across a century the rule matters more: January 1, 1900 to January 1, 2020 is 43,829 days, which is 120 × 365 = 43,800 plus 29 leap days — 1900 was not a leap year because it is divisible by 100 but not by 400, while 2000 was. Dividing any difference by 365.2425 gives decimal years on the average Gregorian year; 364 days is 0.9966 decimal years, which is a comparison number, not a statement that the span is nearly an anniversary in calendar terms.</p><p class='body'>The adder runs both conventions forward and backward. Calendar addition is day-number arithmetic: January 5, 2026 plus 90 calendar days is April 5, 2026, a Sunday, and the weekday advances by 90 mod 7 = 6 places from Monday. Business-day addition steps one calendar day at a time and counts only Monday-to-Friday landings, never counting the base date itself: January 5, 2026 is a Monday, and adding 10 business days lands on Monday, January 19, 2026, a calendar span of 14 days with 4 weekend days skipped; subtracting 10 business days from January 19 returns to January 5 by the same stepping in reverse. If a public holiday falls inside a business-day move and the applicable rule excludes it, the landing date moves one business day further for each such holiday; this page shows the plain Monday-to-Friday count so that adjustment can be applied explicitly. Reversed inputs are handled by sign rather than by swapping silently: entering an end date before the start date makes the difference negative while the inclusive and business-day figures still describe the span between the dates, which keeps the direction of the question visible. Very long spans are counted by iterating the inclusive days for the weekday table, so spans of centuries still compute exactly; the year-by-year split sums to the inclusive count as an internal check.</p>
+
+<h2 class="sec">Worked examples: calendar days and business days</h2>
+<p class="body">The calendar-day count between two dates is the number of midnights crossed going from the first date to the second. From 1 January 2026 to 31 December 2026 that count is 364, not 365, because 2026 is not a leap year and the starting day itself is not counted. Counting both endpoints inclusively - a convention used for hotel nights in reverse, and for some event durations - would give 365. This off-by-one distinction is the single most common source of disagreement between two people computing the same interval. The convention used here is the standard date-difference convention: the same date entered twice gives 0, tomorrow gives 1, and a full non-leap year from 1 January to the next 1 January gives 365.</p>
+<p class="body">Business days exclude Saturdays and Sundays. In January 2026, counting from 1 January (a Thursday) to 31 January gives 30 calendar days of difference and 21 business days under the exclude-the-start-day convention. Over longer spans the ratio settles near five business days per seven calendar days, so a 90-calendar-day term contains roughly 64 business days, with the exact figure depending on which weekday the term starts. A term starting on a Monday packs its weekends differently from one starting on a Friday, which is why two contracts of the same calendar length can allow different numbers of working days. Public holidays are not subtracted here, because holiday calendars differ by country, state and employer; a deadline that must skip holidays needs that specific calendar applied on top of the weekend count.</p>
+<table>
+<tr><th>Interval</th><th>Calendar days (difference)</th><th>Inclusive count</th><th>Notes</th></tr>
+<tr><td>1 Jan 2026 to 31 Dec 2026</td><td>364</td><td>365</td><td>2026 is not a leap year</td></tr>
+<tr><td>1 Jan 2026 to 1 Jan 2027</td><td>365</td><td>366</td><td>One full non-leap year</td></tr>
+<tr><td>28 Feb 2024 to 1 Mar 2024</td><td>2</td><td>3</td><td>29 Feb 2024 lies between</td></tr>
+<tr><td>28 Feb 2025 to 1 Mar 2025</td><td>1</td><td>2</td><td>No leap day in 2025</td></tr>
+<tr><td>1 Jan 2026 to 31 Jan 2026</td><td>30</td><td>31</td><td>21 business days (weekends excluded)</td></tr>
+</table>
+<h3>Leap years and the Gregorian rule</h3>
+<p class="body">A year is a leap year when it is divisible by 4, except that century years must be divisible by 400. So 2024 is a leap year, 2025, 2026 and 2027 are not, 2000 was a leap year and 2100 will not be. The rule keeps the calendar year aligned with the solar year of about 365.2422 days; a simple every-four-years rule would drift by about three days in four centuries. For intervals spanning February, the presence or absence of 29 February changes the count by one, as the middle rows of the table show. Date arithmetic done by dividing by 365 or 365.25 cannot reproduce these cases exactly, which is why this calculator counts actual calendar days.</p>
+<h2 class="sec">Which count a deadline uses, and common mistakes</h2>
+<p class="body">Contracts, court rules and delivery estimates each specify their own counting method, and the methods differ in three independent choices: calendar days or business days, whether the starting day counts, and what happens when the last day falls on a weekend or holiday. A "10 business days" delivery estimate and a "10 days" contract term starting the same Monday end on different dates - the business-day version lands about two calendar weeks out, the calendar version lands the following Thursday. Reading the governing text for those three choices, rather than assuming, is what makes a computed date reliable. Where the text is silent, the difference convention used here (exclude the start, count the end) matches the most common legal and computing practice.</p>
+<p class="body">Other frequent errors are entering dates in the wrong order and reading a negative or absolute result as a duration, and confusing weeks with business weeks: four weeks is 28 calendar days but only 20 business days. A quick sanity check for any result is that business days should be close to five sevenths of calendar days, within a day or two; a result far from that ratio signals an input error. Related tools include the <a href="/everyday/date-adder.html">Date Adder</a>, which adds a number of days to a starting date, the <a href="/everyday/age-difference-calculator.html">Age Difference Calculator</a> for calendar-style year-month-day differences, and the <a href="/everyday/countdown-calculator.html">Countdown Calculator</a> for intervals ending on a future event.</p>
+
+<h3>Weeks, months and large intervals</h3>
+<p class="body">Dividing a day count by 7 gives whole weeks and a remainder: 100 days is 14 weeks and 2 days, and 364 days is exactly 52 weeks, which is why the same calendar date falls one weekday later after a non-leap year and two weekdays later after a leap year. Months are not a fixed unit - they run from 28 to 31 days - so an interval stated as "three months" can be anywhere from 89 to 92 days depending on which months it spans, and converting it to days requires the actual start date. Large intervals show the same calendar effects at scale: 10,000 days is about 27.38 years using the average year length of 365.2425 days, but the exact end date depends on how many leap days the span contains. For planning, stating a deadline as a date rather than as a duration removes all of these ambiguities at once.</p>
+
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How many days are between two dates?</h3><p class='body'>It depends on the counting convention, so this page shows both: the date difference (end minus start, counting midnights crossed) and the inclusive count (both endpoints, difference + 1). January 1 to December 31, 2026 is a difference of 364 days and an inclusive count of 365. A hotel night, a deadline and a multi-day event each conventionally use one or the other; the definitions are printed next to every figure.</p><h3>What is the difference between calendar days and business days?</h3><p class='body'>Calendar days count every date; business days here count only Monday-to-Friday dates, with public holidays not subtracted because they vary by country and employer. In the inclusive span January 1 to December 31, 2026 there are 365 calendar days, of which 261 are business days and 104 are weekend days. On a 90-day term the gap between the two counts is about 26 days, which is why contracts specify which one applies.</p><h3>How do I add 90 days to a date?</h3><p class='body'>Use the adder: enter the base date and 90 as calendar days. January 5, 2026 plus 90 calendar days is April 5, 2026. Note the inclusive span from January 5 to April 5 contains 91 dates; adding N days and counting N dates inclusive are different operations that differ by one, and the adder performs the addition.</p><h3>How are business days added?</h3><p class='body'>By stepping one calendar day at a time and counting only Monday-to-Friday landings, without counting the base date. Monday, January 5, 2026 plus 10 business days is Monday, January 19, 2026 — a 14-calendar-day span skipping 4 weekend days. Negative values step backward the same way. If a holiday inside the span is excluded by the rule you are following, move one further business day per such holiday.</p><h3>How many business days are in a year?</h3><p class='body'>A 364-day span of 52 exact weeks always contains 260 weekdays, whatever day it starts on. A 365-day calendar year contains 261 weekdays when its extra day falls Monday to Friday (2026, which begins and ends on a Thursday, has 261) and 260 when it falls on a weekend; a leap year has 262 or 261. Public holidays then reduce the working-day count further, by an amount that depends on jurisdiction and employer.</p><h3>How do leap years affect the count?</h3><p class='body'>February 29 is counted like any other date when it falls inside the span, and the table reports how many leap days the span contains. January 1, 2024 to January 1, 2025 is 366 days because February 29, 2024 is inside. The leap rule is divisible by 4, except century years, which must be divisible by 400: 2000 was a leap year, 1900 was not, and 2100 will not be.</p><h3>Why does the years-months-days breakdown sometimes look odd at month ends?</h3><p class='body'>Because months have unequal lengths, the breakdown borrows the previous month length when the end day-of-month is smaller than the start day-of-month. January 31 to February 28 is 28 days and decomposes as 0 months, 28 days under this rule, since February has no 31st; spreadsheet-style end-of-month clamping would call the same span one month. The raw day difference is identical under every convention and is the figure to compare.</p><h3>What happens if the end date is before the start date?</h3><p class='body'>The date difference is shown negative, preserving the direction of the question, while the inclusive count, business days and breakdown describe the span between the two dates. December 31, 2026 to January 1, 2026 is a difference of −364 days with the same 365-day inclusive span as the forward direction.</p><h3>Do time zones or daylight saving change the result?</h3><p class='body'>No. Dates are converted to whole UTC day numbers before subtracting, so a 23- or 25-hour local day at a daylight-saving change still counts as one calendar day. The inputs are dates without times; if you need elapsed hours between two moments, that is a different quantity, covered by the Time Duration Calculator for clock times.</p></div>
 <h2 class="sec">Related tools</h2>
 <div class="tools"><a class='tool' href='/everyday/unit-converter.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#0ea5e9,#0284c7)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><span class='tag'>Everyday</span><br><b>Unit Converter</b><p>Convert metric and imperial units instantly: miles/km, pounds/kg, Fahrenheit/Celsius, gallons/liters and more.</p><span class='open'>Open tool →</span></a><a class='tool' href='/everyday/fuel-cost-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#0ea5e9,#0284c7)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><span class='tag'>Everyday</span><br><b>Fuel Cost Calculator</b><p>Calculate trip fuel cost from distance, MPG and gas price, plus cost per mile and monthly fuel spend.</p><span class='open'>Open tool →</span></a><a class='tool' href='/everyday/cooking-converter.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#0ea5e9,#0284c7)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><span class='tag'>Everyday</span><br><b>Cooking Converter</b><p>Convert cups to grams for common ingredients, Fahrenheit to Celsius oven temperatures, and spoon measures.</p><span class='open'>Open tool →</span></a></div>
 </main>
@@ -50,17 +107,72 @@
 <div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
 </footer>
 <script src="/assets/app.js"></script>
-<script>const today=new Date();$('start').value=today.toISOString().slice(0,10);
-$('end').value=new Date(today.getTime()+90*86400000).toISOString().slice(0,10);
-function calc(){let a=new Date($('start').value+'T00:00:00'),b=new Date($('end').value+'T00:00:00');
-if(isNaN(a)||isNaN(b))return;if(b<a)[a,b]=[b,a];
-const days=Math.round((b-a)/86400000);
-let biz=0;for(let d=new Date(a);d<b;d.setDate(d.getDate()+1)){const w=d.getDay();if(w>0&&w<6)biz++;}
-let y=b.getFullYear()-a.getFullYear(),m=b.getMonth()-a.getMonth(),dd=b.getDate()-a.getDate();
-if(dd<0){m--;dd+=new Date(b.getFullYear(),b.getMonth(),0).getDate();}
-if(m<0){y--;m+=12;}
-$('days').textContent=fmtN(days);$('biz').textContent=fmtN(biz);
-$('weeks').textContent=fmtN(days/7,1);$('ymd').textContent=y+'y '+m+'m '+dd+'d';}
+<script>function parseD(id){const v=$(id).value;if(!v)return null;const p=v.split('-').map(Number);
+if(p.length!==3||p.some(isNaN))return null;return Date.UTC(p[0],p[1]-1,p[2]);}
+function fmtD(ms){return new Date(ms).toLocaleDateString('en-US',{timeZone:'UTC',weekday:'short',year:'numeric',month:'long',day:'numeric'});}
+function ymd(a,b){const A=new Date(a),B=new Date(b);
+let y=B.getUTCFullYear()-A.getUTCFullYear(),m=B.getUTCMonth()-A.getUTCMonth(),d=B.getUTCDate()-A.getUTCDate();
+if(d<0){m--;d+=new Date(Date.UTC(B.getUTCFullYear(),B.getUTCMonth(),0)).getUTCDate();}
+if(m<0){y--;m+=12;}return{y:y,m:m,d:d};}
+function isBiz(ms){const w=new Date(ms).getUTCDay();return w>0&&w<6;}
+function calc(){const s=parseD('start'),e=parseD('end');
+if(s===null||e===null)return;
+const lo=Math.min(s,e),hi=Math.max(s,e),sign=e>=s?1:-1;
+const diff=Math.round((hi-lo)/86400000),incl=diff+1;
+let bizIncl=0;const wdCounts=[0,0,0,0,0,0,0];
+for(let t=lo;t<=hi;t+=86400000){const w=new Date(t).getUTCDay();wdCounts[w]++;if(w>0&&w<6)bizIncl++;}
+const wkndIncl=incl-bizIncl;
+const bizExclStart=bizIncl-(isBiz(lo)?1:0),bizExclEnd=bizIncl-(isBiz(hi)?1:0);
+const a=ymd(lo,hi);
+let leaps=0;for(let y=new Date(lo).getUTCFullYear();y<=new Date(hi).getUTCFullYear();y++){
+const feb29=Date.UTC(y,1,29);if(new Date(feb29).getUTCMonth()===1&&feb29>lo&&feb29<=hi)leaps++;}
+$('diff').textContent=fmtN(sign*diff)+' days';
+$('incl').textContent=fmtN(incl)+' days';
+$('biz').textContent=fmtN(bizIncl)+' days';
+$('ymd').textContent=a.y+' y, '+a.m+' m, '+a.d+' d';
+let h='<table><tr><th>Quantity</th><th>Value</th><th>Definition used</th></tr>';
+h+='<tr><td>Date difference</td><td>'+fmtN(sign*diff)+' days</td><td>End date minus start date; the start day itself is not counted, the end day is reached after this many midnights. Negative when the end date is earlier.</td></tr>';
+h+='<tr><td>Inclusive count</td><td>'+fmtN(incl)+' days</td><td>Both endpoints counted: difference + 1. This is the count of calendar dates the span touches.</td></tr>';
+h+='<tr><td>Business days, inclusive</td><td>'+fmtN(bizIncl)+'</td><td>Monday–Friday dates within the inclusive span. Public holidays are not subtracted; they vary by country and employer.</td></tr>';
+h+='<tr><td>Business days, excluding the start date</td><td>'+fmtN(bizExclStart)+'</td><td>Weekdays after the start date up to and including the end date; the usual shape of a deadline counted from a trigger day.</td></tr>';
+h+='<tr><td>Business days, excluding the end date</td><td>'+fmtN(bizExclEnd)+'</td><td>Weekdays from the start date up to but not including the end date.</td></tr>';
+h+='<tr><td>Weekend days, inclusive</td><td>'+fmtN(wkndIncl)+'</td><td>Saturdays and Sundays within the inclusive span.</td></tr>';
+h+='<tr><td>Whole weeks plus remainder</td><td>'+fmtN(Math.floor(diff/7))+' weeks, '+(diff%7)+' days</td><td>Applied to the date difference, not the inclusive count.</td></tr>';
+h+='<tr><td>Years, months, days</td><td>'+a.y+' years, '+a.m+' months, '+a.d+' days</td><td>Whole calendar years, then whole calendar months, then remaining days, borrowing the previous month length when needed.</td></tr>';
+h+='<tr><td>Total hours / minutes / seconds</td><td>'+fmtN(diff*24)+' h / '+fmtN(diff*1440)+' min / '+fmtN(diff*86400)+' s</td><td>Date difference × 24, × 1,440 and × 86,400. Dates carry no time of day, so these are whole-day figures.</td></tr>';
+h+='<tr><td>Decimal years</td><td>'+fmtN(diff/365.2425,4)+' years</td><td>Date difference divided by 365.2425, the average Gregorian year. For comparison only; anniversaries follow calendar dates.</td></tr>';
+h+='<tr><td>Leap days (February 29ths) inside</td><td>'+fmtN(leaps)+'</td><td>February 29 dates after the start date and on or before the end date.</td></tr>';
+h+='<tr><td>Start and end weekdays</td><td>'+fmtD(s)+' → '+fmtD(e)+'</td><td>Weekday of each entered date, in the order entered.</td></tr></table>';
+if(sign<0)h+='<p class="body">The end date is earlier than the start date, so the difference is negative; the inclusive, business-day and breakdown figures describe the span between the two dates regardless of order.</p>';
+$('conventions').innerHTML=h;
+const names=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+let wh='<table><tr><th>Weekday</th>'+names.map(function(n){return '<th>'+n.slice(0,3)+'</th>';}).join('')
++'</tr><tr><td>Occurrences in inclusive span</td>'+wdCounts.map(function(c){return '<td>'+fmtN(c)+'</td>';}).join('')+'</tr></table>';
+$('weekdays').innerHTML=wh;
+let yh='<table><tr><th>Calendar year</th><th>Inclusive dates of the span falling in that year</th></tr>';
+for(let y=new Date(lo).getUTCFullYear();y<=new Date(hi).getUTCFullYear();y++){
+const ys=Math.max(lo,Date.UTC(y,0,1)),ye=Math.min(hi,Date.UTC(y,11,31));
+yh+='<tr><td>'+y+'</td><td>'+fmtN(Math.round((ye-ys)/86400000)+1)+'</td></tr>';}
+yh+='</table><p class="body">The year rows sum to the inclusive count, '+fmtN(incl)+' days.</p>';
+$('years').innerHTML=yh;
+const maxV=Math.max(incl,1),W=function(v){return Math.round(v/maxV*600);};
+let svg='<svg viewBox="0 0 860 190" style="width:100%;max-width:860px" role="img" aria-label="Inclusive days split into business and weekend days">';
+svg+='<text x="170" y="24" font-size="14" font-weight="700" fill="#1e293b">Inclusive span split by day type</text>';
+[['Inclusive days',incl,'#334155'],['Business days (Mon–Fri)',bizIncl,'#2563eb'],['Weekend days',wkndIncl,'#94a3b8']].forEach(function(r,i){
+const y=44+i*42;
+svg+='<text x="162" y="'+(y+16)+'" font-size="13" text-anchor="end" fill="#334155">'+r[0]+'</text>';
+svg+='<rect x="170" y="'+y+'" width="'+Math.max(W(r[1]),2)+'" height="22" rx="5" fill="'+r[2]+'"/>';
+svg+='<text x="'+(178+W(r[1]))+'" y="'+(y+16)+'" font-size="13" font-weight="700" fill="#1e293b">'+fmtN(r[1])+'</text>';});
+svg+='<text x="170" y="182" font-size="12" fill="#475569">Business and weekend bars sum to the inclusive count. Holidays are not subtracted.</text></svg>';
+$('chart').innerHTML=svg;
+const base=parseD('base');
+if(base!==null){const addCal=Math.round(num('addcal')),addBiz=Math.round(num('addbiz'));
+const calRes=base+addCal*86400000;
+$('calresult').textContent=fmtD(calRes);
+let t=base,remaining=Math.abs(addBiz),step=addBiz>=0?86400000:-86400000,guard=0;
+while(remaining>0&&guard<400000){t+=step;guard++;if(isBiz(t))remaining--;}
+$('bizresult').textContent=fmtD(t);
+$('bizspan').textContent=fmtN(Math.round((t-base)/86400000))+' calendar days';}}
 onInput(calc);</script>
 </body>
 </html>
