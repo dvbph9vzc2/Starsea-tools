@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Print Cost Calculator — Material, Electricity &amp; Machine Time | Tools2Live</title>
+<meta name="description" content="Calculate the cost of a 3D print from filament used, spool price, print time, printer power and electricity price.">
+<link rel="canonical" href="https://tools.starseateam.com/3d-printing/3d-print-cost-calculator.html">
+<meta property="og:title" content="3D Print Cost Calculator — Material, Electricity &amp; Machine Time">
+<meta property="og:description" content="Calculate the cost of a 3D print from filament used, spool price, print time, printer power and electricity price.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/3d-printing/3d-print-cost-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does an 85 g, 6.5-hour print cost with the default figures?", "acceptedAnswer": {"@type": "Answer", "text": "Material $1.70, electricity $0.13 (0.78 kWh) and machine time $3.25 give a $5.08 subtotal; with a 10% allowance the total is $5.59."}}, {"@type": "Question", "name": "Where do I get filament grams and print time?", "acceptedAnswer": {"@type": "Answer", "text": "Slicer estimates report both before printing. Weighing the finished part plus supports and purge material gives the actual grams."}}, {"@type": "Question", "name": "What machine cost per hour should I enter?", "acceptedAnswer": {"@type": "Answer", "text": "It is your own figure \u2014 for example printer purchase price divided by the printing hours you expect from it, plus a maintenance allowance. Enter 0 to see material and electricity only."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "3D Print Cost Calculator", "url": "https://tools.starseateam.com/3d-printing/3d-print-cost-calculator.html", "description": "Calculate the cost of a 3D print from filament used, spool price, print time, printer power and electricity price.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/3d-printing.html">3D Printing</a> › 3D Print Cost Calculator</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#ea580c,#b45309)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><div><span class="tag">3D Printing</span>
+<h1>3D Print Cost Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#ea580c,#b45309)"></div>
+
+<p class="body">Total print cost split into material, electricity and machine time, from the figures you enter.</p>
+<section class="card"><div class="grid"><div><label>Filament used (g)</label><input id="grams" type="number" value="85" min="0" step="any"></div><div><label>Spool price ($)</label><input id="spoolprice" type="number" value="20" min="0" step="any"></div><div><label>Spool weight (g)</label><input id="spoolg" type="number" value="1000" min="0" step="any"></div><div><label>Print time (hours)</label><input id="hours" type="number" value="6.5" min="0" step="any"></div><div><label>Average printer power (W)</label><input id="watts" type="number" value="120" min="0" step="any"></div><div><label>Electricity price ($/kWh)</label><input id="kwh" type="number" value="0.17" min="0" step="any"></div><div><label>Machine cost per hour ($, your figure)</label><input id="machine" type="number" value="0.5" min="0" step="any"></div><div><label>Failure / waste allowance (%)</label><input id="fail" type="number" value="10" min="0" step="any"></div></div><div class="stats"><div class="stat"><b id="total">—</b><span>total cost incl. allowance</span></div><div class="stat"><b id="matc">—</b><span>material cost</span></div><div class="stat"><b id="elec">—</b><span>electricity cost</span></div><div class="stat"><b id="mach">—</b><span>machine-time cost</span></div></div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: material = grams used ÷ spool weight × spool price; electricity = average watts ÷ 1,000 × hours × price per kWh; machine time = your per-hour figure × hours. The three are added, then the failure/waste allowance percentage you enter is applied to the subtotal. Average power draw is an input, not a rating-plate maximum: a printer draws more while heating and less while holding temperature, so a plug-in energy meter reading over a full print gives the average for your machine and material. Labor, post-processing, packaging and shipping are not included.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What does an 85 g, 6.5-hour print cost with the default figures?</h3><p class='body'>Material $1.70, electricity $0.13 (0.78 kWh) and machine time $3.25 give a $5.08 subtotal; with a 10% allowance the total is $5.59.</p><h3>Where do I get filament grams and print time?</h3><p class='body'>Slicer estimates report both before printing. Weighing the finished part plus supports and purge material gives the actual grams.</p><h3>What machine cost per hour should I enter?</h3><p class='body'>It is your own figure — for example printer purchase price divided by the printing hours you expect from it, plus a maintenance allowance. Enter 0 to see material and electricity only.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/everyday/3d-printing-filament-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#ea580c,#b45309)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class='tag'>3D Printing</span><br><b>3D Printing Filament Calculator</b><p>Calculate filament length remaining and print cost from spool weight, diameter and material.</p><span class='open'>Open tool →</span></a><a class='tool' href='/3d-printing/3d-print-time-estimator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#ea580c,#b45309)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class='tag'>3D Printing</span><br><b>3D Print Time Estimator</b><p>Estimate 3D print time from extruded volume and volumetric flow rate, with a travel and acceleration allowance.</p><span class='open'>Open tool →</span></a><a class='tool' href='/3d-printing/layer-height-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#ea580c,#b45309)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class='tag'>3D Printing</span><br><b>Layer Height Calculator</b><p>Calculate layer count for a model height at any layer height, shown as a percentage of nozzle diameter with a comparison table.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const mat=num('grams')/Math.max(num('spoolg'),1)*num('spoolprice');
+const elec=num('watts')/1000*num('hours')*num('kwh');
+const mach=num('machine')*num('hours');
+const sub=mat+elec+mach;
+$('total').textContent=fmt$2(sub*(1+num('fail')/100));
+$('matc').textContent=fmt$2(mat);$('elec').textContent=fmt$2(elec);
+$('mach').textContent=fmt$2(mach);}
+onInput(calc);</script>
+</body>
+</html>

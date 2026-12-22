@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Palindrome Checker — Does the Text Read the Same Backwards? | Tools2Live</title>
+<meta name="description" content="Check whether a word or phrase is a palindrome, ignoring case and punctuation or matching exactly, with the cleaned and reversed forms shown.">
+<link rel="canonical" href="https://tools.starseateam.com/text/palindrome-checker.html">
+<meta property="og:title" content="Palindrome Checker — Does the Text Read the Same Backwards?">
+<meta property="og:description" content="Check whether a word or phrase is a palindrome, ignoring case and punctuation or matching exactly, with the cleaned and reversed forms shown.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/text/palindrome-checker.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is \u201cA man, a plan, a canal: Panama\u201d a palindrome?", "acceptedAnswer": {"@type": "Answer", "text": "Yes in the default mode: cleaned to \u201camanaplanacanalpanama\u201d it reads the same in both directions. In exact mode it is No."}}, {"@type": "Question", "name": "Do numbers count in the comparison?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Digits are kept in the cleaned form, so \u201c12321\u201d is a palindrome and \u201c12345\u201d is not."}}, {"@type": "Question", "name": "What does an empty input show?", "acceptedAnswer": {"@type": "Answer", "text": "The result shows a dash, since there are no characters to compare."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Palindrome Checker", "url": "https://tools.starseateam.com/text/palindrome-checker.html", "description": "Check whether a word or phrase is a palindrome, ignoring case and punctuation or matching exactly, with the cleaned and reversed forms shown.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/text.html">Language & Text</a> › Palindrome Checker</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#0e7490,#7c3aed)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><div><span class="tag">Language & Text</span>
+<h1>Palindrome Checker</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#0e7490,#7c3aed)"></div>
+
+<p class="body">Paste a word or phrase to check whether it reads the same forwards and backwards.</p>
+<section class="card"><div><label>Your text</label><textarea id="text" rows="4" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fffdf5;font-size:16px">A man, a plan, a canal: Panama</textarea></div><div class="grid" style="margin-top:14px"><div><label>Comparison</label><select id="mode"><option value="clean">Ignore case, spaces and punctuation</option><option value="exact">Exact characters, as typed</option></select></div></div><div class="stats"><div class="stat"><b id="result">—</b><span>palindrome?</span></div><div class="stat"><b id="cleanlen">—</b><span>characters compared</span></div><div class="stat"><b id="origlen">—</b><span>characters as typed</span></div></div><div style="margin-top:14px"><label>Compared form, then reversed</label><textarea id="out" rows="4" readonly style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#f1f5f9;font-size:16px"></textarea></div></section>
+<div class='note'>Runs locally in your browser — the text you paste is never uploaded. Counts and conversions follow the exact rules stated on the page; where a rule is a heuristic, the result is an estimate and the method is shown.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: in the default mode the text is lowercased and every character that is not a letter A–Z or a digit is removed, then the cleaned string is compared with its reverse; the two forms are shown so the comparison can be inspected directly. Exact mode compares the text exactly as typed, including case, spaces and punctuation. Worked check with the default phrase: “A man, a plan, a canal: Panama” (30 characters as typed) cleans to the 21-character “amanaplanacanalpanama”, which equals its reverse, so the result is Yes; in exact mode the same phrase is No, because case and punctuation differ between the two directions. Stated limit of the cleaned mode: accented letters are removed rather than folded to A–Z, so phrases relying on them are compared without those letters. Reversing arbitrary text is on the <a href='reverse-text.html'>Reverse Text</a> page.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Is “A man, a plan, a canal: Panama” a palindrome?</h3><p class='body'>Yes in the default mode: cleaned to “amanaplanacanalpanama” it reads the same in both directions. In exact mode it is No.</p><h3>Do numbers count in the comparison?</h3><p class='body'>Yes. Digits are kept in the cleaned form, so “12321” is a palindrome and “12345” is not.</p><h3>What does an empty input show?</h3><p class='body'>The result shows a dash, since there are no characters to compare.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/text/character-counter.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#0e7490,#7c3aed)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class='tag'>Language & Text</span><br><b>Character Counter</b><p>Count characters with and without whitespace, words, sentences, paragraphs and average word length in pasted text, locally in your browser.</p><span class='open'>Open tool →</span></a><a class='tool' href='/text/find-and-replace.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#0e7490,#7c3aed)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class='tag'>Language & Text</span><br><b>Find and Replace Text</b><p>Find and replace every match in pasted text, with case-sensitive, ignore-case and whole-word modes and a match count. Runs locally.</p><span class='open'>Open tool →</span></a><a class='tool' href='/text/reverse-text.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#0e7490,#7c3aed)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class='tag'>Language & Text</span><br><b>Reverse Text</b><p>Reverse pasted text character by character, reverse each word in place, or reverse the order of lines. Runs locally in your browser.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const t=$('text').value;
+const compared=$('mode').value==='clean'
+  ?t.toLowerCase().replace(/[^a-z0-9]/g,''):t;
+const reversed=[...compared].reverse().join('');
+$('result').textContent=compared===''?'—'
+  :(compared===reversed?'Yes':'No');
+$('cleanlen').textContent=fmtN([...compared].length,0);
+$('origlen').textContent=fmtN([...t].length,0);
+$('out').value=compared+'\n'+reversed;}
+document.querySelectorAll('textarea,select,input').forEach(i=>{if(!i.readOnly)i.addEventListener('input',calc)});calc();</script>
+</body>
+</html>

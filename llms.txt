@@ -1,15 +1,15 @@
 # Tools2Live
 
-> 971 free calculators and file tools that run entirely in the browser — no signup, no uploads, no watermarks. Every page shows its formula, method and assumptions; estimates are labeled. The site does not recommend or rank products, services or actions. Health pages give numbers and general information, not medical advice; finance and tax pages are estimates, not financial or tax advice.
+> 1150 free calculators and file tools that run entirely in the browser — no signup, no uploads, no watermarks. Every page shows its formula, method and assumptions; estimates are labeled. The site does not recommend or rank products, services or actions. Health pages give numbers and general information, not medical advice; finance and tax pages are estimates, not financial or tax advice.
 
 ## Categories
 
-- [Money tools](https://tools.starseateam.com/category/finance.html): Pay, loans, mortgages and everyday money math. (227 tools)
-- [PDF & Images tools](https://tools.starseateam.com/category/pdf.html): Convert, merge, split and compress — files never leave your device. (26 tools)
+- [Money tools](https://tools.starseateam.com/category/finance.html): Pay, loans, mortgages and everyday money math. (278 tools)
+- [PDF & Images tools](https://tools.starseateam.com/category/pdf.html): Convert, merge, split and compress — files never leave your device. (24 tools)
 - [Health tools](https://tools.starseateam.com/category/health.html): BMI, calories and body composition estimates. General information, not medical advice. (52 tools)
-- [Home & DIY tools](https://tools.starseateam.com/category/home.html): Paint, concrete, flooring and mulch — measure once, buy right. (37 tools)
+- [Home & DIY tools](https://tools.starseateam.com/category/home.html): Paint, concrete, flooring and mulch — measure once, buy right. (49 tools)
 - [Education tools](https://tools.starseateam.com/category/education.html): GPA, weighted grades and final-exam targets. (32 tools)
-- [Everyday tools](https://tools.starseateam.com/category/everyday.html): Unit conversion, dates, fuel cost and cooking measures. (72 tools)
+- [Everyday tools](https://tools.starseateam.com/category/everyday.html): Unit conversion, dates, fuel cost and cooking measures. (70 tools)
 - [Dev Tools tools](https://tools.starseateam.com/category/dev.html): JSON, Base64 and UUID utilities that run locally. (36 tools)
 - [Business tools](https://tools.starseateam.com/category/business.html): Margins, markup and break-even math for small business. (16 tools)
 - [Auto tools](https://tools.starseateam.com/category/auto.html): Car loans, MPG and running costs. (19 tools)
@@ -18,7 +18,7 @@
 - [Pets tools](https://tools.starseateam.com/category/pets.html): Dog age, feeding and care calculators. (16 tools)
 - [Beauty tools](https://tools.starseateam.com/category/beauty.html): Skincare routines, sunscreen, makeup expiry and hair care tools. (34 tools)
 - [Food & Cooking tools](https://tools.starseateam.com/category/food.html): Dough, coffee ratios and cooking times by weight. (18 tools)
-- [Sports & Outdoors tools](https://tools.starseateam.com/category/sports.html): Golf, baseball, cycling and swimming numbers. (4 tools)
+- [Sports & Outdoors tools](https://tools.starseateam.com/category/sports.html): Golf, baseball, cycling and swimming numbers. (16 tools)
 - [Wedding & Events tools](https://tools.starseateam.com/category/wedding.html): Drink, cake, seating, tent and rental quantities for events. (12 tools)
 - [Parenting tools](https://tools.starseateam.com/category/parenting.html): Feeding, diapers, sleep windows, sizes and storage charts for babies and kids. (12 tools)
 - [Weather & Science tools](https://tools.starseateam.com/category/weather.html): Heat index, dew point, pressure, rainfall and sunrise — standard formulas, method shown. (12 tools)
@@ -27,9 +27,9 @@
 - [Jewelry & Fashion tools](https://tools.starseateam.com/category/jewelry.html): Gold karat and melt value, pearl, hat, glove, belt, watch, necklace and bracelet sizes — conventions and methods shown. (12 tools)
 - [E-commerce tools](https://tools.starseateam.com/category/ecommerce.html): Marketplace fees, returns, shipping, inventory and store metrics — editable rates, methods and assumptions shown. (12 tools)
 - [HR & Career tools](https://tools.starseateam.com/category/career.html): Turnover, cost per hire, FTE, overtime cost, schedules and compensation — standard formulas, method shown. (12 tools)
-- [Tax tools](https://tools.starseateam.com/category/tax.html): Self-employment, property, sales and payroll tax arithmetic — editable rates, year and basis shown. (79 tools)
+- [Tax tools](https://tools.starseateam.com/category/tax.html): Self-employment, property, sales and payroll tax arithmetic — editable rates, year and basis shown. (95 tools)
 - [Personalized Gifts tools](https://tools.starseateam.com/category/gifts.html): Star maps, moon phases, birth posters and gift cards — personalized prints drawn locally, nothing uploaded. (12 tools)
-- [Holidays tools](https://tools.starseateam.com/category/holidays.html): Live countdowns to Halloween, Thanksgiving, Easter, Mother's Day and birthdays — date rules stated on every page. (12 tools)
+- [Holidays tools](https://tools.starseateam.com/category/holidays.html): Live countdowns to Halloween, Thanksgiving, Easter, Mother's Day and birthdays — date rules stated on every page. (28 tools)
 - [Printables tools](https://tools.starseateam.com/category/printables.html): Printable planners, calendars, trackers and logs — customize, print or download, drawn locally. (12 tools)
 - [Moving & Renovation tools](https://tools.starseateam.com/category/moving.html): Moving boxes, truck and storage sizing, countertops, backsplash, flooring, trim and framing quantities — factors and assumptions shown. (12 tools)
 - [Vision & Eyewear tools](https://tools.starseateam.com/category/vision.html): Prescription conversion, PD, lens thickness, visual acuity and prism arithmetic — standard optical formulas, method shown. General information, not medical advice. (12 tools)
@@ -42,15 +42,21 @@
 - [Creator Economy tools](https://tools.starseateam.com/category/creator.html): TikTok, Instagram, podcast, newsletter, livestream and membership revenue arithmetic — editable rates, ranges and methods shown. (12 tools)
 - [Math tools](https://tools.starseateam.com/category/math.html): Primes, GCD and LCM, logarithms, trigonometry, circles, factorials and sequences — standard formulas, method shown. (12 tools)
 - [Physics & Chemistry tools](https://tools.starseateam.com/category/science.html): Speed, energy, force, density, pH, molarity, dilution, gas law and half-life — standard formulas and constants, method shown. (12 tools)
+- [Photography tools](https://tools.starseateam.com/category/photography.html): Exposure, ND filters, field of view, depth of field, flash, macro and print resolution — standard formulas and assumptions shown. (15 tools)
+- [Insurance tools](https://tools.starseateam.com/category/insurance.html): Coverage, deductible, claim-payment and benefit arithmetic from entered policy figures — assumptions shown, no product recommended or ranked. (12 tools)
+- [Stocks & Investing tools](https://tools.starseateam.com/category/stocks.html): Position size, contributions, dividends, options break-even, valuation ratios and allocation arithmetic — assumptions shown, no security recommended or ranked. (12 tools)
+- [Language & Text tools](https://tools.starseateam.com/category/text.html): Character counts, find and replace, extraction, Morse code and text cleanup — everything runs locally, nothing uploaded. (12 tools)
+- [SVG & Design tools](https://tools.starseateam.com/category/svg.html): Text, monogram, curved-text and shape SVG generators, drawn locally; font dependency stated on text pages. (12 tools)
+- [3D Printing tools](https://tools.starseateam.com/category/3d-printing.html): Print cost and time, layer height, nozzle flow, supports, infill, spool remaining and calibration arithmetic — formulas and assumptions shown. (13 tools)
 
 ## Popular tools
 
-- [Mortgage Calculator](https://tools.starseateam.com/finance/mortgage-calculator.html): Estimate your monthly mortgage payment with principal, interest, property tax, insurance, PMI and HOA. See total interest and amortization.
-- [Loan Calculator](https://tools.starseateam.com/finance/loan-calculator.html): Calculate monthly payments and total interest for auto, personal and student loans. Free and instant.
+- [Mortgage Calculator](https://tools.starseateam.com/finance/mortgage-calculator.html): Estimate your monthly mortgage payment with principal, interest, property tax, insurance, PMI and HOA. Full amortization schedule, balance chart and extra-payment savings.
+- [Loan Calculator](https://tools.starseateam.com/finance/loan-calculator.html): Calculate monthly payments, total interest and a full amortization schedule for auto, personal and student loans, with extra-payment savings and balance chart.
 - [Percentage Calculator](https://tools.starseateam.com/finance/percentage-calculator.html): Work out percentages instantly: what percent of a number, percent increase or decrease, and percent difference.
 - [Hourly to Salary Calculator](https://tools.starseateam.com/finance/hourly-to-salary-calculator.html): Convert any hourly wage to yearly, monthly, biweekly and weekly pay. Free, instant, no signup.
 - [Paycheck Calculator](https://tools.starseateam.com/finance/paycheck-calculator.html): Estimate take-home pay from salary: federal income tax, Social Security, Medicare and optional state tax. 2025 figures.
-- [Compound Interest Calculator](https://tools.starseateam.com/finance/compound-interest-calculator.html): Project investment growth with compound interest and monthly contributions. Free calculator with year-by-year table.
+- [Compound Interest Calculator](https://tools.starseateam.com/finance/compound-interest-calculator.html): Project investment growth with compound interest, monthly contributions, compounding frequency and inflation adjustment. Year-by-year table and growth chart.
 - [Tip Calculator](https://tools.starseateam.com/finance/tip-calculator.html): Calculate tips and split restaurant bills between any number of people, with tax handled correctly.
 - [BMI Calculator](https://tools.starseateam.com/health/bmi-calculator.html): Calculate BMI from height and weight with category and healthy weight range for your height.
 - [Calorie Calculator (TDEE)](https://tools.starseateam.com/health/calorie-calculator.html): Estimate daily calorie needs (TDEE) from age, sex, height, weight and activity level using the Mifflin-St Jeor equation.

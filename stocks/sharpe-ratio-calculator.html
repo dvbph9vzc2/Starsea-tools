@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sharpe Ratio Calculator — Excess Return Over Volatility | Tools2Live</title>
+<meta name="description" content="Calculate the Sharpe ratio from portfolio return, risk-free rate and volatility, with excess return and the return implied by an entered ratio.">
+<link rel="canonical" href="https://tools.starseateam.com/stocks/sharpe-ratio-calculator.html">
+<meta property="og:title" content="Sharpe Ratio Calculator — Excess Return Over Volatility">
+<meta property="og:description" content="Calculate the Sharpe ratio from portfolio return, risk-free rate and volatility, with excess return and the return implied by an entered ratio.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/stocks/sharpe-ratio-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What Sharpe ratio do 12% return, 4% risk-free and 16% volatility give?", "acceptedAnswer": {"@type": "Answer", "text": "0.50 \u2014 the 8% excess return divided by 16% volatility."}}, {"@type": "Question", "name": "What return does a Sharpe ratio of 1 imply at 16% volatility and a 4% risk-free rate?", "acceptedAnswer": {"@type": "Answer", "text": "20.00%: 4% plus 1 \u00d7 16%."}}, {"@type": "Question", "name": "Which volatility figure belongs in the formula?", "acceptedAnswer": {"@type": "Answer", "text": "The standard deviation of returns over the same period as the return figure, annualized consistently."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Sharpe Ratio Calculator", "url": "https://tools.starseateam.com/stocks/sharpe-ratio-calculator.html", "description": "Calculate the Sharpe ratio from portfolio return, risk-free rate and volatility, with excess return and the return implied by an entered ratio.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/stocks.html">Stocks & Investing</a> › Sharpe Ratio Calculator</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#15803d,#0f766e)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><div><span class="tag">Stocks & Investing</span>
+<h1>Sharpe Ratio Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#15803d,#0f766e)"></div>
+
+<p class="body">Enter annualized portfolio return, risk-free rate and volatility (standard deviation of returns), all for the same period.</p>
+<section class="card"><div class="grid"><div><label>Portfolio return, annualized (%)</label><input id="ret" type="number" value="12" step="any"></div><div><label>Risk-free rate (%)</label><input id="rf" type="number" value="4" step="any"></div><div><label>Volatility / std. deviation (%)</label><input id="vol" type="number" value="16" step="any"></div><div><label>Entered Sharpe ratio — for implied return</label><input id="target" type="number" value="1" step="any"></div></div><div class="stats"><div class="stat"><b id="result">—</b><span>Sharpe ratio</span></div><div class="stat"><b id="excess">—</b><span>excess return over risk-free rate</span></div><div class="stat"><b id="implied">—</b><span>return implied by entered ratio</span></div><div class="stat"><b id="perunit">—</b><span>excess return per 1% volatility</span></div></div></section>
+<div class='note'>Runs locally in your browser — nothing is uploaded. Figures are arithmetic from the numbers you enter and the formulas shown on the page; assumed returns and rates are editable assumptions, not forecasts. No security, fund or action is recommended or ranked. This is general information, not financial advice.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: Sharpe ratio = (portfolio return − risk-free rate) ÷ volatility, where volatility is the standard deviation of returns over the same period; the return implied by an entered ratio = risk-free rate + entered ratio × volatility. Worked check with the defaults: a 12% return, 4% risk-free rate and 16% volatility give an excess return of 8.00% and a Sharpe ratio of 0.50; an entered ratio of 1 at the same volatility and risk-free rate implies a 20.00% return. The ratio depends on the measurement period and return frequency, treats upside and downside variation alike, and a ratio computed on past returns describes that period only. The page states the arithmetic for entered figures and does not rate any portfolio. Return arithmetic without volatility is on the <a href='/finance/roi-calculator.html'>ROI Calculator</a> page.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What Sharpe ratio do 12% return, 4% risk-free and 16% volatility give?</h3><p class='body'>0.50 — the 8% excess return divided by 16% volatility.</p><h3>What return does a Sharpe ratio of 1 imply at 16% volatility and a 4% risk-free rate?</h3><p class='body'>20.00%: 4% plus 1 × 16%.</p><h3>Which volatility figure belongs in the formula?</h3><p class='body'>The standard deviation of returns over the same period as the return figure, annualized consistently.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/stocks/position-size-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#15803d,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class='tag'>Stocks & Investing</span><br><b>Position Size Calculator</b><p>Calculate share count from account size, an entered risk percentage, entry price and stop price, with position value and share of account.</p><span class='open'>Open tool →</span></a><a class='tool' href='/stocks/dollar-cost-averaging-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#15803d,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class='tag'>Stocks & Investing</span><br><b>Dollar-Cost Averaging Calculator</b><p>Project a monthly contribution plan with an initial amount and an editable assumed annual return, showing total contributed and the assumed growth portion.</p><span class='open'>Open tool →</span></a><a class='tool' href='/stocks/dividend-payout-ratio-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#15803d,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class='tag'>Stocks & Investing</span><br><b>Dividend Payout Ratio Calculator</b><p>Calculate dividend payout ratio and retention ratio from dividends per share and earnings per share, with retained earnings per share.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const excess=num('ret')-num('rf');
+$('result').textContent=num('vol')!==0?fmtN(excess/num('vol'),2):'—';
+$('excess').textContent=fmtN(excess,2)+'%';
+$('implied').textContent=fmtN(num('rf')+num('target')*num('vol'),2)+'%';
+$('perunit').textContent=num('vol')!==0?fmtN(excess/num('vol'),2)+'%':'—';}
+onInput(calc);</script>
+</body>
+</html>

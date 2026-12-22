@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SVG Pattern Generator | Tools2Live</title>
+<meta name="description" content="Generate a repeating SVG pattern — dots, grid, diagonal lines, crosses or chevrons — with spacing and size controls.">
+<link rel="canonical" href="https://tools.starseateam.com/svg/svg-pattern-generator.html">
+<meta property="og:title" content="SVG Pattern Generator">
+<meta property="og:description" content="Generate a repeating SVG pattern — dots, grid, diagonal lines, crosses or chevrons — with spacing and size controls.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/svg/svg-pattern-generator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I make the pattern tile seamlessly?", "acceptedAnswer": {"@type": "Answer", "text": "Pick a spacing that divides 1000 evenly (50, 100, 125, 200, 250). Other spacings leave a partial cell at the edge that will not line up when repeated."}}, {"@type": "Question", "name": "What does element size control?", "acceptedAnswer": {"@type": "Answer", "text": "Dot diameter, cross arm length, grid line thickness (half the size), stripe width, or chevron height, depending on the pattern type."}}, {"@type": "Question", "name": "Can I use this as a website background?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Download the SVG and reference it as a background image with background-repeat, or inline the code. Keep the background transparent to layer it over a page color."}}, {"@type": "Question", "name": "Why are edge elements cut off?", "acceptedAnswer": {"@type": "Answer", "text": "The pattern is clipped to the square canvas, which is what makes the tile rectangular and repeatable. Elements crossing the border are trimmed rather than overflowing."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "SVG Pattern Generator", "url": "https://tools.starseateam.com/svg/svg-pattern-generator.html", "description": "Generate a repeating SVG pattern \u2014 dots, grid, diagonal lines, crosses or chevrons \u2014 with spacing and size controls.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/svg.html">SVG & Design</a> › SVG Pattern Generator</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#7c3aed,#db2777)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 18-7-4-7 4 7-18z"/><circle cx="12" cy="12" r="2"/></svg></span><div><span class="tag">SVG & Design</span>
+<h1>SVG Pattern Generator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#7c3aed,#db2777)"></div>
+
+<p class="body">Generate a repeating pattern tile as SVG: dots, grid, diagonal stripes, crosses or chevrons. Set spacing, element size and colors, then download the tile.</p>
+<section class="card"><div class="grid">
+<div><label>Pattern type</label><select id="kind"><option value="dots">Dots</option><option value="grid">Grid lines</option><option value="diagonal">Diagonal stripes</option><option value="cross">Crosses</option><option value="chevron">Chevrons</option></select></div><div><label>Spacing (units)</label><input id="spacing" type="number" value="100" min="40" max="400" step="1"></div><div><label>Element size (units)</label><input id="size" type="number" value="16" min="2" max="120" step="1"></div><div><label>Pattern color</label><input id="fill" type="color" value="#4f46e5" style="height:48px;width:100%"></div>
+<div><label>Background color</label><input id="bg" type="color" value="#ffffff" style="height:48px;width:100%"></div>
+<div><label>Transparent background</label><input id="transparent" type="checkbox" checked style="width:24px;height:24px"></div>
+</div>
+<div id="preview" style="margin-top:20px;border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;place-items:center;background:repeating-conic-gradient(#f1f5f9 0% 25%,#ffffff 0% 50%) 0 0/24px 24px;min-height:220px"></div>
+<div class="stats">
+<div class="stat"><b id="dims">—</b><span>viewBox size (units)</span></div>
+<div class="stat"><b id="elems">—</b><span>SVG elements</span></div>
+<div class="stat"><b id="fsize">—</b><span>file size</span></div>
+<div class="stat"><b id="extra">—</b><span>type · spacing</span></div>
+</div>
+<p style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+<button class="cta" id="dlbtn" type="button">Download SVG</button>
+<button class="cta" id="copybtn" type="button">Copy SVG code</button></p>
+<p class="body" id="status"></p>
+<div><label>SVG code (updates as you edit)</label>
+<textarea id="code" rows="5" readonly></textarea></div>
+</section>
+<div class='note'><b>File note:</b> this design is made of vector paths only — no text elements and no font dependency, so it renders the same in browsers, design software and cutting-machine software. Check final size in your software before cutting or printing. Everything is generated locally; nothing is uploaded.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: elements are laid out on a square lattice of the chosen spacing across a 1000 × 1000 canvas and clipped to the canvas edge, so partial elements at the border are cut cleanly. Dots and crosses are centered in each cell; grid lines run on cell boundaries with thickness half the element size; diagonal stripes are parallelograms at 45° whose horizontal offset equals the element size; chevrons are stroked zigzag rows with peak height equal to the element size. For a tile that repeats without a seam, choose a spacing that divides 1000 evenly — 50, 100, 125, 200 or 250.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How do I make the pattern tile seamlessly?</h3><p class='body'>Pick a spacing that divides 1000 evenly (50, 100, 125, 200, 250). Other spacings leave a partial cell at the edge that will not line up when repeated.</p><h3>What does element size control?</h3><p class='body'>Dot diameter, cross arm length, grid line thickness (half the size), stripe width, or chevron height, depending on the pattern type.</p><h3>Can I use this as a website background?</h3><p class='body'>Yes. Download the SVG and reference it as a background image with background-repeat, or inline the code. Keep the background transparent to layer it over a page color.</p><h3>Why are edge elements cut off?</h3><p class='body'>The pattern is clipped to the square canvas, which is what makes the tile rectangular and repeatable. Elements crossing the border are trimmed rather than overflowing.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/svg/text-to-svg-generator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#7c3aed,#db2777)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 18-7-4-7 4 7-18z"/><circle cx="12" cy="12" r="2"/></svg></span><span class='tag'>SVG & Design</span><br><b>Text to SVG Generator</b><p>Type text and download it as an SVG file with font, size, spacing and color controls. Free, local, no signup.</p><span class='open'>Open tool →</span></a><a class='tool' href='/svg/monogram-svg-generator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#7c3aed,#db2777)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 18-7-4-7 4 7-18z"/><circle cx="12" cy="12" r="2"/></svg></span><span class='tag'>SVG & Design</span><br><b>Monogram SVG Generator</b><p>Create an initials monogram SVG with circle, double-circle, diamond or square frames. Free download, generated locally.</p><span class='open'>Open tool →</span></a><a class='tool' href='/svg/curved-text-svg-generator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#7c3aed,#db2777)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 18-7-4-7 4 7-18z"/><circle cx="12" cy="12" r="2"/></svg></span><span class='tag'>SVG & Design</span><br><b>Curved Text SVG Generator</b><p>Put text on an upward or downward arc and download the SVG. Adjust radius, font and color; generated locally.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const r2=v=>Math.round(v*100)/100;
+const val=id=>{const e=$(id);return e?e.value:'';};
+
+function build(){
+  const kind=val('kind'), sp=clamp(num('spacing'),40,400);
+  const sz=clamp(num('size'),2,120), fill=val('fill');
+  let inner='<defs><clipPath id="clip"><rect x="0" y="0" width="1000" height="1000"/></clipPath></defs>'
+    +'<g clip-path="url(#clip)">';
+  if(kind==='dots'){
+    for(let y=sp/2;y<1000;y+=sp)for(let x=sp/2;x<1000;x+=sp)
+      inner+='<circle cx="'+r2(x)+'" cy="'+r2(y)+'" r="'+r2(sz/2)+'" fill="'+fill+'"/>';
+  }else if(kind==='grid'){
+    for(let x=0;x<=1000;x+=sp)
+      inner+='<rect x="'+r2(x-sz/4)+'" y="0" width="'+r2(sz/2)+'" height="1000" fill="'+fill+'"/>';
+    for(let y=0;y<=1000;y+=sp)
+      inner+='<rect x="0" y="'+r2(y-sz/4)+'" width="1000" height="'+r2(sz/2)+'" fill="'+fill+'"/>';
+  }else if(kind==='diagonal'){
+    for(let x=-1000;x<1000;x+=sp)
+      inner+='<path d="M '+x+' 1000 L '+(x+1000)+' 0 L '+(x+1000+sz)+' 0 L '+(x+sz)+' 1000 Z" fill="'+fill+'"/>';
+  }else if(kind==='cross'){
+    const t=sz/3;
+    for(let y=sp/2;y<1000;y+=sp)for(let x=sp/2;x<1000;x+=sp)
+      inner+='<path d="M '+r2(x-t/2)+' '+r2(y-sz/2)+' h '+r2(t)+' v '+r2(sz/2-t/2)
+        +' h '+r2(sz/2-t/2)+' v '+r2(t)+' h '+r2(-(sz/2-t/2))+' v '+r2(sz/2-t/2)
+        +' h '+r2(-t)+' v '+r2(-(sz/2-t/2))+' h '+r2(-(sz/2-t/2))+' v '+r2(-t)
+        +' h '+r2(sz/2-t/2)+' Z" fill="'+fill+'"/>';
+  }else{
+    for(let y=sp/2;y<1000+sp;y+=sp){
+      let d='M 0 '+r2(y);
+      for(let x=0;x<1000;x+=sp) d+=' L '+r2(x+sp/2)+' '+r2(y-sz)+' L '+r2(x+sp)+' '+r2(y);
+      inner+='<path d="'+d+'" fill="none" stroke="'+fill+'" stroke-width="'+r2(sz/2)
+        +'" stroke-linejoin="round"/>';
+    }
+  }
+  inner+='</g>';
+  return {inner:inner, info:kind+' · '+Math.round(sp)};
+}
+function render(){
+  try{
+    const r=build();
+    const vb=r.vb||'0 0 1000 1000';
+    const p=vb.split(' ').map(Number);
+    let bg='';
+    if(!$('transparent').checked)
+      bg='<rect x="'+p[0]+'" y="'+p[1]+'" width="'+p[2]+'" height="'+p[3]+'" fill="'+val('bg')+'"/>';
+    const code='<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+vb+'" width="'+p[2]+'" height="'+p[3]+'">'
+      +bg+r.inner+'</svg>';
+    $('preview').innerHTML=code;
+    const svgEl=$('preview').querySelector('svg');
+    if(svgEl){svgEl.style.maxWidth='100%';svgEl.style.height='auto';svgEl.style.maxHeight='520px';}
+    $('code').value=code;
+    $('dims').textContent=p[2]+' × '+p[3];
+    $('elems').textContent=(code.match(/<[a-zA-Z]/g)||[]).length;
+    $('fsize').textContent=(new Blob([code]).size/1024).toFixed(1)+' KB';
+    $('extra').textContent=r.info||'—';
+    $('status').textContent='';
+  }catch(e){ $('status').textContent='Could not generate: '+e.message; }
+}
+document.querySelectorAll('section.card input, section.card select, section.card textarea')
+  .forEach(e=>e.addEventListener('input',render));
+$('dlbtn').addEventListener('click',()=>{
+  download(new Blob([$('code').value],{type:'image/svg+xml'}),'pattern.svg');
+  $('status').textContent='Downloaded pattern.svg ('+$('fsize').textContent+').';
+});
+$('copybtn').addEventListener('click',()=>{
+  const done=()=>{$('status').textContent='SVG code copied to clipboard.';};
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText($('code').value).then(done).catch(()=>{$('code').select();});
+  else $('code').select();
+});
+render();
+</script>
+</body>
+</html>

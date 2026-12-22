@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dollar-Cost Averaging Calculator — Monthly Contributions at an Assumed Return | Tools2Live</title>
+<meta name="description" content="Project a monthly contribution plan with an initial amount and an editable assumed annual return, showing total contributed and the assumed growth portion.">
+<link rel="canonical" href="https://tools.starseateam.com/stocks/dollar-cost-averaging-calculator.html">
+<meta property="og:title" content="Dollar-Cost Averaging Calculator — Monthly Contributions at an Assumed Return">
+<meta property="og:description" content="Project a monthly contribution plan with an initial amount and an editable assumed annual return, showing total contributed and the assumed growth portion.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/stocks/dollar-cost-averaging-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does $500 a month for 10 years contribute in total?", "acceptedAnswer": {"@type": "Answer", "text": "$60,000 of monthly contributions, plus any initial amount entered."}}, {"@type": "Question", "name": "Is the 7% default a predicted return?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is an editable assumption used only to run the arithmetic; changing it changes the projection, and no return is forecast."}}, {"@type": "Question", "name": "When are contributions assumed to be made?", "acceptedAnswer": {"@type": "Answer", "text": "At the end of each month, which is the convention in the formula shown."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Dollar-Cost Averaging Calculator", "url": "https://tools.starseateam.com/stocks/dollar-cost-averaging-calculator.html", "description": "Project a monthly contribution plan with an initial amount and an editable assumed annual return, showing total contributed and the assumed growth portion.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/stocks.html">Stocks & Investing</a> › Dollar-Cost Averaging Calculator</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#15803d,#0f766e)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><div><span class="tag">Stocks & Investing</span>
+<h1>Dollar-Cost Averaging Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#15803d,#0f766e)"></div>
+
+<p class="body">Enter an initial amount, a monthly contribution, the number of years and an assumed annual return. The return is an assumption for arithmetic, not a forecast.</p>
+<section class="card"><div class="grid"><div><label>Initial amount ($)</label><input id="init" type="number" value="1000" step="any"></div><div><label>Monthly contribution ($)</label><input id="monthly" type="number" value="500" step="any"></div><div><label>Years</label><input id="years" type="number" value="10" step="any"></div><div><label>Assumed annual return (%) — editable assumption</label><input id="ret" type="number" value="7" step="any"></div></div><div class="stats"><div class="stat"><b id="result">—</b><span>projected value at assumed return (estimate)</span></div><div class="stat"><b id="contrib">—</b><span>total contributed</span></div><div class="stat"><b id="growth">—</b><span>projected value minus contributed</span></div><div class="stat"><b id="months">—</b><span>monthly contributions</span></div></div></section>
+<div class='note'>Runs locally in your browser — nothing is uploaded. Figures are arithmetic from the numbers you enter and the formulas shown on the page; assumed returns and rates are editable assumptions, not forecasts. No security, fund or action is recommended or ranked. This is general information, not financial advice.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: monthly rate = assumed annual return ÷ 12; projected value = initial amount × (1 + monthly rate)^months + monthly contribution × [((1 + monthly rate)^months − 1) ÷ monthly rate], with contributions at the end of each month. Worked check with the defaults: $1,000 initially plus $500 a month for 10 years (120 contributions) at an assumed 7% annual return gives about $88,552, of which $61,000 is contributed and about $27,552 is the assumed growth portion. Actual returns vary year to year and can be negative; a constant assumed return is a simplification, and fees, taxes and inflation are not in the formula. The same compounding arithmetic with other inputs is on the <a href='/finance/compound-interest-calculator.html'>Compound Interest Calculator</a> page.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What does $500 a month for 10 years contribute in total?</h3><p class='body'>$60,000 of monthly contributions, plus any initial amount entered.</p><h3>Is the 7% default a predicted return?</h3><p class='body'>No. It is an editable assumption used only to run the arithmetic; changing it changes the projection, and no return is forecast.</p><h3>When are contributions assumed to be made?</h3><p class='body'>At the end of each month, which is the convention in the formula shown.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/stocks/position-size-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#15803d,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class='tag'>Stocks & Investing</span><br><b>Position Size Calculator</b><p>Calculate share count from account size, an entered risk percentage, entry price and stop price, with position value and share of account.</p><span class='open'>Open tool →</span></a><a class='tool' href='/stocks/dividend-payout-ratio-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#15803d,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class='tag'>Stocks & Investing</span><br><b>Dividend Payout Ratio Calculator</b><p>Calculate dividend payout ratio and retention ratio from dividends per share and earnings per share, with retained earnings per share.</p><span class='open'>Open tool →</span></a><a class='tool' href='/stocks/call-option-break-even-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#15803d,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class='tag'>Stocks & Investing</span><br><b>Call Option Break-Even Calculator</b><p>Calculate a long call option break-even price, maximum loss and expiry payoff at an entered underlying price, using the standard 100-share contract multiplier.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const r=num('ret')/100/12,n=Math.round(num('years')*12);
+const fv=r!==0?num('init')*Math.pow(1+r,n)+num('monthly')*((Math.pow(1+r,n)-1)/r)
+:num('init')+num('monthly')*n;
+const contrib=num('init')+num('monthly')*n;
+$('result').textContent=fmt$(fv);
+$('contrib').textContent=fmt$(contrib);
+$('growth').textContent=fmt$(fv-contrib);
+$('months').textContent=fmtN(n,0);}
+onInput(calc);</script>
+</body>
+</html>

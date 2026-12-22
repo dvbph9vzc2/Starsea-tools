@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resin Print Cost Calculator — Resin Volume, Waste &amp; Cost per Print | Tools2Live</title>
+<meta name="description" content="Calculate resin print cost from resin volume per print, waste allowance and bottle price and size.">
+<link rel="canonical" href="https://tools.starseateam.com/3d-printing/resin-print-cost-calculator.html">
+<meta property="og:title" content="Resin Print Cost Calculator — Resin Volume, Waste &amp; Cost per Print">
+<meta property="og:description" content="Calculate resin print cost from resin volume per print, waste allowance and bottle price and size.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/3d-printing/resin-print-cost-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does an 85 ml print cost from a $35, 1,000 ml bottle with 15% waste?", "acceptedAnswer": {"@type": "Answer", "text": "85 \u00d7 1.15 = 97.8 ml used, costing $3.42; a bottle covers 10 whole prints at that usage."}}, {"@type": "Question", "name": "Where do I get resin volume per print?", "acceptedAnswer": {"@type": "Answer", "text": "Resin slicers report volume including supports before printing."}}, {"@type": "Question", "name": "Why is cured weight labeled approximate?", "acceptedAnswer": {"@type": "Answer", "text": "It multiplies volume by the density entered, and density differs between resin products."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Resin Print Cost Calculator", "url": "https://tools.starseateam.com/3d-printing/resin-print-cost-calculator.html", "description": "Calculate resin print cost from resin volume per print, waste allowance and bottle price and size.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/3d-printing.html">3D Printing</a> › Resin Print Cost Calculator</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#ea580c,#b45309)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><div><span class="tag">3D Printing</span>
+<h1>Resin Print Cost Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#ea580c,#b45309)"></div>
+
+<p class="body">Resin cost per print including the waste allowance you enter, and prints per bottle.</p>
+<section class="card"><div class="grid"><div><label>Resin volume per print (ml)</label><input id="ml" type="number" value="85" min="0" step="any"></div><div><label>Waste / supports / residue allowance (%)</label><input id="waste" type="number" value="15" min="0" step="any"></div><div><label>Bottle price ($)</label><input id="bottleprice" type="number" value="35" min="0" step="any"></div><div><label>Bottle size (ml)</label><input id="bottleml" type="number" value="1000" min="0" step="any"></div><div><label>Resin density (g/ml, your figure)</label><input id="density" type="number" value="1.1" min="0" step="any"></div></div><div class="stats"><div class="stat"><b id="used">—</b><span>resin used incl. allowance</span></div><div class="stat"><b id="cost">—</b><span>resin cost per print</span></div><div class="stat"><b id="perbottle">—</b><span>whole prints per bottle</span></div><div class="stat"><b id="weight">—</b><span>approx. cured weight</span></div></div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: resin used = volume per print × (1 + waste allowance); cost = resin used ÷ bottle size × bottle price. The allowance covers supports, resin left on the part and in the vat, and failed prints, at the percentage you enter. Cured weight approximates volume × the density figure entered; actual resin densities vary by product, so the density is an input rather than a fixed constant. Washing solvent, gloves, filters, FEP film and screen replacement are separate consumables not included here.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What does an 85 ml print cost from a $35, 1,000 ml bottle with 15% waste?</h3><p class='body'>85 × 1.15 = 97.8 ml used, costing $3.42; a bottle covers 10 whole prints at that usage.</p><h3>Where do I get resin volume per print?</h3><p class='body'>Resin slicers report volume including supports before printing.</p><h3>Why is cured weight labeled approximate?</h3><p class='body'>It multiplies volume by the density entered, and density differs between resin products.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/everyday/3d-printing-filament-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#ea580c,#b45309)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class='tag'>3D Printing</span><br><b>3D Printing Filament Calculator</b><p>Calculate filament length remaining and print cost from spool weight, diameter and material.</p><span class='open'>Open tool →</span></a><a class='tool' href='/3d-printing/3d-print-cost-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#ea580c,#b45309)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class='tag'>3D Printing</span><br><b>3D Print Cost Calculator</b><p>Calculate the cost of a 3D print from filament used, spool price, print time, printer power and electricity price.</p><span class='open'>Open tool →</span></a><a class='tool' href='/3d-printing/3d-print-time-estimator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#ea580c,#b45309)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class='tag'>3D Printing</span><br><b>3D Print Time Estimator</b><p>Estimate 3D print time from extruded volume and volumetric flow rate, with a travel and acceleration allowance.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const used=num('ml')*(1+num('waste')/100);
+$('used').textContent=fmtN(used+1e-9,1)+' ml';
+$('cost').textContent=fmt$2(num('bottleml')>0?used/num('bottleml')*num('bottleprice'):0);
+$('perbottle').textContent=fmtN(used>0?Math.floor(num('bottleml')/used):0);
+$('weight').textContent=fmtN(num('ml')*num('density'),0)+' g';}
+onInput(calc);</script>
+</body>
+</html>

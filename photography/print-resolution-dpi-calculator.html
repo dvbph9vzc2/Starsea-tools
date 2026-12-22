@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Print Resolution DPI Calculator — Pixels, Print Size and Required Megapixels | Tools2Live</title>
+<meta name="description" content="Calculate effective print resolution in pixels per inch from pixel dimensions and print size, plus the pixels needed at a target resolution.">
+<link rel="canonical" href="https://tools.starseateam.com/photography/print-resolution-dpi-calculator.html">
+<meta property="og:title" content="Print Resolution DPI Calculator — Pixels, Print Size and Required Megapixels">
+<meta property="og:description" content="Calculate effective print resolution in pixels per inch from pixel dimensions and print size, plus the pixels needed at a target resolution.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/photography/print-resolution-dpi-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many megapixels are needed for a 12 \u00d7 8 inch print at 300 ppi?", "acceptedAnswer": {"@type": "Answer", "text": "8.64 MP: 3600 \u00d7 2400 pixels."}}, {"@type": "Question", "name": "What resolution is 6000 \u00d7 4000 pixels at 12 \u00d7 8 inches?", "acceptedAnswer": {"@type": "Answer", "text": "500 pixels per inch on both axes."}}, {"@type": "Question", "name": "Which axis governs if the ratios differ?", "acceptedAnswer": {"@type": "Answer", "text": "The lower pixels-per-inch figure, because cropping to the print shape discards pixels on the other axis."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Print Resolution (DPI) Calculator", "url": "https://tools.starseateam.com/photography/print-resolution-dpi-calculator.html", "description": "Calculate effective print resolution in pixels per inch from pixel dimensions and print size, plus the pixels needed at a target resolution.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/photography.html">Photography</a> › Print Resolution (DPI) Calculator</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#0f766e,#b45309)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7l1.5-2.5h4L15.5 7"/><circle cx="12" cy="13.5" r="3.5"/></svg></span><div><span class="tag">Photography</span>
+<h1>Print Resolution (DPI) Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#0f766e,#b45309)"></div>
+
+<p class="body">Enter image pixel dimensions, the intended print size and a target resolution.</p>
+<section class="card"><div class="grid"><div><label>Image width (pixels)</label><input id="pw" type="number" value="6000" step="any"></div><div><label>Image height (pixels)</label><input id="ph" type="number" value="4000" step="any"></div><div><label>Print width (inches)</label><input id="iw" type="number" value="12" step="any"></div><div><label>Print height (inches)</label><input id="ih" type="number" value="8" step="any"></div><div><label>Target resolution (pixels per inch)</label><input id="target" type="number" value="300" step="any"></div></div><div class="stats"><div class="stat"><b id="result">—</b><span>effective resolution (pixels per inch)</span></div><div class="stat"><b id="mp">—</b><span>image size (megapixels)</span></div><div class="stat"><b id="needpx">—</b><span>pixels needed at target resolution</span></div><div class="stat"><b id="needmp">—</b><span>megapixels needed at target</span></div></div></section>
+<div class='note'>Runs locally in your browser — nothing is uploaded. Figures are arithmetic from the inputs and the formulas and assumptions shown on the page; estimates are labeled as estimates. No camera, lens or accessory is recommended or ranked.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: effective resolution is pixels ÷ inches on each axis, and the lower of the two governs when the aspect ratios differ; pixels needed at a target resolution are print inches × target on each axis. Worked check with the defaults: a 6000 × 4000 pixel (24.0 MP) image printed at 12 × 8 inches is 500 pixels per inch on both axes, while 300 ppi at that size needs 3600 × 2400 pixels, or 8.64 MP. The figure is often labeled DPI in print contexts although it describes image pixels per inch; printer dot resolution is a separate device specification. How large a file prints at several resolutions is on the <a href='print-size-calculator.html'>Print Size Calculator</a> page, and aspect-ratio arithmetic on the <a href='aspect-ratio-calculator.html'>Aspect Ratio Calculator</a> page.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How many megapixels are needed for a 12 × 8 inch print at 300 ppi?</h3><p class='body'>8.64 MP: 3600 × 2400 pixels.</p><h3>What resolution is 6000 × 4000 pixels at 12 × 8 inches?</h3><p class='body'>500 pixels per inch on both axes.</p><h3>Which axis governs if the ratios differ?</h3><p class='body'>The lower pixels-per-inch figure, because cropping to the print shape discards pixels on the other axis.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/photography/aspect-ratio-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#0f766e,#b45309)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7l1.5-2.5h4L15.5 7"/><circle cx="12" cy="13.5" r="3.5"/></svg></span><span class='tag'>Photography</span><br><b>Aspect Ratio Calculator</b><p>Calculate missing width or height for any aspect ratio, and simplify ratios like 16:9.</p><span class='open'>Open tool →</span></a><a class='tool' href='/photography/print-size-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#0f766e,#b45309)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7l1.5-2.5h4L15.5 7"/><circle cx="12" cy="13.5" r="3.5"/></svg></span><span class='tag'>Photography</span><br><b>Print Size Calculator</b><p>Calculate how large you can print a photo at 150, 240 and 300 DPI from pixel dimensions.</p><span class='open'>Open tool →</span></a><a class='tool' href='/photography/depth-of-field-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#0f766e,#b45309)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7l1.5-2.5h4L15.5 7"/><circle cx="12" cy="13.5" r="3.5"/></svg></span><span class='tag'>Photography</span><br><b>Depth of Field Calculator</b><p>Calculate depth of field, near and far focus limits and hyperfocal distance.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const pw=num('pw'),ph=num('ph'),iw=num('iw'),ih=num('ih'),t=num('target');
+if(iw<=0||ih<=0){$('result').textContent='print size must be positive';
+$('mp').textContent='—';$('needpx').textContent='—';$('needmp').textContent='—';return;}
+$('result').textContent=fmtN(Math.min(pw/iw,ph/ih),0)+' ppi';
+$('mp').textContent=fmtN(pw*ph/1e6,1)+' MP';
+$('needpx').textContent=fmtN(iw*t,0)+' × '+fmtN(ih*t,0);
+$('needmp').textContent=fmtN(iw*t*ih*t/1e6,2)+' MP';}
+onInput(calc);</script>
+</body>
+</html>

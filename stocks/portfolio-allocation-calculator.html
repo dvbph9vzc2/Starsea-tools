@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Allocation Calculator — Current Weights vs Entered Target Weights | Tools2Live</title>
+<meta name="description" content="Compare current holding values with entered target percentages, showing current weights and the dollar difference to each entered target.">
+<link rel="canonical" href="https://tools.starseateam.com/stocks/portfolio-allocation-calculator.html">
+<meta property="og:title" content="Portfolio Allocation Calculator — Current Weights vs Entered Target Weights">
+<meta property="og:description" content="Compare current holding values with entered target percentages, showing current weights and the dollar difference to each entered target.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/stocks/portfolio-allocation-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What weight is $60,000 in a $100,000 portfolio?", "acceptedAnswer": {"@type": "Answer", "text": "60.0% \u2014 holding value divided by total value."}}, {"@type": "Question", "name": "What does a +$10,000 difference mean?", "acceptedAnswer": {"@type": "Answer", "text": "The holding is $10,000 below the entered target percentage at the current total value."}}, {"@type": "Question", "name": "Must targets sum to 100%?", "acceptedAnswer": {"@type": "Answer", "text": "For the differences to net to zero they must; the page computes each entered target as stated."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Portfolio Allocation Calculator", "url": "https://tools.starseateam.com/stocks/portfolio-allocation-calculator.html", "description": "Compare current holding values with entered target percentages, showing current weights and the dollar difference to each entered target.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/stocks.html">Stocks & Investing</a> › Portfolio Allocation Calculator</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#15803d,#0f766e)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><div><span class="tag">Stocks & Investing</span>
+<h1>Portfolio Allocation Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#15803d,#0f766e)"></div>
+
+<p class="body">Enter three holding values and three target percentages. Targets are entered figures; differences are stated without a conclusion.</p>
+<section class="card"><div class="grid"><div><label>Holding 1 value ($)</label><input id="v1" type="number" value="60000" step="any"></div><div><label>Holding 2 value ($)</label><input id="v2" type="number" value="30000" step="any"></div><div><label>Holding 3 value ($)</label><input id="v3" type="number" value="10000" step="any"></div><div><label>Holding 1 target (%) — entered</label><input id="t1" type="number" value="50" step="any"></div><div><label>Holding 2 target (%) — entered</label><input id="t2" type="number" value="30" step="any"></div><div><label>Holding 3 target (%) — entered</label><input id="t3" type="number" value="20" step="any"></div></div><div class="stats"><div class="stat"><b id="result">—</b><span>total value</span></div><div class="stat"><b id="w1">—</b><span>holding 1 current weight / difference to target</span></div><div class="stat"><b id="w2">—</b><span>holding 2 current weight / difference to target</span></div><div class="stat"><b id="w3">—</b><span>holding 3 current weight / difference to target</span></div></div></section>
+<div class='note'>Runs locally in your browser — nothing is uploaded. Figures are arithmetic from the numbers you enter and the formulas shown on the page; assumed returns and rates are editable assumptions, not forecasts. No security, fund or action is recommended or ranked. This is general information, not financial advice.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: current weight = holding value ÷ total value; dollar difference to an entered target = total value × target percentage − holding value, so a positive difference is the amount by which the holding is below its entered target at the current total. Worked check with the defaults: holdings of $60,000, $30,000 and $10,000 total $100,000, weights 60.0%, 30.0% and 10.0%; against entered targets of 50%, 30% and 20% the differences are −$10,000, $0 and +$10,000. Target percentages that do not sum to 100% produce differences that do not net to zero, which the figures will show. Taxes, fees and price movement between measuring and trading are not in the formula, and no target allocation is stated by this page. Contribution arithmetic is on the <a href='dollar-cost-averaging-calculator.html'>Dollar-Cost Averaging Calculator</a> page.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What weight is $60,000 in a $100,000 portfolio?</h3><p class='body'>60.0% — holding value divided by total value.</p><h3>What does a +$10,000 difference mean?</h3><p class='body'>The holding is $10,000 below the entered target percentage at the current total value.</p><h3>Must targets sum to 100%?</h3><p class='body'>For the differences to net to zero they must; the page computes each entered target as stated.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/stocks/position-size-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#15803d,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class='tag'>Stocks & Investing</span><br><b>Position Size Calculator</b><p>Calculate share count from account size, an entered risk percentage, entry price and stop price, with position value and share of account.</p><span class='open'>Open tool →</span></a><a class='tool' href='/stocks/dollar-cost-averaging-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#15803d,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class='tag'>Stocks & Investing</span><br><b>Dollar-Cost Averaging Calculator</b><p>Project a monthly contribution plan with an initial amount and an editable assumed annual return, showing total contributed and the assumed growth portion.</p><span class='open'>Open tool →</span></a><a class='tool' href='/stocks/dividend-payout-ratio-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#15803d,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class='tag'>Stocks & Investing</span><br><b>Dividend Payout Ratio Calculator</b><p>Calculate dividend payout ratio and retention ratio from dividends per share and earnings per share, with retained earnings per share.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const vs=[num('v1'),num('v2'),num('v3')];
+const ts=[num('t1'),num('t2'),num('t3')];
+const total=vs[0]+vs[1]+vs[2];
+$('result').textContent=fmt$(total);
+['w1','w2','w3'].forEach((id,i)=>{
+const w=total>0?vs[i]/total*100:0;
+const diff=total*ts[i]/100-vs[i];
+$(id).textContent=fmtN(w,1)+'% / '+(diff>=0?'+':'−')+fmt$(Math.abs(diff)).slice(0);});}
+onInput(calc);</script>
+</body>
+</html>

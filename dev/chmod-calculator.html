@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chmod Calculator — Unix File Permissions | Tools2Live</title>
-<meta name="description" content="Convert between octal chmod values and rwx permission strings visually.">
+<meta name="description" content="Convert between octal chmod values and rwx permission strings, with the digit table and common values shown.">
 <link rel="canonical" href="https://tools.starseateam.com/dev/chmod-calculator.html">
 <meta property="og:title" content="Chmod Calculator — Unix File Permissions">
-<meta property="og:description" content="Convert between octal chmod values and rwx permission strings visually.">
+<meta property="og:description" content="Convert between octal chmod values and rwx permission strings, with the digit table and common values shown.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tools.starseateam.com/dev/chmod-calculator.html">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does chmod 755 mean?", "acceptedAnswer": {"@type": "Answer", "text": "Owner can read/write/execute; everyone else can read and execute."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Chmod Calculator", "url": "https://tools.starseateam.com/dev/chmod-calculator.html", "description": "Convert between octal chmod values and rwx permission strings visually.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does chmod 755 mean?", "acceptedAnswer": {"@type": "Answer", "text": "Owner rwx (7), group r-x (5), others r-x (5): the owner can read, write and execute; everyone else can read and execute but not write."}}, {"@type": "Question", "name": "What does chmod 644 mean?", "acceptedAnswer": {"@type": "Answer", "text": "Owner rw- (6), group r-- (4), others r-- (4): the owner can read and write; everyone else can only read."}}, {"@type": "Question", "name": "How is each digit calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Add 4 for read, 2 for write and 1 for execute. r-x is 4+1=5; rw- is 4+2=6; --- is 0. The digit table above lists all eight combinations."}}, {"@type": "Question", "name": "What does execute mean on a directory?", "acceptedAnswer": {"@type": "Answer", "text": "It allows traversing the directory to reach files inside it. Read on a directory allows listing the names inside. The two are independent bits."}}, {"@type": "Question", "name": "What is a fourth digit, as in 4755?", "acceptedAnswer": {"@type": "Answer", "text": "Special bits: 4 setuid, 2 setgid, 1 sticky. 4755 is setuid plus 755. This calculator covers the three standard permission digits."}}, {"@type": "Question", "name": "What does 777 grant?", "acceptedAnswer": {"@type": "Answer", "text": "rwxrwxrwx: read, write and execute for owner, group and others alike \u2014 every local user can modify the file. The table above shows it alongside other documented values."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Chmod Calculator", "url": "https://tools.starseateam.com/dev/chmod-calculator.html", "description": "Convert between octal chmod values and rwx permission strings, with the digit table and common values shown.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 
 </head>
 <body>
@@ -23,16 +23,35 @@
 <div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><div><span class="tag">Dev Tools</span>
 <h1>Chmod Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#334155,#0f766e)"></div>
 
-<p class="body">755, 644, 777 — what they mean and when each is right.</p>
+<p class="body">Octal digits and rwx strings, converted both ways, with each digit broken down.</p>
 <section class="card"><div class="grid">
 <div><label>Octal (e.g. 755)</label><input id="octal" type="text" value="755" maxlength="3"></div>
-</div><div id="table"></div></section>
+<div><label>Symbolic (e.g. rwxr-xr-x)</label><input id="symbolic" type="text" value="rwxr-xr-x" maxlength="9"></div>
+</div><div id="table"></div>
+<h3 style="margin-top:18px">Digit values</h3>
+<table><tr><th>Digit</th><th>Permissions</th><th>Read (4)</th><th>Write (2)</th><th>Execute (1)</th></tr>
+<tr><td>7</td><td>rwx</td><td>yes</td><td>yes</td><td>yes</td></tr>
+<tr><td>6</td><td>rw-</td><td>yes</td><td>yes</td><td>no</td></tr>
+<tr><td>5</td><td>r-x</td><td>yes</td><td>no</td><td>yes</td></tr>
+<tr><td>4</td><td>r--</td><td>yes</td><td>no</td><td>no</td></tr>
+<tr><td>3</td><td>-wx</td><td>no</td><td>yes</td><td>yes</td></tr>
+<tr><td>2</td><td>-w-</td><td>no</td><td>yes</td><td>no</td></tr>
+<tr><td>1</td><td>--x</td><td>no</td><td>no</td><td>yes</td></tr>
+<tr><td>0</td><td>---</td><td>no</td><td>no</td><td>no</td></tr></table>
+<h3 style="margin-top:18px">Values seen in documentation</h3>
+<table><tr><th>Octal</th><th>Symbolic</th><th>Owner</th><th>Group</th><th>Others</th></tr>
+<tr><td>755</td><td>rwxr-xr-x</td><td>rwx</td><td>r-x</td><td>r-x</td></tr>
+<tr><td>644</td><td>rw-r--r--</td><td>rw-</td><td>r--</td><td>r--</td></tr>
+<tr><td>700</td><td>rwx------</td><td>rwx</td><td>---</td><td>---</td></tr>
+<tr><td>600</td><td>rw-------</td><td>rw-</td><td>---</td><td>---</td></tr>
+<tr><td>777</td><td>rwxrwxrwx</td><td>rwx</td><td>rwx</td><td>rwx</td></tr></table>
+</section>
 
 <h2 class="sec">How it works</h2>
-<p class='body'>Each digit sums read (4), write (2) and execute (1). Common values: 644 for files, 755 for directories and scripts, 600 for private keys. 777 grants everyone write access — a security hole on shared systems, almost never the right fix.</p>
-<div class="faq"><h2 class="sec">FAQ</h2><h3>What does chmod 755 mean?</h3><p class='body'>Owner can read/write/execute; everyone else can read and execute.</p></div>
+<p class='body'>Method: each of the three digits covers one class of user — owner, group, others — and is the sum of read (4), write (2) and execute (1) for the permissions granted to that class. Worked check: 755 splits as owner 7 = 4+2+1 (rwx), group 5 = 4+0+1 (r-x), others 5 = 4+0+1 (r-x), giving rwxr-xr-x. For directories, execute permission is what allows entering the directory and accessing files inside it, while read permission allows listing its names; for regular files, execute allows running the file as a program. A leading fourth digit, not covered here, encodes the setuid (4), setgid (2) and sticky (1) bits — for example 4755. Access control lists and filesystem mount options can add rules beyond these nine bits, so the mode shown is the permission-bit arithmetic only.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What does chmod 755 mean?</h3><p class='body'>Owner rwx (7), group r-x (5), others r-x (5): the owner can read, write and execute; everyone else can read and execute but not write.</p><h3>What does chmod 644 mean?</h3><p class='body'>Owner rw- (6), group r-- (4), others r-- (4): the owner can read and write; everyone else can only read.</p><h3>How is each digit calculated?</h3><p class='body'>Add 4 for read, 2 for write and 1 for execute. r-x is 4+1=5; rw- is 4+2=6; --- is 0. The digit table above lists all eight combinations.</p><h3>What does execute mean on a directory?</h3><p class='body'>It allows traversing the directory to reach files inside it. Read on a directory allows listing the names inside. The two are independent bits.</p><h3>What is a fourth digit, as in 4755?</h3><p class='body'>Special bits: 4 setuid, 2 setgid, 1 sticky. 4755 is setuid plus 755. This calculator covers the three standard permission digits.</p><h3>What does 777 grant?</h3><p class='body'>rwxrwxrwx: read, write and execute for owner, group and others alike — every local user can modify the file. The table above shows it alongside other documented values.</p></div>
 <h2 class="sec">Related tools</h2>
-<div class="tools"><a class='tool' href='/dev/json-formatter.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><span class='tag'>Dev Tools</span><br><b>JSON Formatter &amp; Validator</b><p>Format, validate and minify JSON in your browser. Nothing is sent to a server.</p><span class='open'>Open tool →</span></a><a class='tool' href='/dev/base64-encode-decode.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><span class='tag'>Dev Tools</span><br><b>Base64 Encode / Decode</b><p>Encode text to Base64 or decode Base64 back to text, with full Unicode support, in your browser.</p><span class='open'>Open tool →</span></a><a class='tool' href='/dev/uuid-generator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><span class='tag'>Dev Tools</span><br><b>UUID Generator</b><p>Generate random version 4 UUIDs in bulk using a cryptographically secure source, in your browser.</p><span class='open'>Open tool →</span></a></div>
+<div class="tools"><a class='tool' href='/dev/json-formatter.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><span class='tag'>Dev Tools</span><br><b>JSON Formatter &amp; Validator</b><p>Format, validate and minify JSON in your browser. Nothing is sent to a server.</p><span class='open'>Open tool →</span></a><a class='tool' href='/dev/uuid-generator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><span class='tag'>Dev Tools</span><br><b>UUID Generator</b><p>Generate random version 4 UUIDs in bulk using a cryptographically secure source, in your browser.</p><span class='open'>Open tool →</span></a><a class='tool' href='/dev/case-converter.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><span class='tag'>Dev Tools</span><br><b>Case Converter</b><p>Convert text between UPPERCASE, lowercase, Title Case, Sentence case, camelCase and snake_case.</p><span class='open'>Open tool →</span></a></div>
 </main>
 <footer><div class="cols">
 <div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
@@ -44,16 +63,21 @@
 <div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
 </footer>
 <script src="/assets/app.js"></script>
-<script>function calc(){const v=$('octal').value.trim();
-if(!/^[0-7]{3}$/.test(v)){$('table').innerHTML='<p class="body">Enter three digits 0–7.</p>';return;}
-const names=['Owner','Group','Others'];
-let str='';
+<script>function render(v){const names=['Owner','Group','Others'];let str='';
 const rows=v.split('').map((d,i)=>{const n=parseInt(d);
-const r=n&4?'r':'-',w=n&2?'w':'-',x=n&1?'x':'-';
-str+=r+w+x;
-return '<tr><td>'+names[i]+'</td><td>'+r+w+x+'</td><td>'+d+'</td></tr>';}).join('');
+const r=n&4?'r':'-',w=n&2?'w':'-',x=n&1?'x':'-';str+=r+w+x;
+return '<tr><td>'+names[i]+'</td><td>'+r+w+x+'</td><td>'+d+'</td><td>'+(n&4?4:0)+' + '+(n&2?2:0)+' + '+(n&1?1:0)+'</td></tr>';}).join('');
 $('table').innerHTML='<p class="body">Symbolic: <b>'+str+'</b> &nbsp;·&nbsp; chmod '+v+' file</p>'
-+'<table><tr><th>Who</th><th>Permissions</th><th>Digit</th></tr>'+rows+'</table>';}
-onInput(calc);</script>
++'<table><tr><th>Who</th><th>Permissions</th><th>Digit</th><th>As 4+2+1</th></tr>'+rows+'</table>';
+return str;}
+function fromOctal(){const v=$('octal').value.trim();
+if(!/^[0-7]{3}$/.test(v)){$('table').innerHTML='<p class="body">Enter three digits 0–7.</p>';return;}
+$('symbolic').value=render(v);}
+function fromSymbolic(){const s=$('symbolic').value.trim().toLowerCase();
+if(!/^[r-][w-][x-][r-][w-][x-][r-][w-][x-]$/.test(s)){$('table').innerHTML='<p class="body">Enter nine characters in rwx order, using - for absent permissions.</p>';return;}
+let v='';for(let i=0;i<3;i++){let n=0;if(s[i*3]==='r')n+=4;if(s[i*3+1]==='w')n+=2;if(s[i*3+2]==='x')n+=1;v+=n;}
+$('octal').value=v;render(v);}
+$('octal').addEventListener('input',fromOctal);
+$('symbolic').addEventListener('input',fromSymbolic);fromOctal();</script>
 </body>
 </html>

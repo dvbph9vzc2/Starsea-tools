@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Compound Interest Calculator — See Your Money Grow | Tools2Live</title>
-<meta name="description" content="Project investment growth with compound interest and monthly contributions. Free calculator with year-by-year table.">
+<meta name="description" content="Project investment growth with compound interest, monthly contributions, compounding frequency and inflation adjustment. Year-by-year table and growth chart.">
 <link rel="canonical" href="https://tools.starseateam.com/finance/compound-interest-calculator.html">
 <meta property="og:title" content="Compound Interest Calculator — See Your Money Grow">
-<meta property="og:description" content="Project investment growth with compound interest and monthly contributions. Free calculator with year-by-year table.">
+<meta property="og:description" content="Project investment growth with compound interest, monthly contributions, compounding frequency and inflation adjustment. Year-by-year table and growth chart.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tools.starseateam.com/finance/compound-interest-calculator.html">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is compound interest?", "acceptedAnswer": {"@type": "Answer", "text": "Interest calculated on both the original amount and previously earned interest, so growth accelerates over time."}}, {"@type": "Question", "name": "How often should interest compound?", "acceptedAnswer": {"@type": "Answer", "text": "More frequent compounding (monthly vs yearly) grows slightly faster at the same stated rate. This calculator compounds monthly."}}, {"@type": "Question", "name": "Is 7% a realistic return?", "acceptedAnswer": {"@type": "Answer", "text": "US stocks have historically averaged around 10% nominal, about 7% after inflation, over long periods \u2014 with big swings. It is an illustration, not a promise."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Compound Interest Calculator", "url": "https://tools.starseateam.com/finance/compound-interest-calculator.html", "description": "Project investment growth with compound interest and monthly contributions. Free calculator with year-by-year table.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is compound interest?", "acceptedAnswer": {"@type": "Answer", "text": "Interest calculated on both the original amount and previously earned interest, so growth accelerates over time."}}, {"@type": "Question", "name": "How often should interest compound?", "acceptedAnswer": {"@type": "Answer", "text": "More frequent compounding grows slightly faster at the same stated rate; switch the frequency above to see the difference in dollars."}}, {"@type": "Question", "name": "Is 7% a realistic return?", "acceptedAnswer": {"@type": "Answer", "text": "US stocks have historically averaged around 10% nominal, about 7% after inflation, over long periods \u2014 with big swings. It is an illustration, not a promise."}}, {"@type": "Question", "name": "What does the inflation adjustment show?", "acceptedAnswer": {"@type": "Answer", "text": "The final balance divided by (1 + inflation) raised to the number of years: the purchasing power in today's dollars if inflation stayed constant."}}, {"@type": "Question", "name": "Does this include taxes or fees?", "acceptedAnswer": {"@type": "Answer", "text": "No. Taxes on gains and account or fund fees would reduce the balance; lower the return input to approximate their combined effect."}}, {"@type": "Question", "name": "Monthly vs yearly contributions?", "acceptedAnswer": {"@type": "Answer", "text": "Contributing monthly puts money to work earlier within each year, so it compounds slightly more than the same total contributed at year end."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Compound Interest Calculator", "url": "https://tools.starseateam.com/finance/compound-interest-calculator.html", "description": "Project investment growth with compound interest, monthly contributions, compounding frequency and inflation adjustment. Year-by-year table and growth chart.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 
 </head>
 <body>
@@ -23,23 +23,31 @@
 <div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><div><span class="tag">Money</span>
 <h1>Compound Interest Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#10b981,#059669)"></div>
 
-<p class="body">See how savings grow when interest earns interest — and what monthly contributions add.</p>
+<p class="body">See how savings grow when interest earns interest — with compounding frequency, contribution growth and an inflation-adjusted view.</p>
 <section class="card"><div class="grid">
 <div><label>Starting amount ($)</label><input id="start" type="number" value="10000" min="0" step="500"></div>
 <div><label>Monthly contribution ($)</label><input id="monthly" type="number" value="300" min="0" step="50"></div>
 <div><label>Annual return (%)</label><input id="rate" type="number" value="7" min="0" step="0.5"></div>
 <div><label>Years</label><input id="years" type="number" value="20" min="1" max="60"></div>
+<div><label>Compounding</label><select id="freq"><option value="12">Monthly</option><option value="4">Quarterly</option><option value="1">Yearly</option><option value="365">Daily</option></select></div>
+<div><label>Contribution increase (% / year)</label><input id="growth" type="number" value="0" min="0" step="0.5"></div>
+<div><label>Inflation (% / year, for real value)</label><input id="infl" type="number" value="0" min="0" step="0.5"></div>
 </div><div class="stats">
 <div class="stat"><b id="final">$0</b><span>final balance</span></div>
 <div class="stat"><b id="contrib">$0</b><span>you contributed</span></div>
 <div class="stat"><b id="earned">$0</b><span>interest earned</span></div>
-</div><div id="table"></div></section>
+<div class="stat"><b id="real">$0</b><span>final balance in today's dollars</span></div>
+<div class="stat"><b id="double">—</b><span>years to double (Rule of 72)</span></div>
+</div>
+<h3 style="margin-top:18px">Balance by year (blue) vs contributions (amber)</h3>
+<canvas id="chart" width="860" height="240" style="width:100%;max-width:860px"></canvas>
+<h3 style="margin-top:18px">Year by year</h3><div id="table"></div></section>
 <div class='note'>Hypothetical illustration only, not investment advice. Past performance does not guarantee future results.</div>
 <h2 class="sec">How it works</h2>
-<p class='body'>Compounding means each period's interest is added to the balance, so the next period earns interest on a bigger base. Time is the strongest ingredient: at 7%, money roughly doubles every 10 years (the Rule of 72: 72 ÷ rate ≈ years to double).</p><p class='body'>Returns here are hypothetical and smooth; real markets swing year to year, and inflation and taxes reduce purchasing power.</p>
-<div class="faq"><h2 class="sec">FAQ</h2><h3>What is compound interest?</h3><p class='body'>Interest calculated on both the original amount and previously earned interest, so growth accelerates over time.</p><h3>How often should interest compound?</h3><p class='body'>More frequent compounding (monthly vs yearly) grows slightly faster at the same stated rate. This calculator compounds monthly.</p><h3>Is 7% a realistic return?</h3><p class='body'>US stocks have historically averaged around 10% nominal, about 7% after inflation, over long periods — with big swings. It is an illustration, not a promise.</p></div>
+<p class='body'>Compounding means each period's interest is added to the balance, so the next period earns interest on a bigger base. Contributions are spread evenly across compounding periods; the contribution-increase input raises the monthly amount once a year. The inflation input deflates the final balance to today's dollars at a constant rate — an arithmetic adjustment, not a forecast.</p><p class='body'>Time is the strongest ingredient: at 7%, money roughly doubles every 10 years (Rule of 72: 72 ÷ rate ≈ years to double). Returns here are hypothetical and smooth; real markets swing year to year.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What is compound interest?</h3><p class='body'>Interest calculated on both the original amount and previously earned interest, so growth accelerates over time.</p><h3>How often should interest compound?</h3><p class='body'>More frequent compounding grows slightly faster at the same stated rate; switch the frequency above to see the difference in dollars.</p><h3>Is 7% a realistic return?</h3><p class='body'>US stocks have historically averaged around 10% nominal, about 7% after inflation, over long periods — with big swings. It is an illustration, not a promise.</p><h3>What does the inflation adjustment show?</h3><p class='body'>The final balance divided by (1 + inflation) raised to the number of years: the purchasing power in today&#x27;s dollars if inflation stayed constant.</p><h3>Does this include taxes or fees?</h3><p class='body'>No. Taxes on gains and account or fund fees would reduce the balance; lower the return input to approximate their combined effect.</p><h3>Monthly vs yearly contributions?</h3><p class='body'>Contributing monthly puts money to work earlier within each year, so it compounds slightly more than the same total contributed at year end.</p></div>
 <h2 class="sec">Related tools</h2>
-<div class="tools"><a class='tool' href='/finance/hourly-to-salary-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Hourly to Salary Calculator</b><p>Convert any hourly wage to yearly, monthly, biweekly and weekly pay. Free, instant, no signup.</p><span class='open'>Open tool →</span></a><a class='tool' href='/finance/salary-to-hourly-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Salary to Hourly Calculator</b><p>Convert a yearly salary to an hourly wage, monthly and biweekly pay. Free and instant.</p><span class='open'>Open tool →</span></a><a class='tool' href='/finance/mortgage-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Mortgage Calculator</b><p>Estimate your monthly mortgage payment with principal, interest, property tax, insurance, PMI and HOA. See total interest and amortization.</p><span class='open'>Open tool →</span></a></div>
+<div class="tools"><a class='tool' href='/finance/hourly-to-salary-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Hourly to Salary Calculator</b><p>Convert any hourly wage to yearly, monthly, biweekly and weekly pay. Free, instant, no signup.</p><span class='open'>Open tool →</span></a><a class='tool' href='/finance/salary-to-hourly-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Salary to Hourly Calculator</b><p>Convert a yearly salary to an hourly wage, monthly and biweekly pay. Free and instant.</p><span class='open'>Open tool →</span></a><a class='tool' href='/finance/percentage-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Percentage Calculator</b><p>Work out percentages instantly: what percent of a number, percent increase or decrease, and percent difference.</p><span class='open'>Open tool →</span></a></div>
 </main>
 <footer><div class="cols">
 <div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
@@ -51,12 +59,27 @@
 <div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
 </footer>
 <script src="/assets/app.js"></script>
-<script>function calc(){let bal=num('start');const m=num('monthly'),r=num('rate')/100/12,y=num('years');
-let rows='';for(let yr=1;yr<=y;yr++){for(let k=0;k<12;k++){bal=bal*(1+r)+m;}
-if(yr%5===0||yr===y)rows+='<tr><td>Year '+yr+'</td><td>'+fmt$(bal)+'</td></tr>';}
-const contrib=num('start')+m*12*y;
+<script>
+function drawBars(cv,series,colors){const c=$(cv);if(!c)return;const x=c.getContext('2d');const W=c.width,H=c.height;x.clearRect(0,0,W,H);
+const max=Math.max(...series.flatMap(s=>s),1);const n=series[0].length,bw=W/n;
+series.forEach((s,si)=>{x.fillStyle=colors[si];s.forEach((v,i)=>{const h=(H-24)*v/max;x.fillRect(i*bw+2+si*(bw-4)/series.length,H-20-h,(bw-4)/series.length,h);});});
+x.fillStyle='#667';x.font='11px sans-serif';x.fillText(fmt$(max),4,12);}
+function drawLines(cv,series,colors){const c=$(cv);if(!c)return;const x=c.getContext('2d');const W=c.width,H=c.height;x.clearRect(0,0,W,H);
+const max=Math.max(...series.flatMap(s=>s),1);const n=series[0].length;
+series.forEach((s,si)=>{x.strokeStyle=colors[si];x.lineWidth=2;x.beginPath();s.forEach((v,i)=>{const px=8+(W-16)*i/(n-1||1),py=H-20-(H-36)*v/max;i?x.lineTo(px,py):x.moveTo(px,py);});x.stroke();});
+x.fillStyle='#667';x.font='11px sans-serif';x.fillText(fmt$(max),4,12);}
+function calc(){let bal=num('start'),contrib=num('start');
+const f=num('freq')||12,r=num('rate')/100/f,y=Math.max(1,num('years')),g=num('growth')/100;
+let m=num('monthly');const bals=[],cons=[];let rows='';
+for(let yr=1;yr<=y;yr++){for(let k=0;k<f;k++){bal=bal*(1+r)+m*12/f;contrib+=m*12/f;}
+bals.push(bal);cons.push(contrib);
+rows+='<tr><td>Year '+yr+'</td><td>'+fmt$(contrib)+'</td><td>'+fmt$(bal-contrib)+'</td><td>'+fmt$(bal)+'</td></tr>';
+m*=1+g;}
 $('final').textContent=fmt$(bal);$('contrib').textContent=fmt$(contrib);$('earned').textContent=fmt$(bal-contrib);
-$('table').innerHTML='<table><tr><th>When</th><th>Balance</th></tr>'+rows+'</table>';}
+$('real').textContent=fmt$(bal/Math.pow(1+num('infl')/100,y));
+$('double').textContent=num('rate')>0?(72/num('rate')).toFixed(1):'—';
+drawLines('chart',[bals,cons],['#2563eb','#f59e0b']);
+$('table').innerHTML='<table><tr><th>When</th><th>Contributed</th><th>Interest earned</th><th>Balance</th></tr>'+rows+'</table>';}
 onInput(calc);</script>
 </body>
 </html>

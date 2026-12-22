@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Health Insurance Out-of-Pocket Calculator — Deductible, Coinsurance and Out-of-Pocket Maximum | Tools2Live</title>
+<meta name="description" content="Calculate patient cost for an entered amount of covered care: deductible first, then coinsurance, capped at the out-of-pocket maximum, plus annual premium.">
+<link rel="canonical" href="https://tools.starseateam.com/insurance/health-insurance-out-of-pocket-calculator.html">
+<meta property="og:title" content="Health Insurance Out-of-Pocket Calculator — Deductible, Coinsurance and Out-of-Pocket Maximum">
+<meta property="og:description" content="Calculate patient cost for an entered amount of covered care: deductible first, then coinsurance, capped at the out-of-pocket maximum, plus annual premium.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/insurance/health-insurance-out-of-pocket-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do deductible and coinsurance combine?", "acceptedAnswer": {"@type": "Answer", "text": "Deductible first, then the coinsurance percentage of the rest: $2,000 + 20% of $18,000 = $5,600 on $20,000 of covered care."}}, {"@type": "Question", "name": "What does the out-of-pocket maximum cap?", "acceptedAnswer": {"@type": "Answer", "text": "The patient's deductible plus coinsurance (and copays, where the plan counts them) for covered in-network care."}}, {"@type": "Question", "name": "Is premium part of the out-of-pocket maximum?", "acceptedAnswer": {"@type": "Answer", "text": "No. Premium is separate, which is why this page adds it as its own line."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Health Insurance Out-of-Pocket Calculator", "url": "https://tools.starseateam.com/insurance/health-insurance-out-of-pocket-calculator.html", "description": "Calculate patient cost for an entered amount of covered care: deductible first, then coinsurance, capped at the out-of-pocket maximum, plus annual premium.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/insurance.html">Insurance</a> › Health Insurance Out-of-Pocket Calculator</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#0369a1,#0f766e)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span><div><span class="tag">Insurance</span>
+<h1>Health Insurance Out-of-Pocket Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#0369a1,#0f766e)"></div>
+
+<p class="body">Enter premium, deductible, coinsurance percentage, out-of-pocket maximum and an amount of covered, in-network care for the year.</p>
+<section class="card"><div class="grid"><div><label>Monthly premium ($)</label><input id="prem" type="number" value="450" step="any"></div><div><label>Annual deductible ($)</label><input id="ded" type="number" value="2000" step="any"></div><div><label>Coinsurance after deductible (%)</label><input id="coins" type="number" value="20" step="any"></div><div><label>Out-of-pocket maximum ($)</label><input id="oop" type="number" value="7000" step="any"></div><div><label>Covered care amount for the year ($)</label><input id="care" type="number" value="20000" step="any"></div></div><div class="stats"><div class="stat"><b id="result">—</b><span>patient cost for care</span></div><div class="stat"><b id="insurer">—</b><span>paid by plan</span></div><div class="stat"><b id="annual">—</b><span>premium + patient cost for the year</span></div><div class="stat"><b id="premiums">—</b><span>annual premium total</span></div></div></section>
+<div class='note'>Runs locally in your browser — nothing is uploaded. Figures are arithmetic from the policy numbers you enter and the formulas shown on the page; percentages and rates are editable assumptions, not quotes. No insurer, product or coverage level is recommended or ranked. Policy wording controls any actual claim.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: the patient pays the deductible first, then the entered coinsurance percentage of the remaining covered amount, with the total capped at the out-of-pocket maximum; premium is added separately for the annual figure. Worked check with the defaults: on $20,000 of covered care with a $2,000 deductible and 20% coinsurance, patient cost is $2,000 + 20% × $18,000 = $5,600 (under the $7,000 maximum), the plan pays $14,400, and with $450 monthly premium the year totals $5,400 + $5,600 = $11,000. Copays, non-covered services, out-of-network balance billing and separate pharmacy deductibles are outside this formula, and the care amount is the plan's allowed amount, which can differ from billed charges. Deductible-versus-premium arithmetic in general form is on the <a href='deductible-break-even-calculator.html'>Deductible Break-Even Calculator</a> page.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How do deductible and coinsurance combine?</h3><p class='body'>Deductible first, then the coinsurance percentage of the rest: $2,000 + 20% of $18,000 = $5,600 on $20,000 of covered care.</p><h3>What does the out-of-pocket maximum cap?</h3><p class='body'>The patient&#x27;s deductible plus coinsurance (and copays, where the plan counts them) for covered in-network care.</p><h3>Is premium part of the out-of-pocket maximum?</h3><p class='body'>No. Premium is separate, which is why this page adds it as its own line.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/insurance/home-replacement-cost-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#0369a1,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span><span class='tag'>Insurance</span><br><b>Home Replacement Cost Calculator</b><p>Estimate dwelling replacement cost from living area and an editable cost per square foot, with other-structures, personal-property and loss-of-use amounts at editable percentages.</p><span class='open'>Open tool →</span></a><a class='tool' href='/insurance/homeowners-80-percent-rule-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#0369a1,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span><span class='tag'>Insurance</span><br><b>Homeowners 80% Rule Calculator</b><p>Calculate a partial-loss payment under an 80% coinsurance clause: insured value against 80% of replacement cost, applied to the loss, minus the deductible.</p><span class='open'>Open tool →</span></a><a class='tool' href='/insurance/auto-insurance-coverage-limits-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#0369a1,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span><span class='tag'>Insurance</span><br><b>Auto Insurance Coverage Limits Calculator</b><p>Apply split liability limits (per person / per accident / property damage) to a two-person claim and see the amount paid under the limits and the amount above them.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const care=num('care'),ded=Math.min(num('ded'),care);
+const patient=Math.min(num('oop'),ded+(care-ded)*num('coins')/100);
+$('result').textContent=fmt$(patient);
+$('insurer').textContent=fmt$(care-patient);
+$('annual').textContent=fmt$(num('prem')*12+patient);
+$('premiums').textContent=fmt$(num('prem')*12);}
+onInput(calc);</script>
+</body>
+</html>

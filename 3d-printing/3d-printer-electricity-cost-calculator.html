@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Printer Electricity Cost Calculator — kWh &amp; Cost per Print | Tools2Live</title>
+<meta name="description" content="Calculate 3D printer electricity use and cost per print and per month from average watts, print hours and kWh price.">
+<link rel="canonical" href="https://tools.starseateam.com/3d-printing/3d-printer-electricity-cost-calculator.html">
+<meta property="og:title" content="3D Printer Electricity Cost Calculator — kWh &amp; Cost per Print">
+<meta property="og:description" content="Calculate 3D printer electricity use and cost per print and per month from average watts, print hours and kWh price.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/3d-printing/3d-printer-electricity-cost-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does a 6.5-hour print at 120 W average cost at $0.17/kWh?", "acceptedAnswer": {"@type": "Answer", "text": "0.78 kWh, costing $0.13. Twenty such prints use 15.6 kWh in a month."}}, {"@type": "Question", "name": "Why not use the power supply's wattage rating?", "acceptedAnswer": {"@type": "Answer", "text": "The rating is a maximum the supply can deliver, not what the printer draws on average during a print."}}, {"@type": "Question", "name": "Does idle draw matter?", "acceptedAnswer": {"@type": "Answer", "text": "At 5 W for 100 idle hours it adds 0.5 kWh \u2014 the calculator includes it so the size of the term is visible."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "3D Printer Electricity Cost Calculator", "url": "https://tools.starseateam.com/3d-printing/3d-printer-electricity-cost-calculator.html", "description": "Calculate 3D printer electricity use and cost per print and per month from average watts, print hours and kWh price.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/3d-printing.html">3D Printing</a> › 3D Printer Electricity Cost Calculator</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#ea580c,#b45309)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><div><span class="tag">3D Printing</span>
+<h1>3D Printer Electricity Cost Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#ea580c,#b45309)"></div>
+
+<p class="body">Energy and electricity cost per print and per month, from average power draw you enter.</p>
+<section class="card"><div class="grid"><div><label>Average power draw (W)</label><input id="watts" type="number" value="120" min="0" step="any"></div><div><label>Hours per print</label><input id="hours" type="number" value="6.5" min="0" step="any"></div><div><label>Electricity price ($/kWh)</label><input id="kwh" type="number" value="0.17" min="0" step="any"></div><div><label>Prints per month</label><input id="prints" type="number" value="20" min="0" step="any"></div><div><label>Idle power draw (W)</label><input id="idle" type="number" value="5" min="0" step="any"></div><div><label>Idle hours per month</label><input id="idlehours" type="number" value="100" min="0" step="any"></div></div><div class="stats"><div class="stat"><b id="energy">—</b><span>energy per print</span></div><div class="stat"><b id="cost">—</b><span>electricity cost per print</span></div><div class="stat"><b id="month">—</b><span>monthly printing energy</span></div><div class="stat"><b id="monthcost">—</b><span>monthly cost incl. idle</span></div></div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: energy per print = average watts ÷ 1,000 × hours; cost = energy × price per kWh. Average draw is the input that matters: heating phases draw more than holding temperature, and enclosed or high-temperature printing draws more than open-frame PLA printing on the same machine. A plug-in energy meter over a representative print gives the average for your setup; enter 0 idle hours to exclude standby. Electricity price is the per-kWh rate from your bill, entered as a figure — rates vary by utility and plan.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What does a 6.5-hour print at 120 W average cost at $0.17/kWh?</h3><p class='body'>0.78 kWh, costing $0.13. Twenty such prints use 15.6 kWh in a month.</p><h3>Why not use the power supply&#x27;s wattage rating?</h3><p class='body'>The rating is a maximum the supply can deliver, not what the printer draws on average during a print.</p><h3>Does idle draw matter?</h3><p class='body'>At 5 W for 100 idle hours it adds 0.5 kWh — the calculator includes it so the size of the term is visible.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/everyday/3d-printing-filament-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#ea580c,#b45309)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class='tag'>3D Printing</span><br><b>3D Printing Filament Calculator</b><p>Calculate filament length remaining and print cost from spool weight, diameter and material.</p><span class='open'>Open tool →</span></a><a class='tool' href='/3d-printing/3d-print-cost-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#ea580c,#b45309)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class='tag'>3D Printing</span><br><b>3D Print Cost Calculator</b><p>Calculate the cost of a 3D print from filament used, spool price, print time, printer power and electricity price.</p><span class='open'>Open tool →</span></a><a class='tool' href='/3d-printing/3d-print-time-estimator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#ea580c,#b45309)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class='tag'>3D Printing</span><br><b>3D Print Time Estimator</b><p>Estimate 3D print time from extruded volume and volumetric flow rate, with a travel and acceleration allowance.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const e=num('watts')/1000*num('hours');
+$('energy').textContent=fmtN(e,2)+' kWh';
+$('cost').textContent=fmt$2(e*num('kwh'));
+const m=e*num('prints');
+$('month').textContent=fmtN(m,1)+' kWh';
+$('monthcost').textContent=fmt$2((m+num('idle')/1000*num('idlehours'))*num('kwh'));}
+onInput(calc);</script>
+</body>
+</html>

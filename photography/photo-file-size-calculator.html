@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photo File Size Calculator — RAW, Uncompressed and JPEG Estimates | Tools2Live</title>
+<meta name="description" content="Estimate photo file size from pixel dimensions and bit depth: packed RAW, uncompressed RGB and JPEG at an editable compression ratio.">
+<link rel="canonical" href="https://tools.starseateam.com/photography/photo-file-size-calculator.html">
+<meta property="og:title" content="Photo File Size Calculator — RAW, Uncompressed and JPEG Estimates">
+<meta property="og:description" content="Estimate photo file size from pixel dimensions and bit depth: packed RAW, uncompressed RGB and JPEG at an editable compression ratio.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/photography/photo-file-size-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How large is a 24 MP 14-bit RAW file before compression?", "acceptedAnswer": {"@type": "Answer", "text": "42.0 MB packed: 24,000,000 \u00d7 14 \u00f7 8 bytes. Lossless compression typically reduces the stored file below that figure."}}, {"@type": "Question", "name": "How large is the same image uncompressed?", "acceptedAnswer": {"@type": "Answer", "text": "72.0 MB as 8-bit RGB (3 bytes per pixel), before any compression."}}, {"@type": "Question", "name": "Why is JPEG size only an estimate?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on image content and quality setting; the ratio here is an editable assumption."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Photo File Size Calculator", "url": "https://tools.starseateam.com/photography/photo-file-size-calculator.html", "description": "Estimate photo file size from pixel dimensions and bit depth: packed RAW, uncompressed RGB and JPEG at an editable compression ratio.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/photography.html">Photography</a> › Photo File Size Calculator</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#0f766e,#b45309)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7l1.5-2.5h4L15.5 7"/><circle cx="12" cy="13.5" r="3.5"/></svg></span><div><span class="tag">Photography</span>
+<h1>Photo File Size Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#0f766e,#b45309)"></div>
+
+<p class="body">Enter pixel dimensions, RAW bit depth and an assumed JPEG compression ratio. Compression figures are editable estimates.</p>
+<section class="card"><div class="grid"><div><label>Image width (pixels)</label><input id="pw" type="number" value="6000" step="any"></div><div><label>Image height (pixels)</label><input id="ph" type="number" value="4000" step="any"></div><div><label>RAW bit depth (bits per pixel, packed)</label><input id="bits" type="number" value="14" step="any"></div><div><label>JPEG compression ratio vs uncompressed (assumption)</label><input id="ratio" type="number" value="10" step="any"></div></div><div class="stats"><div class="stat"><b id="result">—</b><span>packed RAW size (estimate)</span></div><div class="stat"><b id="uncomp">—</b><span>uncompressed RGB, 8 bits per channel</span></div><div class="stat"><b id="jpeg">—</b><span>JPEG size at entered ratio (estimate)</span></div><div class="stat"><b id="mp">—</b><span>image size (megapixels)</span></div></div></section>
+<div class='note'>Runs locally in your browser — nothing is uploaded. Figures are arithmetic from the inputs and the formulas and assumptions shown on the page; estimates are labeled as estimates. No camera, lens or accessory is recommended or ranked.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: packed RAW bytes ≈ pixels × bit depth ÷ 8 (one value per pixel before demosaicing); uncompressed RGB at 8 bits per channel is pixels × 3 bytes; the JPEG estimate divides the uncompressed figure by the entered compression ratio. Sizes use decimal MB. Worked check with the defaults: 6000 × 4000 pixels (24.0 MP) at 14 bits packed is 42.0 MB, uncompressed RGB is 72.0 MB, and a 10:1 ratio gives an estimated 7.2 MB JPEG. Real RAW files use lossless compression and real JPEG size depends on scene detail and quality setting, so both compressed figures are estimates driven by the editable assumptions, not predictions for a specific camera. How many such files fit on a card is on the <a href='memory-card-capacity-calculator.html'>Memory Card Capacity Calculator</a> page.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How large is a 24 MP 14-bit RAW file before compression?</h3><p class='body'>42.0 MB packed: 24,000,000 × 14 ÷ 8 bytes. Lossless compression typically reduces the stored file below that figure.</p><h3>How large is the same image uncompressed?</h3><p class='body'>72.0 MB as 8-bit RGB (3 bytes per pixel), before any compression.</p><h3>Why is JPEG size only an estimate?</h3><p class='body'>It depends on image content and quality setting; the ratio here is an editable assumption.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/photography/aspect-ratio-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#0f766e,#b45309)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7l1.5-2.5h4L15.5 7"/><circle cx="12" cy="13.5" r="3.5"/></svg></span><span class='tag'>Photography</span><br><b>Aspect Ratio Calculator</b><p>Calculate missing width or height for any aspect ratio, and simplify ratios like 16:9.</p><span class='open'>Open tool →</span></a><a class='tool' href='/photography/print-size-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#0f766e,#b45309)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7l1.5-2.5h4L15.5 7"/><circle cx="12" cy="13.5" r="3.5"/></svg></span><span class='tag'>Photography</span><br><b>Print Size Calculator</b><p>Calculate how large you can print a photo at 150, 240 and 300 DPI from pixel dimensions.</p><span class='open'>Open tool →</span></a><a class='tool' href='/photography/depth-of-field-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#0f766e,#b45309)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7l1.5-2.5h4L15.5 7"/><circle cx="12" cy="13.5" r="3.5"/></svg></span><span class='tag'>Photography</span><br><b>Depth of Field Calculator</b><p>Calculate depth of field, near and far focus limits and hyperfocal distance.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const px=num('pw')*num('ph');
+$('result').textContent=fmtN(px*num('bits')/8/1e6,1)+' MB';
+$('uncomp').textContent=fmtN(px*3/1e6,1)+' MB';
+$('jpeg').textContent=num('ratio')>0?fmtN(px*3/1e6/num('ratio'),1)+' MB':'—';
+$('mp').textContent=fmtN(px/1e6,1)+' MP';}
+onInput(calc);</script>
+</body>
+</html>

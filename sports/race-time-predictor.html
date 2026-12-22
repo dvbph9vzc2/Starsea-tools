@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Race Time Predictor — Riegel Formula for 5K, 10K, Half &amp; Marathon | Tools2Live</title>
+<meta name="description" content="Predict 5K, 10K, half-marathon and marathon times from a known race result using the Riegel formula, with an editable exponent.">
+<link rel="canonical" href="https://tools.starseateam.com/sports/race-time-predictor.html">
+<meta property="og:title" content="Race Time Predictor — Riegel Formula for 5K, 10K, Half &amp; Marathon">
+<meta property="og:description" content="Predict 5K, 10K, half-marathon and marathon times from a known race result using the Riegel formula, with an editable exponent.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/sports/race-time-predictor.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does the Riegel formula predict from a 50:00 10K?", "acceptedAnswer": {"@type": "Answer", "text": "With exponent 1.06: 23:59 for 5K, 1:50:19 for the half-marathon and 3:50:01 for the marathon, as estimates."}}, {"@type": "Question", "name": "Why is the predicted marathon pace slower than the 10K pace?", "acceptedAnswer": {"@type": "Answer", "text": "The exponent is above 1, so predicted time grows faster than distance; equivalently, predicted average pace slows as distance increases."}}, {"@type": "Question", "name": "What happens if the exponent is raised?", "acceptedAnswer": {"@type": "Answer", "text": "Predictions for distances longer than the known race get longer, and predictions for shorter distances get shorter. The default 1.06 is Riegel's published value."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Race Time Predictor", "url": "https://tools.starseateam.com/sports/race-time-predictor.html", "description": "Predict 5K, 10K, half-marathon and marathon times from a known race result using the Riegel formula, with an editable exponent.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/sports.html">Sports & Outdoors</a> › Race Time Predictor</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#22c55e,#16a34a)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18M3.5 9h17M3.5 15h17"/></svg></span><div><span class="tag">Sports & Outdoors</span>
+<h1>Race Time Predictor</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#22c55e,#16a34a)"></div>
+
+<p class="body">A known distance and time in: predicted times at 5K, 10K, half-marathon and marathon out.</p>
+<section class="card"><div class="grid"><div><label>Known race distance (km)</label><input id="dist" type="number" value="10" min="0" step="0.1"></div><div><label>Known time — hours</label><input id="hrs" type="number" value="0" min="0"></div><div><label>Minutes</label><input id="mins" type="number" value="50" min="0" max="59"></div><div><label>Seconds</label><input id="secs" type="number" value="0" min="0" max="59"></div><div><label>Riegel exponent</label><input id="exp" type="number" value="1.06" min="1" max="1.2" step="0.01"></div></div><div class="stats"><div class="stat"><b id="p5">—</b><span>predicted 5K (estimate)</span></div><div class="stat"><b id="p10">—</b><span>predicted 10K (estimate)</span></div><div class="stat"><b id="phalf">—</b><span>predicted half-marathon (estimate)</span></div><div class="stat"><b id="pmar">—</b><span>predicted marathon (estimate)</span></div></div></section>
+<div class='note'>Figures are calculated from the values and formulas stated on this page; changing any input recalculates them.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: predictions use the Riegel formula T2 = T1 × (D2 ÷ D1)<sup>1.06</sup>, where T1 and D1 are the known time and distance and D2 is the target distance (5 km, 10 km, 21.0975 km, 42.195 km). The exponent 1.06 is the value published by Peter Riegel; it is an editable input here, and a larger exponent gives longer predicted times at distances above the known one and shorter ones below it. These are estimates from a single formula: the formula contains no terms for course, weather, training or pacing, so an actual result at another distance can differ from the figure shown. Worked check with the defaults (10K in 50:00, exponent 1.06): predicted 5K 23:59, 10K 50:00, half-marathon 1:50:19 and marathon 3:50:01. Pace for a chosen marathon finish time is on the <a href='marathon-pace-calculator.html'>Marathon Pace Calculator</a> page.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What does the Riegel formula predict from a 50:00 10K?</h3><p class='body'>With exponent 1.06: 23:59 for 5K, 1:50:19 for the half-marathon and 3:50:01 for the marathon, as estimates.</p><h3>Why is the predicted marathon pace slower than the 10K pace?</h3><p class='body'>The exponent is above 1, so predicted time grows faster than distance; equivalently, predicted average pace slows as distance increases.</p><h3>What happens if the exponent is raised?</h3><p class='body'>Predictions for distances longer than the known race get longer, and predictions for shorter distances get shorter. The default 1.06 is Riegel&#x27;s published value.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/sports/golf-handicap-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#22c55e,#16a34a)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18M3.5 9h17M3.5 15h17"/></svg></span><span class='tag'>Sports & Outdoors</span><br><b>Golf Handicap Differential Calculator</b><p>Calculate a golf score differential from adjusted gross score, course rating and slope rating.</p><span class='open'>Open tool →</span></a><a class='tool' href='/sports/batting-average-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#22c55e,#16a34a)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18M3.5 9h17M3.5 15h17"/></svg></span><span class='tag'>Sports & Outdoors</span><br><b>Batting Average Calculator</b><p>Calculate batting average, on-base percentage, slugging percentage and OPS from season totals.</p><span class='open'>Open tool →</span></a><a class='tool' href='/sports/cycling-speed-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#22c55e,#16a34a)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18M3.5 9h17M3.5 15h17"/></svg></span><span class='tag'>Sports & Outdoors</span><br><b>Cycling Speed Calculator</b><p>Calculate average cycling speed in mph and km/h and pace per mile from distance and time.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>const fmtT=s=>{if(!isFinite(s)||s<0)return '—';s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?h+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0'):m+':'+String(x).padStart(2,'0');};
+function calc(){const d1=num('dist'),t1=num('hrs')*3600+num('mins')*60+num('secs'),e=num('exp');
+const pred=d2=>(d1>0&&t1>0)?fmtT(t1*Math.pow(d2/d1,e)):'—';
+$('p5').textContent=pred(5);
+$('p10').textContent=pred(10);
+$('phalf').textContent=pred(21.0975);
+$('pmar').textContent=pred(42.195);}
+onInput(calc);</script>
+</body>
+</html>

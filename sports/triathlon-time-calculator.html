@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Triathlon Time Calculator — Swim, Bike, Run &amp; Transitions | Tools2Live</title>
+<meta name="description" content="Add swim, bike and run legs plus T1 and T2 transition times into a total triathlon time. Olympic distances are editable defaults.">
+<link rel="canonical" href="https://tools.starseateam.com/sports/triathlon-time-calculator.html">
+<meta property="og:title" content="Triathlon Time Calculator — Swim, Bike, Run &amp; Transitions">
+<meta property="og:description" content="Add swim, bike and run legs plus T1 and T2 transition times into a total triathlon time. Olympic distances are editable defaults.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/sports/triathlon-time-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What total do the default Olympic-distance values give?", "acceptedAnswer": {"@type": "Answer", "text": "2:43:00 \u2014 30:00 swim, 1:20:00 bike, 50:00 run and 3:00 of transitions."}}, {"@type": "Question", "name": "How are other race distances entered?", "acceptedAnswer": {"@type": "Answer", "text": "Type them over the defaults; for example 0.75 km, 20 km and 5 km for a sprint-distance race. Every distance, pace and transition field is editable."}}, {"@type": "Question", "name": "Are transitions included in the total?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. T1 and T2 are added to the three leg times, and their sum is also shown separately."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Triathlon Time Calculator", "url": "https://tools.starseateam.com/sports/triathlon-time-calculator.html", "description": "Add swim, bike and run legs plus T1 and T2 transition times into a total triathlon time. Olympic distances are editable defaults.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/sports.html">Sports & Outdoors</a> › Triathlon Time Calculator</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#22c55e,#16a34a)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18M3.5 9h17M3.5 15h17"/></svg></span><div><span class="tag">Sports & Outdoors</span>
+<h1>Triathlon Time Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#22c55e,#16a34a)"></div>
+
+<p class="body">Leg distances, paces and transition times in: each leg's time and the total out.</p>
+<section class="card"><div class="grid"><div><label>Swim distance (km)</label><input id="swimkm" type="number" value="1.5" min="0" step="0.1"></div><div><label>Swim pace — minutes per 100 m</label><input id="swimmin" type="number" value="2" min="0"></div><div><label>Swim pace — seconds</label><input id="swimsec" type="number" value="0" min="0" max="59"></div><div><label>Bike distance (km)</label><input id="bikekm" type="number" value="40" min="0" step="0.5"></div><div><label>Bike speed (km/h)</label><input id="bikekmh" type="number" value="30" min="0" step="0.5"></div><div><label>Run distance (km)</label><input id="runkm" type="number" value="10" min="0" step="0.1"></div><div><label>Run pace — minutes per km</label><input id="runmin" type="number" value="5" min="0"></div><div><label>Run pace — seconds</label><input id="runsec" type="number" value="0" min="0" max="59"></div><div><label>T1 transition (minutes)</label><input id="t1" type="number" value="2" min="0" step="0.5"></div><div><label>T2 transition (minutes)</label><input id="t2" type="number" value="1" min="0" step="0.5"></div></div><div class="stats"><div class="stat"><b id="swim">—</b><span>swim time</span></div><div class="stat"><b id="bike">—</b><span>bike time</span></div><div class="stat"><b id="run">—</b><span>run time</span></div><div class="stat"><b id="trans">—</b><span>transitions (T1 + T2)</span></div><div class="stat"><b id="total">—</b><span>total time</span></div></div></section>
+<div class='note'>Figures are calculated from the values and formulas stated on this page; changing any input recalculates them.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: swim time = distance in km × 10 × pace per 100 m in seconds; bike time = distance ÷ speed; run time = distance × pace per km; the total adds T1 and T2. Each leg is calculated at one constant pace or speed, so the total is the arithmetic sum of the entered values. The default distances — 1.5 km swim, 40 km bike, 10 km run — are the Olympic (standard) triathlon distances, shown as editable defaults; enter other distances for other race formats. Worked check with the defaults: swim 30:00 at 2:00 per 100 m, bike 1:20:00 at 30 km/h, run 50:00 at 5:00 per km, transitions 3:00, total 2:43:00. Swim pace from a timed swim is on the <a href='swimming-pace-calculator.html'>Swimming Pace Calculator</a> page, and average cycling speed from distance and time is on the <a href='cycling-speed-calculator.html'>Cycling Speed Calculator</a> page.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What total do the default Olympic-distance values give?</h3><p class='body'>2:43:00 — 30:00 swim, 1:20:00 bike, 50:00 run and 3:00 of transitions.</p><h3>How are other race distances entered?</h3><p class='body'>Type them over the defaults; for example 0.75 km, 20 km and 5 km for a sprint-distance race. Every distance, pace and transition field is editable.</p><h3>Are transitions included in the total?</h3><p class='body'>Yes. T1 and T2 are added to the three leg times, and their sum is also shown separately.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/sports/golf-handicap-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#22c55e,#16a34a)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18M3.5 9h17M3.5 15h17"/></svg></span><span class='tag'>Sports & Outdoors</span><br><b>Golf Handicap Differential Calculator</b><p>Calculate a golf score differential from adjusted gross score, course rating and slope rating.</p><span class='open'>Open tool →</span></a><a class='tool' href='/sports/batting-average-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#22c55e,#16a34a)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18M3.5 9h17M3.5 15h17"/></svg></span><span class='tag'>Sports & Outdoors</span><br><b>Batting Average Calculator</b><p>Calculate batting average, on-base percentage, slugging percentage and OPS from season totals.</p><span class='open'>Open tool →</span></a><a class='tool' href='/sports/cycling-speed-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#22c55e,#16a34a)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18M3.5 9h17M3.5 15h17"/></svg></span><span class='tag'>Sports & Outdoors</span><br><b>Cycling Speed Calculator</b><p>Calculate average cycling speed in mph and km/h and pace per mile from distance and time.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>const fmtT=s=>{if(!isFinite(s)||s<0)return '—';s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?h+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0'):m+':'+String(x).padStart(2,'0');};
+function calc(){const swim=num('swimkm')*10*(num('swimmin')*60+num('swimsec'));
+const bike=num('bikekmh')>0?num('bikekm')/num('bikekmh')*3600:NaN;
+const run=num('runkm')*(num('runmin')*60+num('runsec'));
+const trans=(num('t1')+num('t2'))*60;
+$('swim').textContent=fmtT(swim);
+$('bike').textContent=fmtT(bike);
+$('run').textContent=fmtT(run);
+$('trans').textContent=fmtT(trans);
+$('total').textContent=fmtT(swim+bike+run+trans);}
+onInput(calc);</script>
+</body>
+</html>

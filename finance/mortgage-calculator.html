@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mortgage Calculator — Monthly Payment, Taxes, Insurance &amp; PMI | Tools2Live</title>
-<meta name="description" content="Estimate your monthly mortgage payment with principal, interest, property tax, insurance, PMI and HOA. See total interest and amortization.">
+<meta name="description" content="Estimate your monthly mortgage payment with principal, interest, property tax, insurance, PMI and HOA. Full amortization schedule, balance chart and extra-payment savings.">
 <link rel="canonical" href="https://tools.starseateam.com/finance/mortgage-calculator.html">
 <meta property="og:title" content="Mortgage Calculator — Monthly Payment, Taxes, Insurance &amp; PMI">
-<meta property="og:description" content="Estimate your monthly mortgage payment with principal, interest, property tax, insurance, PMI and HOA. See total interest and amortization.">
+<meta property="og:description" content="Estimate your monthly mortgage payment with principal, interest, property tax, insurance, PMI and HOA. Full amortization schedule, balance chart and extra-payment savings.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tools.starseateam.com/finance/mortgage-calculator.html">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much house can I afford?", "acceptedAnswer": {"@type": "Answer", "text": "A common guideline is keeping total housing costs under 28% of gross monthly income, and all debts under 36%. Lenders also weigh credit score, down payment and reserves."}}, {"@type": "Question", "name": "What is PMI and when does it end?", "acceptedAnswer": {"@type": "Answer", "text": "Private mortgage insurance is usually required when you put down less than 20%. It typically drops off once you reach 20% equity, and must end at 22% equity on most loans."}}, {"@type": "Question", "name": "15-year vs 30-year mortgage?", "acceptedAnswer": {"@type": "Answer", "text": "A 15-year loan has higher monthly payments but a lower rate and far less total interest. A 30-year loan keeps payments lower and leaves cash free to invest or prepay."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Mortgage Calculator", "url": "https://tools.starseateam.com/finance/mortgage-calculator.html", "description": "Estimate your monthly mortgage payment with principal, interest, property tax, insurance, PMI and HOA. See total interest and amortization.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much house can I afford?", "acceptedAnswer": {"@type": "Answer", "text": "A common guideline is keeping total housing costs under 28% of gross monthly income, and all debts under 36%. Lenders also weigh credit score, down payment and reserves. This page shows payment arithmetic only; it does not assess affordability for any specific buyer."}}, {"@type": "Question", "name": "What is PMI and when does it end?", "acceptedAnswer": {"@type": "Answer", "text": "Private mortgage insurance is usually required when you put down less than 20%. It typically can be removed at 20% equity and must end at 22% equity on most loans. The PMI rate here is an editable input; actual rates depend on credit score and loan-to-value."}}, {"@type": "Question", "name": "15-year vs 30-year mortgage?", "acceptedAnswer": {"@type": "Answer", "text": "At the same rate, a 15-year term has higher monthly payments and far less total interest; a 30-year term keeps payments lower. Switch the term above and compare the monthly payment and total interest figures directly."}}, {"@type": "Question", "name": "How much does extra principal save?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on rate, balance and timing: extra principal early in the term removes interest for every remaining month. Enter an amount above and read the interest-saved and payoff-date figures for your numbers."}}, {"@type": "Question", "name": "Are taxes and insurance part of the payment?", "acceptedAnswer": {"@type": "Answer", "text": "Usually yes, through an escrow account: the lender collects one twelfth of the annual tax and insurance bills each month. Enter your local tax rate and insurance premium to include them."}}, {"@type": "Question", "name": "What is not included here?", "acceptedAnswer": {"@type": "Answer", "text": "Closing costs, points, origination fees, escrow cushions, and future tax or insurance increases. A lender Loan Estimate itemizes those for a specific loan."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Mortgage Calculator", "url": "https://tools.starseateam.com/finance/mortgage-calculator.html", "description": "Estimate your monthly mortgage payment with principal, interest, property tax, insurance, PMI and HOA. Full amortization schedule, balance chart and extra-payment savings.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 
 </head>
 <body>
@@ -23,16 +23,20 @@
 <div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><div><span class="tag">Money</span>
 <h1>Mortgage Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#10b981,#059669)"></div>
 
-<p class="body">Estimate the full monthly payment — not just principal and interest, but taxes, insurance, PMI and HOA too.</p>
+<p class="body">Estimate the full monthly payment — principal, interest, taxes, insurance, PMI and HOA — with a year-by-year amortization schedule and balance chart.</p>
 <section class="card"><div class="grid">
 <div><label>Home price ($)</label><input id="price" type="number" value="450000" min="0" step="5000"></div>
 <div><label>Down payment ($)</label><input id="down" type="number" value="90000" min="0" step="5000"></div>
 <div><label>Interest rate (% / year)</label><input id="rate" type="number" value="6.5" min="0" step="0.125"></div>
-<div><label>Loan term (years)</label><select id="term"><option>30</option><option>20</option><option>15</option><option>10</option></select></div>
+<div><label>Loan term (years)</label><select id="term"><option>30</option><option>25</option><option>20</option><option>15</option><option>10</option></select></div>
 <div><label>Property tax (% / year)</label><input id="tax" type="number" value="1.1" min="0" step="0.1"></div>
 <div><label>Home insurance ($ / year)</label><input id="ins" type="number" value="1800" min="0" step="100"></div>
 <div><label>HOA dues ($ / month)</label><input id="hoa" type="number" value="0" min="0"></div>
-<div><label>Extra principal ($ / month)</label><input id="extra" type="number" value="0" min="0"></div>
+<div><label>PMI rate (% of loan / year, if down &lt; 20%)</label><input id="pmirate" type="number" value="0.5" min="0" step="0.05"></div>
+<div><label>Extra principal ($ / month)</label><input id="extra" type="number" value="0" min="0" step="50"></div>
+<div><label>One-time extra payment ($)</label><input id="lump" type="number" value="0" min="0" step="1000"></div>
+<div><label>One-time payment in month #</label><input id="lumpmonth" type="number" value="12" min="1"></div>
+<div><label>Start date</label><input id="start" type="month" value="2027-01"></div>
 </div><div class="stats">
 <div class="stat"><b id="total">$0</b><span>total monthly payment</span></div>
 <div class="stat"><b id="pi">$0</b><span>principal &amp; interest</span></div>
@@ -40,13 +44,19 @@
 <div class="stat"><b id="pmi">$0</b><span>PMI (if down &lt; 20%)</span></div>
 <div class="stat"><b id="interest">$0</b><span>total interest</span></div>
 <div class="stat"><b id="payoff">—</b><span>loan paid off in</span></div>
-</div><div id="table"></div></section>
+<div class="stat"><b id="saved">$0</b><span>interest saved by extra payments</span></div>
+<div class="stat"><b id="paydate">—</b><span>payoff date</span></div>
+</div>
+<h3 style="margin-top:18px">Loan balance by year</h3>
+<canvas id="chart" width="860" height="240" style="width:100%;max-width:860px"></canvas>
+<h3 style="margin-top:18px">Amortization schedule (yearly)</h3><div id="amort"></div>
+<h3 style="margin-top:18px">Payment at other home prices (20% down, same rate &amp; term)</h3><div id="table"></div></section>
 <div class='note'>Estimate only. Rates, taxes and insurance vary by lender and location — get a Loan Estimate from a lender for exact figures.</div>
 <h2 class="sec">How it works</h2>
-<p class='body'>Monthly principal &amp; interest uses the standard amortization formula: payment = loan × r(1+r)<sup>n</sup> ÷ ((1+r)<sup>n</sup> − 1), where r is the monthly rate and n the number of payments. Property tax, insurance, HOA and PMI (estimated at 0.5% of the loan per year when your down payment is under 20%) are added on top — together they are often 25–40% of the real payment.</p><p class='body'>Try the extra-principal field: even $200 a month extra on a 30-year loan can cut years off the term and save tens of thousands in interest.</p>
-<div class="faq"><h2 class="sec">FAQ</h2><h3>How much house can I afford?</h3><p class='body'>A common guideline is keeping total housing costs under 28% of gross monthly income, and all debts under 36%. Lenders also weigh credit score, down payment and reserves.</p><h3>What is PMI and when does it end?</h3><p class='body'>Private mortgage insurance is usually required when you put down less than 20%. It typically drops off once you reach 20% equity, and must end at 22% equity on most loans.</p><h3>15-year vs 30-year mortgage?</h3><p class='body'>A 15-year loan has higher monthly payments but a lower rate and far less total interest. A 30-year loan keeps payments lower and leaves cash free to invest or prepay.</p></div>
+<p class='body'>Monthly principal &amp; interest uses the standard amortization formula: payment = loan × r(1+r)<sup>n</sup> ÷ ((1+r)<sup>n</sup> − 1), where r is the monthly rate and n the number of payments. Property tax, insurance, HOA and PMI (at the rate you enter, applied when the down payment is under 20%) are added on top — together they are often 25–40% of the real payment.</p><p class='body'>The schedule simulates every month: interest is charged on the remaining balance, the rest of the payment (plus any extra principal and one-time payment) reduces the balance. Early years are mostly interest; the balance curve steepens late in the term. Extra principal shortens the loan and cuts total interest — the savings figure compares your inputs against the same loan with no extra payments, side by side.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How much house can I afford?</h3><p class='body'>A common guideline is keeping total housing costs under 28% of gross monthly income, and all debts under 36%. Lenders also weigh credit score, down payment and reserves. This page shows payment arithmetic only; it does not assess affordability for any specific buyer.</p><h3>What is PMI and when does it end?</h3><p class='body'>Private mortgage insurance is usually required when you put down less than 20%. It typically can be removed at 20% equity and must end at 22% equity on most loans. The PMI rate here is an editable input; actual rates depend on credit score and loan-to-value.</p><h3>15-year vs 30-year mortgage?</h3><p class='body'>At the same rate, a 15-year term has higher monthly payments and far less total interest; a 30-year term keeps payments lower. Switch the term above and compare the monthly payment and total interest figures directly.</p><h3>How much does extra principal save?</h3><p class='body'>It depends on rate, balance and timing: extra principal early in the term removes interest for every remaining month. Enter an amount above and read the interest-saved and payoff-date figures for your numbers.</p><h3>Are taxes and insurance part of the payment?</h3><p class='body'>Usually yes, through an escrow account: the lender collects one twelfth of the annual tax and insurance bills each month. Enter your local tax rate and insurance premium to include them.</p><h3>What is not included here?</h3><p class='body'>Closing costs, points, origination fees, escrow cushions, and future tax or insurance increases. A lender Loan Estimate itemizes those for a specific loan.</p></div>
 <h2 class="sec">Related tools</h2>
-<div class="tools"><a class='tool' href='/finance/hourly-to-salary-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Hourly to Salary Calculator</b><p>Convert any hourly wage to yearly, monthly, biweekly and weekly pay. Free, instant, no signup.</p><span class='open'>Open tool →</span></a><a class='tool' href='/finance/salary-to-hourly-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Salary to Hourly Calculator</b><p>Convert a yearly salary to an hourly wage, monthly and biweekly pay. Free and instant.</p><span class='open'>Open tool →</span></a><a class='tool' href='/finance/loan-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Loan Calculator</b><p>Calculate monthly payments and total interest for auto, personal and student loans. Free and instant.</p><span class='open'>Open tool →</span></a></div>
+<div class="tools"><a class='tool' href='/finance/hourly-to-salary-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Hourly to Salary Calculator</b><p>Convert any hourly wage to yearly, monthly, biweekly and weekly pay. Free, instant, no signup.</p><span class='open'>Open tool →</span></a><a class='tool' href='/finance/salary-to-hourly-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Salary to Hourly Calculator</b><p>Convert a yearly salary to an hourly wage, monthly and biweekly pay. Free and instant.</p><span class='open'>Open tool →</span></a><a class='tool' href='/finance/percentage-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Percentage Calculator</b><p>Work out percentages instantly: what percent of a number, percent increase or decrease, and percent difference.</p><span class='open'>Open tool →</span></a></div>
 </main>
 <footer><div class="cols">
 <div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
@@ -58,20 +68,41 @@
 <div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
 </footer>
 <script src="/assets/app.js"></script>
-<script>function calc(){const price=num('price'),down=num('down'),r=num('rate')/100/12,n=num('term')*12;
+<script>
+function drawBars(cv,series,colors){const c=$(cv);if(!c)return;const x=c.getContext('2d');const W=c.width,H=c.height;x.clearRect(0,0,W,H);
+const max=Math.max(...series.flatMap(s=>s),1);const n=series[0].length,bw=W/n;
+series.forEach((s,si)=>{x.fillStyle=colors[si];s.forEach((v,i)=>{const h=(H-24)*v/max;x.fillRect(i*bw+2+si*(bw-4)/series.length,H-20-h,(bw-4)/series.length,h);});});
+x.fillStyle='#667';x.font='11px sans-serif';x.fillText(fmt$(max),4,12);}
+function drawLines(cv,series,colors){const c=$(cv);if(!c)return;const x=c.getContext('2d');const W=c.width,H=c.height;x.clearRect(0,0,W,H);
+const max=Math.max(...series.flatMap(s=>s),1);const n=series[0].length;
+series.forEach((s,si)=>{x.strokeStyle=colors[si];x.lineWidth=2;x.beginPath();s.forEach((v,i)=>{const px=8+(W-16)*i/(n-1||1),py=H-20-(H-36)*v/max;i?x.lineTo(px,py):x.moveTo(px,py);});x.stroke();});
+x.fillStyle='#667';x.font='11px sans-serif';x.fillText(fmt$(max),4,12);}
+function calc(){const price=num('price'),down=num('down'),r=num('rate')/100/12,n=num('term')*12;
 const loan=Math.max(price-down,0);
 const pi=r>0?loan*r/(1-Math.pow(1+r,-n)):loan/n;
 const taxm=price*num('tax')/100/12, insm=num('ins')/12, hoa=num('hoa');
-const pmi=(price>0&&down/price<0.2)?loan*0.005/12:0;
-let bal=loan,interest=0,months=0;const extra=num('extra');
-while(bal>0.01&&months<1200){const i=bal*r;interest+=i;bal-=Math.min(bal,pi-i+extra);months++;}
+const pmi=(price>0&&down/price<0.2)?loan*num('pmirate')/100/12:0;
+const extra=num('extra'),lump=num('lump'),lumpm=Math.max(1,num('lumpmonth'));
+function run(withExtra){let bal=loan,interest=0,months=0;const years=[];
+while(bal>0.01&&months<1200){const i=bal*r;interest+=i;let prin=pi-i+(withExtra?extra:0);
+if(withExtra&&months+1===lumpm)prin+=lump;prin=Math.min(bal,prin);bal-=prin;months++;
+if(months%12===0||bal<=0.01)years.push({y:Math.ceil(months/12),bal:Math.max(bal,0),int:interest});}
+return{interest,months,years};}
+const a=run(true),b=run(false);
 $('pi').textContent=fmt$(pi);$('taxm').textContent=fmt$(taxm+insm+hoa);$('pmi').textContent=fmt$(pmi);
-$('total').textContent=fmt$(pi+taxm+insm+hoa+pmi);$('interest').textContent=fmt$(interest);
-$('payoff').textContent=Math.floor(months/12)+'y '+(months%12)+'m';
-let rows=[300000,400000,500000,600000,750000,1000000].map(p=>{const l=p*0.8;
+$('total').textContent=fmt$(pi+taxm+insm+hoa+pmi);$('interest').textContent=fmt$(a.interest);
+$('payoff').textContent=Math.floor(a.months/12)+'y '+(a.months%12)+'m';
+$('saved').textContent=fmt$(Math.max(b.interest-a.interest,0));
+const sd=($('start').value||'2027-01').split('-');const pd=new Date(+sd[0],(+sd[1]-1)+a.months,1);
+$('paydate').textContent=pd.toLocaleDateString('en-US',{month:'short',year:'numeric'});
+drawLines('chart',[a.years.map(y=>y.bal),b.years.map(y=>y.bal)],['#2563eb','#f59e0b']);
+let prevInt=0;const rows=a.years.map(y=>{const yi=y.int-prevInt;prevInt=y.int;
+return '<tr><td>'+y.y+'</td><td>'+fmt$(y.bal)+'</td><td>'+fmt$(yi)+'</td><td>'+fmt$(y.int)+'</td></tr>';}).join('');
+$('amort').innerHTML='<table><tr><th>Year</th><th>Balance</th><th>Interest that year</th><th>Total interest so far</th></tr>'+rows+'</table><p class="body">Blue line: balance with your extra payments. Amber line: balance with no extra payments.</p>';
+let prows=[300000,400000,500000,600000,750000,1000000].map(p=>{const l=p*0.8;
 const m=r>0?l*r/(1-Math.pow(1+r,-n)):l/n;
 return '<tr><td>'+fmt$(p)+'</td><td>'+fmt$(p*0.2)+'</td><td>'+fmt$(m)+'</td></tr>';}).join('');
-$('table').innerHTML='<table><tr><th>Home price</th><th>20% down</th><th>P&amp;I / month</th></tr>'+rows+'</table>';}
+$('table').innerHTML='<table><tr><th>Home price</th><th>20% down</th><th>P&amp;I / month</th></tr>'+prows+'</table>';}
 onInput(calc);</script>
 </body>
 </html>

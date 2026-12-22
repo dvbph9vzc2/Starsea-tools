@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pet Insurance Reimbursement Calculator — Deductible, Reimbursement Percentage and Annual Limit | Tools2Live</title>
+<meta name="description" content="Calculate a pet insurance reimbursement from a vet bill: deductible first, then the reimbursement percentage, capped at the remaining annual limit.">
+<link rel="canonical" href="https://tools.starseateam.com/insurance/pet-insurance-reimbursement-calculator.html">
+<meta property="og:title" content="Pet Insurance Reimbursement Calculator — Deductible, Reimbursement Percentage and Annual Limit">
+<meta property="og:description" content="Calculate a pet insurance reimbursement from a vet bill: deductible first, then the reimbursement percentage, capped at the remaining annual limit.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/insurance/pet-insurance-reimbursement-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is an 80% reimbursement on a $3,000 bill with a $250 deductible calculated?", "acceptedAnswer": {"@type": "Answer", "text": "($3,000 \u2212 $250) \u00d7 80% = $2,200, under the order of operations stated on this page."}}, {"@type": "Question", "name": "What does the annual limit cap?", "acceptedAnswer": {"@type": "Answer", "text": "Total reimbursement for the policy year; the page caps this claim at the limit remaining entered."}}, {"@type": "Question", "name": "Do all policies subtract the deductible first?", "acceptedAnswer": {"@type": "Answer", "text": "No. Order of operations differs between policies, which is why it is stated explicitly here."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pet Insurance Reimbursement Calculator", "url": "https://tools.starseateam.com/insurance/pet-insurance-reimbursement-calculator.html", "description": "Calculate a pet insurance reimbursement from a vet bill: deductible first, then the reimbursement percentage, capped at the remaining annual limit.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/insurance.html">Insurance</a> › Pet Insurance Reimbursement Calculator</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#0369a1,#0f766e)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span><div><span class="tag">Insurance</span>
+<h1>Pet Insurance Reimbursement Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#0369a1,#0f766e)"></div>
+
+<p class="body">Enter the vet bill, deductible still to meet, reimbursement percentage and annual limit remaining. Order of operations varies by policy and is stated below.</p>
+<section class="card"><div class="grid"><div><label>Vet bill ($)</label><input id="bill" type="number" value="3000" step="any"></div><div><label>Deductible remaining ($)</label><input id="ded" type="number" value="250" step="any"></div><div><label>Reimbursement percentage (%)</label><input id="pct" type="number" value="80" step="any"></div><div><label>Annual limit remaining ($)</label><input id="limit" type="number" value="10000" step="any"></div></div><div class="stats"><div class="stat"><b id="result">—</b><span>reimbursement</span></div><div class="stat"><b id="owner">—</b><span>amount not reimbursed</span></div><div class="stat"><b id="eligible">—</b><span>bill after deductible</span></div><div class="stat"><b id="limitafter">—</b><span>annual limit remaining after claim</span></div></div></section>
+<div class='note'>Runs locally in your browser — nothing is uploaded. Figures are arithmetic from the policy numbers you enter and the formulas shown on the page; percentages and rates are editable assumptions, not quotes. No insurer, product or coverage level is recommended or ranked. Policy wording controls any actual claim.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: eligible amount = bill − deductible remaining; reimbursement = eligible amount × reimbursement percentage, capped at the annual limit remaining. Worked check with the defaults: a $3,000 bill with $250 of deductible remaining gives $2,750 eligible, and 80% of that is a $2,200 reimbursement, leaving $800 not reimbursed and $7,800 of a $10,000 annual limit. Some policies apply the percentage before the deductible, some deductibles are per-condition rather than annual, and exam fees, pre-existing conditions and waiting periods affect eligibility — the entered figures assume the bill is eligible and state the arithmetic for this order of operations. The deductible-versus-premium trade-off in general form is on the <a href='deductible-break-even-calculator.html'>Deductible Break-Even Calculator</a> page.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How is an 80% reimbursement on a $3,000 bill with a $250 deductible calculated?</h3><p class='body'>($3,000 − $250) × 80% = $2,200, under the order of operations stated on this page.</p><h3>What does the annual limit cap?</h3><p class='body'>Total reimbursement for the policy year; the page caps this claim at the limit remaining entered.</p><h3>Do all policies subtract the deductible first?</h3><p class='body'>No. Order of operations differs between policies, which is why it is stated explicitly here.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/insurance/home-replacement-cost-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#0369a1,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span><span class='tag'>Insurance</span><br><b>Home Replacement Cost Calculator</b><p>Estimate dwelling replacement cost from living area and an editable cost per square foot, with other-structures, personal-property and loss-of-use amounts at editable percentages.</p><span class='open'>Open tool →</span></a><a class='tool' href='/insurance/homeowners-80-percent-rule-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#0369a1,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span><span class='tag'>Insurance</span><br><b>Homeowners 80% Rule Calculator</b><p>Calculate a partial-loss payment under an 80% coinsurance clause: insured value against 80% of replacement cost, applied to the loss, minus the deductible.</p><span class='open'>Open tool →</span></a><a class='tool' href='/insurance/auto-insurance-coverage-limits-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#0369a1,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span><span class='tag'>Insurance</span><br><b>Auto Insurance Coverage Limits Calculator</b><p>Apply split liability limits (per person / per accident / property damage) to a two-person claim and see the amount paid under the limits and the amount above them.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const elig=Math.max(0,num('bill')-num('ded'));
+const reimb=Math.min(num('limit'),elig*num('pct')/100);
+$('result').textContent=fmt$(reimb);
+$('owner').textContent=fmt$(num('bill')-reimb);
+$('eligible').textContent=fmt$(elig);
+$('limitafter').textContent=fmt$(Math.max(0,num('limit')-reimb));}
+onInput(calc);</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polygon SVG Generator | Tools2Live</title>
+<meta name="description" content="Generate regular polygon SVGs — triangle to 24 sides — with rotation and stroke controls. Free vector download.">
+<link rel="canonical" href="https://tools.starseateam.com/svg/polygon-svg-generator.html">
+<meta property="og:title" content="Polygon SVG Generator">
+<meta property="og:description" content="Generate regular polygon SVGs — triangle to 24 sides — with rotation and stroke controls. Free vector download.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/svg/polygon-svg-generator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I get a flat-top hexagon?", "acceptedAnswer": {"@type": "Answer", "text": "Set sides to 6 and rotation to 30 degrees. Rotation 0 gives a point at the top instead."}}, {"@type": "Question", "name": "What is the interior angle of each polygon?", "acceptedAnswer": {"@type": "Answer", "text": "It is shown above the preview and follows (n \u2212 2) \u00d7 180\u00b0 \u00f7 n: triangle 60\u00b0, square 90\u00b0, pentagon 108\u00b0, hexagon 120\u00b0, octagon 135\u00b0."}}, {"@type": "Question", "name": "Can I make an outline-only polygon?", "acceptedAnswer": {"@type": "Answer", "text": "Add a stroke width and set the fill to your background color, or change fill to none after importing into your editor."}}, {"@type": "Question", "name": "Is the shape a true regular polygon?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 all vertices are on the same circle at equal angular spacing, so all sides and angles are equal up to two-decimal coordinate rounding."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Polygon SVG Generator", "url": "https://tools.starseateam.com/svg/polygon-svg-generator.html", "description": "Generate regular polygon SVGs \u2014 triangle to 24 sides \u2014 with rotation and stroke controls. Free vector download.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/svg.html">SVG & Design</a> › Polygon SVG Generator</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#7c3aed,#db2777)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 18-7-4-7 4 7-18z"/><circle cx="12" cy="12" r="2"/></svg></span><div><span class="tag">SVG & Design</span>
+<h1>Polygon SVG Generator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#7c3aed,#db2777)"></div>
+
+<p class="body">Choose 3 to 24 sides, rotation and colors to generate a regular polygon as a single vector path and download the SVG.</p>
+<section class="card"><div class="grid">
+<div><label>Sides</label><input id="sides" type="number" value="6" min="3" max="24" step="1"></div><div><label>Rotation (degrees)</label><input id="rotation" type="number" value="0" min="-180" max="180" step="1"></div><div><label>Fill color</label><input id="fill" type="color" value="#4f46e5" style="height:48px;width:100%"></div><div><label>Stroke color</label><input id="stroke" type="color" value="#1e1b4b" style="height:48px;width:100%"></div><div><label>Stroke width (0 = none)</label><input id="strokew" type="number" value="0" min="0" max="40" step="1"></div>
+<div><label>Background color</label><input id="bg" type="color" value="#ffffff" style="height:48px;width:100%"></div>
+<div><label>Transparent background</label><input id="transparent" type="checkbox" checked style="width:24px;height:24px"></div>
+</div>
+<div id="preview" style="margin-top:20px;border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;place-items:center;background:repeating-conic-gradient(#f1f5f9 0% 25%,#ffffff 0% 50%) 0 0/24px 24px;min-height:220px"></div>
+<div class="stats">
+<div class="stat"><b id="dims">—</b><span>viewBox size (units)</span></div>
+<div class="stat"><b id="elems">—</b><span>SVG elements</span></div>
+<div class="stat"><b id="fsize">—</b><span>file size</span></div>
+<div class="stat"><b id="extra">—</b><span>shape · interior angle</span></div>
+</div>
+<p style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+<button class="cta" id="dlbtn" type="button">Download SVG</button>
+<button class="cta" id="copybtn" type="button">Copy SVG code</button></p>
+<p class="body" id="status"></p>
+<div><label>SVG code (updates as you edit)</label>
+<textarea id="code" rows="5" readonly></textarea></div>
+</section>
+<div class='note'><b>File note:</b> this design is made of vector paths only — no text elements and no font dependency, so it renders the same in browsers, design software and cutting-machine software. Check final size in your software before cutting or printing. Everything is generated locally; nothing is uploaded.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: vertices sit on a circle of radius 460 at angles −90° + rotation + k × 360° ÷ sides, joined by straight segments. Interior angle of a regular n-gon is (n − 2) × 180° ÷ n — shown above — so a hexagon gives 120° and an octagon 135°. Rotation 0 puts one vertex at the top; for a flat-top hexagon rotate 30°, and for a flat-top octagon rotate 22.5°.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How do I get a flat-top hexagon?</h3><p class='body'>Set sides to 6 and rotation to 30 degrees. Rotation 0 gives a point at the top instead.</p><h3>What is the interior angle of each polygon?</h3><p class='body'>It is shown above the preview and follows (n − 2) × 180° ÷ n: triangle 60°, square 90°, pentagon 108°, hexagon 120°, octagon 135°.</p><h3>Can I make an outline-only polygon?</h3><p class='body'>Add a stroke width and set the fill to your background color, or change fill to none after importing into your editor.</p><h3>Is the shape a true regular polygon?</h3><p class='body'>Yes — all vertices are on the same circle at equal angular spacing, so all sides and angles are equal up to two-decimal coordinate rounding.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/svg/text-to-svg-generator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#7c3aed,#db2777)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 18-7-4-7 4 7-18z"/><circle cx="12" cy="12" r="2"/></svg></span><span class='tag'>SVG & Design</span><br><b>Text to SVG Generator</b><p>Type text and download it as an SVG file with font, size, spacing and color controls. Free, local, no signup.</p><span class='open'>Open tool →</span></a><a class='tool' href='/svg/monogram-svg-generator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#7c3aed,#db2777)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 18-7-4-7 4 7-18z"/><circle cx="12" cy="12" r="2"/></svg></span><span class='tag'>SVG & Design</span><br><b>Monogram SVG Generator</b><p>Create an initials monogram SVG with circle, double-circle, diamond or square frames. Free download, generated locally.</p><span class='open'>Open tool →</span></a><a class='tool' href='/svg/curved-text-svg-generator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#7c3aed,#db2777)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 18-7-4-7 4 7-18z"/><circle cx="12" cy="12" r="2"/></svg></span><span class='tag'>SVG & Design</span><br><b>Curved Text SVG Generator</b><p>Put text on an upward or downward arc and download the SVG. Adjust radius, font and color; generated locally.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const r2=v=>Math.round(v*100)/100;
+const val=id=>{const e=$(id);return e?e.value:'';};
+
+function build(){
+  const n=Math.round(clamp(num('sides'),3,24));
+  const R=460, rot=(clamp(num('rotation'),-180,180)-90)*Math.PI/180;
+  let d='';
+  for(let i=0;i<n;i++){
+    const a=rot+i*2*Math.PI/n;
+    d+=(i===0?'M':'L')+r2(500+R*Math.cos(a))+' '+r2(500+R*Math.sin(a));
+  }
+  d+='Z';
+  const names={3:'triangle',4:'square',5:'pentagon',6:'hexagon',7:'heptagon',8:'octagon',
+               9:'nonagon',10:'decagon',12:'dodecagon'};
+  const sw=clamp(num('strokew'),0,40);
+  const inner='<path d="'+d+'" fill="'+val('fill')+'"'
+    +(sw>0?' stroke="'+val('stroke')+'" stroke-width="'+sw+'" stroke-linejoin="round"':'')+'/>';
+  const interior=Math.round((n-2)*180/n*10)/10;
+  return {inner:inner, info:(names[n]||n+'-gon')+' · '+interior+'°'};
+}
+function render(){
+  try{
+    const r=build();
+    const vb=r.vb||'0 0 1000 1000';
+    const p=vb.split(' ').map(Number);
+    let bg='';
+    if(!$('transparent').checked)
+      bg='<rect x="'+p[0]+'" y="'+p[1]+'" width="'+p[2]+'" height="'+p[3]+'" fill="'+val('bg')+'"/>';
+    const code='<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+vb+'" width="'+p[2]+'" height="'+p[3]+'">'
+      +bg+r.inner+'</svg>';
+    $('preview').innerHTML=code;
+    const svgEl=$('preview').querySelector('svg');
+    if(svgEl){svgEl.style.maxWidth='100%';svgEl.style.height='auto';svgEl.style.maxHeight='520px';}
+    $('code').value=code;
+    $('dims').textContent=p[2]+' × '+p[3];
+    $('elems').textContent=(code.match(/<[a-zA-Z]/g)||[]).length;
+    $('fsize').textContent=(new Blob([code]).size/1024).toFixed(1)+' KB';
+    $('extra').textContent=r.info||'—';
+    $('status').textContent='';
+  }catch(e){ $('status').textContent='Could not generate: '+e.message; }
+}
+document.querySelectorAll('section.card input, section.card select, section.card textarea')
+  .forEach(e=>e.addEventListener('input',render));
+$('dlbtn').addEventListener('click',()=>{
+  download(new Blob([$('code').value],{type:'image/svg+xml'}),'polygon.svg');
+  $('status').textContent='Downloaded polygon.svg ('+$('fsize').textContent+').';
+});
+$('copybtn').addEventListener('click',()=>{
+  const done=()=>{$('status').textContent='SVG code copied to clipboard.';};
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText($('code').value).then(done).catch(()=>{$('code').select();});
+  else $('code').select();
+});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flow Rate Calibration Calculator — From Measured Wall Thickness | Tools2Live</title>
+<meta name="description" content="Calculate a corrected extrusion flow percentage from expected vs measured single-wall thickness.">
+<link rel="canonical" href="https://tools.starseateam.com/3d-printing/flow-rate-calibration-calculator.html">
+<meta property="og:title" content="Flow Rate Calibration Calculator — From Measured Wall Thickness">
+<meta property="og:description" content="Calculate a corrected extrusion flow percentage from expected vs measured single-wall thickness.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/3d-printing/flow-rate-calibration-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What flow results from a 0.94 mm measurement against 0.90 mm expected at 100% flow?", "acceptedAnswer": {"@type": "Answer", "text": "100 \u00d7 0.90 \u00f7 0.94 = 95.7%."}}, {"@type": "Question", "name": "Why print two walls instead of one?", "acceptedAnswer": {"@type": "Answer", "text": "A two-wall measurement averages over more material and is less sensitive to a single line's surface texture; the formula is the same for any wall count."}}, {"@type": "Question", "name": "Should I calibrate e-steps or flow first?", "acceptedAnswer": {"@type": "Answer", "text": "They multiply together, so the order matters less than not changing both at once between measurements."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Flow Rate Calibration Calculator", "url": "https://tools.starseateam.com/3d-printing/flow-rate-calibration-calculator.html", "description": "Calculate a corrected extrusion flow percentage from expected vs measured single-wall thickness.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/3d-printing.html">3D Printing</a> › Flow Rate Calibration Calculator</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#ea580c,#b45309)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><div><span class="tag">3D Printing</span>
+<h1>Flow Rate Calibration Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#ea580c,#b45309)"></div>
+
+<p class="body">Corrected flow percentage from a measured calibration wall against its expected thickness.</p>
+<section class="card"><div class="grid"><div><label>Number of walls in the test print</label><input id="walls" type="number" value="2" min="0" step="1"></div><div><label>Line width per wall (mm)</label><input id="line" type="number" value="0.45" min="0" step="any"></div><div><label>Measured total wall thickness (mm)</label><input id="meas" type="number" value="0.94" min="0" step="any"></div><div><label>Current flow setting (%)</label><input id="curflow" type="number" value="100" min="0" step="any"></div></div><div class="stats"><div class="stat"><b id="expected">—</b><span>expected thickness</span></div><div class="stat"><b id="newflow">—</b><span>corrected flow</span></div><div class="stat"><b id="excess">—</b><span>measured minus expected</span></div><div class="stat"><b id="perwall">—</b><span>excess per wall</span></div></div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: expected thickness = number of walls × line width; corrected flow = current flow × expected ÷ measured. Measure the wall away from corners and the seam, at several points, and average. Wall thickness also responds to line-width settings, nozzle wear and measurement pressure on soft materials, so the corrected percentage is one input to calibration rather than a complete characterization. E-steps and flow both scale extrusion; changing one after calibrating the other shifts the result.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What flow results from a 0.94 mm measurement against 0.90 mm expected at 100% flow?</h3><p class='body'>100 × 0.90 ÷ 0.94 = 95.7%.</p><h3>Why print two walls instead of one?</h3><p class='body'>A two-wall measurement averages over more material and is less sensitive to a single line&#x27;s surface texture; the formula is the same for any wall count.</p><h3>Should I calibrate e-steps or flow first?</h3><p class='body'>They multiply together, so the order matters less than not changing both at once between measurements.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/everyday/3d-printing-filament-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#ea580c,#b45309)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class='tag'>3D Printing</span><br><b>3D Printing Filament Calculator</b><p>Calculate filament length remaining and print cost from spool weight, diameter and material.</p><span class='open'>Open tool →</span></a><a class='tool' href='/3d-printing/3d-print-cost-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#ea580c,#b45309)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class='tag'>3D Printing</span><br><b>3D Print Cost Calculator</b><p>Calculate the cost of a 3D print from filament used, spool price, print time, printer power and electricity price.</p><span class='open'>Open tool →</span></a><a class='tool' href='/3d-printing/3d-print-time-estimator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#ea580c,#b45309)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class='tag'>3D Printing</span><br><b>3D Print Time Estimator</b><p>Estimate 3D print time from extruded volume and volumetric flow rate, with a travel and acceleration allowance.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const exp=num('walls')*num('line');
+$('expected').textContent=fmtN(exp,2)+' mm';
+$('newflow').textContent=fmtN(num('meas')>0?num('curflow')*exp/num('meas'):0,1)+'%';
+$('excess').textContent=fmtN(num('meas')-exp,2)+' mm';
+$('perwall').textContent=fmtN(num('walls')>0?(num('meas')-exp)/num('walls'):0,3)+' mm';}
+onInput(calc);</script>
+</body>
+</html>

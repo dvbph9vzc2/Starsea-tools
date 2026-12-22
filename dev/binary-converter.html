@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Binary Converter — Binary, Decimal, Hex &amp; Octal | Tools2Live</title>
-<meta name="description" content="Convert numbers between binary, decimal, hexadecimal and octal instantly.">
+<meta name="description" content="Convert numbers between binary, decimal, hexadecimal and octal, with bit width, grouped binary and a powers-of-two table.">
 <link rel="canonical" href="https://tools.starseateam.com/dev/binary-converter.html">
 <meta property="og:title" content="Binary Converter — Binary, Decimal, Hex &amp; Octal">
-<meta property="og:description" content="Convert numbers between binary, decimal, hexadecimal and octal instantly.">
+<meta property="og:description" content="Convert numbers between binary, decimal, hexadecimal and octal, with bit width, grouped binary and a powers-of-two table.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tools.starseateam.com/dev/binary-converter.html">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do programmers use hexadecimal?", "acceptedAnswer": {"@type": "Answer", "text": "It maps exactly onto binary (one hex digit = 4 bits) while staying compact and readable."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Binary Converter", "url": "https://tools.starseateam.com/dev/binary-converter.html", "description": "Convert numbers between binary, decimal, hexadecimal and octal instantly.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I convert binary to decimal?", "acceptedAnswer": {"@type": "Answer", "text": "Add the place value of each 1 bit: positions from the right are worth 1, 2, 4, 8, 16 and so on. 1010 = 8+2 = 10."}}, {"@type": "Question", "name": "Why do programmers use hexadecimal?", "acceptedAnswer": {"@type": "Answer", "text": "One hex digit maps exactly onto 4 bits, so hex is a compact, exact spelling of binary \u2014 FF is 11111111 \u2014 which suits colors, addresses and hashes."}}, {"@type": "Question", "name": "How many bits does a number need?", "acceptedAnswer": {"@type": "Answer", "text": "The minimum width is floor(log2(n)) + 1 bits for n above zero: 255 needs 8 bits, 256 needs 9. The stat above updates as you type."}}, {"@type": "Question", "name": "What is a nibble?", "acceptedAnswer": {"@type": "Answer", "text": "Four bits \u2014 half a byte, and exactly one hexadecimal digit. The grouped display above separates binary into nibbles to make hex conversion visible."}}, {"@type": "Question", "name": "Can I convert negative numbers?", "acceptedAnswer": {"@type": "Answer", "text": "This page covers non-negative integers. Negative values in computing are usually stored in two's complement at a fixed width (8, 16, 32 or 64 bits), so the bit pattern depends on the width chosen."}}, {"@type": "Question", "name": "How large a number stays exact?", "acceptedAnswer": {"@type": "Answer", "text": "Integers up to 2^53 (about 9 quadrillion) are exact in JavaScript numbers; beyond that, low-order digits are rounded and conversions can drift."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Binary Converter", "url": "https://tools.starseateam.com/dev/binary-converter.html", "description": "Convert numbers between binary, decimal, hexadecimal and octal, with bit width, grouped binary and a powers-of-two table.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 
 </head>
 <body>
@@ -23,19 +23,32 @@
 <div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><div><span class="tag">Dev Tools</span>
 <h1>Binary Converter</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#334155,#0f766e)"></div>
 
-<p class="body">One number, four bases — edit any field.</p>
+<p class="body">One number, four bases — edit any field; bit width and grouped binary update with it.</p>
 <section class="card"><div class="grid">
 <div><label>Decimal</label><input id="dec" type="text" value="255"></div>
 <div><label>Binary</label><input id="bin" type="text" value="11111111"></div>
 <div><label>Hexadecimal</label><input id="hex" type="text" value="FF"></div>
 <div><label>Octal</label><input id="oct" type="text" value="377"></div>
-</div></section>
+</div><div class="stats">
+<div class="stat"><b id="bits">8</b><span>bits needed (minimum)</span></div>
+<div class="stat"><b id="bytes">1</b><span>whole bytes</span></div>
+<div class="stat"><b id="grouped">1111 1111</b><span>binary grouped by 4 (nibbles)</span></div>
+</div>
+<p class="body" id="status"></p>
+<h3 style="margin-top:18px">Powers of two</h3>
+<table><tr><th>Power</th><th>Decimal</th><th>Binary</th><th>Hex</th></tr>
+<tr><td>2^4</td><td>16</td><td>1 0000</td><td>10</td></tr>
+<tr><td>2^8</td><td>256</td><td>1 0000 0000</td><td>100</td></tr>
+<tr><td>2^10</td><td>1,024</td><td>100 0000 0000</td><td>400</td></tr>
+<tr><td>2^16</td><td>65,536</td><td>1 0000 0000 0000 0000</td><td>10000</td></tr>
+<tr><td>2^32</td><td>4,294,967,296</td><td>33 bits</td><td>100000000</td></tr></table>
+</section>
 
 <h2 class="sec">How it works</h2>
-<p class='body'>Each binary digit is a bit; 8 bits make a byte (0–255, FF in hex). Hexadecimal compresses 4 bits per digit, which is why colors, memory addresses and hashes are written in hex.</p>
-<div class="faq"><h2 class="sec">FAQ</h2><h3>Why do programmers use hexadecimal?</h3><p class='body'>It maps exactly onto binary (one hex digit = 4 bits) while staying compact and readable.</p></div>
+<p class='body'>Method: each binary digit is a bit worth a power of two by position, so 11111111 = 128+64+32+16+8+4+2+1 = 255. Hexadecimal groups bits four at a time (one hex digit = one nibble, 0–15), which is why 255 is FF in hex: two nibbles of 1111. Octal groups bits three at a time, giving 377 for the same value. Worked check with the defaults: decimal 255, binary 11111111, hex FF and octal 377 are four spellings of one number, needing 8 bits = 1 byte. Values are non-negative integers; JavaScript numbers represent integers exactly up to 2^53, so conversions beyond that lose low-order digits. Signed representations such as two's complement depend on a fixed bit width and are not shown here.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How do I convert binary to decimal?</h3><p class='body'>Add the place value of each 1 bit: positions from the right are worth 1, 2, 4, 8, 16 and so on. 1010 = 8+2 = 10.</p><h3>Why do programmers use hexadecimal?</h3><p class='body'>One hex digit maps exactly onto 4 bits, so hex is a compact, exact spelling of binary — FF is 11111111 — which suits colors, addresses and hashes.</p><h3>How many bits does a number need?</h3><p class='body'>The minimum width is floor(log2(n)) + 1 bits for n above zero: 255 needs 8 bits, 256 needs 9. The stat above updates as you type.</p><h3>What is a nibble?</h3><p class='body'>Four bits — half a byte, and exactly one hexadecimal digit. The grouped display above separates binary into nibbles to make hex conversion visible.</p><h3>Can I convert negative numbers?</h3><p class='body'>This page covers non-negative integers. Negative values in computing are usually stored in two&#x27;s complement at a fixed width (8, 16, 32 or 64 bits), so the bit pattern depends on the width chosen.</p><h3>How large a number stays exact?</h3><p class='body'>Integers up to 2^53 (about 9 quadrillion) are exact in JavaScript numbers; beyond that, low-order digits are rounded and conversions can drift.</p></div>
 <h2 class="sec">Related tools</h2>
-<div class="tools"><a class='tool' href='/dev/json-formatter.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><span class='tag'>Dev Tools</span><br><b>JSON Formatter &amp; Validator</b><p>Format, validate and minify JSON in your browser. Nothing is sent to a server.</p><span class='open'>Open tool →</span></a><a class='tool' href='/dev/base64-encode-decode.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><span class='tag'>Dev Tools</span><br><b>Base64 Encode / Decode</b><p>Encode text to Base64 or decode Base64 back to text, with full Unicode support, in your browser.</p><span class='open'>Open tool →</span></a><a class='tool' href='/dev/uuid-generator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><span class='tag'>Dev Tools</span><br><b>UUID Generator</b><p>Generate random version 4 UUIDs in bulk using a cryptographically secure source, in your browser.</p><span class='open'>Open tool →</span></a></div>
+<div class="tools"><a class='tool' href='/dev/json-formatter.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><span class='tag'>Dev Tools</span><br><b>JSON Formatter &amp; Validator</b><p>Format, validate and minify JSON in your browser. Nothing is sent to a server.</p><span class='open'>Open tool →</span></a><a class='tool' href='/dev/uuid-generator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><span class='tag'>Dev Tools</span><br><b>UUID Generator</b><p>Generate random version 4 UUIDs in bulk using a cryptographically secure source, in your browser.</p><span class='open'>Open tool →</span></a><a class='tool' href='/dev/case-converter.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><span class='tag'>Dev Tools</span><br><b>Case Converter</b><p>Convert text between UPPERCASE, lowercase, Title Case, Sentence case, camelCase and snake_case.</p><span class='open'>Open tool →</span></a></div>
 </main>
 <footer><div class="cols">
 <div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
@@ -48,10 +61,16 @@
 </footer>
 <script src="/assets/app.js"></script>
 <script>function setAll(n,except){const vals={dec:String(n),bin:n.toString(2),hex:n.toString(16).toUpperCase(),oct:n.toString(8)};
-for(const k in vals)if(k!==except)$(k).value=vals[k];}
-function bind(id,base){$(id).addEventListener('input',()=>{
-const n=parseInt($(id).value,base);
-if(!isNaN(n)&&n>=0)setAll(n,id);});}
-bind('dec',10);bind('bin',2);bind('hex',16);bind('oct',8);</script>
+for(const k in vals)if(k!==except)$(k).value=vals[k];
+const b=n===0?1:Math.floor(Math.log2(n))+1;
+$('bits').textContent=b;$('bytes').textContent=Math.ceil(b/8);
+const bin=n.toString(2).padStart(Math.ceil(b/4)*4,'0');
+$('grouped').textContent=bin.replace(/(.{4})(?=.)/g,'$1 ');}
+function bind(id,base,pattern){$(id).addEventListener('input',()=>{
+const raw=$(id).value.trim();
+if(!pattern.test(raw)){$('status').textContent='Enter a non-negative whole number in this base.';return;}
+$('status').textContent='';setAll(parseInt(raw,base),id);});}
+bind('dec',10,/^[0-9]+$/);bind('bin',2,/^[01]+$/);bind('hex',16,/^[0-9a-fA-F]+$/);bind('oct',8,/^[0-7]+$/);
+setAll(255,'');</script>
 </body>
 </html>

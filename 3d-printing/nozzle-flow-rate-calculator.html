@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nozzle Flow Rate Calculator — mm³/s From Line Width &amp; Speed | Tools2Live</title>
+<meta name="description" content="Calculate volumetric flow rate from line width, layer height and print speed, plus the speed a flow limit allows.">
+<link rel="canonical" href="https://tools.starseateam.com/3d-printing/nozzle-flow-rate-calculator.html">
+<meta property="og:title" content="Nozzle Flow Rate Calculator — mm³/s From Line Width &amp; Speed">
+<meta property="og:description" content="Calculate volumetric flow rate from line width, layer height and print speed, plus the speed a flow limit allows.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/3d-printing/nozzle-flow-rate-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What flow is 0.45 mm \u00d7 0.20 mm at 60 mm/s?", "acceptedAnswer": {"@type": "Answer", "text": "0.45 \u00d7 0.20 \u00d7 60 = 5.40 mm\u00b3/s, about 24 g/h of PLA at the nominal 1.24 g/cm\u00b3."}}, {"@type": "Question", "name": "What speed does a 12 mm\u00b3/s limit allow at those settings?", "acceptedAnswer": {"@type": "Answer", "text": "12 \u00f7 (0.45 \u00d7 0.20) = about 133 mm/s."}}, {"@type": "Question", "name": "Why does flow matter more than speed alone?", "acceptedAnswer": {"@type": "Answer", "text": "The hotend melts a volume per second; wider lines or taller layers reach the same flow at lower speed."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Nozzle Flow Rate Calculator", "url": "https://tools.starseateam.com/3d-printing/nozzle-flow-rate-calculator.html", "description": "Calculate volumetric flow rate from line width, layer height and print speed, plus the speed a flow limit allows.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/3d-printing.html">3D Printing</a> › Nozzle Flow Rate Calculator</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#ea580c,#b45309)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><div><span class="tag">3D Printing</span>
+<h1>Nozzle Flow Rate Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#ea580c,#b45309)"></div>
+
+<p class="body">Volumetric flow from line width, layer height and speed — and the speed cap a flow limit implies.</p>
+<section class="card"><div class="grid"><div><label>Line width (mm)</label><input id="width" type="number" value="0.45" min="0" step="any"></div><div><label>Layer height (mm)</label><input id="layer" type="number" value="0.2" min="0" step="any"></div><div><label>Print speed (mm/s)</label><input id="speed" type="number" value="60" min="0" step="any"></div><div><label>Flow limit to check (mm³/s)</label><input id="maxflow" type="number" value="12" min="0" step="any"></div><div><label>Filament diameter (mm)</label><input id="dia" type="number" value="1.75" min="0" step="any"></div><div><label>Material (nominal density)</label><select id="mat"><option value="1.24" selected>PLA (1.24 g/cm³)</option><option value="1.27">PETG (1.27 g/cm³)</option><option value="1.04">ABS (1.04 g/cm³)</option><option value="1.21">TPU (1.21 g/cm³)</option></select></div></div><div class="stats"><div class="stat"><b id="flow">—</b><span>volumetric flow</span></div><div class="stat"><b id="maxspeed">—</b><span>speed at the flow limit</span></div><div class="stat"><b id="feed">—</b><span>filament feed rate</span></div><div class="stat"><b id="perhour">—</b><span>material per hour</span></div></div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: volumetric flow = line width × layer height × print speed, treating the deposited line as a rectangle of that width and height — the standard slicer approximation. Speed at a flow limit = limit ÷ (line width × layer height). Filament feed rate = flow ÷ filament cross-sectional area, and grams per hour = flow × 3,600 ÷ 1,000 × nominal material density. The flow limit itself depends on the hotend, nozzle, material and temperature; enter the figure from your own testing or documentation — this page does not assign one.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What flow is 0.45 mm × 0.20 mm at 60 mm/s?</h3><p class='body'>0.45 × 0.20 × 60 = 5.40 mm³/s, about 24 g/h of PLA at the nominal 1.24 g/cm³.</p><h3>What speed does a 12 mm³/s limit allow at those settings?</h3><p class='body'>12 ÷ (0.45 × 0.20) = about 133 mm/s.</p><h3>Why does flow matter more than speed alone?</h3><p class='body'>The hotend melts a volume per second; wider lines or taller layers reach the same flow at lower speed.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/everyday/3d-printing-filament-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#ea580c,#b45309)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class='tag'>3D Printing</span><br><b>3D Printing Filament Calculator</b><p>Calculate filament length remaining and print cost from spool weight, diameter and material.</p><span class='open'>Open tool →</span></a><a class='tool' href='/3d-printing/3d-print-cost-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#ea580c,#b45309)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class='tag'>3D Printing</span><br><b>3D Print Cost Calculator</b><p>Calculate the cost of a 3D print from filament used, spool price, print time, printer power and electricity price.</p><span class='open'>Open tool →</span></a><a class='tool' href='/3d-printing/3d-print-time-estimator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#ea580c,#b45309)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class='tag'>3D Printing</span><br><b>3D Print Time Estimator</b><p>Estimate 3D print time from extruded volume and volumetric flow rate, with a travel and acceleration allowance.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const flow=num('width')*num('layer')*num('speed');
+$('flow').textContent=fmtN(flow,2)+' mm³/s';
+const cs=num('width')*num('layer');
+$('maxspeed').textContent=fmtN(cs>0?num('maxflow')/cs:0,0)+' mm/s';
+const area=Math.PI*Math.pow(num('dia')/2,2);
+$('feed').textContent=fmtN(area>0?flow/area:0,2)+' mm/s';
+$('perhour').textContent=fmtN(flow*3600/1000*parseFloat($('mat').value),1)+' g/h';}
+onInput(calc);</script>
+</body>
+</html>

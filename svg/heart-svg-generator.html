@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heart SVG Generator | Tools2Live</title>
+<meta name="description" content="Generate a heart shape SVG with adjustable width, height and top dip. Pure vector path, free download.">
+<link rel="canonical" href="https://tools.starseateam.com/svg/heart-svg-generator.html">
+<meta property="og:title" content="Heart SVG Generator">
+<meta property="og:description" content="Generate a heart shape SVG with adjustable width, height and top dip. Pure vector path, free download.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/svg/heart-svg-generator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the heart symmetrical?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The left and right halves use mirrored control points, so the shape is exactly symmetric about the center line."}}, {"@type": "Question", "name": "Can I make a tall or wide heart?", "acceptedAnswer": {"@type": "Answer", "text": "Set width and height independently \u2014 for example 700 \u00d7 920 for a tall heart or 960 \u00d7 700 for a wide one."}}, {"@type": "Question", "name": "Is there an outline-only version?", "acceptedAnswer": {"@type": "Answer", "text": "Set a stroke width above 0 and choose a fill; for outline-only, set the fill to your background color or edit the fill to none after importing."}}, {"@type": "Question", "name": "Will it cut cleanly?", "acceptedAnswer": {"@type": "Answer", "text": "It is one closed smooth path with no self-intersections at the offered settings, which is the usual requirement for vinyl and paper cutting."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Heart SVG Generator", "url": "https://tools.starseateam.com/svg/heart-svg-generator.html", "description": "Generate a heart shape SVG with adjustable width, height and top dip. Pure vector path, free download.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/svg.html">SVG & Design</a> › Heart SVG Generator</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#7c3aed,#db2777)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 18-7-4-7 4 7-18z"/><circle cx="12" cy="12" r="2"/></svg></span><div><span class="tag">SVG & Design</span>
+<h1>Heart SVG Generator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#7c3aed,#db2777)"></div>
+
+<p class="body">Adjust width, height and the depth of the top dip to generate a heart as a smooth Bézier path, then download the SVG.</p>
+<section class="card"><div class="grid">
+<div><label>Width (units)</label><input id="width" type="number" value="860" min="200" max="980" step="1"></div><div><label>Height (units)</label><input id="height" type="number" value="820" min="200" max="980" step="1"></div><div><label>Top dip depth (%)</label><input id="dip" type="number" value="28" min="0" max="60" step="1"></div><div><label>Fill color</label><input id="fill" type="color" value="#e11d48" style="height:48px;width:100%"></div><div><label>Stroke color</label><input id="stroke" type="color" value="#881337" style="height:48px;width:100%"></div><div><label>Stroke width (0 = none)</label><input id="strokew" type="number" value="0" min="0" max="40" step="1"></div>
+<div><label>Background color</label><input id="bg" type="color" value="#ffffff" style="height:48px;width:100%"></div>
+<div><label>Transparent background</label><input id="transparent" type="checkbox" checked style="width:24px;height:24px"></div>
+</div>
+<div id="preview" style="margin-top:20px;border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;place-items:center;background:repeating-conic-gradient(#f1f5f9 0% 25%,#ffffff 0% 50%) 0 0/24px 24px;min-height:220px"></div>
+<div class="stats">
+<div class="stat"><b id="dims">—</b><span>viewBox size (units)</span></div>
+<div class="stat"><b id="elems">—</b><span>SVG elements</span></div>
+<div class="stat"><b id="fsize">—</b><span>file size</span></div>
+<div class="stat"><b id="extra">—</b><span>width × height</span></div>
+</div>
+<p style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+<button class="cta" id="dlbtn" type="button">Download SVG</button>
+<button class="cta" id="copybtn" type="button">Copy SVG code</button></p>
+<p class="body" id="status"></p>
+<div><label>SVG code (updates as you edit)</label>
+<textarea id="code" rows="5" readonly></textarea></div>
+</section>
+<div class='note'><b>File note:</b> this design is made of vector paths only — no text elements and no font dependency, so it renders the same in browsers, design software and cutting-machine software. Check final size in your software before cutting or printing. Everything is generated locally; nothing is uploaded.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: the heart is four cubic Bézier segments, mirrored about the vertical center line. The path starts at the top dip (center x, top + dip depth), curves out to the widest points at 34% of the height, then sweeps down to the bottom point. Control points are fixed fractions of width and height, so changing width, height or dip depth reshapes the same construction. A dip of 0% gives a rounded top with no notch; around 25–30% matches the proportions of a typical heart symbol.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Is the heart symmetrical?</h3><p class='body'>Yes. The left and right halves use mirrored control points, so the shape is exactly symmetric about the center line.</p><h3>Can I make a tall or wide heart?</h3><p class='body'>Set width and height independently — for example 700 × 920 for a tall heart or 960 × 700 for a wide one.</p><h3>Is there an outline-only version?</h3><p class='body'>Set a stroke width above 0 and choose a fill; for outline-only, set the fill to your background color or edit the fill to none after importing.</p><h3>Will it cut cleanly?</h3><p class='body'>It is one closed smooth path with no self-intersections at the offered settings, which is the usual requirement for vinyl and paper cutting.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/svg/text-to-svg-generator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#7c3aed,#db2777)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 18-7-4-7 4 7-18z"/><circle cx="12" cy="12" r="2"/></svg></span><span class='tag'>SVG & Design</span><br><b>Text to SVG Generator</b><p>Type text and download it as an SVG file with font, size, spacing and color controls. Free, local, no signup.</p><span class='open'>Open tool →</span></a><a class='tool' href='/svg/monogram-svg-generator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#7c3aed,#db2777)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 18-7-4-7 4 7-18z"/><circle cx="12" cy="12" r="2"/></svg></span><span class='tag'>SVG & Design</span><br><b>Monogram SVG Generator</b><p>Create an initials monogram SVG with circle, double-circle, diamond or square frames. Free download, generated locally.</p><span class='open'>Open tool →</span></a><a class='tool' href='/svg/curved-text-svg-generator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#7c3aed,#db2777)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 18-7-4-7 4 7-18z"/><circle cx="12" cy="12" r="2"/></svg></span><span class='tag'>SVG & Design</span><br><b>Curved Text SVG Generator</b><p>Put text on an upward or downward arc and download the SVG. Adjust radius, font and color; generated locally.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const r2=v=>Math.round(v*100)/100;
+const val=id=>{const e=$(id);return e?e.value:'';};
+
+function build(){
+  const w=clamp(num('width'),200,980), h=clamp(num('height'),200,980);
+  const dip=clamp(num('dip'),0,60)/100*h;
+  const cx=500, top=500-h/2, bot=500+h/2, l=cx-w/2, r=cx+w/2;
+  const d='M '+cx+' '+r2(top+dip)
+    +' C '+r2(cx-w*0.08)+' '+r2(top)+' '+l+' '+r2(top+h*0.02)+' '+l+' '+r2(top+h*0.34)
+    +' C '+l+' '+r2(top+h*0.62)+' '+r2(cx-w*0.22)+' '+r2(bot-h*0.16)+' '+cx+' '+bot
+    +' C '+r2(cx+w*0.22)+' '+r2(bot-h*0.16)+' '+r+' '+r2(top+h*0.62)+' '+r+' '+r2(top+h*0.34)
+    +' C '+r+' '+r2(top+h*0.02)+' '+r2(cx+w*0.08)+' '+r2(top)+' '+cx+' '+r2(top+dip)+' Z';
+  const sw=clamp(num('strokew'),0,40);
+  const inner='<path d="'+d+'" fill="'+val('fill')+'"'
+    +(sw>0?' stroke="'+val('stroke')+'" stroke-width="'+sw+'" stroke-linejoin="round"':'')+'/>';
+  return {inner:inner, info:Math.round(w)+' × '+Math.round(h)};
+}
+function render(){
+  try{
+    const r=build();
+    const vb=r.vb||'0 0 1000 1000';
+    const p=vb.split(' ').map(Number);
+    let bg='';
+    if(!$('transparent').checked)
+      bg='<rect x="'+p[0]+'" y="'+p[1]+'" width="'+p[2]+'" height="'+p[3]+'" fill="'+val('bg')+'"/>';
+    const code='<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+vb+'" width="'+p[2]+'" height="'+p[3]+'">'
+      +bg+r.inner+'</svg>';
+    $('preview').innerHTML=code;
+    const svgEl=$('preview').querySelector('svg');
+    if(svgEl){svgEl.style.maxWidth='100%';svgEl.style.height='auto';svgEl.style.maxHeight='520px';}
+    $('code').value=code;
+    $('dims').textContent=p[2]+' × '+p[3];
+    $('elems').textContent=(code.match(/<[a-zA-Z]/g)||[]).length;
+    $('fsize').textContent=(new Blob([code]).size/1024).toFixed(1)+' KB';
+    $('extra').textContent=r.info||'—';
+    $('status').textContent='';
+  }catch(e){ $('status').textContent='Could not generate: '+e.message; }
+}
+document.querySelectorAll('section.card input, section.card select, section.card textarea')
+  .forEach(e=>e.addEventListener('input',render));
+$('dlbtn').addEventListener('click',()=>{
+  download(new Blob([$('code').value],{type:'image/svg+xml'}),'heart.svg');
+  $('status').textContent='Downloaded heart.svg ('+$('fsize').textContent+').';
+});
+$('copybtn').addEventListener('click',()=>{
+  const done=()=>{$('status').textContent='SVG code copied to clipboard.';};
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText($('code').value).then(done).catch(()=>{$('code').select();});
+  else $('code').select();
+});
+render();
+</script>
+</body>
+</html>

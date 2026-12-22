@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Split Letter Monogram SVG Generator | Tools2Live</title>
+<meta name="description" content="Create a split-letter monogram SVG: a large initial with a name across the middle bar. Free local download.">
+<link rel="canonical" href="https://tools.starseateam.com/svg/split-letter-monogram-generator.html">
+<meta property="og:title" content="Split Letter Monogram SVG Generator">
+<meta property="og:description" content="Create a split-letter monogram SVG: a large initial with a name across the middle bar. Free local download.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/svg/split-letter-monogram-generator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is there a white rectangle in the transparent file?", "acceptedAnswer": {"@type": "Answer", "text": "The split effect is a mask bar drawn over the letter. With a transparent background it is written as white so the split remains visible; use your software's subtract/weld tools to turn it into a true gap for cutting, or set a background color that matches your material."}}, {"@type": "Question", "name": "Can the name be longer than one word?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is uppercased and auto-scaled to fit the bar width; very long names become small, so check the effective look in the preview."}}, {"@type": "Question", "name": "Is the letter an outline or live text?", "acceptedAnswer": {"@type": "Answer", "text": "Live text with a generic font family. Convert to outlines in your software to freeze the letterform before cutting."}}, {"@type": "Question", "name": "How do I change the split position?", "acceptedAnswer": {"@type": "Answer", "text": "The bar is centered at y = 500 in this generator. After importing, the bar, rules and name are separate elements you can move together."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Split Letter Monogram SVG Generator", "url": "https://tools.starseateam.com/svg/split-letter-monogram-generator.html", "description": "Create a split-letter monogram SVG: a large initial with a name across the middle bar. Free local download.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/svg.html">SVG & Design</a> › Split Letter Monogram SVG Generator</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#7c3aed,#db2777)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 18-7-4-7 4 7-18z"/><circle cx="12" cy="12" r="2"/></svg></span><div><span class="tag">SVG & Design</span>
+<h1>Split Letter Monogram SVG Generator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#7c3aed,#db2777)"></div>
+
+<p class="body">A large initial letter split by a horizontal bar carrying a name — the classic split monogram layout. Set the letter, name, colors and font, then download the SVG.</p>
+<section class="card"><div class="grid">
+<div><label>Letter</label><input id="letter" type="text" value="S"></div><div><label>Name across the bar</label><input id="name" type="text" value="SMITH"></div><div><label>Font family</label><select id="font"><option value="Arial, Helvetica, sans-serif">Arial / Helvetica (sans)</option><option value="Georgia, 'Times New Roman', serif">Georgia (serif)</option><option value="'Times New Roman', Times, serif">Times New Roman (serif)</option><option value="Verdana, Geneva, sans-serif">Verdana (sans)</option><option value="'Courier New', Courier, monospace">Courier New (mono)</option><option value="'Trebuchet MS', Helvetica, sans-serif">Trebuchet MS (sans)</option><option value="Impact, 'Arial Narrow Bold', sans-serif">Impact (display)</option><option value="'Comic Sans MS', 'Comic Sans', cursive">Comic Sans (casual)</option></select></div><div><label>Font weight</label><select id="weight"><option value="400">Regular 400</option><option value="700">Bold 700</option><option value="900">Black 900</option></select></div><div><label>Bar height (units)</label><input id="barh" type="number" value="130" min="60" max="260" step="1"></div><div><label>Letter color</label><input id="fill" type="color" value="#16213a" style="height:48px;width:100%"></div><div><label>Name color</label><input id="namecolor" type="color" value="#b45309" style="height:48px;width:100%"></div>
+<div><label>Background color</label><input id="bg" type="color" value="#ffffff" style="height:48px;width:100%"></div>
+<div><label>Transparent background</label><input id="transparent" type="checkbox" checked style="width:24px;height:24px"></div>
+</div>
+<div id="preview" style="margin-top:20px;border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;place-items:center;background:repeating-conic-gradient(#f1f5f9 0% 25%,#ffffff 0% 50%) 0 0/24px 24px;min-height:220px"></div>
+<div class="stats">
+<div class="stat"><b id="dims">—</b><span>viewBox size (units)</span></div>
+<div class="stat"><b id="elems">—</b><span>SVG elements</span></div>
+<div class="stat"><b id="fsize">—</b><span>file size</span></div>
+<div class="stat"><b id="extra">—</b><span>letter / name</span></div>
+</div>
+<p style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+<button class="cta" id="dlbtn" type="button">Download SVG</button>
+<button class="cta" id="copybtn" type="button">Copy SVG code</button></p>
+<p class="body" id="status"></p>
+<div><label>SVG code (updates as you edit)</label>
+<textarea id="code" rows="5" readonly></textarea></div>
+</section>
+<div class='note'><b>Font note:</b> this file keeps live &lt;text&gt; elements with a generic font-family name — it does not embed or outline the font. Software that opens the SVG substitutes its own matching font, so letter shapes and widths can change. For cutting machines, convert text to outlines/paths in your design software after opening, or check the preview there before cutting. Everything is generated locally in your browser; nothing is uploaded.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: the initial is drawn at 900 units on a 1000 × 1000 canvas, then a horizontal bar rectangle masks the middle of the letter, with two 7-unit rules above and below the bar. The name is centered in the bar at 0.62 × bar height, scaled down when its estimated width (characters × (0.62 × size + 10) for letter spacing) exceeds 860 units. The mask rectangle uses the background color, or white when the background is transparent — on a transparent file that white bar is a real shape, so for single-color cutting you may need to weld/subtract it in your software, which the note below flags.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Why is there a white rectangle in the transparent file?</h3><p class='body'>The split effect is a mask bar drawn over the letter. With a transparent background it is written as white so the split remains visible; use your software&#x27;s subtract/weld tools to turn it into a true gap for cutting, or set a background color that matches your material.</p><h3>Can the name be longer than one word?</h3><p class='body'>Yes. It is uppercased and auto-scaled to fit the bar width; very long names become small, so check the effective look in the preview.</p><h3>Is the letter an outline or live text?</h3><p class='body'>Live text with a generic font family. Convert to outlines in your software to freeze the letterform before cutting.</p><h3>How do I change the split position?</h3><p class='body'>The bar is centered at y = 500 in this generator. After importing, the bar, rules and name are separate elements you can move together.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/svg/text-to-svg-generator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#7c3aed,#db2777)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 18-7-4-7 4 7-18z"/><circle cx="12" cy="12" r="2"/></svg></span><span class='tag'>SVG & Design</span><br><b>Text to SVG Generator</b><p>Type text and download it as an SVG file with font, size, spacing and color controls. Free, local, no signup.</p><span class='open'>Open tool →</span></a><a class='tool' href='/svg/monogram-svg-generator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#7c3aed,#db2777)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 18-7-4-7 4 7-18z"/><circle cx="12" cy="12" r="2"/></svg></span><span class='tag'>SVG & Design</span><br><b>Monogram SVG Generator</b><p>Create an initials monogram SVG with circle, double-circle, diamond or square frames. Free download, generated locally.</p><span class='open'>Open tool →</span></a><a class='tool' href='/svg/curved-text-svg-generator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#7c3aed,#db2777)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 18-7-4-7 4 7-18z"/><circle cx="12" cy="12" r="2"/></svg></span><span class='tag'>SVG & Design</span><br><b>Curved Text SVG Generator</b><p>Put text on an upward or downward arc and download the SVG. Adjust radius, font and color; generated locally.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const r2=v=>Math.round(v*100)/100;
+const val=id=>{const e=$(id);return e?e.value:'';};
+
+function build(){
+  const letter=(val('letter').trim().slice(0,1)||'S').toUpperCase();
+  const name=val('name').trim().toUpperCase()||'NAME';
+  const barH=clamp(num('barh'),60,260);
+  const fam=esc(val('font')), w=val('weight');
+  let nfs=barH*0.62;
+  const est=name.length*(nfs*0.62+10);
+  if(est>860) nfs=Math.max(20,nfs*860/est);
+  const maskFill=$('transparent').checked?'#ffffff':val('bg');
+  const inner='<text x="500" y="860" text-anchor="middle" font-family="'+fam
+    +'" font-size="900" font-weight="'+w+'" fill="'+val('fill')+'">'+esc(letter)+'</text>'
+    +'<rect x="40" y="'+r2(500-barH/2)+'" width="920" height="'+barH+'" fill="'+maskFill+'"/>'
+    +'<rect x="40" y="'+r2(500-barH/2-14)+'" width="920" height="7" fill="'+val('namecolor')+'"/>'
+    +'<rect x="40" y="'+r2(500+barH/2+7)+'" width="920" height="7" fill="'+val('namecolor')+'"/>'
+    +'<text x="500" y="'+r2(500+nfs*0.36)+'" text-anchor="middle" font-family="'+fam
+    +'" font-size="'+r2(nfs)+'" font-weight="'+w+'" letter-spacing="10" fill="'
+    +val('namecolor')+'">'+esc(name)+'</text>';
+  return {inner:inner, info:letter+' / '+name};
+}
+function render(){
+  try{
+    const r=build();
+    const vb=r.vb||'0 0 1000 1000';
+    const p=vb.split(' ').map(Number);
+    let bg='';
+    if(!$('transparent').checked)
+      bg='<rect x="'+p[0]+'" y="'+p[1]+'" width="'+p[2]+'" height="'+p[3]+'" fill="'+val('bg')+'"/>';
+    const code='<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+vb+'" width="'+p[2]+'" height="'+p[3]+'">'
+      +bg+r.inner+'</svg>';
+    $('preview').innerHTML=code;
+    const svgEl=$('preview').querySelector('svg');
+    if(svgEl){svgEl.style.maxWidth='100%';svgEl.style.height='auto';svgEl.style.maxHeight='520px';}
+    $('code').value=code;
+    $('dims').textContent=p[2]+' × '+p[3];
+    $('elems').textContent=(code.match(/<[a-zA-Z]/g)||[]).length;
+    $('fsize').textContent=(new Blob([code]).size/1024).toFixed(1)+' KB';
+    $('extra').textContent=r.info||'—';
+    $('status').textContent='';
+  }catch(e){ $('status').textContent='Could not generate: '+e.message; }
+}
+document.querySelectorAll('section.card input, section.card select, section.card textarea')
+  .forEach(e=>e.addEventListener('input',render));
+$('dlbtn').addEventListener('click',()=>{
+  download(new Blob([$('code').value],{type:'image/svg+xml'}),'split-letter-monogram.svg');
+  $('status').textContent='Downloaded split-letter-monogram.svg ('+$('fsize').textContent+').';
+});
+$('copybtn').addEventListener('click',()=>{
+  const done=()=>{$('status').textContent='SVG code copied to clipboard.';};
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText($('code').value).then(done).catch(()=>{$('code').select();});
+  else $('code').select();
+});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Umbrella Insurance Coverage Calculator — Underlying Limit, Umbrella Layer and Amount Above | Tools2Live</title>
+<meta name="description" content="Apply an underlying liability limit and an umbrella limit in layers to an entered claim, stating what each layer pays and the amount above both.">
+<link rel="canonical" href="https://tools.starseateam.com/insurance/umbrella-insurance-coverage-calculator.html">
+<meta property="og:title" content="Umbrella Insurance Coverage Calculator — Underlying Limit, Umbrella Layer and Amount Above">
+<meta property="og:description" content="Apply an underlying liability limit and an umbrella limit in layers to an entered claim, stating what each layer pays and the amount above both.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/insurance/umbrella-insurance-coverage-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do umbrella layers apply to a claim?", "acceptedAnswer": {"@type": "Answer", "text": "Underlying limit first, then the umbrella limit, then any remainder is above both."}}, {"@type": "Question", "name": "What is above a $300,000 underlying limit plus $1,000,000 umbrella on a $1,400,000 claim?", "acceptedAnswer": {"@type": "Answer", "text": "$100,000, since the combined limit is $1,300,000."}}, {"@type": "Question", "name": "Does the umbrella replace the underlying policy?", "acceptedAnswer": {"@type": "Answer", "text": "No. It sits above it, and typically requires minimum underlying limits to be maintained."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Umbrella Insurance Coverage Calculator", "url": "https://tools.starseateam.com/insurance/umbrella-insurance-coverage-calculator.html", "description": "Apply an underlying liability limit and an umbrella limit in layers to an entered claim, stating what each layer pays and the amount above both.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/insurance.html">Insurance</a> › Umbrella Insurance Coverage Calculator</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#0369a1,#0f766e)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span><div><span class="tag">Insurance</span>
+<h1>Umbrella Insurance Coverage Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#0369a1,#0f766e)"></div>
+
+<p class="body">Enter the underlying policy limit, the umbrella limit and a claim amount. The layers are applied in order.</p>
+<section class="card"><div class="grid"><div><label>Underlying liability limit ($)</label><input id="under" type="number" value="300000" step="any"></div><div><label>Umbrella limit ($)</label><input id="umb" type="number" value="1000000" step="any"></div><div><label>Claim amount ($)</label><input id="claim" type="number" value="1400000" step="any"></div><div><label>Assets entered for reference ($)</label><input id="assets" type="number" value="900000" step="any"></div></div><div class="stats"><div class="stat"><b id="result">—</b><span>amount above both layers</span></div><div class="stat"><b id="underpay">—</b><span>paid by underlying layer</span></div><div class="stat"><b id="umbpay">—</b><span>paid by umbrella layer</span></div><div class="stat"><b id="combined">—</b><span>combined limit of both layers</span></div></div></section>
+<div class='note'>Runs locally in your browser — nothing is uploaded. Figures are arithmetic from the policy numbers you enter and the formulas shown on the page; percentages and rates are editable assumptions, not quotes. No insurer, product or coverage level is recommended or ranked. Policy wording controls any actual claim.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: the claim is applied first to the underlying limit, then to the umbrella limit, and any remainder is above both layers; the combined limit is the sum of the two. The assets input is shown for reference next to the combined limit and does not enter the layer arithmetic. Worked check with the defaults: a $1,400,000 claim against a $300,000 underlying limit and a $1,000,000 umbrella pays $300,000 from the underlying layer and $1,000,000 from the umbrella, leaving $100,000 above the combined $1,300,000. Umbrella policies typically require stated minimum underlying limits and have their own exclusions and self-insured retention for claims the underlying policy does not cover; those terms are outside this arithmetic. Split underlying auto limits are worked through on the <a href='auto-insurance-coverage-limits-calculator.html'>Auto Insurance Coverage Limits Calculator</a> page.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How do umbrella layers apply to a claim?</h3><p class='body'>Underlying limit first, then the umbrella limit, then any remainder is above both.</p><h3>What is above a $300,000 underlying limit plus $1,000,000 umbrella on a $1,400,000 claim?</h3><p class='body'>$100,000, since the combined limit is $1,300,000.</p><h3>Does the umbrella replace the underlying policy?</h3><p class='body'>No. It sits above it, and typically requires minimum underlying limits to be maintained.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/insurance/home-replacement-cost-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#0369a1,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span><span class='tag'>Insurance</span><br><b>Home Replacement Cost Calculator</b><p>Estimate dwelling replacement cost from living area and an editable cost per square foot, with other-structures, personal-property and loss-of-use amounts at editable percentages.</p><span class='open'>Open tool →</span></a><a class='tool' href='/insurance/homeowners-80-percent-rule-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#0369a1,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span><span class='tag'>Insurance</span><br><b>Homeowners 80% Rule Calculator</b><p>Calculate a partial-loss payment under an 80% coinsurance clause: insured value against 80% of replacement cost, applied to the loss, minus the deductible.</p><span class='open'>Open tool →</span></a><a class='tool' href='/insurance/auto-insurance-coverage-limits-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#0369a1,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span><span class='tag'>Insurance</span><br><b>Auto Insurance Coverage Limits Calculator</b><p>Apply split liability limits (per person / per accident / property damage) to a two-person claim and see the amount paid under the limits and the amount above them.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const claim=num('claim');
+const up=Math.min(num('under'),claim);
+const umbp=Math.min(num('umb'),Math.max(0,claim-up));
+$('result').textContent=fmt$(Math.max(0,claim-up-umbp));
+$('underpay').textContent=fmt$(up);
+$('umbpay').textContent=fmt$(umbp);
+$('combined').textContent=fmt$(num('under')+num('umb'));}
+onInput(calc);</script>
+</body>
+</html>

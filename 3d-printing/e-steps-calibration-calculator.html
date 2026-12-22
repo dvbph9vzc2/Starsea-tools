@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Steps Calibration Calculator — Extruder &amp; Axis Steps per mm | Tools2Live</title>
+<meta name="description" content="Calculate corrected extruder e-steps and axis steps per mm from requested vs measured movement.">
+<link rel="canonical" href="https://tools.starseateam.com/3d-printing/e-steps-calibration-calculator.html">
+<meta property="og:title" content="E-Steps Calibration Calculator — Extruder &amp; Axis Steps per mm">
+<meta property="og:description" content="Calculate corrected extruder e-steps and axis steps per mm from requested vs measured movement.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/3d-printing/e-steps-calibration-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What e-steps result from 93 steps/mm, 100 mm requested, 96 mm measured?", "acceptedAnswer": {"@type": "Answer", "text": "93 \u00d7 100 \u00f7 96 = 96.88 steps/mm, a +4.17% change."}}, {"@type": "Question", "name": "Does the same formula apply to X, Y and Z axes?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 corrected axis steps = current \u00d7 requested \u00f7 measured, shown in the second pair of fields."}}, {"@type": "Question", "name": "How precise should the measurement be?", "acceptedAnswer": {"@type": "Answer", "text": "The correction inherits the measurement error: a 1 mm error on a 100 mm test shifts the result by about 1%."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "E-Steps Calibration Calculator", "url": "https://tools.starseateam.com/3d-printing/e-steps-calibration-calculator.html", "description": "Calculate corrected extruder e-steps and axis steps per mm from requested vs measured movement.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/3d-printing.html">3D Printing</a> › E-Steps Calibration Calculator</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#ea580c,#b45309)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><div><span class="tag">3D Printing</span>
+<h1>E-Steps Calibration Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#ea580c,#b45309)"></div>
+
+<p class="body">Corrected steps per mm from a requested movement and the distance actually measured.</p>
+<section class="card"><div class="grid"><div><label>Current e-steps (steps/mm)</label><input id="ecur" type="number" value="93" min="0" step="any"></div><div><label>Filament requested (mm)</label><input id="ereq" type="number" value="100" min="0" step="any"></div><div><label>Filament actually extruded (mm)</label><input id="emeas" type="number" value="96" min="0" step="any"></div><div><label>Current axis steps (steps/mm)</label><input id="acur" type="number" value="80" min="0" step="any"></div><div><label>Axis movement requested (mm)</label><input id="areq" type="number" value="20" min="0" step="any"></div><div><label>Axis movement measured (mm)</label><input id="ameas" type="number" value="19.6" min="0" step="any"></div></div><div class="stats"><div class="stat"><b id="enew">—</b><span>corrected e-steps</span></div><div class="stat"><b id="echange">—</b><span>e-steps change</span></div><div class="stat"><b id="anew">—</b><span>corrected axis steps</span></div><div class="stat"><b id="achange">—</b><span>axis steps change</span></div></div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: corrected steps/mm = current steps/mm × requested distance ÷ measured distance. If less filament moved than requested, the corrected value is higher, and vice versa. Measure extruded filament with the hotend at printing temperature for the material in use, or extrude into air with the nozzle removed where the printer design allows; repeat the measurement and average before changing firmware values. This page does the arithmetic only — where and how the value is stored depends on the printer's firmware.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What e-steps result from 93 steps/mm, 100 mm requested, 96 mm measured?</h3><p class='body'>93 × 100 ÷ 96 = 96.88 steps/mm, a +4.17% change.</p><h3>Does the same formula apply to X, Y and Z axes?</h3><p class='body'>Yes — corrected axis steps = current × requested ÷ measured, shown in the second pair of fields.</p><h3>How precise should the measurement be?</h3><p class='body'>The correction inherits the measurement error: a 1 mm error on a 100 mm test shifts the result by about 1%.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/everyday/3d-printing-filament-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#ea580c,#b45309)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class='tag'>3D Printing</span><br><b>3D Printing Filament Calculator</b><p>Calculate filament length remaining and print cost from spool weight, diameter and material.</p><span class='open'>Open tool →</span></a><a class='tool' href='/3d-printing/3d-print-cost-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#ea580c,#b45309)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class='tag'>3D Printing</span><br><b>3D Print Cost Calculator</b><p>Calculate the cost of a 3D print from filament used, spool price, print time, printer power and electricity price.</p><span class='open'>Open tool →</span></a><a class='tool' href='/3d-printing/3d-print-time-estimator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#ea580c,#b45309)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class='tag'>3D Printing</span><br><b>3D Print Time Estimator</b><p>Estimate 3D print time from extruded volume and volumetric flow rate, with a travel and acceleration allowance.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const en=num('emeas')>0?num('ecur')*num('ereq')/num('emeas'):0;
+const an=num('ameas')>0?num('acur')*num('areq')/num('ameas'):0;
+$('enew').textContent=fmtN(en,2)+' steps/mm';
+$('echange').textContent=(en>=num('ecur')?'+':'')+fmtN(num('ecur')>0?(en/num('ecur')-1)*100:0,2)+'%';
+$('anew').textContent=fmtN(an,2)+' steps/mm';
+$('achange').textContent=(an>=num('acur')?'+':'')+fmtN(num('acur')>0?(an/num('acur')-1)*100:0,2)+'%';}
+onInput(calc);</script>
+</body>
+</html>

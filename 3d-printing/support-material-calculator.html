@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support Material Calculator — Support Volume, Weight &amp; Cost | Tools2Live</title>
+<meta name="description" content="Estimate support material volume, weight and cost from overhang area, average support height and support density.">
+<link rel="canonical" href="https://tools.starseateam.com/3d-printing/support-material-calculator.html">
+<meta property="og:title" content="Support Material Calculator — Support Volume, Weight &amp; Cost">
+<meta property="og:description" content="Estimate support material volume, weight and cost from overhang area, average support height and support density.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/3d-printing/support-material-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much support is 1,800 mm\u00b2 \u00d7 25 mm at 15% density?", "acceptedAnswer": {"@type": "Answer", "text": "1,800 \u00d7 25 \u00d7 0.15 = 6,750 mm\u00b3 = 6.75 cm\u00b3, about 8.4 g of PLA \u2014 roughly 10% of an 85 g part."}}, {"@type": "Question", "name": "What area should I enter?", "acceptedAnswer": {"@type": "Answer", "text": "The footprint the supports occupy on the build plate, or the projected overhang area, in mm\u00b2 (length \u00d7 width of the supported region)."}}, {"@type": "Question", "name": "Does support density change print time?", "acceptedAnswer": {"@type": "Answer", "text": "Support volume is extruded material, so it adds extrusion time in proportion to its volume at the support flow settings."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Support Material Calculator", "url": "https://tools.starseateam.com/3d-printing/support-material-calculator.html", "description": "Estimate support material volume, weight and cost from overhang area, average support height and support density.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/3d-printing.html">3D Printing</a> › Support Material Calculator</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#ea580c,#b45309)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><div><span class="tag">3D Printing</span>
+<h1>Support Material Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#ea580c,#b45309)"></div>
+
+<p class="body">Support volume estimated as a prism over the overhang area, at the density you enter.</p>
+<section class="card"><div class="grid"><div><label>Overhang / support footprint area (mm²)</label><input id="area" type="number" value="1800" min="0" step="any"></div><div><label>Average support height (mm)</label><input id="height" type="number" value="25" min="0" step="any"></div><div><label>Support density (%)</label><input id="density" type="number" value="15" min="0" step="any"></div><div><label>Material (nominal density)</label><select id="mat"><option value="1.24" selected>PLA (1.24 g/cm³)</option><option value="1.27">PETG (1.27 g/cm³)</option><option value="1.04">ABS (1.04 g/cm³)</option><option value="1.21">TPU (1.21 g/cm³)</option></select></div><div><label>Part weight without supports (g)</label><input id="partg" type="number" value="85" min="0" step="any"></div><div><label>Spool price ($)</label><input id="spoolprice" type="number" value="20" min="0" step="any"></div><div><label>Spool weight (g)</label><input id="spoolg" type="number" value="1000" min="0" step="any"></div></div><div class="stats"><div class="stat"><b id="vol">—</b><span>support volume (estimate)</span></div><div class="stat"><b id="grams">—</b><span>support weight</span></div><div class="stat"><b id="cost">—</b><span>support material cost</span></div><div class="stat"><b id="share">—</b><span>support as % of part weight</span></div></div></section>
+<div class='note'>Prism approximation for scale; slicer estimates use the actual support toolpaths.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: support volume ≈ footprint area × average support height × support density, then weight = volume × nominal material density. This is a rectangular-prism approximation: real supports follow the model's shape, branch or taper in tree-style supports, and include interface layers, so treat the result as an estimate of scale rather than a slicer figure. The slicer's own filament estimate, with and without supports enabled, gives the toolpath-based numbers for a specific model.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How much support is 1,800 mm² × 25 mm at 15% density?</h3><p class='body'>1,800 × 25 × 0.15 = 6,750 mm³ = 6.75 cm³, about 8.4 g of PLA — roughly 10% of an 85 g part.</p><h3>What area should I enter?</h3><p class='body'>The footprint the supports occupy on the build plate, or the projected overhang area, in mm² (length × width of the supported region).</p><h3>Does support density change print time?</h3><p class='body'>Support volume is extruded material, so it adds extrusion time in proportion to its volume at the support flow settings.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/everyday/3d-printing-filament-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#ea580c,#b45309)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class='tag'>3D Printing</span><br><b>3D Printing Filament Calculator</b><p>Calculate filament length remaining and print cost from spool weight, diameter and material.</p><span class='open'>Open tool →</span></a><a class='tool' href='/3d-printing/3d-print-cost-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#ea580c,#b45309)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class='tag'>3D Printing</span><br><b>3D Print Cost Calculator</b><p>Calculate the cost of a 3D print from filament used, spool price, print time, printer power and electricity price.</p><span class='open'>Open tool →</span></a><a class='tool' href='/3d-printing/3d-print-time-estimator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#ea580c,#b45309)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class='tag'>3D Printing</span><br><b>3D Print Time Estimator</b><p>Estimate 3D print time from extruded volume and volumetric flow rate, with a travel and acceleration allowance.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const vol=num('area')*num('height')*num('density')/100/1000;
+const grams=vol*parseFloat($('mat').value);
+$('vol').textContent=fmtN(vol,2)+' cm³';
+$('grams').textContent=fmtN(grams,1)+' g';
+$('cost').textContent=fmt$2(grams/Math.max(num('spoolg'),1)*num('spoolprice'));
+$('share').textContent=fmtN(num('partg')>0?grams/num('partg')*100:0,1)+'%';}
+onInput(calc);</script>
+</body>
+</html>

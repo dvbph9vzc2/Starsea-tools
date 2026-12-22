@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Filament Remaining Calculator — Grams &amp; Meters Left on a Spool | Tools2Live</title>
+<meta name="description" content="Calculate filament remaining from spool gross weight minus empty spool weight: net grams, meters and prints left.">
+<link rel="canonical" href="https://tools.starseateam.com/3d-printing/filament-spool-remaining-calculator.html">
+<meta property="og:title" content="Filament Remaining Calculator — Grams &amp; Meters Left on a Spool">
+<meta property="og:description" content="Calculate filament remaining from spool gross weight minus empty spool weight: net grams, meters and prints left.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/3d-printing/filament-spool-remaining-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much is left on a 640 g gross spool with a 210 g empty spool?", "acceptedAnswer": {"@type": "Answer", "text": "430 g net \u2014 43% of a 1 kg spool, about 144 m of 1.75 mm PLA, or five whole 85 g prints."}}, {"@type": "Question", "name": "What if I don't know the empty spool weight?", "acceptedAnswer": {"@type": "Answer", "text": "Weigh a finished spool of the same type and keep the figure for future spools; until then the result carries that uncertainty."}}, {"@type": "Question", "name": "Why does length depend on material?", "acceptedAnswer": {"@type": "Answer", "text": "Length comes from volume, and volume per gram differs by density \u2014 430 g of ABS (1.04 g/cm\u00b3) is more meters than 430 g of PETG (1.27 g/cm\u00b3)."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Filament Remaining Calculator", "url": "https://tools.starseateam.com/3d-printing/filament-spool-remaining-calculator.html", "description": "Calculate filament remaining from spool gross weight minus empty spool weight: net grams, meters and prints left.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/3d-printing.html">3D Printing</a> › Filament Remaining Calculator</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#ea580c,#b45309)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><div><span class="tag">3D Printing</span>
+<h1>Filament Remaining Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#ea580c,#b45309)"></div>
+
+<p class="body">Net filament left from a scale reading: grams, meters, percentage and whole prints remaining.</p>
+<section class="card"><div class="grid"><div><label>Spool on scale, gross weight (g)</label><input id="gross" type="number" value="640" min="0" step="any"></div><div><label>Empty spool weight (g)</label><input id="empty" type="number" value="210" min="0" step="any"></div><div><label>Full spool net filament (g)</label><input id="full" type="number" value="1000" min="0" step="any"></div><div><label>Filament diameter (mm)</label><input id="dia" type="number" value="1.75" min="0" step="any"></div><div><label>Material (nominal density)</label><select id="mat"><option value="1.24" selected>PLA (1.24 g/cm³)</option><option value="1.27">PETG (1.27 g/cm³)</option><option value="1.04">ABS (1.04 g/cm³)</option><option value="1.21">TPU (1.21 g/cm³)</option></select></div><div><label>Filament per print (g)</label><input id="perprint" type="number" value="85" min="0" step="any"></div></div><div class="stats"><div class="stat"><b id="net">—</b><span>filament remaining</span></div><div class="stat"><b id="pct">—</b><span>of a full spool</span></div><div class="stat"><b id="meters">—</b><span>length remaining</span></div><div class="stat"><b id="prints">—</b><span>whole prints left</span></div></div></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: filament remaining = gross weight on the scale − empty spool weight. Length = volume ÷ cross-sectional area, where volume = weight ÷ nominal material density. Empty spool weight varies by brand and spool type, so it is an input: weigh an empty spool of the same type, or use the figure printed on the spool or its packaging if provided. Whole prints left rounds down, since a partial print's worth of filament does not complete another copy.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How much is left on a 640 g gross spool with a 210 g empty spool?</h3><p class='body'>430 g net — 43% of a 1 kg spool, about 144 m of 1.75 mm PLA, or five whole 85 g prints.</p><h3>What if I don&#x27;t know the empty spool weight?</h3><p class='body'>Weigh a finished spool of the same type and keep the figure for future spools; until then the result carries that uncertainty.</p><h3>Why does length depend on material?</h3><p class='body'>Length comes from volume, and volume per gram differs by density — 430 g of ABS (1.04 g/cm³) is more meters than 430 g of PETG (1.27 g/cm³).</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/everyday/3d-printing-filament-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#ea580c,#b45309)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class='tag'>3D Printing</span><br><b>3D Printing Filament Calculator</b><p>Calculate filament length remaining and print cost from spool weight, diameter and material.</p><span class='open'>Open tool →</span></a><a class='tool' href='/3d-printing/3d-print-cost-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#ea580c,#b45309)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class='tag'>3D Printing</span><br><b>3D Print Cost Calculator</b><p>Calculate the cost of a 3D print from filament used, spool price, print time, printer power and electricity price.</p><span class='open'>Open tool →</span></a><a class='tool' href='/3d-printing/3d-print-time-estimator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#ea580c,#b45309)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class='tag'>3D Printing</span><br><b>3D Print Time Estimator</b><p>Estimate 3D print time from extruded volume and volumetric flow rate, with a travel and acceleration allowance.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const net=Math.max(num('gross')-num('empty'),0);
+$('net').textContent=fmtN(net,0)+' g';
+$('pct').textContent=fmtN(num('full')>0?net/num('full')*100:0,0)+'%';
+const area=Math.PI*Math.pow(num('dia')/10/2,2);
+const vol=net/parseFloat($('mat').value);
+$('meters').textContent=fmtN(area>0?vol/area/100:0,1)+' m';
+$('prints').textContent=fmtN(num('perprint')>0?Math.floor(net/num('perprint')):0);}
+onInput(calc);</script>
+</body>
+</html>

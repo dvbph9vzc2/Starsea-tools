@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shutter Speed Calculator — From Exposure Value, Aperture and ISO | Tools2Live</title>
+<meta name="description" content="Calculate shutter speed from exposure value at ISO 100, aperture and ISO, with the reciprocal-of-focal-length figure for comparison.">
+<link rel="canonical" href="https://tools.starseateam.com/photography/shutter-speed-calculator.html">
+<meta property="og:title" content="Shutter Speed Calculator — From Exposure Value, Aperture and ISO">
+<meta property="og:description" content="Calculate shutter speed from exposure value at ISO 100, aperture and ISO, with the reciprocal-of-focal-length figure for comparison.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/photography/shutter-speed-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What shutter speed is EV 12 at f/8 and ISO 400?", "acceptedAnswer": {"@type": "Answer", "text": "1/256 s by the formula, nearest standard step 1/250 s."}}, {"@type": "Question", "name": "How does ISO change the shutter speed at fixed EV and aperture?", "acceptedAnswer": {"@type": "Answer", "text": "Doubling ISO halves the exposure time: ISO 800 in the example gives 1/512 s."}}, {"@type": "Question", "name": "What is the reciprocal figure?", "acceptedAnswer": {"@type": "Answer", "text": "1 divided by the focal length in millimetres (1/50 s at 50 mm), a convention for comparing handheld speeds, not a guarantee of sharpness."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Shutter Speed Calculator", "url": "https://tools.starseateam.com/photography/shutter-speed-calculator.html", "description": "Calculate shutter speed from exposure value at ISO 100, aperture and ISO, with the reciprocal-of-focal-length figure for comparison.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/photography.html">Photography</a> › Shutter Speed Calculator</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#0f766e,#b45309)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7l1.5-2.5h4L15.5 7"/><circle cx="12" cy="13.5" r="3.5"/></svg></span><div><span class="tag">Photography</span>
+<h1>Shutter Speed Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#0f766e,#b45309)"></div>
+
+<p class="body">Enter the scene exposure value (EV at ISO 100), aperture, ISO and focal length.</p>
+<section class="card"><div class="grid"><div><label>Exposure value EV (at ISO 100)</label><input id="ev" type="number" value="12" step="any"></div><div><label>Aperture (f-number)</label><input id="ap" type="number" value="8" step="any"></div><div><label>ISO</label><input id="iso" type="number" value="400" step="any"></div><div><label>Focal length (mm, for reciprocal figure)</label><input id="focal" type="number" value="50" step="any"></div></div><div class="stats"><div class="stat"><b id="result">—</b><span>shutter speed</span></div><div class="stat"><b id="seconds">—</b><span>exposure time (seconds)</span></div><div class="stat"><b id="recip">—</b><span>reciprocal figure 1/focal length</span></div><div class="stat"><b id="stops">—</b><span>stops faster than reciprocal figure</span></div></div></section>
+<div class='note'>Runs locally in your browser — nothing is uploaded. Figures are arithmetic from the inputs and the formulas and assumptions shown on the page; estimates are labeled as estimates. No camera, lens or accessory is recommended or ranked.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: exposure value at ISO 100 is defined by EV = log₂(N² ÷ t), so t = N² ÷ 2^EV at ISO 100, divided further by ISO ÷ 100 at other sensitivities. Worked check with the defaults: EV 12 at f/8 and ISO 400 gives t = 64 ÷ (4096 × 4) = 1/256 s (0.0039 s), which is 2.36 stops faster than the 1/50 s reciprocal figure for a 50 mm lens. The reciprocal figure is a long-standing handheld convention stated here for arithmetic comparison; stabilization, subject motion and technique all move the practical limit, and this page does not set one. Applying compensation to a metered speed is on the <a href='exposure-compensation-calculator.html'>Exposure Compensation Calculator</a> page.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>What shutter speed is EV 12 at f/8 and ISO 400?</h3><p class='body'>1/256 s by the formula, nearest standard step 1/250 s.</p><h3>How does ISO change the shutter speed at fixed EV and aperture?</h3><p class='body'>Doubling ISO halves the exposure time: ISO 800 in the example gives 1/512 s.</p><h3>What is the reciprocal figure?</h3><p class='body'>1 divided by the focal length in millimetres (1/50 s at 50 mm), a convention for comparing handheld speeds, not a guarantee of sharpness.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/photography/aspect-ratio-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#0f766e,#b45309)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7l1.5-2.5h4L15.5 7"/><circle cx="12" cy="13.5" r="3.5"/></svg></span><span class='tag'>Photography</span><br><b>Aspect Ratio Calculator</b><p>Calculate missing width or height for any aspect ratio, and simplify ratios like 16:9.</p><span class='open'>Open tool →</span></a><a class='tool' href='/photography/print-size-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#0f766e,#b45309)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7l1.5-2.5h4L15.5 7"/><circle cx="12" cy="13.5" r="3.5"/></svg></span><span class='tag'>Photography</span><br><b>Print Size Calculator</b><p>Calculate how large you can print a photo at 150, 240 and 300 DPI from pixel dimensions.</p><span class='open'>Open tool →</span></a><a class='tool' href='/photography/depth-of-field-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#0f766e,#b45309)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7l1.5-2.5h4L15.5 7"/><circle cx="12" cy="13.5" r="3.5"/></svg></span><span class='tag'>Photography</span><br><b>Depth of Field Calculator</b><p>Calculate depth of field, near and far focus limits and hyperfocal distance.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>function shut(t){if(!(t>0))return '—';return t>=1?fmtN(t,2)+' s':'1/'+fmtN(1/t,0)+' s';}
+function calc(){const ev=num('ev'),n=num('ap'),iso=num('iso'),f=num('focal');
+if(n<=0||iso<=0||f<=0){$('result').textContent='inputs must be positive';
+$('seconds').textContent='—';$('recip').textContent='—';$('stops').textContent='—';return;}
+const t=n*n/(Math.pow(2,ev)*iso/100);
+$('result').textContent=shut(t);
+$('seconds').textContent=fmtN(t,4)+' s';
+$('recip').textContent='1/'+fmtN(f,0)+' s';
+$('stops').textContent=fmtN(Math.log2((1/f)/t),2)+' stops';}
+onInput(calc);</script>
+</body>
+</html>

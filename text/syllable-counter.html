@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Syllable Counter — Estimated Syllables per Word and in Total | Tools2Live</title>
+<meta name="description" content="Estimate syllables in pasted text with a stated vowel-group method, per word and in total, with words and average syllables per word.">
+<link rel="canonical" href="https://tools.starseateam.com/text/syllable-counter.html">
+<meta property="og:title" content="Syllable Counter — Estimated Syllables per Word and in Total">
+<meta property="og:description" content="Estimate syllables in pasted text with a stated vowel-group method, per word and in total, with words and average syllables per word.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/text/syllable-counter.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many syllables are in \u201cThe quick brown fox jumps over the lazy dog\u201d?", "acceptedAnswer": {"@type": "Answer", "text": "11 by the stated method: only \u201cover\u201d and \u201clazy\u201d have two; the other seven words have one each."}}, {"@type": "Question", "name": "Why does \u201ctable\u201d count as two syllables?", "acceptedAnswer": {"@type": "Answer", "text": "It has two vowel groups (a, e) and ends in consonant + le, so the silent-e subtraction does not apply."}}, {"@type": "Question", "name": "Is the count exact for every word?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 it is a labeled estimate from vowel groups. Irregular words can differ from their spoken syllable count."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Syllable Counter", "url": "https://tools.starseateam.com/text/syllable-counter.html", "description": "Estimate syllables in pasted text with a stated vowel-group method, per word and in total, with words and average syllables per word.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/text.html">Language & Text</a> › Syllable Counter</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#0e7490,#7c3aed)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><div><span class="tag">Language & Text</span>
+<h1>Syllable Counter</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#0e7490,#7c3aed)"></div>
+
+<p class="body">Paste a word, sentence or paragraph to estimate its syllable count, word by word.</p>
+<section class="card"><div><label>Your text</label><textarea id="text" rows="6" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fffdf5;font-size:16px">The quick brown fox jumps over the lazy dog</textarea></div><div class="stats"><div class="stat"><b id="total">—</b><span>estimated syllables (total)</span></div><div class="stat"><b id="words">—</b><span>words</span></div><div class="stat"><b id="avg">—</b><span>avg syllables per word</span></div></div><div style="margin-top:14px"><label>Per word</label><textarea id="out" rows="6" readonly style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#f1f5f9;font-size:16px"></textarea></div></section>
+<div class='note'>Runs locally in your browser — the text you paste is never uploaded. Counts and conversions follow the exact rules stated on the page; where a rule is a heuristic, the result is an estimate and the method is shown.</div>
+<h2 class="sec">How it works</h2>
+<p class='body'>Method (estimate): for each word, count groups of consecutive vowels (a e i o u y), subtract one for a silent final e unless the word ends in consonant + le (as in “table”), and count at least one syllable per word. Worked check with the default sentence: The 1, quick 1, brown 1, fox 1, jumps 1, over 2, the 1, lazy 2, dog 1 — 11 syllables over 9 words, an average of 1.22 per word. This vowel-group heuristic matches dictionary counts for most common words but is an estimate: words such as “every”, “business” and “poem” are counted by their vowel groups, which can differ from spoken syllables, and non-English text is outside the method. Syllable counts feed readability formulas such as the one on the <a href='/education/readability-checker.html'>Readability Checker</a> page.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How many syllables are in “The quick brown fox jumps over the lazy dog”?</h3><p class='body'>11 by the stated method: only “over” and “lazy” have two; the other seven words have one each.</p><h3>Why does “table” count as two syllables?</h3><p class='body'>It has two vowel groups (a, e) and ends in consonant + le, so the silent-e subtraction does not apply.</p><h3>Is the count exact for every word?</h3><p class='body'>No — it is a labeled estimate from vowel groups. Irregular words can differ from their spoken syllable count.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/text/character-counter.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#0e7490,#7c3aed)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class='tag'>Language & Text</span><br><b>Character Counter</b><p>Count characters with and without whitespace, words, sentences, paragraphs and average word length in pasted text, locally in your browser.</p><span class='open'>Open tool →</span></a><a class='tool' href='/text/find-and-replace.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#0e7490,#7c3aed)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class='tag'>Language & Text</span><br><b>Find and Replace Text</b><p>Find and replace every match in pasted text, with case-sensitive, ignore-case and whole-word modes and a match count. Runs locally.</p><span class='open'>Open tool →</span></a><a class='tool' href='/text/reverse-text.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#0e7490,#7c3aed)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class='tag'>Language & Text</span><br><b>Reverse Text</b><p>Reverse pasted text character by character, reverse each word in place, or reverse the order of lines. Runs locally in your browser.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>function syl(w){w=w.toLowerCase().replace(/[^a-z]/g,'');
+if(!w)return 0;
+let g=(w.match(/[aeiouy]+/g)||[]).length;
+if(w.endsWith('e')&&g>1&&!/[^aeiouy]le$/.test(w))g--;
+return Math.max(1,g);}
+function calc(){const words=$('text').value.match(/[A-Za-z']+/g)||[];
+let total=0;
+const lines=words.map(w=>{const s=syl(w);total+=s;return w+' — '+s;});
+$('out').value=lines.join('\n');
+$('total').textContent=fmtN(total,0);
+$('words').textContent=fmtN(words.length,0);
+$('avg').textContent=words.length?fmtN(total/words.length,2):'0.00';}
+document.querySelectorAll('textarea,select,input').forEach(i=>{if(!i.readOnly)i.addEventListener('input',calc)});calc();</script>
+</body>
+</html>

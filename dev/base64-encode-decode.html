@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Base64 Encode &amp; Decode — Free Online Tool | Tools2Live</title>
-<meta name="description" content="Encode text to Base64 or decode Base64 back to text, with full Unicode support, in your browser.">
+<meta name="description" content="Encode text to Base64 or decode Base64 back to text, with full Unicode support, byte counts and padding details, in your browser.">
 <link rel="canonical" href="https://tools.starseateam.com/dev/base64-encode-decode.html">
 <meta property="og:title" content="Base64 Encode &amp; Decode — Free Online Tool">
-<meta property="og:description" content="Encode text to Base64 or decode Base64 back to text, with full Unicode support, in your browser.">
+<meta property="og:description" content="Encode text to Base64 or decode Base64 back to text, with full Unicode support, byte counts and padding details, in your browser.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tools.starseateam.com/dev/base64-encode-decode.html">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Base64 secure?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is reversible by anyone with no key. Use real encryption for confidentiality."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Base64 Encode / Decode", "url": "https://tools.starseateam.com/dev/base64-encode-decode.html", "description": "Encode text to Base64 or decode Base64 back to text, with full Unicode support, in your browser.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Base64 secure?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a reversible encoding with no key; anyone can decode it. Confidentiality requires encryption, which is a different operation."}}, {"@type": "Question", "name": "Why is the Base64 output longer than the input?", "acceptedAnswer": {"@type": "Answer", "text": "Three bytes (24 bits) become four 6-bit characters, so output length is 4/3 of input length before padding \u2014 about 33% larger for long inputs, more for very short ones."}}, {"@type": "Question", "name": "What do the = signs at the end mean?", "acceptedAnswer": {"@type": "Answer", "text": "Padding. They mark that the final group held fewer than 3 bytes: one = for a 2-byte remainder, two == for a 1-byte remainder, as in the table above."}}, {"@type": "Question", "name": "Does it handle emoji and non-English text?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Text is converted to UTF-8 bytes before encoding and decoded back from UTF-8, so any Unicode text round-trips. Byte count, not character count, determines output length."}}, {"@type": "Question", "name": "What is URL-safe Base64?", "acceptedAnswer": {"@type": "Answer", "text": "A variant defined in RFC 4648 that uses - and _ instead of + and / so the output needs no escaping in URLs; padding is often omitted. This page produces the standard alphabet."}}, {"@type": "Question", "name": "Is my text uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Encoding and decoding run in your browser with the built-in btoa/atob functions; nothing is sent to a server."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Base64 Encode / Decode", "url": "https://tools.starseateam.com/dev/base64-encode-decode.html", "description": "Encode text to Base64 or decode Base64 back to text, with full Unicode support, byte counts and padding details, in your browser.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 
 </head>
 <body>
@@ -23,18 +23,29 @@
 <div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><div><span class="tag">Dev Tools</span>
 <h1>Base64 Encode / Decode</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#334155,#0f766e)"></div>
 
-<p class="body">Text ↔ Base64 with proper Unicode handling, processed locally.</p>
+<p class="body">Text ↔ Base64 with proper Unicode handling, byte counts and padding shown, processed locally.</p>
 <section class="card">
 <label>Text</label>
 <textarea id="plain" rows="5" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fffdf5;font-size:15px">Hello, world!</textarea>
 <label style="margin-top:14px">Base64</label>
 <textarea id="b64" rows="5" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#f8fafc;font-family:monospace;font-size:14px"></textarea>
+<div class="stats">
+<div class="stat"><b id="bytes">0</b><span>UTF-8 bytes of text</span></div>
+<div class="stat"><b id="b64len">0</b><span>Base64 characters</span></div>
+<div class="stat"><b id="pad">0</b><span>padding "=" characters</span></div>
+<div class="stat"><b id="ratio">0%</b><span>size change</span></div>
+</div>
 <p class="body" id="status"></p>
+<h3 style="margin-top:18px">How the encoding groups bytes</h3>
+<table><tr><th>Input bytes</th><th>Base64 characters</th><th>Padding</th><th>Example</th></tr>
+<tr><td>3</td><td>4</td><td>none</td><td>Man → TWFu</td></tr>
+<tr><td>2</td><td>4</td><td>one =</td><td>Ma → TWE=</td></tr>
+<tr><td>1</td><td>4</td><td>two ==</td><td>M → TQ==</td></tr></table>
 </section>
 <div class='note'>Runs locally in your browser.</div>
 <h2 class="sec">How it works</h2>
-<p class='body'>Base64 encodes binary data as ASCII text, expanding size by about 33%. It is an encoding, not encryption — anyone can decode it, so never treat Base64 as protection for secrets.</p>
-<div class="faq"><h2 class="sec">FAQ</h2><h3>Is Base64 secure?</h3><p class='body'>No. It is reversible by anyone with no key. Use real encryption for confidentiality.</p></div>
+<p class='body'>Method: the text is first encoded as UTF-8 bytes (so characters outside ASCII survive the round trip), then every group of 3 bytes (24 bits) is split into four 6-bit values, each mapped to one character of the 64-character alphabet A–Z, a–z, 0–9, + and /. A final partial group is padded with = characters to a multiple of four, as the table shows. Worked check: the default "Hello, world!" is 13 UTF-8 bytes, which encodes to 20 Base64 characters with two padding characters — a 53.8% size increase on this short input; for long inputs the increase approaches 33.3% (4 characters per 3 bytes). Base64 is an encoding, not encryption: it has no key and anyone can reverse it, so it provides no confidentiality. The URL-safe variant (RFC 4648 §5) replaces + with - and / with _ and often omits padding; this page uses the standard alphabet with padding.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>Is Base64 secure?</h3><p class='body'>No. It is a reversible encoding with no key; anyone can decode it. Confidentiality requires encryption, which is a different operation.</p><h3>Why is the Base64 output longer than the input?</h3><p class='body'>Three bytes (24 bits) become four 6-bit characters, so output length is 4/3 of input length before padding — about 33% larger for long inputs, more for very short ones.</p><h3>What do the = signs at the end mean?</h3><p class='body'>Padding. They mark that the final group held fewer than 3 bytes: one = for a 2-byte remainder, two == for a 1-byte remainder, as in the table above.</p><h3>Does it handle emoji and non-English text?</h3><p class='body'>Yes. Text is converted to UTF-8 bytes before encoding and decoded back from UTF-8, so any Unicode text round-trips. Byte count, not character count, determines output length.</p><h3>What is URL-safe Base64?</h3><p class='body'>A variant defined in RFC 4648 that uses - and _ instead of + and / so the output needs no escaping in URLs; padding is often omitted. This page produces the standard alphabet.</p><h3>Is my text uploaded anywhere?</h3><p class='body'>No. Encoding and decoding run in your browser with the built-in btoa/atob functions; nothing is sent to a server.</p></div>
 <h2 class="sec">Related tools</h2>
 <div class="tools"><a class='tool' href='/dev/json-formatter.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><span class='tag'>Dev Tools</span><br><b>JSON Formatter &amp; Validator</b><p>Format, validate and minify JSON in your browser. Nothing is sent to a server.</p><span class='open'>Open tool →</span></a><a class='tool' href='/dev/uuid-generator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><span class='tag'>Dev Tools</span><br><b>UUID Generator</b><p>Generate random version 4 UUIDs in bulk using a cryptographically secure source, in your browser.</p><span class='open'>Open tool →</span></a><a class='tool' href='/dev/case-converter.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#334155,#0f766e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><span class='tag'>Dev Tools</span><br><b>Case Converter</b><p>Convert text between UPPERCASE, lowercase, Title Case, Sentence case, camelCase and snake_case.</p><span class='open'>Open tool →</span></a></div>
 </main>
@@ -48,11 +59,16 @@
 <div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
 </footer>
 <script src="/assets/app.js"></script>
-<script>function enc(){try{$('b64').value=btoa(String.fromCharCode(...new TextEncoder().encode($('plain').value)));
-$('status').textContent='';}catch(e){$('status').textContent=e.message;}}
+<script>function stats(){const bytes=new TextEncoder().encode($('plain').value).length;
+const len=$('b64').value.trim().length;
+const pad=($('b64').value.trim().match(/=+$/)||[''])[0].length;
+$('bytes').textContent=bytes;$('b64len').textContent=len;$('pad').textContent=pad;
+$('ratio').textContent=bytes?((len/bytes-1)*100).toFixed(1)+'%':'—';}
+function enc(){try{$('b64').value=btoa(String.fromCharCode(...new TextEncoder().encode($('plain').value)));
+$('status').textContent='';}catch(e){$('status').textContent=e.message;}stats();}
 function dec(){try{const bytes=Uint8Array.from(atob($('b64').value.trim()),c=>c.charCodeAt(0));
 $('plain').value=new TextDecoder().decode(bytes);$('status').textContent='';}
-catch(e){$('status').textContent='Not valid Base64.';}}
+catch(e){$('status').textContent='Not valid Base64.';}stats();}
 $('plain').addEventListener('input',enc);$('b64').addEventListener('input',dec);enc();</script>
 </body>
 </html>

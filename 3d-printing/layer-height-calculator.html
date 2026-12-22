@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Layer Height Calculator — Layers &amp; Nozzle Percentage | Tools2Live</title>
+<meta name="description" content="Calculate layer count for a model height at any layer height, shown as a percentage of nozzle diameter with a comparison table.">
+<link rel="canonical" href="https://tools.starseateam.com/3d-printing/layer-height-calculator.html">
+<meta property="og:title" content="Layer Height Calculator — Layers &amp; Nozzle Percentage">
+<meta property="og:description" content="Calculate layer count for a model height at any layer height, shown as a percentage of nozzle diameter with a comparison table.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.starseateam.com/3d-printing/layer-height-calculator.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many layers is a 60 mm model at 0.20 mm?", "acceptedAnswer": {"@type": "Answer", "text": "60 \u00f7 0.20 = 300 layers. At 0.12 mm it is 500 layers; at 0.28 mm, 215 layers."}}, {"@type": "Question", "name": "What does 50% of nozzle mean?", "acceptedAnswer": {"@type": "Answer", "text": "The layer height is half the nozzle diameter \u2014 0.20 mm on a 0.4 mm nozzle."}}, {"@type": "Question", "name": "Does a smaller layer height use more filament?", "acceptedAnswer": {"@type": "Answer", "text": "For the same model and line width, extruded volume is about the same; the material is deposited in more, thinner layers."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Layer Height Calculator", "url": "https://tools.starseateam.com/3d-printing/layer-height-calculator.html", "description": "Calculate layer count for a model height at any layer height, shown as a percentage of nozzle diameter with a comparison table.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/category/3d-printing.html">3D Printing</a> › Layer Height Calculator</p>
+<div class="toolhead"><span class="cbadge" style="width:52px;height:52px;background:linear-gradient(135deg,#ea580c,#b45309)" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><div><span class="tag">3D Printing</span>
+<h1>Layer Height Calculator</h1></div></div><div class="gradbar" style="background:linear-gradient(135deg,#ea580c,#b45309)"></div>
+
+<p class="body">Layer count and layer height as a percentage of nozzle diameter, with a table across common settings.</p>
+<section class="card"><div class="grid"><div><label>Nozzle diameter (mm)</label><input id="nozzle" type="number" value="0.4" min="0" step="any"></div><div><label>Model height (mm)</label><input id="height" type="number" value="60" min="0" step="any"></div><div><label>Layer height (mm)</label><input id="layer" type="number" value="0.2" min="0" step="any"></div></div><div class="stats"><div class="stat"><b id="layers">—</b><span>layers at this height</span></div><div class="stat"><b id="pct">—</b><span>layer as % of nozzle</span></div><div class="stat"><b id="rel">—</b><span>layers vs 0.20 mm</span></div><div class="stat"><b id="first">—</b><span>first layer at 1.25× (mm)</span></div></div></section><section class="card"><table class="tbl"><thead><tr><th>Layer height (mm)</th><th>% of nozzle</th><th>Layers for this model</th></tr></thead><tbody id="rows"></tbody></table></section>
+
+<h2 class="sec">How it works</h2>
+<p class='body'>Method: layers = model height ÷ layer height, rounded up. The percentage column expresses layer height relative to nozzle diameter — for a 0.4 mm nozzle, 0.20 mm is 50% and 0.28 mm is 70%. Slicer presets commonly span roughly 25% to 75% of nozzle diameter; this page reports the arithmetic for the values entered and does not rank settings. Layer count scales inversely with layer height, so halving the layer height doubles the layer count, while total extrusion volume for the same model stays about the same.</p>
+<div class="faq"><h2 class="sec">FAQ</h2><h3>How many layers is a 60 mm model at 0.20 mm?</h3><p class='body'>60 ÷ 0.20 = 300 layers. At 0.12 mm it is 500 layers; at 0.28 mm, 215 layers.</p><h3>What does 50% of nozzle mean?</h3><p class='body'>The layer height is half the nozzle diameter — 0.20 mm on a 0.4 mm nozzle.</p><h3>Does a smaller layer height use more filament?</h3><p class='body'>For the same model and line width, extruded volume is about the same; the material is deposited in more, thinner layers.</p></div>
+<h2 class="sec">Related tools</h2>
+<div class="tools"><a class='tool' href='/everyday/3d-printing-filament-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#ea580c,#b45309)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class='tag'>3D Printing</span><br><b>3D Printing Filament Calculator</b><p>Calculate filament length remaining and print cost from spool weight, diameter and material.</p><span class='open'>Open tool →</span></a><a class='tool' href='/3d-printing/3d-print-cost-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#ea580c,#b45309)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class='tag'>3D Printing</span><br><b>3D Print Cost Calculator</b><p>Calculate the cost of a 3D print from filament used, spool price, print time, printer power and electricity price.</p><span class='open'>Open tool →</span></a><a class='tool' href='/3d-printing/3d-print-time-estimator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#ea580c,#b45309)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class='tag'>3D Printing</span><br><b>3D Print Time Estimator</b><p>Estimate 3D print time from extruded volume and volumetric flow rate, with a travel and acceleration allowance.</p><span class='open'>Open tool →</span></a></div>
+</main>
+<footer><div class="cols">
+<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
+<div class="fabout"><h4>Site</h4>
+<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+</div>
+<div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>function calc(){const nz=Math.max(num('nozzle'),0.01),h=num('height'),l=Math.max(num('layer'),0.01);
+$('layers').textContent=fmtN(Math.ceil(h/l));
+$('pct').textContent=fmtN(l/nz*100,0)+'%';
+$('rel').textContent=fmtN((h/l)/(h/0.2),2)+'×';
+$('first').textContent=fmtN(l*1.25,2)+' mm';
+const opts=[0.08,0.12,0.16,0.2,0.24,0.28,0.32];
+$('rows').innerHTML=opts.map(o=>'<tr><td>'+o.toFixed(2)+'</td><td>'+fmtN(o/nz*100,0)+'%</td><td>'+fmtN(Math.ceil(h/o))+'</td></tr>').join('');}
+onInput(calc);</script>
+</body>
+</html>
