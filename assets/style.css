@@ -8,6 +8,7 @@ header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);bac
 header.top .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.02em;color:var(--ink)}
 header.top .brand:hover{text-decoration:none}
 header.top .brand .mark{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--grad);box-shadow:0 8px 18px -7px rgba(124,58,237,.75)}
+header.top .brand img{display:block;height:38px;width:auto}
 header.top .brand .two{background:linear-gradient(90deg,#6366f1,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
 header.top nav{display:flex;gap:4px 6px;font-size:14.5px;flex-wrap:wrap;min-width:0}
 header.top nav a{color:#3d4c68;white-space:nowrap;padding:5px 10px;border-radius:999px;transition:background .15s,color .15s}
@@ -103,6 +104,7 @@ footer .cols{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1
 @media(max-width:760px){footer .cols{grid-template-columns:1fr}}
 footer .fbrand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--ink);margin-bottom:10px}
 footer .fbrand .mark{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--grad)}
+footer .fbrand img{display:block;height:34px;width:auto}
 footer .fbrand .two{background:linear-gradient(90deg,#6366f1,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
 footer h4{color:#334155;font-size:13px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px}
 footer .flinks{columns:3;column-gap:26px}
