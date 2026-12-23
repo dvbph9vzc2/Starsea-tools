@@ -1,6 +1,6 @@
 # Tools2Live
 
-Free calculators and file tools, live at https://tools.starseateam.com
+Free calculators and file tools, live at https://tools2live.com
 
 - Money: hourly/salary conversion, mortgage, loan, compound interest, percentage, discount, tip, overtime
 - PDF & images: JPG to PDF, merge/split PDF, image converter/compressor (all client-side, no uploads)
