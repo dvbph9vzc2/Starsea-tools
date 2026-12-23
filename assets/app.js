@@ -38,6 +38,41 @@ const NAV_CATS=[["finance", "Money"], ["pdf", "PDF & Images"], ["health", "Healt
       btn.textContent=open?'\u2630 Categories \u25b4':'\u2630 Categories \u25be';
     });
   }
+  // Highlight the category this page belongs to (breadcrumb is authoritative;
+  // category pages use their own slug). Fixes wrong highlight (e.g. Benefits on SEO).
+  var cur=null;
+  var crumb=document.querySelector('.crumb a[href^="/category/"]');
+  if(crumb){var m=crumb.getAttribute('href').match(/\/category\/([^.]+)\.html/); if(m) cur=m[1];}
+  if(!cur){var m2=location.pathname.match(/^\/category\/([^.]+)\.html/); if(m2) cur=m2[1];}
+  if(cur && nav){
+    nav.querySelectorAll('a').forEach(function(a){
+      if(a.getAttribute('href')==='/category/'+cur+'.html'){
+        a.classList.add('active'); a.setAttribute('aria-current','page');
+      }
+    });
+  }
+  // Custom English file-upload button: native input[type=file] label follows
+  // the browser UI language (e.g. Chinese), site is English-only.
+  document.querySelectorAll('input[type=file]').forEach(function(inp){
+    if(inp.dataset.filepick) return;
+    var st=getComputedStyle(inp);
+    if(st.display==='none' || st.visibility==='hidden') return; // own dropzone UI
+    inp.dataset.filepick='1';
+    var wrap=document.createElement('span'); wrap.className='filepick';
+    var btn=document.createElement('button'); btn.type='button';
+    btn.textContent=inp.multiple?'Choose files':'Choose file';
+    var name=document.createElement('span'); name.className='fname';
+    name.textContent='No file chosen';
+    inp.parentNode.insertBefore(wrap,inp);
+    wrap.appendChild(btn); wrap.appendChild(name); wrap.appendChild(inp);
+    inp.style.display='none';
+    btn.addEventListener('click',function(){inp.click();});
+    inp.addEventListener('change',function(){
+      if(inp.files && inp.files.length===1) name.textContent=inp.files[0].name;
+      else if(inp.files && inp.files.length>1) name.textContent=inp.files.length+' files chosen';
+      else name.textContent='No file chosen';
+    });
+  });
   links(document.querySelector('[data-footer-cats]'));
   var other=document.querySelector('[data-other-cats]');
   if(other){
