@@ -4,7 +4,7 @@ const num=id=>{const e=$(id);return e?parseFloat(e.value)||0:0};
 const fmt$=v=>(v<0?"-$":"$")+Math.abs(v).toLocaleString("en-US",{maximumFractionDigits:0});
 const fmt$2=v=>(v<0?"-$":"$")+Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 const fmtN=(v,d=0)=>v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
-function onInput(fn){document.querySelectorAll("input,select").forEach(i=>i.addEventListener("input",fn));fn();}
+function onInput(fn){document.querySelectorAll("input,select,textarea").forEach(i=>i.addEventListener("input",fn));fn();}
 function download(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
 
 const NAV_CATS=[["finance", "Money"], ["pdf", "PDF & Images"], ["health", "Health"], ["home", "Home & DIY"], ["education", "Education"], ["everyday", "Everyday"], ["dev", "Dev Tools"], ["business", "Business"], ["auto", "Auto"], ["real-estate", "Real Estate"], ["travel", "Travel"], ["pets", "Pets"], ["beauty", "Beauty"], ["food", "Food"], ["sports", "Sports"], ["wedding", "Wedding"], ["parenting", "Parenting"], ["weather", "Weather"], ["electrical", "Electrical"], ["pool", "Pool & Outdoor"], ["jewelry", "Jewelry & Fashion"], ["ecommerce", "E-commerce"], ["career", "HR & Career"], ["tax", "Tax"], ["gifts", "Gifts"], ["holidays", "Holidays"], ["printables", "Printables"], ["moving", "Moving"], ["vision", "Vision"], ["music", "Music"], ["aviation", "Aviation"], ["agriculture", "Agriculture"], ["legal", "Legal"], ["benefits", "Benefits"], ["seo", "SEO"], ["creator", "Creator"], ["math", "Math"], ["science", "Physics & Chemistry"], ["photography", "Photography"], ["insurance", "Insurance"], ["stocks", "Stocks"], ["text", "Language & Text"], ["svg", "SVG & Design"], ["3d-printing", "3D Printing"], ["coffee-brewing", "Coffee & Brewing"], ["fiber-arts", "Fiber Arts"], ["rv", "RV & Van Life"], ["genealogy", "Genealogy & Family History"], ["astronomy", "Astronomy & Space"], ["logistics", "Logistics & Shipping"], ["language-learning", "Language Learning"], ["retail", "Retail Operations"], ["instruments", "Music Instruments"], ["renovation", "Home Renovation"]];
@@ -19,7 +19,25 @@ const NAV_CATS=[["finance", "Money"], ["pdf", "PDF & Images"], ["health", "Healt
       el.appendChild(a);
     });
   }
-  links(document.querySelector('[data-nav]'));
+  var nav=document.querySelector('[data-nav]');
+  links(nav);
+  // On tool/category pages the 54 categories start collapsed behind a
+  // toggle so the tool is visible first; the homepage keeps them expanded.
+  if(nav && location.pathname!=='/' && location.pathname!=='/index.html'){
+    nav.classList.add('nav-collapsed');
+    var btn=document.createElement('button');
+    btn.type='button'; btn.className='nav-toggle';
+    btn.textContent='\u2630 Categories \u25be';
+    btn.setAttribute('aria-expanded','false');
+    btn.setAttribute('aria-label','Show tool categories');
+    nav.parentNode.insertBefore(btn,nav);
+    btn.addEventListener('click',function(){
+      var open=nav.classList.toggle('nav-open');
+      nav.classList.toggle('nav-collapsed',!open);
+      btn.setAttribute('aria-expanded',open?'true':'false');
+      btn.textContent=open?'\u2630 Categories \u25b4':'\u2630 Categories \u25be';
+    });
+  }
   links(document.querySelector('[data-footer-cats]'));
   var other=document.querySelector('[data-other-cats]');
   if(other){

@@ -10,13 +10,24 @@
 <meta property="og:description" content="Add text to a PDF, white-out old text, or true-delete text from the content stream so it can no longer be copied or extracted. Free, in your browser, no upload.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tools2live.com/pdf/edit-pdf.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#6366f1">
+<meta property="og:image" content="https://tools2live.com/assets/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tools2live.com/assets/og-image.png">
 <link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I change the original text in a PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Not in the word-processor sense: a PDF stores positioned glyphs, not flowing paragraphs. White-out covers old text and new text is written on top \u2014 visually edited, but the original remains extractable. True-delete instead blanks the matching text in the content stream so it cannot be copied or searched; then add replacement text on top."}}, {"@type": "Question", "name": "Does true-delete really remove the text?", "acceptedAnswer": {"@type": "Answer", "text": "Yes for text it can match: the saved file's content stream no longer contains those words, so copy, search and text extraction will not find them on that page. Simple layouts work best; multi-column pages, ligatures or subset-font encodings may delete incompletely \u2014 verify by searching the saved file. It is not legal-grade redaction: metadata, attachments and annotations are not scrubbed."}}, {"@type": "Question", "name": "Is my PDF uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Rendering and saving happen in your browser with pdf.js and pdf-lib; the file never leaves your device."}}, {"@type": "Question", "name": "Why does my added text look slightly different from the document font?", "acceptedAnswer": {"@type": "Answer", "text": "Added text uses Helvetica (or Helvetica Bold). Matching an unknown embedded font exactly is not possible without that font file; choose a size and weight close to the surrounding text."}}, {"@type": "Question", "name": "How is the Edit PDF \u2014 Add, Cover or True-Delete Text figure worked out?", "acceptedAnswer": {"@type": "Answer", "text": "The stated method is: True-delete works differently: the boxed text is located in the page text layer, then the matching text-showing operations (Tj/TJ string operands) in the PDF content stream are blanked before saving, so the old words can no longer be copied, searched or extracted from that page. That statement also defines the scope of the result \u2014 quantities it does not mention are not included, and assumptions it names are the ones to vary if you want to see how sensitive the answer is."}}, {"@type": "Question", "name": "Why can the Edit PDF \u2014 Add, Cover or True-Delete Text output differ from another tool's output?", "acceptedAnswer": {"@type": "Answer", "text": "Because tools differ in conventions \u2014 rounding, ordering, encoding choices, or how edge cases are handled. This page's stated method is: True-delete works differently: the boxed text is located in the page text layer, then the matching text-showing operations (Tj/TJ string operands) in the PDF content stream are blanked before saving, so the old words can no longer be copied, searched or extracted from that page. When two outputs disagree, comparing them on a small test input usually reveals which convention differs, and the right choice depends on what the receiving system expects rather than on either tool being wrong."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Edit PDF \u2014 Add, Cover or True-Delete Text", "url": "https://tools2live.com/pdf/edit-pdf.html", "description": "Add text to a PDF, white-out old text, or true-delete text from the content stream so it can no longer be copied or extracted. Free, in your browser, no upload.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script><script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
 </head>
 <body>
-<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<header class="top"><a class="brand" href="/" aria-label="Tools2Live home"><img src="/assets/logo.svg" alt="Tools2Live" width="159" height="38"></a>
 <nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
 <main>
 <p class="crumb"><a href="/">Home</a> › <a href="/category/pdf.html">PDF & Images</a> › Edit PDF — Add, Cover or True-Delete Text</p>
@@ -36,7 +47,7 @@
 <label style="margin:0">Size <input id="fsize" type="number" value="14" min="6" max="96" style="width:70px;padding:6px"></label>
 <label style="margin:0">Color <input id="fcolor" type="color" value="#000000" style="width:52px;padding:2px"></label>
 <label style="margin:0"><input id="fbold" type="checkbox" style="width:auto"> Bold</label>
-<button class="cta" id="delSel" type="button" style="background:#b91c1c">Delete selected</button>
+<button class="cta" id="delSel" type="button" style="background:#475569">Remove selected item</button>
 </div>
 <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px">
 <button class="cta" id="prev" type="button" style="background:#475569">‹ Prev</button>
@@ -47,7 +58,7 @@
 <canvas id="cv" style="width:100%;display:block"></canvas>
 <div id="overlay" style="position:absolute;inset:0"></div>
 </div>
-<p class="body"><small>Click the page to place text, then type. Drag any item to move it. White-out only covers text (still extractable underneath). True-delete removes the boxed text from the PDF content stream so it cannot be copied or searched — best on simple layouts; complex multi-column pages, ligatures or subset-font encodings may delete incompletely or leave gaps, so check the saved file by searching for the deleted words.</small></p>
+<p class="body"><small><b>To delete text: drag a box over it</b> (any direction) — the red box selects it for true-delete, then click Save edited PDF. Click the page (without dragging) to place new text. Drag any item to move it. White-out only covers text (still extractable underneath). True-delete removes the boxed text from the PDF content stream so it cannot be copied or searched — best on simple layouts; complex multi-column pages, ligatures or subset-font encodings may delete incompletely or leave gaps, so check the saved file by searching for the deleted words.</small></p>
 </div>
 <p class="body" id="status"></p>
 <button class="cta" id="go" style="display:none">Save edited PDF</button>
@@ -76,7 +87,7 @@
 <div class="tools"><a class='tool' href='/pdf/jpg-to-pdf.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#ef4444,#f97316)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 17c1.5-2 3-2 4.5 0S16 19 17 17"/></svg></span><span class='tag'>PDF & Images</span><br><b>JPG to PDF Converter</b><p>Convert JPG and PNG images to a PDF in your browser. Free, unlimited, files never leave your device.</p><span class='open'>Open tool →</span></a><a class='tool' href='/pdf/merge-pdf.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#ef4444,#f97316)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 17c1.5-2 3-2 4.5 0S16 19 17 17"/></svg></span><span class='tag'>PDF & Images</span><br><b>Merge PDF Files</b><p>Merge multiple PDF files into one in your browser. Free, private, no signup or watermark.</p><span class='open'>Open tool →</span></a><a class='tool' href='/pdf/split-pdf.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#ef4444,#f97316)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 17c1.5-2 3-2 4.5 0S16 19 17 17"/></svg></span><span class='tag'>PDF & Images</span><br><b>Split PDF</b><p>Split a PDF into individual pages or extract a page range, entirely in your browser.</p><span class='open'>Open tool →</span></a></div>
 </main>
 <footer><div class="cols">
-<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<div><span class="fbrand"><img src="/assets/logo.svg" alt="Tools2Live" width="143" height="34"></span>
 <p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
 <div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
 <div class="fabout"><h4>Site</h4>
@@ -121,7 +132,7 @@ setupDrop('drop','files',async fs=>{const f=fs.find(x=>isPdf(x));if(!f)return;
 try{bytes=await f.arrayBuffer();
 pdfJs=await pdfjsLib.getDocument({data:bytes.slice(0)}).promise;
 items=[];pageNo=1;$('editor').style.display='';$('go').style.display='';
-$('status').textContent='Loaded '+f.name+' ('+pdfJs.numPages+' pages).';
+$('status').textContent='Loaded '+f.name+' ('+pdfJs.numPages+' pages). Drag a box over text to select it for true-delete, or click the page to add text.';
 await renderPage();}catch(e){$('status').textContent='Could not open this PDF (it may be password-protected).';}});
 async function renderPage(){const page=await pdfJs.getPage(pageNo);
 const vp1=page.getViewport({scale:1});pageW=vp1.width;pageH=vp1.height;
@@ -150,27 +161,53 @@ const t=prompt('Text:',it.text);if(t!==null){it.text=t;drawItems();}});
 ov.appendChild(el);});}
 function wrapPos(e){const r=$('wrap').getBoundingClientRect();const s=cssScale();
 return{x:(e.clientX-r.left)/s,y:(e.clientY-r.top)/s};}
-$('overlay').addEventListener('pointerdown',e=>{if(!pdfJs)return;const p=wrapPos(e);
-if(mode==='text'){const it={kind:'text',page:pageNo,x:p.x,y:p.y,text:'Text',
-size:parseFloat($('fsize').value)||14,color:$('fcolor').value,bold:$('fbold').checked};
-items.push(it);selected=it;drawItems();
-const t=prompt('Type your text:','');if(t){it.text=t;}else{items=items.filter(i=>i!==it);selected=null;}
-drawItems();}
-else{const it={kind:mode==='true'?'true':'white',page:pageNo,x:p.x,y:p.y,w:1,h:1};items.push(it);selected=it;
-const mv=ev=>{const q=wrapPos(ev);it.w=Math.max(1,q.x-it.x);it.h=Math.max(1,q.y-it.y);drawItems();};
-const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);};
-addEventListener('pointermove',mv);addEventListener('pointerup',up);}});
-$('modeText').addEventListener('click',()=>{mode='text';$('status').textContent='Add-text mode: click the page to place text.';});
-$('modeWhite').addEventListener('click',()=>{mode='white';$('status').textContent='White-out mode: drag a box over text you want to cover (text remains extractable underneath).';});
-$('modeTrue').addEventListener('click',()=>{mode='true';$('status').textContent='True-delete mode: drag a box tightly over text to remove it from the file. Deleted text cannot be copied or searched afterwards.';});
+$('overlay').addEventListener('pointerdown',e=>{if(!pdfJs)return;e.preventDefault();
+const p=wrapPos(e),sx=e.clientX,sy=e.clientY;
+// Dragging a box selects text for deletion in every mode (white-out mode
+// covers instead); a plain click in add-text mode places new text.
+const kind=mode==='white'?'white':'true';
+const it={kind:kind,page:pageNo,x:p.x,y:p.y,w:0,h:0};
+let dragging=false;
+const mv=ev=>{if(!dragging&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<6)return;
+if(!dragging){dragging=true;items.push(it);selected=it;}
+const q=wrapPos(ev);
+it.x=Math.min(p.x,q.x);it.y=Math.min(p.y,q.y);
+it.w=Math.abs(q.x-p.x);it.h=Math.abs(q.y-p.y);drawItems();};
+const up=async ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);
+if(!dragging){
+ if(mode==='text'){const t2={kind:'text',page:pageNo,x:p.x,y:p.y,text:'Text',
+ size:parseFloat($('fsize').value)||14,color:$('fcolor').value,bold:$('fbold').checked};
+ items.push(t2);selected=t2;drawItems();
+ const t=prompt('Type your text:','');if(t){t2.text=t;}else{items=items.filter(i=>i!==t2);selected=null;}
+ drawItems();}
+ else $('status').textContent='Drag a box over the text to select it — a click alone does not select.';
+ return;}
+if(it.w<2||it.h<2){items=items.filter(i=>i!==it);selected=null;drawItems();return;}
+if(it.kind==='white'){$('status').textContent='White-out box placed. Click Save edited PDF to download (covered text stays extractable underneath).';return;}
+try{const targets=await trueTargets(it);
+if(targets.length)$('status').textContent='Selected for true-delete: \u201c'+targets.join(' ').slice(0,120)+'\u201d — click Save edited PDF to remove it from the file.';
+else{items=items.filter(i=>i!==it);selected=null;drawItems();
+$('status').textContent='No text inside that box. Drag a box that covers the words you want to delete.';}}
+catch(err){$('status').textContent='Selected for true-delete — click Save edited PDF to remove it from the file.';}};
+addEventListener('pointermove',mv);addEventListener('pointerup',up);});
+function setMode(m,msg){mode=m;
+[['modeText','text'],['modeWhite','white'],['modeTrue','true']].forEach(([id,mm])=>{
+$(id).style.outline=mm===m?'3px solid #16213a':'';
+$(id).style.outlineOffset='2px';});
+if(msg)$('status').textContent=msg;}
+$('modeText').addEventListener('click',()=>setMode('text','Add-text mode: click the page to place text, or drag a box over text to select it for true-delete.'));
+$('modeWhite').addEventListener('click',()=>setMode('white','White-out mode: drag a box over text you want to cover (text remains extractable underneath).'));
+$('modeTrue').addEventListener('click',()=>setMode('true','True-delete mode: drag a box over text to select it. Deleted text cannot be copied or searched afterwards.'));
+setMode('text');
 $('delSel').addEventListener('click',()=>{if(selected){items=items.filter(i=>i!==selected);selected=null;drawItems();}});
 $('prev').addEventListener('click',async()=>{if(pageNo>1){pageNo--;await renderPage();}});
 $('next').addEventListener('click',async()=>{if(pdfJs&&pageNo<pdfJs.numPages){pageNo++;await renderPage();}});
 addEventListener('resize',()=>{if(pdfJs)drawItems();});
 
 async function trueTargets(it){const page=await pdfJs.getPage(it.page);const tc=await page.getTextContent();const out=[];
+const pH=page.getViewport({scale:1}).height;
 for(const ti of tc.items){if(!ti.str||!ti.str.trim())continue;const tr=ti.transform;const x=tr[4],yBase=tr[5];
-const h=ti.height||Math.abs(tr[3])||10;const top=pageH-(yBase+h);const w=ti.width||0;
+const h=ti.height||Math.abs(tr[3])||10;const top=pH-(yBase+h);const w=ti.width||0;
 if(x<it.x+it.w&&x+w>it.x&&top<it.y+it.h&&top+h>it.y)out.push(ti.str);}
 return out;}
 function decodeLit(raw){let out='';for(let i=0;i<raw.length;i++){const c=raw[i];
@@ -210,10 +247,14 @@ else out+=text.slice(i,j+1);
 i=j+1;continue;}
 out+=c;i++;}
 return{text:out,hits:hits};}
-async function trueDeletePage(doc,pageIdx,targets){const {PDFName,PDFArray,decodePDFRawStream}=PDFLib;
+async function trueDeletePage(doc,pageIdx,targets){const {PDFName,PDFArray,PDFRef,decodePDFRawStream}=PDFLib;
 const page=doc.getPages()[pageIdx];if(!page||!targets.length)return 0;
-let contents=doc.context.lookup(page.node.get(PDFName.of('Contents')));
-const streams=[];if(contents instanceof PDFArray){for(let k=0;k<contents.size();k++)streams.push(doc.context.lookup(contents.get(k)));}
+const contentsRef=page.node.get(PDFName.of('Contents'));
+let contents=doc.context.lookup(contentsRef);
+const streams=[],oldRefs=[];
+if(contentsRef instanceof PDFRef)oldRefs.push(contentsRef);
+if(contents instanceof PDFArray){for(let k=0;k<contents.size();k++){const r=contents.get(k);
+if(r instanceof PDFRef)oldRefs.push(r);streams.push(doc.context.lookup(r));}}
 else if(contents)streams.push(contents);
 let totalHits=0;const newRefs=[];
 for(const st of streams){let decoded;try{decoded=decodePDFRawStream(st).decode();}catch(e){newRefs.push(doc.context.register(st));continue;}
@@ -223,6 +264,9 @@ const bytes=new Uint8Array(r.text.length);for(let k=0;k<r.text.length;k++)bytes[
 newRefs.push(doc.context.register(doc.context.flateStream(bytes)));}
 if(newRefs.length===1)page.node.set(PDFName.of('Contents'),newRefs[0]);
 else if(newRefs.length>1){const arr=PDFArray.withContext(doc.context);newRefs.forEach(r=>arr.push(r));page.node.set(PDFName.of('Contents'),arr);}
+// Remove the replaced streams from the file entirely; otherwise pdf-lib
+// keeps them as unreferenced objects and the deleted text stays readable.
+oldRefs.forEach(r=>{if(!newRefs.includes(r))doc.context.delete(r);});
 return totalHits;}
 $('go').addEventListener('click',async()=>{try{const {PDFDocument,StandardFonts}=PDFLib;
 const doc=await PDFDocument.load(bytes.slice(0));
