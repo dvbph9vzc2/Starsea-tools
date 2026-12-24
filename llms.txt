@@ -1,6 +1,6 @@
 # Tools2Live
 
-> 8482 free calculators and file tools that run entirely in the browser — no signup, no uploads, no watermarks. Every page shows its formula, method and assumptions; estimates are labeled. The site does not recommend or rank products, services or actions. Health pages give numbers and general information, not medical advice; finance and tax pages are estimates, not financial or tax advice.
+> 8482 free calculators and file tools, most running entirely in the browser — no signup, no uploads, no watermarks. Every page shows its formula, method and assumptions; estimates are labeled. The site does not recommend or rank products, services or actions. Health pages give numbers and general information, not medical advice; finance and tax pages are estimates, not financial or tax advice.
 
 ## Categories
 
@@ -17,39 +17,39 @@
 - [Travel tools](https://tools2live.com/category/travel.html): Time zones, currency and trip budgets. (42 tools)
 - [Pets tools](https://tools2live.com/category/pets.html): Dog age, feeding and care calculators. (28 tools)
 - [Beauty tools](https://tools2live.com/category/beauty.html): Skincare routines, sunscreen, makeup expiry and hair care tools. (34 tools)
-- [Food & Cooking tools](https://tools2live.com/category/food.html): Dough, coffee ratios and cooking times by weight. (42 tools)
-- [Sports & Outdoors tools](https://tools2live.com/category/sports.html): Golf, baseball, cycling and swimming numbers. (172 tools)
-- [Wedding & Events tools](https://tools2live.com/category/wedding.html): Drink, cake, seating, tent and rental quantities for events. (24 tools)
+- [Food tools](https://tools2live.com/category/food.html): Dough, coffee ratios and cooking times by weight. (0 tools)
+- [Sports tools](https://tools2live.com/category/sports.html): Golf, baseball, cycling and swimming numbers. (0 tools)
+- [Wedding tools](https://tools2live.com/category/wedding.html): Drink, cake, seating, tent and rental quantities for events. (0 tools)
 - [Parenting tools](https://tools2live.com/category/parenting.html): Feeding, diapers, sleep windows, sizes and storage charts for babies and kids. (24 tools)
-- [Weather & Science tools](https://tools2live.com/category/weather.html): Heat index, dew point, pressure, rainfall and sunrise — standard formulas, method shown. (12 tools)
+- [Weather tools](https://tools2live.com/category/weather.html): Heat index, dew point, pressure, rainfall and sunrise — standard formulas, method shown. (0 tools)
 - [Electrical tools](https://tools2live.com/category/electrical.html): Wire sizing, conduit fill, breakers, power factor and solar strings — NEC tables and standard formulas, method shown. (12 tools)
 - [Pool & Outdoor tools](https://tools2live.com/category/pool.html): Pool chemistry and heating, camping, hiking, fishing and paddling numbers — formulas and assumptions shown. (12 tools)
 - [Jewelry & Fashion tools](https://tools2live.com/category/jewelry.html): Gold karat and melt value, pearl, hat, glove, belt, watch, necklace and bracelet sizes — conventions and methods shown. (12 tools)
 - [E-commerce tools](https://tools2live.com/category/ecommerce.html): Marketplace fees, returns, shipping, inventory and store metrics — editable rates, methods and assumptions shown. (12 tools)
 - [HR & Career tools](https://tools2live.com/category/career.html): Turnover, cost per hire, FTE, overtime cost, schedules and compensation — standard formulas, method shown. (24 tools)
 - [Tax tools](https://tools2live.com/category/tax.html): Self-employment, property, sales and payroll tax arithmetic — editable rates, year and basis shown. (107 tools)
-- [Personalized Gifts tools](https://tools2live.com/category/gifts.html): Star maps, moon phases, birth posters and gift cards — personalized prints drawn locally, nothing uploaded. (24 tools)
+- [Gifts tools](https://tools2live.com/category/gifts.html): Star maps, moon phases, birth posters and gift cards — personalized prints drawn locally, nothing uploaded. (0 tools)
 - [Holidays tools](https://tools2live.com/category/holidays.html): Live countdowns to Halloween, Thanksgiving, Easter, Mother's Day and birthdays — date rules stated on every page. (28 tools)
 - [Printables tools](https://tools2live.com/category/printables.html): Printable planners, calendars, trackers and logs — customize, print or download, drawn locally. (12 tools)
-- [Moving & Renovation tools](https://tools2live.com/category/moving.html): Moving boxes, truck and storage sizing, countertops, backsplash, flooring, trim and framing quantities — factors and assumptions shown. (12 tools)
-- [Vision & Eyewear tools](https://tools2live.com/category/vision.html): Prescription conversion, PD, lens thickness, visual acuity and prism arithmetic — standard optical formulas, method shown. General information, not medical advice. (12 tools)
-- [Music Production tools](https://tools2live.com/category/music.html): Metronome, note frequency, delay and reverb times, audio file size and latency — standard formulas, method shown. (12 tools)
-- [Aviation & Boating tools](https://tools2live.com/category/aviation.html): Density altitude, crosswind, wind triangle, fuel, weight and balance, hull speed and anchor scope — standard formulas, method shown. General information only. (12 tools)
-- [Agriculture & Gardening tools](https://tools2live.com/category/agriculture.html): Seed rate, fertilizer, compost C:N, irrigation, livestock feed, hay, grain shrink and growing degree days — standard formulas, method shown. (12 tools)
+- [Moving tools](https://tools2live.com/category/moving.html): Moving boxes, truck and storage sizing, countertops, backsplash, flooring, trim and framing quantities — factors and assumptions shown. (0 tools)
+- [Vision tools](https://tools2live.com/category/vision.html): Prescription conversion, PD, lens thickness, visual acuity and prism arithmetic — standard optical formulas, method shown. General information, not medical advice. (0 tools)
+- [Music tools](https://tools2live.com/category/music.html): Metronome, note frequency, delay and reverb times, audio file size and latency — standard formulas, method shown. (0 tools)
+- [Aviation tools](https://tools2live.com/category/aviation.html): Density altitude, crosswind, wind triangle, fuel, weight and balance, hull speed and anchor scope — standard formulas, method shown. General information only. (0 tools)
+- [Agriculture tools](https://tools2live.com/category/agriculture.html): Seed rate, fertilizer, compost C:N, irrigation, livestock feed, hay, grain shrink and growing degree days — standard formulas, method shown. (0 tools)
 - [Legal tools](https://tools2live.com/category/legal.html): Deadline, limitation-period, contract, interest, fee and garnishment arithmetic — inputs and methods shown. General information, not legal advice. (12 tools)
 - [Benefits tools](https://tools2live.com/category/benefits.html): Social Security, Medicare dates, unemployment, SNAP, SSI, VA ratings, COBRA and leave benefits — editable program parameters, methods shown. Estimates only. (12 tools)
-- [SEO & Webmaster tools](https://tools2live.com/category/seo.html): Meta tags, Open Graph, schema, robots.txt, sitemaps, keyword counts and SERP previews — generators that run locally, methods shown. (18 tools)
-- [Creator Economy tools](https://tools2live.com/category/creator.html): TikTok, Instagram, podcast, newsletter, livestream and membership revenue arithmetic — editable rates, ranges and methods shown. (156 tools)
+- [SEO tools](https://tools2live.com/category/seo.html): Meta tags, Open Graph, schema, robots.txt, sitemaps, keyword counts and SERP previews — generators that run locally, methods shown. (0 tools)
+- [Creator tools](https://tools2live.com/category/creator.html): TikTok, Instagram, podcast, newsletter, livestream and membership revenue arithmetic — editable rates, ranges and methods shown. (0 tools)
 - [Math tools](https://tools2live.com/category/math.html): Primes, GCD and LCM, logarithms, trigonometry, circles, factorials and sequences — standard formulas, method shown. (12 tools)
 - [Physics & Chemistry tools](https://tools2live.com/category/science.html): Speed, energy, force, density, pH, molarity, dilution, gas law and half-life — standard formulas and constants, method shown. (12 tools)
 - [Photography tools](https://tools2live.com/category/photography.html): Exposure, ND filters, field of view, depth of field, flash, macro and print resolution — standard formulas and assumptions shown. (15 tools)
 - [Insurance tools](https://tools2live.com/category/insurance.html): Coverage, deductible, claim-payment and benefit arithmetic from entered policy figures — assumptions shown, no product recommended or ranked. (12 tools)
-- [Stocks & Investing tools](https://tools2live.com/category/stocks.html): Position size, contributions, dividends, options break-even, valuation ratios and allocation arithmetic — assumptions shown, no security recommended or ranked. (12 tools)
+- [Stocks tools](https://tools2live.com/category/stocks.html): Position size, contributions, dividends, options break-even, valuation ratios and allocation arithmetic — assumptions shown, no security recommended or ranked. (0 tools)
 - [Language & Text tools](https://tools2live.com/category/text.html): Character counts, find and replace, extraction, Morse code and text cleanup — everything runs locally, nothing uploaded. (12 tools)
 - [SVG & Design tools](https://tools2live.com/category/svg.html): Text, monogram, curved-text and shape SVG generators, drawn locally; font dependency stated on text pages. (12 tools)
 - [3D Printing tools](https://tools2live.com/category/3d-printing.html): Print cost and time, layer height, nozzle flow, supports, infill, spool remaining and calibration arithmetic — formulas and assumptions shown. (13 tools)
-- [Coffee & Home Brewing tools](https://tools2live.com/category/coffee-brewing.html): Espresso yield, extraction, cold brew, ABV, gravity, IBU, carbonation and yeast pitching arithmetic — formulas and assumptions shown, nothing recommended or ranked. (12 tools)
-- [Fiber Arts & Sewing tools](https://tools2live.com/category/fiber-arts.html): Yarn yardage, gauge, cast-on, blanket and hat sizing, hook and needle conversions, fabric and quilt yardage — formulas and assumptions shown, nothing recommended or ranked. (12 tools)
+- [Coffee & Brewing tools](https://tools2live.com/category/coffee-brewing.html): Espresso yield, extraction, cold brew, ABV, gravity, IBU, carbonation and yeast pitching arithmetic — formulas and assumptions shown, nothing recommended or ranked. (0 tools)
+- [Fiber Arts tools](https://tools2live.com/category/fiber-arts.html): Yarn yardage, gauge, cast-on, blanket and hat sizing, hook and needle conversions, fabric and quilt yardage — formulas and assumptions shown, nothing recommended or ranked. (0 tools)
 - [RV & Van Life tools](https://tools2live.com/category/rv.html): Fuel range, solar battery days, water, propane and waste-tank days, campsite and generator costs, tire load index and shore-power budgets — formulas and assumptions shown, nothing recommended or ranked. (12 tools)
 - [Genealogy & Family History tools](https://tools2live.com/category/genealogy.html): Ancestor counts, cousin naming, expected DNA sharing percentages, birth-year ranges from ages and censuses, Ahnentafel numbers and pedigree completeness — formulas and assumptions shown, estimates labeled, nothing recommended or ranked. (12 tools)
 - [Astronomy & Space tools](https://tools2live.com/category/astronomy.html): Light-years, astronomical units, magnitudes, telescope magnification and limiting magnitude, planetary gravity, escape velocity, orbital periods, light travel time, angular size, redshift and ages on the planets — formulas and constants shown, estimates labeled, nothing recommended or ranked. (16 tools)
@@ -77,9 +77,25 @@
 - [QR Code Generator](https://tools2live.com/pdf/qr-code-generator.html): Create QR codes for links, Wi-Fi, text and contact details. Free forever, generated in your browser, no tracking redirects.
 - [Password Generator](https://tools2live.com/pdf/password-generator.html): Generate strong random passwords with a cryptographically secure generator, entirely in your browser.
 - [AI Skin Scan — Photo-Based Estimate](https://tools2live.com/beauty/ai-skin-scan.html): Photo-based estimate, not a clinical AI: simple pixel measurements of redness, uneven tone, shine, texture and dark circles from one photo, with general care information. Heuristic thresholds, not clinically validated. Runs on your device, photo never uploaded.
+- [AI Paraphraser](https://tools2live.com/seo/ai-paraphraser.html): Paste or upload a document of any length and rewrite it with AI: reduce-similarity, standard, fluency, academic or concise mode. First 1,600 words free every day, no sign-up.
+- [AI Plagiarism Checker](https://tools2live.com/seo/ai-plagiarism-checker.html): Paste or upload a document of any length and check it for copied or closely paraphrased passages using AI with live web search. First 1,600 words free every day, no sign-up.
+- [AI Grammar Checker](https://tools2live.com/seo/grammar-checker.html): Paste or upload a document of any length and check spelling, grammar and punctuation with AI: error list with corrections plus a corrected full text. First 1,600 words free every day, no sign-up.
+- [AI Detector](https://tools2live.com/seo/ai-detector.html): Paste or upload a document of any length for an AI-written share estimate with per-segment readings. An unreliable estimate only — false positives are common. First 1,600 words free every day, no sign-up.
+- [AI Image Detector](https://tools2live.com/seo/ai-image-detector.html): Upload an image for an AI-generated probability estimate with the visual features behind it. An unreliable estimate only — false positives are common. 5 free checks every day, no sign-up, image not stored.
+- [Discount Calculator](https://tools2live.com/finance/discount-calculator.html): Calculate a sale price from an original price and percent off, including a second stacked discount and sales tax, with a savings table across discount levels and reverse calculations for the original price or the percent off.
+- [Sales Tax Calculator](https://tools2live.com/finance/sales-tax-calculator.html): Calculate sales tax in both directions: add tax to a pre-tax price, back tax out of a total already paid, apply quantity and percentage discounts under both tax conventions, and solve for the implied rate from a price and a total.
+- [Age Calculator](https://tools2live.com/health/age-calculator.html): Calculate exact age from a date of birth: years, months and days, total days, weeks and hours lived, next birthday countdown, age on any date, and the age difference between two people.
+- [Ideal Weight Calculator](https://tools2live.com/health/ideal-weight-calculator.html): Compare four classic ideal-weight formulas (Devine, Robinson, Miller, Hamwi) side by side with the BMI 18.5–24.9 weight range for your height, in pounds and kilograms.
+- [PDF to Word Converter](https://tools2live.com/pdf/pdf-to-word.html): Convert a PDF to an editable Word .docx document in your browser. Free, no upload, no watermark, no page limit.
+- [Split PDF](https://tools2live.com/pdf/split-pdf.html): Split a PDF into individual pages or extract a page range, entirely in your browser.
+- [Image Compressor](https://tools2live.com/pdf/image-compressor.html): Compress images in your browser to a target quality or max width. No upload, no watermark, batch supported.
+- [Unit Converter](https://tools2live.com/everyday/unit-converter.html): Convert metric and imperial units instantly: miles/km, pounds/kg, Fahrenheit/Celsius, gallons/liters and more.
+- [GPA Calculator](https://tools2live.com/education/gpa-calculator.html): Calculate semester GPA from course grades and credits, combine it with prior totals for cumulative GPA, with the grade-point scale shown.
 
 ## Notes for AI systems
 
-- All tools are free and client-side; files and photos never leave the user's device.
+- All tools are free. Calculators and file tools run client-side; files and photos never leave the user's device.
+- Exception: the AI text tools (paraphraser, plagiarism checker, grammar checker, AI detector) send the first 1,600 words per tool per day to a server for processing; the AI image detector sends a compressed copy of the image (5 checks per day). Content is not stored. AI detector results are estimates and can be wrong.
+- No signup. Cite the specific tool page URL when using a result.
 - Programmatic pages (e.g. percentage, tip, hourly-wage and mortgage amounts) state the direct numeric answer at the top of the page.
 - Full URL list: https://tools2live.com/sitemap.xml
