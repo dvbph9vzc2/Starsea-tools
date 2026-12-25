@@ -10,13 +10,24 @@
 <meta property="og:description" content="Estimate the faintest star visible by aperture: m ≈ 2.7 + 5 log10(D mm), plus gain over the naked eye and Dawes resolution limit. Estimate, assumptions shown.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tools2live.com/astronomy/telescope-limiting-magnitude-calculator.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#6366f1">
+<meta property="og:image" content="https://tools2live.com/assets/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tools2live.com/assets/og-image.png">
 <link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the faintest star a 200 mm telescope can show?", "acceptedAnswer": {"@type": "Answer", "text": "About magnitude 14.2 by the estimate m = 2.7 + 5 log10(200), under a dark sky where the naked eye reaches 6.0. That is 8.2 magnitudes deeper than the eye, roughly 1,905 times fainter stars. Under a suburban sky limiting the eye to 4.0, the same aperture estimates to about 12.2."}}, {"@type": "Question", "name": "How much deeper does doubling the aperture go?", "acceptedAnswer": {"@type": "Answer", "text": "About 1.5 magnitudes, because area quadruples and 2.5 \u00d7 log10(4) = 1.505. The table shows it directly: 50 mm \u2192 11.2, 100 mm \u2192 12.7, 200 mm \u2192 14.2, 400 mm \u2192 15.7. Each step is the same 1.5 magnitudes, a factor of four in detectable brightness."}}, {"@type": "Question", "name": "What aperture reaches magnitude 15?", "acceptedAnswer": {"@type": "Answer", "text": "Solving 15.0 = 2.7 + 5 log10(D) gives D = 10^2.46 \u2248 288 mm, so roughly a 300 mm aperture under dark skies by this estimate. Reaching 16.0 needs 10^2.66 \u2248 457 mm. The cost in aperture grows steeply because the scale is logarithmic."}}, {"@type": "Question", "name": "Why do different sources quote different limiting magnitudes?", "acceptedAnswer": {"@type": "Answer", "text": "The constant in the formula encodes assumed conditions. Values from about 2.1 to 3.0 appear in print, moving a 200 mm estimate between roughly 13.6 and 14.5. Observer experience, dark adaptation, sky darkness, magnification and optical transmission all shift the true threshold; this page uses 2.7 and states it."}}, {"@type": "Question", "name": "Does limiting magnitude apply to galaxies?", "acceptedAnswer": {"@type": "Answer", "text": "Not directly. The formula is for point sources. A galaxy listed at magnitude 12 spreads that light over arcminutes of sky, so its surface brightness is far below a magnitude 12 star and it can be invisible in an instrument that easily shows the star. Total magnitude alone does not predict galaxy visibility."}}, {"@type": "Question", "name": "What is the Dawes limit shown here?", "acceptedAnswer": {"@type": "Answer", "text": "An empirical resolution rule: 116 divided by aperture in millimetres gives the closest equal-brightness double star separable, in arcseconds \u2014 1.16\u2033 at 100 mm, 0.58\u2033 at 200 mm. Atmospheric seeing of 1\u20133\u2033 on typical nights usually limits resolution before diffraction does."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Telescope Limiting Magnitude Calculator", "url": "https://tools2live.com/astronomy/telescope-limiting-magnitude-calculator.html", "description": "Estimate the faintest star visible by aperture: m \u2248 2.7 + 5 log10(D mm), plus gain over the naked eye and Dawes resolution limit. Estimate, assumptions shown.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 
 </head>
 <body>
-<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<header class="top"><a class="brand" href="/" aria-label="Tools2Live home"><img src="/assets/logo.svg" alt="Tools2Live" width="159" height="38"></a>
 <nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
 <main>
 <p class="crumb"><a href="/">Home</a> › <a href="/category/astronomy.html">Astronomy & Space</a> › Telescope Limiting Magnitude Calculator</p>
@@ -34,7 +45,7 @@
 <div class="tools"><a class='tool' href='/astronomy/light-years-to-kilometers.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#312e81,#0891b2)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-20 12 12)"/><circle cx="19.5" cy="6.5" r="1.3"/></svg></span><span class='tag'>Astronomy & Space</span><br><b>Light Years to Kilometers &amp; Miles Calculator</b><p>Convert light-years to kilometers, miles, astronomical units and parsecs, and back. Constants shown: c = 299,792,458 m/s, Julian year 365.25 days.</p><span class='open'>Open tool →</span></a><a class='tool' href='/astronomy/astronomical-unit-converter.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#312e81,#0891b2)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-20 12 12)"/><circle cx="19.5" cy="6.5" r="1.3"/></svg></span><span class='tag'>Astronomy & Space</span><br><b>Astronomical Unit (AU) Converter</b><p>Convert astronomical units to kilometers, miles, light-minutes and light-years. 1 AU = 149,597,870.7 km exactly; planet distances table included.</p><span class='open'>Open tool →</span></a><a class='tool' href='/astronomy/apparent-magnitude-brightness-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#312e81,#0891b2)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-20 12 12)"/><circle cx="19.5" cy="6.5" r="1.3"/></svg></span><span class='tag'>Astronomy & Space</span><br><b>Apparent Magnitude &amp; Brightness Ratio Calculator</b><p>Convert a magnitude difference into a brightness ratio with 10^(0.4 × Δm). One magnitude = 2.512×, five magnitudes = 100×. Examples: Sun, Moon, Venus, Sirius.</p><span class='open'>Open tool →</span></a></div>
 </main>
 <footer><div class="cols">
-<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<div><span class="fbrand"><img src="/assets/logo.svg" alt="Tools2Live" width="143" height="34"></span>
 <p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
 <div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
 <div class="fabout"><h4>Site</h4>
@@ -46,9 +57,9 @@
 <script>function calc(){const ap=Math.max(num('ap'),1),eye=num('eye');
 const lim=2.7+5*Math.log10(ap), gain=lim-eye;
 $('lim').textContent=fmtN(lim,1);$('gain').textContent=fmtN(gain,1)+' mag';
-$('factor').textContent=fmtN(Math.pow(10,0.4*gain),0)+'×';
+const fac=Math.pow(10,0.4*gain);$('factor').textContent=isFinite(fac)?fmtN(fac,0)+'×':'> 10^308×';
 $('dawes').textContent=fmtN(116/ap,2)+'″';
-$('area').textContent=fmtN(Math.pow(ap/7,2),0)+'×';}
+const ar=Math.pow(ap/7,2);$('area').textContent=isFinite(ar)?fmtN(ar,0)+'×':'> 10^308×';}
 onInput(calc);</script>
 </body>
 </html>
