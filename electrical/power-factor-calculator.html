@@ -10,13 +10,24 @@
 <meta property="og:description" content="Calculate power factor, apparent and reactive power, and the capacitor kVAR needed to reach a target power factor.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tools2live.com/electrical/power-factor-calculator.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#6366f1">
+<meta property="og:image" content="https://tools2live.com/assets/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tools2live.com/assets/og-image.png">
 <link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the power factor of 75 kW at 100 kVA?", "acceptedAnswer": {"@type": "Answer", "text": "0.75 lagging, with about 66 kVAR of reactive power."}}, {"@type": "Question", "name": "How many kVAR to correct 75 kW from 0.75 to 0.95?", "acceptedAnswer": {"@type": "Answer", "text": "75 \u00d7 (tan(arccos 0.75) \u2212 tan(arccos 0.95)) \u2248 41 kVAR of capacitance."}}, {"@type": "Question", "name": "How do measurement errors affect the Power Factor Calculator result?", "acceptedAnswer": {"@type": "Answer", "text": "Directly, and sometimes more than proportionally where areas or volumes are involved, since squaring a length squares its error too. The method is: Method: power factor = kW \u00f7 kVA; reactive power kVAR = \u221a(kVA\u00b2 \u2212 kW\u00b2). Measuring twice and entering the average, and rounding material quantities up rather than down, are the standard guards; the calculator itself can only work with the dimensions it is given."}}, {"@type": "Question", "name": "How do I compare two scenarios with the Power Factor Calculator?", "acceptedAnswer": {"@type": "Answer", "text": "Run it once per scenario, changing only the input you are testing and leaving the rest untouched, then compare the two results and their difference. The method being applied each time is: Method: power factor = kW \u00f7 kVA; reactive power kVAR = \u221a(kVA\u00b2 \u2212 kW\u00b2). Holding everything else fixed is what makes the difference attributable to the one change, and the page presents the figures without ranking the scenarios for you."}}, {"@type": "Question", "name": "How much rounding is there in the Power Factor Calculator result?", "acceptedAnswer": {"@type": "Answer", "text": "Displayed figures are rounded for readability, but the arithmetic behind them is not: Method: power factor = kW \u00f7 kVA; reactive power kVAR = \u221a(kVA\u00b2 \u2212 kW\u00b2). So a result shown to two decimals may rest on more digits internally. For decisions, the sensible precision is the precision of the least precise input \u2014 extra displayed digits guard against compounding rounding error, they do not claim extra knowledge."}}, {"@type": "Question", "name": "What is the Power Factor Calculator for, in one summary?", "acceptedAnswer": {"@type": "Answer", "text": "In the page's words: Calculate power factor, apparent and reactive power, and the capacitor kVAR needed to reach a target power factor. It does that by the stated method: Method: power factor = kW \u00f7 kVA; reactive power kVAR = \u221a(kVA\u00b2 \u2212 kW\u00b2). Anything beyond that scope \u2014 a different convention, an extra charge, a local rule \u2014 sits outside the calculation until it is reflected in the inputs."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Power Factor Calculator", "url": "https://tools2live.com/electrical/power-factor-calculator.html", "description": "Calculate power factor, apparent and reactive power, and the capacitor kVAR needed to reach a target power factor.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 
 </head>
 <body>
-<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<header class="top"><a class="brand" href="/" aria-label="Tools2Live home"><img src="/assets/logo.svg" alt="Tools2Live" width="159" height="38"></a>
 <nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
 <main>
 <p class="crumb"><a href="/">Home</a> › <a href="/category/electrical.html">Electrical</a> › Power Factor Calculator</p>
@@ -34,7 +45,7 @@
 <div class="tools"><a class='tool' href='/electrical/wire-gauge-ampacity-chart.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#eab308,#f97316)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span><span class='tag'>Electrical</span><br><b>Wire Gauge Ampacity Chart</b><p>Look up conductor ampacity by AWG size, material and insulation temperature rating from NEC Table 310.16 values.</p><span class='open'>Open tool →</span></a><a class='tool' href='/electrical/wire-size-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#eab308,#f97316)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span><span class='tag'>Electrical</span><br><b>Wire Size Calculator</b><p>Estimate the AWG wire size needed for a load current, one-way distance and allowed voltage drop, for copper or aluminum.</p><span class='open'>Open tool →</span></a><a class='tool' href='/electrical/conduit-fill-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#eab308,#f97316)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span><span class='tag'>Electrical</span><br><b>Conduit Fill Calculator</b><p>Check how many THHN conductors fit in EMT conduit under the NEC Chapter 9 fill limits (53% / 31% / 40%).</p><span class='open'>Open tool →</span></a></div>
 </main>
 <footer><div class="cols">
-<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<div><span class="fbrand"><img src="/assets/logo.svg" alt="Tools2Live" width="143" height="34"></span>
 <p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
 <div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
 <div class="fabout"><h4>Site</h4>
@@ -43,7 +54,7 @@
 <div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
 </footer>
 <script src="/assets/app.js"></script>
-<script>function calc(){const P=num('kw'),S=Math.max(P,num('kva')),pf=P/S,t=Math.min(0.999,Math.max(0.1,num('tpf')));
+<script>function calc(){const P=num('kw'),S=Math.max(P,num('kva')),pf=S>0?P/S:0,t=Math.min(0.999,Math.max(0.1,num('tpf')));
 const Q=Math.sqrt(S*S-P*P),cap=P*(Math.tan(Math.acos(pf))-Math.tan(Math.acos(t)));
 $('pf').textContent=fmtN(pf,3);$('kvar').textContent=fmtN(Q,1);$('cap').textContent=fmtN(Math.max(0,cap),1);}
 onInput(calc);</script>

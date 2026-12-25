@@ -10,13 +10,24 @@
 <meta property="og:description" content="Estimate breaker size from load watts and voltage, applying the 125% continuous-load factor from NEC 210.20(A).">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tools2live.com/electrical/circuit-breaker-size-calculator.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#6366f1">
+<meta property="og:image" content="https://tools2live.com/assets/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tools2live.com/assets/og-image.png">
 <link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What breaker for a 1,800 W continuous load at 120 V?", "acceptedAnswer": {"@type": "Answer", "text": "Load current is 15 A; at 125% the design current is 18.75 A, so the next standard size is 20 A \u2014 with 12 AWG copper or larger."}}, {"@type": "Question", "name": "What does the 80% rule mean?", "acceptedAnswer": {"@type": "Answer", "text": "A standard breaker should carry no more than 80% of its rating continuously: 12 A on a 15 A breaker, 16 A on a 20 A breaker."}}, {"@type": "Question", "name": "What is the cleanest way to test alternatives in the Circuit Breaker Size Calculator?", "acceptedAnswer": {"@type": "Answer", "text": "Enter the first scenario, record the result, then alter only the value under test and record the second. The underlying method stays the same throughout: Method: current = watts \u00f7 (volts \u00d7 power factor). Comparing the pair \u2014 and, where it helps, the percentage difference between them \u2014 shows the size of the effect without the page recommending either option."}}, {"@type": "Question", "name": "Why might my hand calculation differ from the Circuit Breaker Size Calculator in the last digit?", "acceptedAnswer": {"@type": "Answer", "text": "Usually because of where rounding happens. The method is: Method: current = watts \u00f7 (volts \u00d7 power factor). The page carries full precision through the calculation and rounds for display, while a hand calculation often rounds each intermediate step. Feeding a rounded intermediate back in can move the final digit; keeping full precision until the end removes the discrepancy."}}, {"@type": "Question", "name": "What do the default values in the Circuit Breaker Size Calculator represent?", "acceptedAnswer": {"@type": "Answer", "text": "Starting values exist so the page shows a worked figure immediately; they are editable assumptions, not findings about your case. The method is: Method: current = watts \u00f7 (volts \u00d7 power factor). Entering your own numbers is the intended use, and noting which assumptions you changed is what makes two runs comparable."}}, {"@type": "Question", "name": "What does the Circuit Breaker Size Calculator cover, and what does it leave out?", "acceptedAnswer": {"@type": "Answer", "text": "Its own summary is: Estimate breaker size from load watts and voltage, applying the 125% continuous-load factor from NEC 210.20(A). The method behind it is: Method: current = watts \u00f7 (volts \u00d7 power factor). Quantities outside that summary and method are not estimated or filled in; they have to be supplied through the inputs or handled elsewhere, which keeps the boundary of the figure explicit."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Circuit Breaker Size Calculator", "url": "https://tools2live.com/electrical/circuit-breaker-size-calculator.html", "description": "Estimate breaker size from load watts and voltage, applying the 125% continuous-load factor from NEC 210.20(A).", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 
 </head>
 <body>
-<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<header class="top"><a class="brand" href="/" aria-label="Tools2Live home"><img src="/assets/logo.svg" alt="Tools2Live" width="159" height="38"></a>
 <nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
 <main>
 <p class="crumb"><a href="/">Home</a> › <a href="/category/electrical.html">Electrical</a> › Circuit Breaker Size Calculator</p>
@@ -34,7 +45,7 @@
 <div class="tools"><a class='tool' href='/electrical/wire-gauge-ampacity-chart.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#eab308,#f97316)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span><span class='tag'>Electrical</span><br><b>Wire Gauge Ampacity Chart</b><p>Look up conductor ampacity by AWG size, material and insulation temperature rating from NEC Table 310.16 values.</p><span class='open'>Open tool →</span></a><a class='tool' href='/electrical/wire-size-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#eab308,#f97316)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span><span class='tag'>Electrical</span><br><b>Wire Size Calculator</b><p>Estimate the AWG wire size needed for a load current, one-way distance and allowed voltage drop, for copper or aluminum.</p><span class='open'>Open tool →</span></a><a class='tool' href='/electrical/conduit-fill-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#eab308,#f97316)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span><span class='tag'>Electrical</span><br><b>Conduit Fill Calculator</b><p>Check how many THHN conductors fit in EMT conduit under the NEC Chapter 9 fill limits (53% / 31% / 40%).</p><span class='open'>Open tool →</span></a></div>
 </main>
 <footer><div class="cols">
-<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<div><span class="fbrand"><img src="/assets/logo.svg" alt="Tools2Live" width="143" height="34"></span>
 <p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
 <div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
 <div class="fabout"><h4>Site</h4>
@@ -44,7 +55,7 @@
 </footer>
 <script src="/assets/app.js"></script>
 <script>const STD=[15,20,25,30,35,40,45,50,60,70,80,90,100,110,125,150,175,200];
-function calc(){const I=num('w')/(num('v')*Math.max(0.1,num('pf'))),D=I*parseFloat($('cont').value);
+function calc(){const I=num('v')>0?num('w')/(num('v')*Math.max(0.1,num('pf'))):0,D=I*parseFloat($('cont').value);
 $('amps').textContent=fmtN(I,1);$('design').textContent=fmtN(D,1);
 $('breaker').textContent=(STD.find(s=>s>=D)||'—')+'';}
 onInput(calc);</script>
