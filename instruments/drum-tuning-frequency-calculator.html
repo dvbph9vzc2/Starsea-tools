@@ -10,13 +10,24 @@
 <meta property="og:description" content="Fundamental frequency of an ideal circular drum membrane, f = 2.4048/(πD) × √(T/σ), with required tension for a target frequency. Model limits stated on the page.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tools2live.com/instruments/drum-tuning-frequency-calculator.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#6366f1">
+<meta property="og:image" content="https://tools2live.com/assets/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tools2live.com/assets/og-image.png">
 <link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does doubling tension not double the pitch?", "acceptedAnswer": {"@type": "Answer", "text": "Frequency follows the square root of tension, so doubling tension multiplies frequency by \u221a2 \u2248 1.414 \u2014 a tritone. An octave needs four times the tension, and one semitone needs about 12.2% more tension, at any diameter or head material."}}, {"@type": "Question", "name": "What surface density should I enter?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the head: \u03c3 is mass per unit area, and 0.25 kg/m\u00b2 is an example in the single-ply film range, not a specification. Heavier or double-ply heads have higher \u03c3 and predict lower frequency at equal tension. If \u03c3 is unknown, use the page for scaling ratios, which do not depend on it."}}, {"@type": "Question", "name": "Why does my drum not measure at the predicted frequency?", "acceptedAnswer": {"@type": "Answer", "text": "The model assumes uniform tension, a perfectly flexible membrane, a rigid boundary and no air loading. Real drums have lug variation, head stiffness, shell and cavity coupling and a resonant head, and perceived pitch blends inharmonic modes. The prediction is the ideal-membrane reference, not a measurement claim."}}, {"@type": "Question", "name": "How does diameter trade against tension?", "acceptedAnswer": {"@type": "Answer", "text": "Frequency is inversely proportional to diameter and proportional to \u221atension, so holding pitch while moving from 14 to 18 inches requires tension to grow by (18/14)\u00b2 \u2248 1.65. The table's required-tension column shows this diameter-squared growth across sizes."}}, {"@type": "Question", "name": "What is the 2.4048 constant?", "acceptedAnswer": {"@type": "Answer", "text": "The first zero of the Bessel function J\u2080, which sets the fundamental mode shape of a circular membrane. It plays the role that the factor 1/2 plays for a string: a pure number from the boundary conditions, independent of size, tension or material."}}, {"@type": "Question", "name": "Are drum overtones harmonic like a string's?", "acceptedAnswer": {"@type": "Answer", "text": "No. Ideal-membrane mode ratios are inharmonic: the first overtone sits near 1.59\u00d7 the fundamental rather than 2\u00d7, and higher modes follow Bessel-zero ratios. That inharmonicity is part of why drum pitch perception differs from string pitch."}}, {"@type": "Question", "name": "What tension should I tune to?", "acceptedAnswer": {"@type": "Answer", "text": "This page does not prescribe one. It predicts the ideal fundamental for entered tension and material, and the tension a target frequency would require, so tuning decisions can be made with the scaling arithmetic visible."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Drum Tuning Frequency Calculator", "url": "https://tools2live.com/instruments/drum-tuning-frequency-calculator.html", "description": "Fundamental frequency of an ideal circular drum membrane, f = 2.4048/(\u03c0D) \u00d7 \u221a(T/\u03c3), with required tension for a target frequency. Model limits stated on the page.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 
 </head>
 <body>
-<header class="top"><a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></a>
+<header class="top"><a class="brand" href="/" aria-label="Tools2Live home"><img src="/assets/logo.svg" alt="Tools2Live" width="159" height="38"></a>
 <nav data-nav aria-label="Categories"><noscript><a href="/">Home</a><a href="/category/finance.html">Money</a><a href="/category/pdf.html">PDF &amp; Images</a><a href="/category/health.html">Health</a><a href="/category/seo.html">SEO</a></noscript></nav></header>
 <main>
 <p class="crumb"><a href="/">Home</a> › <a href="/category/instruments.html">Music Instruments</a> › Drum Tuning Frequency Calculator</p>
@@ -34,7 +45,7 @@
 <div class="tools"><a class='tool' href='/instruments/guitar-string-tension-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#b45309,#7c3aed)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg></span><span class='tag'>Music Instruments</span><br><b>Guitar String Tension Calculator</b><p>Compute plain-string tension from gauge, scale length and frequency with T = μ(2Lf)², where linear density μ comes from diameter and material density. Assumptions shown.</p><span class='open'>Open tool →</span></a><a class='tool' href='/instruments/piano-key-frequency-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#b45309,#7c3aed)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg></span><span class='tag'>Music Instruments</span><br><b>Piano Key Frequency Calculator</b><p>Frequency, period and wavelength for any piano key from A0 to C8 using equal temperament f = A4 × 2^((key−49)/12), with editable reference pitch and speed of sound.</p><span class='open'>Open tool →</span></a><a class='tool' href='/instruments/violin-string-length-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#b45309,#7c3aed)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg></span><span class='tag'>Music Instruments</span><br><b>Violin String Length Calculator</b><p>Remaining vibrating length and distance from the nut when a violin string is stopped by a given number of semitones: L × 2^(−n/12) with editable open-string length.</p><span class='open'>Open tool →</span></a></div>
 </main>
 <footer><div class="cols">
-<div><span class="fbrand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z" fill="#fff"/></svg></span><span>Tools<span class="two">2</span>Live</span></span>
+<div><span class="fbrand"><img src="/assets/logo.svg" alt="Tools2Live" width="143" height="34"></span>
 <p>Free calculators and file tools that run in your browser. No signup, no uploads, no watermarks.</p></div>
 <div><h4>Categories</h4><div class="flinks" data-footer-cats><noscript><a href="/">All categories</a></noscript></div></div>
 <div class="fabout"><h4>Site</h4>
@@ -44,11 +55,11 @@
 </footer>
 <script src="/assets/app.js"></script>
 <script>function calc(){const D=num('dia')*0.0254,T=num('tension'),sg=num('sigma'),ft=num('target');
-const k=2.4048/(Math.PI*D);
-const f=k*Math.sqrt(T/sg);
-const req=sg*Math.pow(ft/k,2);
+const k=D>0?2.4048/(Math.PI*D):0;
+const f=(k>0&&sg>0&&T>=0)?k*Math.sqrt(T/sg):0;
+const req=k>0?sg*Math.pow(ft/k,2):0;
 $('freq').textContent=fmtN(f,1)+' Hz';
-$('period').textContent=fmtN(1000/f,2)+' ms';
+$('period').textContent=fmtN(f>0?1000/f:0,2)+' ms';
 $('reqt').textContent=fmtN(req,0)+' N/m';
 $('ratio').textContent=fmtN(T>0?req/T:0,2)+'×';
 $('double').textContent=fmtN(f*Math.SQRT2,1)+' Hz';}
