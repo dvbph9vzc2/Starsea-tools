@@ -131,6 +131,6 @@ else if(d.kind==='radio')form.getRadioGroup(d.name).select(el.value);}catch(e){}
 if($('flatten').checked)form.flatten();
 download(new Blob([await doc.save()],{type:'application/pdf'}),'filled-form.pdf');
 $('status').textContent='Done — filled form downloaded.';
-}catch(e){$('status').textContent='Failed: '+e.message;}});</script>
+}catch(e){$('status').textContent='Failed: '+((e&&e.message)||e);}});</script>
 </body>
 </html>

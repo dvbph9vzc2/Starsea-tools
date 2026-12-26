@@ -130,6 +130,6 @@ const y=H-H*(parseFloat($('ypc').value)||0)/100-h;
 page.drawImage(img,{x:x,y:y,width:w,height:h});
 download(new Blob([await doc.save()],{type:'application/pdf'}),'signed.pdf');
 $('status').textContent='Done — signed page '+pg+' of '+total+'.';
-}catch(e){$('status').textContent='Failed: '+e.message;}});</script>
+}catch(e){$('status').textContent='Failed: '+((e&&e.message)||e);}});</script>
 </body>
 </html>

@@ -128,6 +128,6 @@ doc.setKeywords($('mkeywords').value.split(',').map(s=>s.trim()).filter(Boolean)
 doc.setModificationDate(new Date());
 download(new Blob([await doc.save()],{type:'application/pdf'}),'metadata-updated.pdf');
 $('status').textContent='Done — PDF with updated metadata downloaded.';
-}catch(e){$('status').textContent='Failed: '+e.message;}});</script>
+}catch(e){$('status').textContent='Failed: '+((e&&e.message)||e);}});</script>
 </body>
 </html>

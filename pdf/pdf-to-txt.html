@@ -123,7 +123,7 @@ if(!all.replace(/----- Page \d+ -----/g,'').trim()){
 $('status').textContent='No text layer found — this looks like a scanned or image-only PDF. Extracting text from scans needs OCR — use our OCR tool (runs on your device): /pdf/ocr-image-to-text.html';}
 else{$('status').textContent='Extracted text from '+pageNums.length+' page(s). Copy it or download the .txt file.';
 download(new Blob([all],{type:'text/plain'}),'extracted-text.txt');}
-}catch(e){$('status').textContent='Failed: '+e.message;}});
+}catch(e){$('status').textContent='Failed: '+((e&&e.message)||e);}});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('out').value);
 $('status').textContent='Copied to clipboard.';}
 catch(e){$('out').select();document.execCommand('copy');$('status').textContent='Copied to clipboard.';}});</script>

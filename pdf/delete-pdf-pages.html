@@ -109,6 +109,6 @@ if(idx.length>=total){$('status').textContent='That would delete every page — 
 idx.sort((a,b)=>b-a).forEach(i=>doc.removePage(i));
 download(new Blob([await doc.save()],{type:'application/pdf'}),'trimmed.pdf');
 $('status').textContent='Done — deleted '+idx.length+' page(s), '+(total-idx.length)+' remain.';
-}catch(e){$('status').textContent='Failed: '+e.message;}});</script>
+}catch(e){$('status').textContent='Failed: '+((e&&e.message)||e);}});</script>
 </body>
 </html>

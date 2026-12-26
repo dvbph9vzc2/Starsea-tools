@@ -114,6 +114,6 @@ const out=await PDFDocument.create();
 const pages=await out.copyPages(src,nums.map(n=>n-1));pages.forEach(p=>out.addPage(p));
 download(new Blob([await out.save()],{type:'application/pdf'}),'reordered.pdf');
 $('status').textContent='Done — new document has '+nums.length+' page(s)'+(nums.length<total?' (pages not listed were left out).':'.');
-}catch(e){$('status').textContent='Failed: '+e.message;}});</script>
+}catch(e){$('status').textContent='Failed: '+((e&&e.message)||e);}});</script>
 </body>
 </html>

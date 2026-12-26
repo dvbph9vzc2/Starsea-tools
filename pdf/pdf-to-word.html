@@ -189,6 +189,6 @@ zip.file('word/_rels/document.xml.rels',docRelsXml);
 const blob=await zip.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
 download(blob,chosen.name.replace(/\.pdf$/i,'')+'.docx');
 $('status').textContent='Converted '+pageNums.length+' page(s) to Word. Layout is approximate — check tables and formatting before use.';
-}catch(e){$('status').textContent='Failed: '+e.message;}});</script>
+}catch(e){$('status').textContent='Failed: '+((e&&e.message)||e);}});</script>
 </body>
 </html>

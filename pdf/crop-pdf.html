@@ -116,6 +116,6 @@ if(l+r>=W||t+b>=H){$('status').textContent='Crop is larger than page '+(i+1)+' â
 page.setCropBox(box.x+l,box.y+b,W-l-r,H-t-b);}
 download(new Blob([await doc.save()],{type:'application/pdf'}),'cropped.pdf');
 $('status').textContent='Done â€” cropped '+idx.length+' page(s).';
-}catch(e){$('status').textContent='Failed: '+e.message;}});</script>
+}catch(e){$('status').textContent='Failed: '+((e&&e.message)||e);}});</script>
 </body>
 </html>

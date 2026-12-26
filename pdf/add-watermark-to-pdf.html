@@ -123,6 +123,6 @@ y:H/2-(tw/2)*Math.sin(rad)-(size/2)*Math.cos(rad),size:size,font:font,
 color:PDFLib.rgb(0.45,0.45,0.45),opacity:op,rotate:degrees(ang)});}}
 download(new Blob([await doc.save()],{type:'application/pdf'}),'watermarked.pdf');
 $('status').textContent='Done — watermarked '+idx.length+' page(s).';
-}catch(e){$('status').textContent='Failed: '+e.message;}});</script>
+}catch(e){$('status').textContent='Failed: '+((e&&e.message)||e);}});</script>
 </body>
 </html>

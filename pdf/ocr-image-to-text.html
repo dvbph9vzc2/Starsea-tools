@@ -151,7 +151,7 @@ $('out').value=all;$('out').style.display='';$('copy').style.display='';$('dl').
 $('status').textContent=all.replace(/----- Page \d+ -----/g,'').trim()?
 'Done — text recognized on your device. Proofread before relying on it.':
 'No text recognized. Clearer, higher-resolution images with printed text work best.';
-}catch(e){$('status').textContent='Failed: '+e.message;}});
+}catch(e){$('status').textContent='Failed: '+((e&&e.message)||e);}});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('out').value);
 $('status').textContent='Copied to clipboard.';}
 catch(e){$('out').select();document.execCommand('copy');$('status').textContent='Copied to clipboard.';}});
