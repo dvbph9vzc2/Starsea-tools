@@ -66,7 +66,7 @@
 <div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
 </footer>
 <script src="/assets/app.js"></script>
-<script>function calc(){const inches=num('ft')*12+num('inch'),w=num('weight');
+<script>function calc(){const inches=Math.min(Math.max(num('ft')*12+num('inch')||0,0),120),w=num('weight');
 if(inches<=0||w<=0){$('bmi').textContent='—';$('band').textContent='—';$('range').textContent='—';$('table').innerHTML='';return;}
 const bmi=703*w/(inches*inches);
 $('bmi').textContent=fmtN(bmi,1);
