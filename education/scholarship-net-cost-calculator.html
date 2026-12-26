@@ -54,6 +54,6 @@
 <div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
 </footer>
 <script src="/assets/app.js"></script>
-<script>function calc(){const c=num('snCost'),g=num('snGrants'),s=num('snScholarship'),y=Math.max(0,Math.floor(num('snYears'))),r=num('snIncrease')/100;let total=0;for(let i=0;i<y;i++){total+=c*Math.pow(1+r,i);}const aid=(g+s)*y;const net=total-aid;$('snNetYear1').textContent=fmtN(c-g-s,0);$('snTotalCost').textContent=fmtN(total,0);$('snTotalAid').textContent=fmtN(aid,0);$('snTotalNet').textContent=fmtN(net,0);$('snAvgNet').textContent=y>0?fmtN(net/y,0):'—';$('snAidShare').textContent=total>0?fmtN(aid/total*100,1):'—';} onInput(calc);</script>
+<script>function calc(){const c=num('snCost'),g=num('snGrants'),s=num('snScholarship'),y=Math.min(200,Math.max(0,Math.floor(num('snYears')))),r=num('snIncrease')/100;let total=0;for(let i=0;i<y;i++){total+=c*Math.pow(1+r,i);}const aid=(g+s)*y;const net=total-aid;$('snNetYear1').textContent=fmtN(c-g-s,0);$('snTotalCost').textContent=fmtN(total,0);$('snTotalAid').textContent=fmtN(aid,0);$('snTotalNet').textContent=fmtN(net,0);$('snAvgNet').textContent=y>0?fmtN(net/y,0):'—';$('snAidShare').textContent=total>0?fmtN(aid/total*100,1):'—';} onInput(calc);</script>
 </body>
 </html>

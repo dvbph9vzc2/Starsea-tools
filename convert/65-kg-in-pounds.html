@@ -80,6 +80,6 @@
 <div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
 </footer>
 <script src="/assets/app.js"></script>
-<script>function calc(){var v=num('val'),r;if(document.activeElement&&document.activeElement.id==='val2'){r=num('val2');v=(r-(0))/2.20462262185;$('val').value=Math.round(v*10000)/10000;}else{r=v*2.20462262185+0;$('val2').value=Math.round(r*10000)/10000;}if(Math.abs(r)<1e-9)r=0;$('result').textContent=fmtN(r,2);var st=Math.floor(r/14);$('alt').textContent=st+' st '+fmtN(r-st*14,1)+' lb ('+fmtN(r*16,1)+' oz)';$('reverse').textContent=fmtN((r-(0))/2.20462262185,2);$('perunit').textContent=fmtN(2.204622622,4);}onInput(calc);</script>
+<script>function calc(){var v=num('val'),r;if(document.activeElement&&document.activeElement.id==='val2'){r=num('val2');v=(r-(0))/2.20462262185;$('val').value=Math.round(v*10000)/10000;}else{r=v*2.20462262185+0;$('val2').value=Math.round(r*10000)/10000;}if(Math.abs(r)<1e-9)r=0;$('result').textContent=fmtN(r,2);var st=Math.floor(r/14);$('alt').textContent=(isFinite(st)?st:'—')+' st '+fmtN(r-st*14,1)+' lb ('+fmtN(r*16,1)+' oz)';$('reverse').textContent=fmtN((r-(0))/2.20462262185,2);$('perunit').textContent=fmtN(2.204622622,4);}onInput(calc);</script>
 </body>
 </html>
